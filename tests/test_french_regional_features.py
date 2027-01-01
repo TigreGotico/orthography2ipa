@@ -550,3 +550,16 @@ def test_midi_sc_opens_a_syllable_only_where_it_reads_sk():
 ])
 def test_vingt_keeps_one_t(code, text, expected):
     assert o2i.transcribe(text, code) == expected
+
+
+# Dow (2019: 1-2) and Hall (2016: 2, ex. (2)): /t d/ are [t͡s d͡z] before the
+# high front vocoids, also after ⟨s⟩ and before ⟨ill⟩, where fr-FR has rules of
+# its own for the ⟨t⟩ and the ⟨i⟩. nation keeps the [s] of fr-FR.
+@pytest.mark.parametrize("text, expected", [
+    ("statistique", "stat͡sist͡sɪk"), ("justice", "ʒyst͡sɪs"), ("mystique", "mist͡sɪk"),
+    ("bestiaux", "bɛst͡sjo"), ("gentille", "ʒɑ̃t͡sij"), ("pastille", "past͡sij"),
+    ("pointillé", "pwẽt͡sije"), ("tilleul", "t͡sijœl"), ("dille", "d͡zij"),
+    ("national", "nasjɔnal"), ("station", "stasjɔ̃"),
+])
+def test_laurentian_affrication_after_s_and_before_ill(text, expected):
+    assert _say(text, "fr-CA") == expected

@@ -253,7 +253,7 @@ SANDHI_RESTATED = {
                      "FR_HUIT_MUTE_BEFORE_CONSONANT",
                      "FR_NUMERAL_Z_BEFORE_VOWEL", "FR_LIAISON_N_ARTICLE",
                      "FR_LIAISON_N_PRONOUN", "FR_LIAISON_N_RIEN_BIEN_A",
-                     "FR_LIAISON_N_ADJECTIVE_AIN", "FR_LIAISON_N_MOYEN_AGE",
+                     "FR_LIAISON_N_COMBIEN",
                      "FR_LIAISON_N_BON", "FR_LIAISON_N_ADVERB",
                      "FR_ENT_MUTE_AFTER_ILS",
                      "FR_IENT_MUTE_AFTER_ILS"},

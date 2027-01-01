@@ -1882,27 +1882,6 @@
       "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. rien à dire [ʁjɛn‿a diʁə]."
     },
     {
-      "id": "FR_LIAISON_N_ADJECTIVE_AIN",
-      "name": "denasalising n after an adjective in -ain, -ein or -ien (Midi: the appendix is the liaison [n])",
-      "left_context": "^(.*[aɛɔœe])ŋ$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "left_joined_spelling": "^(?:(?:d['’]|l['’])?ancien|certain|lointain|plein|prochain|vain|vilain)$",
-      "transform": "\\1n‿",
-      "obligatory": true,
-      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. certain âge [sɛʁtɛn‿ɑʒə]."
-    },
-    {
-      "id": "FR_LIAISON_N_MOYEN_AGE",
-      "name": "denasalising n in Moyen Âge and Moyen-Orient (Midi: the appendix is the liaison [n])",
-      "left_context": "^(.*[aɛɔœe])ŋ$",
-      "right_context": "",
-      "left_joined_spelling": "^moyen$",
-      "right_spelling": "^(?:âge|orient)$",
-      "transform": "\\1n‿",
-      "obligatory": true,
-      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. Moyen Âge [mwajɛn‿ɑʒə]."
-    },
-    {
       "id": "FR_LIAISON_N_BON",
       "name": "denasalising n after bon (Midi: the appendix is the liaison [n])",
       "left_context": "^(.*[aɛɔœe])ŋ$",
@@ -1914,13 +1893,25 @@
     },
     {
       "id": "FR_LIAISON_N_ADVERB",
-      "name": "n after rien, bien and combien (Midi: the appendix is the liaison [n])",
+      "name": "n after rien and bien (Midi: the appendix is the liaison [n])",
       "left_context": "^(.*[aɛɔœe])ŋ$",
       "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
-      "left_joined_spelling": "^(?:rien|bien|combien)$",
+      "left_joined_spelling": "^(?:rien|bien)$",
+      "right_spelling": "^(?!(?:ici|aujourd['’]hui)$)",
       "transform": "\\1n‿",
       "obligatory": true,
       "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. bien aimable [bjɛn‿emablə]."
+    },
+    {
+      "id": "FR_LIAISON_N_COMBIEN",
+      "name": "n after combien (Midi: the appendix is the liaison [n])",
+      "left_context": "^(.*[aɛɔœe])ŋ$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^combien$",
+      "right_spelling": "^(?!(?:ici|aujourd['’]hui)$)",
+      "transform": "\\1n‿",
+      "obligatory": false,
+      "notes": "The fr-FR rule of the same id, restated on the Midi form: the liaison [n] takes the place of the word-final velar appendix and the vowel stays oral. Eychenne (2006: 116-117), after Durand (1988): bon atout [bɔnatu], son atout [sɔnatu]; see FR_LIAISON_N_ARTICLE. combien avez-vous [kombjɛn‿ave vu]."
     },
     {
       "id": "FR_NUMERAL_MUTE_BEFORE_CONSONANT",

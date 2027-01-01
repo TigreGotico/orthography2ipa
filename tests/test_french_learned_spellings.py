@@ -70,10 +70,11 @@ def test_e_before_a_doubled_nasal(text, expected):
 
 
 # TLFi, OBTENIR, OBSERVER, ABSURDE: [p] before a voiceless consonant.
+# SUBSISTER is [sybziste]: the ⟨b⟩ stays voiced there.
 # Martinon (1913: 210): ⟨b⟩ is mute in a final ⟨-omb⟩.
 @pytest.mark.parametrize("text, expected", [
     ("absolument", "apsɔlymɑ̃"), ("obtenir", "ɔptəniʁ"),
-    ("obscur", "ɔpskyʁ"), ("plomb", "plɔ̃"),
+    ("obscur", "ɔpskyʁ"), ("plomb", "plɔ̃"), ("subsister", "sybsiste"),
     ("objet", "ɔbʒɛ"), ("table", "tabl"), ("club", "klyb"),
     ("jambe", "ʒɑ̃b"), ("tombes", "tɔ̃b"), ("plombs", "plɔ̃"),
 ])
@@ -102,10 +103,11 @@ def test_mn(text, expected):
 
 
 # Martinon (1913: 215, 330): final ⟨-spect⟩ is [spɛ]; other final ⟨-ct⟩ sound.
-# TLFi, INSTINCT [ɛ̃stɛ̃], DISTINCT [distɛ̃].
+# TLFi, INSTINCT [ɛ̃stɛ̃], DISTINCT [distɛ̃] or [distɛ̃:kt], AMICT [ami].
 @pytest.mark.parametrize("text, expected", [
     ("respect", "ʁɛspɛ"), ("aspects", "aspɛ"), ("instinct", "ɛ̃stɛ̃"),
     ("distinct", "distɛ̃"), ("distincte", "distɛ̃kt"),
+    ("amict", "ami"), ("amicts", "ami"),
     ("contact", "kɔ̃takt"), ("direct", "diʁɛkt"), ("strict", "stʁikt"),
 ])
 def test_final_ct(text, expected):

@@ -1184,16 +1184,7 @@
     },
     {
       "id": "FR_COMPOUND_T",
-      "name": "t before a hyphen",
-      "left_context": "(?!)",
-      "right_context": "(?!)",
-      "transform": "",
-      "obligatory": true,
-      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
-    },
-    {
-      "id": "FR_COMPOUND_Z",
-      "name": "z before a hyphen",
+      "name": "t before à, au or aux after a hyphen",
       "left_context": "(?!)",
       "right_context": "(?!)",
       "transform": "",
@@ -1203,15 +1194,6 @@
     {
       "id": "FR_NO_LIAISON_BEFORE_FUNCTION_WORD",
       "name": "an adjective or adverb not before its noun",
-      "left_context": "(?!)",
-      "right_context": "(?!)",
-      "transform": "",
-      "obligatory": true,
-      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
-    },
-    {
-      "id": "FR_LIAISON_Z_ADJECTIVE",
-      "name": "z after an adjective before its noun",
       "left_context": "(?!)",
       "right_context": "(?!)",
       "transform": "",
@@ -1237,24 +1219,6 @@
       "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
     },
     {
-      "id": "FR_LIAISON_N_ADJECTIVE_AIN",
-      "name": "denasalising n after an adjective in -ain, -ein or -ien",
-      "left_context": "(?!)",
-      "right_context": "(?!)",
-      "transform": "",
-      "obligatory": true,
-      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
-    },
-    {
-      "id": "FR_LIAISON_N_MOYEN_AGE",
-      "name": "denasalising n in Moyen Âge and Moyen-Orient",
-      "left_context": "(?!)",
-      "right_context": "(?!)",
-      "transform": "",
-      "obligatory": true,
-      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
-    },
-    {
       "id": "FR_LIAISON_N_BON",
       "name": "denasalising n after bon",
       "left_context": "(?!)",
@@ -1265,7 +1229,52 @@
     },
     {
       "id": "FR_LIAISON_N_ADVERB",
-      "name": "n after rien, bien and combien",
+      "name": "n after rien and bien",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_TOUS_EN_TOUS_CAS",
+      "name": "tous in en tous cas",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_NO_LIAISON_ADJECTIVE_ADVERB",
+      "name": "an adjective before an adverb",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_NO_LIAISON_NEGATIVE_PLUS",
+      "name": "the negative plus before an infinitive or aucun",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_T_IMPERFECT",
+      "name": "t after était, avait and serait",
+      "left_context": "(?!)",
+      "right_context": "(?!)",
+      "transform": "",
+      "obligatory": true,
+      "notes": "Disabled inherited fr-FR rule. It reads French words in French spelling (Martinon 1913: 359-391). Seselwa has a phonemic orthography of its own that writes the consonant it pronounces (Corne 1977), so the rule has nothing to restore. The pattern (?!) never matches."
+    },
+    {
+      "id": "FR_LIAISON_N_COMBIEN",
+      "name": "n after combien",
       "left_context": "(?!)",
       "right_context": "(?!)",
       "transform": "",

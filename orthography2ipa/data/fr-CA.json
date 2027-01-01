@@ -100,6 +100,25 @@
       "citation_status": "partial"
     },
     {
+      "id": "FR_TI_T_AFTER_S",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "t͡s",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "s",
+        "x"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "ien"
+      ],
+      "notes": "Overrides the fr-FR rule of the same id, which keeps the stop of ⟨t⟩ after ⟨s⟩ against the hissing ⟨t⟩ of nation. Laurentian French keeps that stop and makes it the affricate of FR_CA_AFFRICATE_T before the high front vocoid (Dow 2019: 1-2; Hall 2016: 2, ex. (2)): statistique [stat͡sist͡sɪk], justice [ʒyst͡sɪs], bestiaux [bɛst͡sjo]."
+    },
+    {
       "id": "FR_CA_AFFRICATE_T",
       "phonemes": [
         "t"
@@ -112,9 +131,14 @@
         "ɥ",
         "jɛ̃",
         "ɥɛ̃",
-        "ɥin"
+        "ɥin",
+        "ij",
+        "il",
+        "ijɛ̃",
+        "ijɑ̃",
+        "jɑ̃"
       ],
-      "notes": "Affrication of /t/ before a high front vocoid (Dow 2019: 1-2; Hall 2016: 2, ex. (2)): petit [pət͡si], têtu [tɛt͡sy]. The triggers include the glide-initial units [ɥɛ̃] and [ɥin] of ⟨uin⟩, whose [ɥ] is the vocoid Dow (2019: 1) names."
+      "notes": "Affrication of /t/ before a high front vocoid (Dow 2019: 1-2; Hall 2016: 2, ex. (2)): petit [pət͡si], têtu [tɛt͡sy]. The triggers include the glide-initial units [ɥɛ̃] and [ɥin] of ⟨uin⟩, whose [ɥ] is the vocoid Dow (2019: 1) names. The units [ij], [il], [ijɛ̃], [ijɑ̃] and [jɑ̃] of ⟨ill⟩ and ⟨ien⟩ start with the same vocoids: pastille [past͡sij], pointillé."
     },
     {
       "id": "FR_CA_AFFRICATE_D",
@@ -129,9 +153,14 @@
         "ɥ",
         "jɛ̃",
         "ɥɛ̃",
-        "ɥin"
+        "ɥin",
+        "ij",
+        "il",
+        "ijɛ̃",
+        "ijɑ̃",
+        "jɑ̃"
       ],
-      "notes": "Affrication of /d/ before a high front vocoid (Dow 2019: 1-2; Hall 2016: 2, ex. (2)): dit [d͡zi], du [d͡zy]. The triggers include the glide-initial units [ɥɛ̃] and [ɥin] of ⟨uin⟩, whose [ɥ] is the vocoid Dow (2019: 1) names."
+      "notes": "Affrication of /d/ before a high front vocoid (Dow 2019: 1-2; Hall 2016: 2, ex. (2)): dit [d͡zi], du [d͡zy]. The triggers include the glide-initial units [ɥɛ̃] and [ɥin] of ⟨uin⟩, whose [ɥ] is the vocoid Dow (2019: 1) names. The units [ij], [il], [ijɛ̃], [ijɑ̃] and [jɑ̃] of ⟨ill⟩ and ⟨ien⟩ start with the same vocoids: dille [d͡zij]."
     },
     {
       "id": "FR_CA_LAX_i",
