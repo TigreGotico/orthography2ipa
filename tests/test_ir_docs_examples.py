@@ -157,9 +157,9 @@ def test_the_readme_block_is_the_one_of_the_docs_standard():
 
 FRAGMENT_FILES = ["docs/ir/examples/fragments/words.json", "tests/data/ir_fragment_respell.json",
                   "docs/ir/examples/fragments/sandhi.json", "docs/ir/examples/fragments/sandhi_word.json",
-                  "tests/data/ir_fragment_syllable.json",
-                  "tests/data/ir_fragment_stress_words.json", "tests/data/ir_fragment_allophony.json",
-                  "tests/data/ir_fragment_composition.json", "tests/data/ir_fragment_contact.json",
+                  "tests/data/ir_fragment_syllable.json", "tests/data/ir_fragment_stress_words.json",
+                  "tests/data/ir_fragment_allophony.json", "tests/data/ir_fragment_composition.json",
+                  "docs/ir/examples/fragments/compounds.json", "tests/data/ir_fragment_contact.json",
                   "docs/ir/examples/fragments/unsupported.json"]
 CLAIM = re.compile(r"^(\S+) (transcribe|syllables) (.+?): (.*?) -> (.*)$")
 

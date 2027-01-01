@@ -807,7 +807,8 @@ class G2P:
         override, a hyphen-joined compound or a word that ends in a
         ``noncohering_suffixes`` entry gives one reading. A word with an elided
         clitic gives the readings of its host, each with the clitic, and so does a word
-        with a suffix after an apostrophe. A word
+        with a suffix after an apostrophe. A compound with a listed last part gives the
+        readings of its first part, each with the last part. A word
         with no pronounceable output gives an empty list.
         """
         if k < 1:
@@ -826,11 +827,16 @@ class G2P:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
                 or not (elided := it._elided_hosts(word)) and it._apostrophe_suffix(word) is None
+                and it._last_part(word) is None
                 and it.noncohering_split(word) is not None):
             return [self.transcribe_word(word)]
         if (suffixed := it._apostrophe_suffix(word)) is not None and not elided:
             readings = (reading + it._suffix_after(reading, suffixed[1])
                         for reading in self._word_readings(suffixed[0], k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
+        if not elided and (parts := it._last_part(word)) is not None:
+            last = self.transcribe_word(parts[1])
+            readings = ("".join(it._join_parts(reading, last)) for reading in self._word_readings(parts[0], k, width))
             return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         if elided:
             apostrophe, host = elided[0]
@@ -855,9 +861,11 @@ class G2P:
 
     def _lattice_word(self, word: str) -> str:
         """The part of *word* whose slots give its confidence: the host of a
-        suffix after an apostrophe, whose sounds the spec states, else *word*."""
-        suffixed = self._interpreter._apostrophe_suffix(word)
-        return word if suffixed is None else suffixed[0]
+        suffix after an apostrophe, whose sounds the spec states, the first part of a
+        compound with a listed last part, else *word*."""
+        it = self._interpreter
+        host = it._apostrophe_suffix(word) or it._last_part(word)
+        return word if host is None else host[0]
 
     def _rules_part(self, word: str) -> str:
         """The part of *word* that the rules read when the lexicon supplies it:

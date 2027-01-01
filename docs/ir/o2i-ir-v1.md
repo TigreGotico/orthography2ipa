@@ -120,6 +120,9 @@ word.words: list of list of s
 word.internal_apostrophe: i
 word.apostrophe_elision: i
 word.apostrophe_suffixes: list of list of s
+word.compounds: object
+word.compounds.last_parts: sset
+word.compounds.joins: list of list of s
 word.collapse_geminates: i
 word.context_beam: i
 word.tone_dock: list of s
@@ -878,6 +881,26 @@ apostrophe_suffix(word):                                     # _apostrophe_suffi
 ```
 
 The step runs for a word with no override (3.5) and no elided host. The interpreter transcribes `word[:i]` as a word of its own, with its override and its stress, and joins `ipa` to its reading and to each of its beam candidates. The join writes a char once when it ends the host's IPA and begins `ipa`: Dutch `Max's` is [ˈmɑks]. The suffix changes no stress and no vowel of the host: `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word.
+
+#### 3.5.6 Listed last part of a compound
+
+The `compounds` part of a fragment gives a compound the reading that its last part has as a word. The rules read a compound letter by letter, so they give Dutch *reddingsteam* the vowels of a native word and not the [i] of the entry *team*. The part has the keys `last_parts`, a list of words in lowercase NFC, and `joins`, an optional list of objects with the strings `left`, `right`, `left_out` and `right_out`. `right` can be empty and then fits each last part. `langs` narrows a join to some languages. The part needs `langs`, and the table of the last fragment in scope applies. The compiler writes it as `word.compounds`, with the semantics version `last_parts`, and a join as the list `[left, right, left_out, right_out]`.
+
+```
+last_part(word):                                             # _last_part
+  lw = casefold(word); if lw is in last_parts: return none
+  for p in last_parts that end lw, longest first:
+    first = lw without p
+    keep (word without its last len(p) chars, those chars) when first has 3 chars or more and one of them has bit orth_vowel,
+      each char of lw has bit alpha, and first is no entry of stress.prefixes
+join(first, last):                                           # _join_parts
+  remove stress.mark from last; put stress.mark before first if first has none
+  for the first row of joins where first ends with left and last begins with right: write left_out and right_out in their place
+```
+
+The step runs for a word with no override (3.5), no elided host and no suffix after an apostrophe. The interpreter transcribes each part as a word of its own, with its override, and joins the two readings. The first part can be such a compound again. A beam candidate of the first part takes the best reading of the last part. `noncohering_split`, `contact` and the allophone rules do not apply across the seam, so `joins` states what happens there (Dutch `["k", "d", "ɡ", "d"]`). A row with more sounds goes before a row that it contains.
+
+The list decides which words are compounds. A word of the list is not divided, so the list can hold words that only look like compounds: with *daten* and *soldaten* in it, Dutch *soldaten* is one word and *beroepssoldaten* ends in *soldaten*. The reading of a listed word with no override is the one of the rules.
 
 ### 3.6 Allophony (S7)
 
@@ -1980,6 +2003,7 @@ An optional field that changes output has its own version too. The manifest list
 | `word.internal_apostrophe` | `internal_apostrophe` |
 | `word.apostrophe_elision` | `apostrophe_elision` |
 | `word.apostrophe_suffixes` | `apostrophe_suffixes` |
+| `word.compounds` | `last_parts` |
 | `word.collapse_geminates` | `collapse_geminates` |
 | `word.context_beam` | `context_beam` |
 | `word.clitic_marks` | `clitic_marks` |
@@ -2133,6 +2157,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
 | 1.6 | A hyphenated key in `word.exceptions` or `word.words`, which reads a hyphen run as one word (3.11) | `joined_words` |
 | 1.7 | The field `word.apostrophe_suffixes` (3.5.5) | `apostrophe_suffixes` |
+| 1.8 | The field `word.compounds` (3.5.6) | `last_parts` |
 
 ## 9. Semantic changes from the rules engine
 

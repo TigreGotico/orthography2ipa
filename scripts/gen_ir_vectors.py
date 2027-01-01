@@ -120,6 +120,8 @@ FRAGMENT_VECTORS = {
         "minutsoral", "Minutoral", "cabelsoral", "cabeloral", "resoral", "soral", "minutsoralsoral", "caboral")),
     "pt-PT-compound-first-parts": ("pt-PT", DATA / "ir_fragment_compound_first_parts.json", (
         "minutecoral", "Minutesoral", "minutedama", "minuteismo", "minute", "minutelo", "remotapocasa")),
+    "nl-NL-last-parts": ("nl-NL", DATA / "ir_fragment_compounds.json", (
+        "reddingsteam", "Reddingsteams", "drugsdealer", "boekdealer", "sportteam", "treinstation", "hetteam", "steam", "team", "een reddingsteam in het station")),
     "pt-PT-second-beginnings": ("pt-PT", DATA / "ir_fragment_second_beginnings.json", (
         "mesanilo", "Mesanila", "mesano", "mesa")),
     "pt-PT-joined": ("pt-PT", DATA / "ir_fragment_joined.json", (
