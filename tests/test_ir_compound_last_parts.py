@@ -10,6 +10,7 @@ from pathlib import Path
 import pytest
 
 from orthography2ipa import G2P, Pipeline
+from orthography2ipa.exceptions import UnmappedScriptError
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
@@ -51,11 +52,11 @@ def test_a_first_part_with_no_mark_takes_the_stress_on_its_first_syllable(engine
     assert engine.transcribe("hetteam") in ("ˈətim", "ˈɦətim")
 
 
-@pytest.mark.parametrize("word", ["soldaten", "team", "steam", "xxsteam", "bedaten", "vriendenteamje"])
+@pytest.mark.parametrize("word", ["team", "steam", "xxsteam", "bedaten", "vriendenteamje"])
 def test_another_word_is_no_compound(engine, word):
-    """An entry wins, and the first part has three letters, a vowel and is no unstressed prefix."""
-    assert engine._interpreter._last_part(word) is None or word in ROWS
-    assert engine.transcribe(word) == ROWS.get(word, engine.transcribe(word))
+    """The first part has three letters, a vowel and is no unstressed prefix."""
+    assert engine._interpreter._last_part(word) is None
+    assert engine.transcribe(word) == G2P(engine.lang, pipeline=Pipeline(lexicon=ROWS)).transcribe(word)
 
 
 def test_a_listed_word_is_not_divided():
@@ -82,7 +83,37 @@ def test_each_candidate_of_the_first_part_takes_the_last_part(engine):
 
 
 def test_the_confidence_is_the_one_of_the_first_part(engine):
-    assert engine.word_confidence("reddingsteam") == engine.word_confidence("reddings")
+    assert engine.word_confidence("reddingsteam") == engine.word_confidence("reddings") < 1
+
+
+@pytest.mark.parametrize("word", ["reddingsteam", "politiestation", "politiestation's", "politieteammanager", "programmadaten"])
+def test_both_confidence_methods_agree(engine, word):
+    [detail] = engine.transcribe_detailed(word).words
+    assert detail.confidence == engine.word_confidence(word)
+    assert (detail.confidence == 1) is word.startswith("politie")
+
+
+def test_the_letters_of_an_entry_are_mapped():
+    fragment = {**FRAGMENT, "compounds": {"last_parts": ["słup", "team"]}}
+    engine = G2P("nl-NL", on_unmapped="raise", pipeline=Pipeline(lexicon={**ROWS, "słup": "ˈslup"}, fragments=[fragment]))
+    for word in ("reddingssłup", "politiesłup", "słupteam", "słupteam's"):
+        assert engine.transcribe_detailed(word).words[0].unmapped == ()
+    with pytest.raises(UnmappedScriptError):
+        engine.transcribe("łateam")
+
+
+@pytest.mark.parametrize("marked", ["réddingsteam", "reddingstéam"])
+def test_a_mark_stage_keeps_the_last_part(marked):
+    engine = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, fragments=[FRAGMENT],
+                                            mark=lambda text: text.replace("reddingsteam", marked)))
+    for word in ("reddingsteam", "reddingsteam's"):
+        assert engine.transcribe(word).endswith("tim" if word[-1] == "m" else "tims")
+
+
+def test_a_beam_path_has_no_stress_mark(engine):
+    [beam] = engine.transcribe_detailed("designatieteam", search="beam").words
+    assert beam.ipa.index("ˈ") > 0
+    assert "".join(beam.candidates[0].segments) == beam.ipa.replace("ˈ", "")
 
 
 def test_a_code_out_of_scope_has_no_table():
@@ -100,6 +131,7 @@ def test_the_manifest_names_the_field():
     ({"last_parts": []}, "non-empty 'last_parts'"), ({"last_parts": ["Team"]}, "lowercase NFC"), ({"first": []}, "unknown key 'first'"),
     ({"joins": [{"left": "t", "right": "t", "left_out": ""}]}, "are required"), ({"joins": [["t", "t", "", "t"]]}, "are required"),
     ({"joins": [{"left": "", "right": "t", "left_out": "", "right_out": "t"}]}, "left not empty"),
+    ({"joins": None}, "a list is required"), ({"joins": 5}, "a list is required"), ({"last_parts": ["e-mail"]}, "must be a letter"),
 ])
 def test_a_malformed_table_is_refused(change, message):
     with pytest.raises(ValueError, match=message):

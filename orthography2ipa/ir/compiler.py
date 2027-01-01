@@ -1263,6 +1263,11 @@ def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[d
         if unknown:
             raise ValueError(f"{where}: unknown key {unknown[0]!r}")
         _check_letters(table["last_parts"], f"{where} key 'last_parts'")
+        for part in table["last_parts"]:
+            if not part.isalpha():
+                raise ValueError(f"{where} last part {part!r}: each char must be a letter")
+        if not isinstance(table.get("joins", []), list):
+            raise ValueError(f"{where} key 'joins': a list is required")
         for row in table.get("joins", ()):
             if (not isinstance(row, dict) or set(row) - {"langs"} != set(_JOIN_KEYS)
                     or not all(isinstance(row[key], str) for key in _JOIN_KEYS) or not row["left"]):

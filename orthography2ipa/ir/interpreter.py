@@ -205,6 +205,7 @@ class Interpreter:
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._bare_joins = tuple(row for row in self._joins if not self.stress or self.stress["mark"] not in row[0])
         self._marked = (frozenset(self.stress["marked"])
                         if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
@@ -831,17 +832,39 @@ class Interpreter:
                 return word[:-length], word[-length:]
         return None
 
-    def _join_parts(self, first: str, last: str) -> Tuple[str, str]:
-        """The readings of the two parts of a compound as they meet: the stress of
-        the first part, then the first row of ``joins`` that fits the seam (3.5.6)."""
+    def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
+        """The two parts of *word*, each with its part of *key*. The key decides the
+        cut when it is as long as the word; else both must have a listed last part."""
+        parts = self._last_part(word)
+        if key is None:
+            return parts and ((parts[0], None), (parts[1], None))
+        listed = self._last_part(key)
+        if listed is not None and len(word) == len(key):
+            cut = len(listed[0])
+            parts = word[:cut], word[cut:]
+        if listed is None or parts is None:
+            return None
+        return tuple((part, entry if entry != part else None) for part, entry in zip(parts, listed))
+
+    @staticmethod
+    def _seam(first: str, last: str, joins) -> Tuple[Tuple[str, str], Tuple[Tuple[str, str, str, str], ...]]:
+        """*first* and *last* after the first row of *joins* that fits them, and that row."""
+        for row in joins:
+            left, right, left_out, right_out = row
+            if first.endswith(left) and last.startswith(right):
+                return (first[:len(first) - len(left)] + left_out, right_out + last[len(right):]), (row,)
+        return (first, last), ()
+
+    def _join_parts(self, first: str, last: str, paths=()) -> Tuple[Tuple[str, str], tuple]:
+        """The readings of the two parts of a compound as they meet: the stress of the
+        first part, then the first row of ``joins`` that fits the seam (3.5.6). The
+        *paths* of the first part have no stress mark and try the row of the reading first."""
         mark = self.stress["mark"] if self.stress else ""
         last = last.replace(mark, "")
-        if mark not in first:
-            first = mark + first
-        for left, right, left_out, right_out in self._joins:
-            if first.endswith(left) and last.startswith(right):
-                return first[:len(first) - len(left)] + left_out, right_out + last[len(right):]
-        return first, last
+        joined, row = self._seam(first if mark in first else mark + first, last, self._joins)
+        joins = (*((left.replace(mark, ""), right, left_out.replace(mark, ""), right_out)
+                   for left, right, left_out, right_out in row), *self._bare_joins) if paths else ()
+        return joined, tuple((self._seam("".join(segments), last, joins)[0], cost) for segments, cost in paths)
 
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
@@ -2983,12 +3006,11 @@ class Interpreter:
         plain = override is None and key is None
         elided = self._elided_hosts(word) if plain else []
         suffixed = self._apostrophe_suffix(word) if override is None and not elided else None
-        parts = self._last_part(word) if plain and not elided and not suffixed else None
+        parts = self._last_part_keyed(word, key) if override is None and not elided and not suffixed else None
         if parts is not None:
-            last = self.transcribe_word(parts[1], width, lexicon).ipa
-            host = self.transcribe_word(parts[0], width, lexicon)
-            paths = tuple((self._join_parts("".join(segments), last), cost) for segments, cost in host.paths)
-            return WordResult(word, "".join(self._join_parts(host.ipa, last)), self._dropped(word), paths)
+            first, last = (self.transcribe_word(part, width, lexicon, key=entry) for part, entry in parts)
+            joined, paths = self._join_parts(first.ipa, last.ipa, first.paths)
+            return WordResult(word, "".join(joined), self._dropped(word), paths, False, first.override and last.override, key)
         split = self.noncohering_split(word) if plain and not elided and not suffixed else None
         if suffixed is not None:
             listed = self._apostrophe_suffix(key) if key is not None else None

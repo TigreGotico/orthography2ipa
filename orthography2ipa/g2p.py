@@ -455,11 +455,11 @@ class G2P:
     def _ir_word(self, it, wr, width: int, lexicon) -> WordTranscription:
         """The :class:`WordTranscription` of the interpreter's word result *wr*."""
         override = wr.forced or wr.override
-        read = "" if wr.forced else self._rules_part(wr.key or wr.word) if wr.override else wr.word
+        read = () if wr.forced else self._rules_parts(wr.word, wr.key)
         unmapped, coverage = self._unmapped_chars(wr.word, read)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
-        confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(self._lattice_word(wr.word)))
+        confidence = 1.0 if override else lattice_confidence([s for part in read for s in self.ipa_lattice(part)])
         candidates = tuple(IPAPath(segs, cost / 1_000_000) for segs, cost in wr.paths) if width > 1 else ()
         return WordTranscription(word=unicodedata.normalize("NFC", wr.word), ipa=wr.ipa, candidates=candidates,
                                  unmapped=unmapped, coverage=coverage,
@@ -690,16 +690,14 @@ class G2P:
 
         A word with an override has lattice confidence ``1.0``.
         """
-        override = (self._interpreter._override_for(word, self._ir_lexicon())
-                    or self._interpreter._override_for(self._lattice_word(word), self._ir_lexicon()))
-        read = word if override is None else self._rules_part(word)
+        read = self._rules_parts(word)
         unmapped, coverage = self._unmapped_chars(word, read)
-        if override is not None:
+        if not read or self._interpreter._override_for(word, self._ir_lexicon()) is not None:
             slots: List[SegmentSlot] = []
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
         else:
-            slots = self.ipa_lattice(self._lattice_word(word), beam_width=beam_width)
+            slots = [s for part in read for s in self.ipa_lattice(part, beam_width=beam_width)]
             per_slot = tuple(slot_confidence(s) for s in slots)
             lattice = lattice_confidence(slots)
         return ConfidenceBreakdown(
@@ -836,7 +834,7 @@ class G2P:
             return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         if not elided and (parts := it._last_part(word)) is not None:
             last = self.transcribe_word(parts[1])
-            readings = ("".join(it._join_parts(reading, last)) for reading in self._word_readings(parts[0], k, width))
+            readings = ("".join(it._join_parts(reading, last)[0]) for reading in self._word_readings(parts[0], k, width))
             return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         if elided:
             apostrophe, host = elided[0]
@@ -859,28 +857,23 @@ class G2P:
         return tuple(tok.grapheme for tok in it.tokenize(self._ir_surface(it, text))
                      if tok.kind == ir_kinds.UNKNOWN and not _DIGIT_RE.match(tok.grapheme))
 
-    def _lattice_word(self, word: str) -> str:
-        """The part of *word* whose slots give its confidence: the host of a
-        suffix after an apostrophe, whose sounds the spec states, the first part of a
-        compound with a listed last part, else *word*."""
-        it = self._interpreter
-        host = it._apostrophe_suffix(word) or it._last_part(word)
-        return word if host is None else host[0]
-
-    def _rules_part(self, word: str) -> str:
-        """The part of *word* that the rules read when the lexicon supplies it:
-        nothing for a whole-word entry or an entry of the host of a suffix after an
-        apostrophe, the elided clitic for an entry of its host, else all of *word*."""
+    def _rules_parts(self, word: str, key: Optional[str] = None) -> Tuple[str, ...]:
+        """The parts of *word* that the rules read: none for a whole-word entry, the
+        elided clitic for an entry of its host, the parts of the host for a suffix
+        after an apostrophe, those of both parts for a compound with a listed last
+        part, else *word*. *key* is the spelling to look up in place of *word*."""
         it, lexicon = self._interpreter, self._ir_lexicon()
-        if it._whole_word_override(word, lexicon) is not None:
-            return ""
-        suffixed = it._apostrophe_suffix(word)
-        if suffixed is not None and it._whole_word_override(suffixed[0], lexicon) is not None:
-            return ""
-        for apostrophe, host in it._elided_hosts(word):
-            if it._whole_word_override(host, lexicon) is not None:
-                return word[:apostrophe]
-        return word
+        if it._whole_word_override(key or word, lexicon) is not None:
+            return ()
+        if elided := it._elided_hosts(key or word):
+            return next((((key or word)[:apostrophe],) for apostrophe, host in elided
+                         if it._whole_word_override(host, lexicon) is not None), (word,))
+        if (suffixed := it._apostrophe_suffix(word)) is not None:
+            listed = it._apostrophe_suffix(key) if key is not None else None
+            return self._rules_parts(suffixed[0], listed and listed[0])
+        if (parts := it._last_part_keyed(word, key)) is not None:
+            return tuple(read for part in parts for read in self._rules_parts(*part))
+        return (word,)
 
     def _scan_chars(self, text: str) -> Tuple[List[str], int]:
         """The characters of the ``UNKNOWN`` and ``DIGIT`` tokens of *text*, and
@@ -899,12 +892,11 @@ class G2P:
                 total_chars += tok.length
         return unmapped, total_chars
 
-    def _unmapped_chars(self, word: str, read: Optional[str] = None) -> Tuple[Tuple[str, ...], float]:
-        """The unmapped characters of *read*, the part of *word* that the rules
-        read (all of it by default), and the fraction of the characters of
-        *word* that mapped. A letter that the lexicon or forced IPA supplies is
-        mapped."""
-        unmapped, _ = self._scan_chars(word if read is None else read)
+    def _unmapped_chars(self, word: str, read: Tuple[str, ...]) -> Tuple[Tuple[str, ...], float]:
+        """The unmapped characters of *read*, the parts of *word* that the rules
+        read, and the fraction of the characters of *word* that mapped. A letter
+        that the lexicon or forced IPA supplies is mapped."""
+        unmapped = [char for part in read for char in self._scan_chars(part)[0]]
         _, total_chars = self._scan_chars(word)
         if total_chars == 0:
             return (), 1.0

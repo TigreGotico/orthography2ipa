@@ -884,7 +884,7 @@ The step runs for a word with no override (3.5) and no elided host. The interpre
 
 #### 3.5.6 Listed last part of a compound
 
-The `compounds` part of a fragment gives a compound the reading that its last part has as a word. The rules read a compound letter by letter, so they give Dutch *reddingsteam* the vowels of a native word and not the [i] of the entry *team*. The part has the keys `last_parts`, a list of words in lowercase NFC, and `joins`, an optional list of objects with the strings `left`, `right`, `left_out` and `right_out`. `right` can be empty and then fits each last part. `langs` narrows a join to some languages. The part needs `langs`, and the table of the last fragment in scope applies. The compiler writes it as `word.compounds`, with the semantics version `last_parts`, and a join as the list `[left, right, left_out, right_out]`.
+The `compounds` part of a fragment gives a compound the reading that its last part has as a word. The rules read a compound letter by letter, so they give Dutch *reddingsteam* the vowels of a native word and not the [i] of the entry *team*. The part has the keys `last_parts`, a list of words of letters in lowercase NFC, and `joins`, an optional list of objects with the strings `left`, `right`, `left_out` and `right_out`. `right` can be empty and then fits each last part. `langs` narrows a join to some languages. The part needs `langs`, and the table of the last fragment in scope applies. The compiler writes it as `word.compounds`, with the semantics version `last_parts`, and a join as the list `[left, right, left_out, right_out]`.
 
 ```
 last_part(word):                                             # _last_part
@@ -898,7 +898,7 @@ join(first, last):                                           # _join_parts
   for the first row of joins where first ends with left and last begins with right: write left_out and right_out in their place
 ```
 
-The step runs for a word with no override (3.5), no elided host and no suffix after an apostrophe. The interpreter transcribes each part as a word of its own, with its override, and joins the two readings. The first part can be such a compound again. A beam candidate of the first part takes the best reading of the last part. `noncohering_split`, `contact` and the allophone rules do not apply across the seam, so `joins` states what happens there (Dutch `["k", "d", "ɡ", "d"]`). A row with more sounds goes before a row that it contains.
+The step runs for a word with no override (3.5), no elided host and no suffix after an apostrophe. The interpreter transcribes each part as a word of its own, with its override, and joins the two readings. The first part can be such a compound again. A beam candidate of the first part takes the best reading of the last part, and has no stress mark. A host that changes the spelling of a word before the graphemes looks up the two parts of the original spelling. `noncohering_split`, `contact` and the allophone rules do not apply across the seam, so `joins` states what happens there (Dutch `["k", "d", "ɡ", "d"]`). A row with more sounds goes before a row that it contains.
 
 The list decides which words are compounds. A word of the list is not divided, so the list can hold words that only look like compounds: with *daten* and *soldaten* in it, Dutch *soldaten* is one word and *beroepssoldaten* ends in *soldaten*. The reading of a listed word with no override is the one of the rules.
 
