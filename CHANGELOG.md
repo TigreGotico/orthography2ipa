@@ -1,5 +1,9 @@
 # Changelog
 
+## [12.5.1a1](https://github.com/TigreGotico/orthography2ipa/tree/12.5.1a1) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.0a2...12.5.1a1)
+
 ## [12.5.0a2](https://github.com/TigreGotico/orthography2ipa/tree/12.5.0a2) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.0a1...12.5.0a2)
@@ -392,10 +396,6 @@
 ## [10.4.6a2](https://github.com/TigreGotico/orthography2ipa/tree/10.4.6a2) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.4.6a1...10.4.6a2)
-
-**Merged pull requests:**
-
-- ci: let the Board Rows workflow score only some languages [\#3410](https://github.com/TigreGotico/orthography2ipa/pull/3410) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.4.6a1](https://github.com/TigreGotico/orthography2ipa/tree/10.4.6a1) (2026-12-24)
 
