@@ -66,7 +66,7 @@ print(round(lattice_per("es pada", "ez bada", "eu", weighted=True).distance, 4))
 
 ```text
 2.0
-0.2753
+0.2553
 ```
 
 The result is a frozen `LatticePER`:

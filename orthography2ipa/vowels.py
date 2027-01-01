@@ -784,8 +784,8 @@ _TIE_BARS = "͜͡"
 #: release and it patterns as a STOP in syllable structure — /t͡s/ opens a
 #: syllable exactly where /t/ does (Blevins 1995, § 2: affricates take the
 #: obstruent/stop position on the sonority scale, their fricative release
-#: notwithstanding). The feature table cannot be asked: its
-#: ``delayed_release`` is False for ⟨ts⟩ and ⟨tʃ⟩ and True for plain ⟨ɕ⟩, so
+#: notwithstanding). The feature table cannot be asked: it raises on a mark it
+#: does not know (⟨tsʰ⟩), and its ``delayed_release`` is True for plain ⟨ɕ⟩, so
 #: the class is named.
 _AFFRICATE_SEQUENCES = frozenset((
     "ts", "dz", "tʃ", "dʒ", "tɕ", "dʑ", "ʈʂ", "ɖʐ", "tʂ", "dʐ", "pf", "bv",
