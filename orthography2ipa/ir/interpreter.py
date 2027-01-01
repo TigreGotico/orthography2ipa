@@ -808,10 +808,18 @@ class Interpreter:
         ipa = self._apostrophe_suffixes.get(self.casefold(word[cut + 1:]))
         return (word[:cut], ipa) if cut and ipa is not None and self._c(word[cut - 1], "alpha") else None
 
+    @staticmethod
+    def _join_suffix(ipa: str, suffix: str) -> str:
+        """A sound that ends the host and begins the suffix is written once."""
+        return ipa + (suffix[1:] if ipa.endswith(suffix[:1]) else suffix)
+
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
         if override is not None:
             return override
+        suffixed = self._apostrophe_suffix(word)
+        if suffixed is not None and (override := self._whole_word_override(suffixed[0], lexicon)) is not None:
+            return self._join_suffix(override, suffixed[1])
         for apostrophe, host in self._elided_hosts(word):
             host_ipa = self._whole_word_override(host, lexicon)
             if host_ipa is not None:
@@ -2947,10 +2955,12 @@ class Interpreter:
         paths = []
         plain = override is None and key is None
         elided = self._elided_hosts(word) if plain else []
-        suffixed = self._apostrophe_suffix(word) if plain and not elided else None
+        suffixed = self._apostrophe_suffix(word) if override is None and not elided else None
         split = self.noncohering_split(word) if plain and not elided and not suffixed else None
         if suffixed is not None:
-            ipa = self.transcribe_word(suffixed[0], width, lexicon).ipa + suffixed[1]
+            host = self.transcribe_word(suffixed[0], width, lexicon)
+            ipa = self._join_suffix(host.ipa, suffixed[1])
+            paths = [((*segments, suffixed[1]), cost) for segments, cost in host.paths]
         elif elided:
             host = self.transcribe_word(elided[-1][1], width, lexicon)
             ipa, paths = host.ipa, host.paths

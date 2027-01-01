@@ -116,6 +116,7 @@ def _word_emissions(
         if rank1 is not None:
             emissions.add(rank1)
         emissions.update(alternatives)
+    emissions.update((spec.apostrophe_suffixes or {}).values())
     emissions.update(
         (_process_lexicon(spec.code) if lexicon is None else lexicon).values())
     emissions.discard("")

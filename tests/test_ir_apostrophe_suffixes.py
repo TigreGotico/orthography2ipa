@@ -60,10 +60,54 @@ def test_the_manifest_names_the_field():
     assert layout.min_spec_version(ir) == "1.7"
 
 
+# Hans, Max and Dennis end in the sound of the suffix.
+@pytest.mark.parametrize("host", ["hans", "max", "dennis", "thomas"])
+def test_a_sound_is_written_once_at_the_join(engine, host):
+    assert engine.transcribe(host + "'s") == engine.transcribe(host)
+
+
+@pytest.mark.parametrize("word", ["baby's", "programma's", "hans's", "taxi'tje"])
+def test_the_greedy_candidate_is_the_reading(engine, word):
+    assert engine.word_candidates(word, beam_width=1) == [engine.transcribe_word(word)]
+
+
+def test_each_candidate_of_the_host_takes_the_suffix(engine):
+    assert engine.word_candidates("programma's") == [r + "s" for r in engine.word_candidates("programma")]
+
+
+@pytest.mark.parametrize("marked, ipa", [("báby's", "ˈbeibis"), ("fóto's", "ˈwx")])
+def test_a_mark_step_keeps_the_entry_of_the_host(marked, ipa):
+    plain = marked.replace("á", "a").replace("ó", "o")
+    engine = G2P("nl-BE", pipeline=Pipeline(lexicon=ROWS, mark=lambda text: text.replace(plain, marked)))
+    assert engine.transcribe(plain) == ipa
+
+
+def test_a_mark_step_keeps_the_vowel_that_the_rules_read():
+    engine = G2P("nl-BE", pipeline=Pipeline(mark=lambda text: text.replace("opa", "ópa")))
+    assert engine.transcribe("opa's") == "ˈoːpaːs"
+
+
+def test_the_entry_of_the_host_supplies_its_letters():
+    engine = G2P("nl-NL", pipeline=Pipeline(lexicon={"słup": "ˈslup"}), on_unmapped="raise")
+    [word] = engine.transcribe_detailed("słup's").words
+    assert (word.ipa, word.unmapped, word.confidence) == ("ˈslups", (), 1.0)
+    assert engine.word_confidence("słup's") == 1.0
+
+
+def test_the_confidence_is_the_one_of_the_host(engine):
+    assert engine.word_confidence("programma's") == engine.word_confidence("programma")
+
+
+def test_a_digit_or_a_mark_before_the_apostrophe_takes_no_suffix(engine):
+    it = engine._interpreter
+    assert it._apostrophe_suffix("baby's") == ("baby", "s")
+    assert it._apostrophe_suffix("2's") is None and it._apostrophe_suffix("a-'s") is None
+
+
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
 @pytest.mark.parametrize("code", ["nl-NL", "nl-BE"])
 def test_the_lua_interpreter_gives_the_same_readings(code, tmp_path):
-    words = ["baby's", "Baby’s", "programma's", "da's", "'s", "taxi'tje", "'s's", "x's", "abc'", "e-mail's",
+    words = ["baby's", "Baby’s", "programma's", "da's", "'s", "taxi'tje", "'s's", "x's", "Hans's", "Max’s", "abc'", "e-mail's",
              "video-auto's", "foto's, baby's en 's nachts"]
     ir = build_ir(code, fragments=[{"ir_version": 1, "words": ROWS}])
     path = tmp_path / "ir.json"

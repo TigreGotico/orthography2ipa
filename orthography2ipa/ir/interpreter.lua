@@ -1488,9 +1488,19 @@ function P:_apostrophe_suffix(word)
   return nil
 end
 
+-- A sound that ends the host and begins the suffix is written once.
+local function join_suffix(ipa, suffix)
+  return ipa .. (endswith(ipa, sl(suffix, 0, 1)) and sl(suffix, 1) or suffix)
+end
+
 function P:_override_for(word)
   local override = self:_whole_word_override(word)
   if override ~= nil then return override end
+  local host, tail = self:_apostrophe_suffix(word)
+  if host ~= nil then
+    override = self:_whole_word_override(host)
+    if override ~= nil then return join_suffix(override, tail) end
+  end
   for _, split in ipairs(self:_elided_hosts(word)) do
     local host_ipa = self:_whole_word_override(split[2])
     if host_ipa ~= nil then
@@ -4078,7 +4088,7 @@ function P:transcribe_word(word, width)
     return ipa
   end
   local host, tail = self:_apostrophe_suffix(word)
-  if host ~= nil then return self:transcribe_word(host, width) .. tail end
+  if host ~= nil then return join_suffix(self:transcribe_word(host, width), tail) end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)
