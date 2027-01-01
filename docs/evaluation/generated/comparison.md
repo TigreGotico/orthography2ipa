@@ -249,7 +249,7 @@ Turning the diacritizer off collapses arbtok onto o2i exactly (ipadict 0.3073, t
 
 | Dataset | N | o2i | espeak (lexicon) | espeak rules-only | epitran | Winner |
 |---|---|---|---|---|---|---|
-| wikipron | 85516 | 0.0462 | 0.0740 | 0.0751 | 0.2166 | o2i |
+| wikipron | 85516 | 0.0462 | 0.0740 | 0.0751 | 0.2280 | o2i |
 
 ### ga (Irish)
 
