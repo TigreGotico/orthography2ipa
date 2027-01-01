@@ -699,7 +699,7 @@
       "publisher": "Nederlandse Taalunie",
       "url": "https://woordenlijst.org/img/Technische_Handleiding.pdf",
       "pages": "119",
-      "notes": "§12.2: \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\"."
+      "notes": "§12.2: \"Het klemtoonteken heeft altijd de vorm van het accent aigu (´). Het gebruik van het klemtoonteken is niet verplicht maar facultatief\". §11.1, p. 115, for apostrophe_suffixes: \"Bij de meervouds-s, de bezits-s en in een paar gevallen bij verkleinwoorden wordt de apostrof gebruikt om ervoor te zorgen dat een enkele vrije klinker ongedekt blijft\", with \"opa’s\" and \"baby’tje\"."
     },
     {
       "id": "ans_palat",
@@ -1355,15 +1355,6 @@
     "z'n": "zən",
     "d'r": "dər",
     "'s": "əs",
-    "’t": "ət",
-    "’n": "ən",
-    "’k": "ək",
-    "’m": "əm",
-    "’r": "ər",
-    "m’n": "mən",
-    "z’n": "zən",
-    "d’r": "dər",
-    "’s": "əs",
     "email": "eiˈmɑj",
     "onderdruk": "ˈɔndəɹdrʏk",
     "overleg": "ouvəɹˈlɛχ",
@@ -1372,7 +1363,6 @@
     "rose": "rouˈzei",
     "verkoop": "ˈvɛɹkoup",
     "zo'n": "ˈzoun",
-    "zo’n": "ˈzoun",
     "nogal": "nɔˈχɑl",
     "miljoen": "məlˈjun",
     "sowieso": "zouʋiˈzou",
@@ -1389,7 +1379,8 @@
     "overstromen": "ˈouvəɹstroumən",
     "touche": "ˈtuʃ",
     "zone": "ˈzɒːnə",
-    "controle": "kɔnˈtrɒːlə"
+    "controle": "kɔnˈtrɒːlə",
+    "da's": "dɑs"
   },
   "timespan": {
     "start_year": 1500,
@@ -16651,6 +16642,11 @@
   ],
   "constrain_onsets": true,
   "word_internal_apostrophe": true,
+  "apostrophe_suffixes": {
+    "s": "s",
+    "tje": "tjə",
+    "tjes": "tjəs"
+  },
   "grammatical_endings": {
     "tie": "tsi",
     "ties": "tsis",

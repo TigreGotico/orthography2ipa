@@ -459,7 +459,7 @@ class G2P:
         unmapped, coverage = self._unmapped_chars(wr.word, read)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
-        confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(wr.word))
+        confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(self._lattice_word(wr.word)))
         candidates = tuple(IPAPath(segs, cost / 1_000_000) for segs, cost in wr.paths) if width > 1 else ()
         return WordTranscription(word=unicodedata.normalize("NFC", wr.word), ipa=wr.ipa, candidates=candidates,
                                  unmapped=unmapped, coverage=coverage,
@@ -690,7 +690,8 @@ class G2P:
 
         A word with an override has lattice confidence ``1.0``.
         """
-        override = self._interpreter._override_for(word, self._ir_lexicon())
+        override = (self._interpreter._override_for(word, self._ir_lexicon())
+                    or self._interpreter._override_for(self._lattice_word(word), self._ir_lexicon()))
         read = word if override is None else self._rules_part(word)
         unmapped, coverage = self._unmapped_chars(word, read)
         if override is not None:
@@ -698,7 +699,7 @@ class G2P:
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
         else:
-            slots = self.ipa_lattice(word, beam_width=beam_width)
+            slots = self.ipa_lattice(self._lattice_word(word), beam_width=beam_width)
             per_slot = tuple(slot_confidence(s) for s in slots)
             lattice = lattice_confidence(slots)
         return ConfidenceBreakdown(
@@ -805,7 +806,8 @@ class G2P:
         Duplicates collapse, so the list can be shorter than *k*. An
         override, a hyphen-joined compound or a word that ends in a
         ``noncohering_suffixes`` entry gives one reading. A word with an elided
-        clitic gives the readings of its host, each with the clitic. A word
+        clitic gives the readings of its host, each with the clitic, and so does a word
+        with a suffix after an apostrophe. A word
         with no pronounceable output gives an empty list.
         """
         if k < 1:
@@ -823,8 +825,13 @@ class G2P:
         if override is not None:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
-                or not (elided := it._elided_hosts(word)) and it.noncohering_split(word) is not None):
+                or not (elided := it._elided_hosts(word)) and it._apostrophe_suffix(word) is None
+                and it.noncohering_split(word) is not None):
             return [self.transcribe_word(word)]
+        if (suffixed := it._apostrophe_suffix(word)) is not None and not elided:
+            readings = (reading + it._suffix_after(reading, suffixed[1])
+                        for reading in self._word_readings(suffixed[0], k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         if elided:
             apostrophe, host = elided[0]
             readings = (it._join_clitic(word, apostrophe, reading)
@@ -846,12 +853,21 @@ class G2P:
         return tuple(tok.grapheme for tok in it.tokenize(self._ir_surface(it, text))
                      if tok.kind == ir_kinds.UNKNOWN and not _DIGIT_RE.match(tok.grapheme))
 
+    def _lattice_word(self, word: str) -> str:
+        """The part of *word* whose slots give its confidence: the host of a
+        suffix after an apostrophe, whose sounds the spec states, else *word*."""
+        suffixed = self._interpreter._apostrophe_suffix(word)
+        return word if suffixed is None else suffixed[0]
+
     def _rules_part(self, word: str) -> str:
         """The part of *word* that the rules read when the lexicon supplies it:
-        nothing for a whole-word entry, the elided clitic for an entry of its
-        host, else all of *word*."""
+        nothing for a whole-word entry or an entry of the host of a suffix after an
+        apostrophe, the elided clitic for an entry of its host, else all of *word*."""
         it, lexicon = self._interpreter, self._ir_lexicon()
         if it._whole_word_override(word, lexicon) is not None:
+            return ""
+        suffixed = it._apostrophe_suffix(word)
+        if suffixed is not None and it._whole_word_override(suffixed[0], lexicon) is not None:
             return ""
         for apostrophe, host in it._elided_hosts(word):
             if it._whole_word_override(host, lexicon) is not None:

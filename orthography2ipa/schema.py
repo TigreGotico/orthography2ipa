@@ -693,6 +693,7 @@ class LanguageSpecModel(_Strict):
     constrain_onsets: Optional[bool] = None
     word_internal_apostrophe: Optional[bool] = None
     apostrophe_elision: Optional[bool] = None
+    apostrophe_suffixes: Optional[Dict[str, str]] = None
     iso639_3: Optional[str] = Field(default=None, pattern=r"^[a-z]{3}$")
     phoible_id: Optional[str] = Field(default=None, min_length=1)
     wals_code: Optional[str] = Field(default=None, min_length=1)

@@ -23,6 +23,10 @@
   "fr-FR.jsonl",
   62
  ],
+ "apostrophe_suffixes": [
+  "nl-NL.jsonl",
+  51
+ ],
  "beam": [
   "ml.jsonl",
   4

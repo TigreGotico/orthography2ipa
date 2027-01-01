@@ -34,7 +34,7 @@ LAYOUT = O(
     entries=L(O(key=S, cands=L(S), costs=L(I), bits=I, trie=I, onset=L(S),
                 positional=L(("pair", PRED, L(S))))),
     fallback=SSET,
-    word=O(exceptions=L(L(S)), words=L(L(S)), internal_apostrophe=I, apostrophe_elision=I,
+    word=O(exceptions=L(L(S)), words=L(L(S)), internal_apostrophe=I, apostrophe_elision=I, apostrophe_suffixes=L(L(S)),
            collapse_geminates=I, context_beam=I, tone_dock=L(S), clitic_marks=SSET, silent_stress_marks=SSET,
            virama_final=S),
     beam=O(tilde=S),
@@ -87,7 +87,7 @@ SEMANTICS = {
     "spell_gate": 1, "positional_rewrite": 1, "gated_map": 1, "aligned_rewrite": 1,
     "allophony": 1, "mark_placement": 4, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "second_beginnings": 1, "neutral_endings": 1, "compound_parts": 1, "compound_first_parts": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
     "weight": 1, "virama_final": 1, "vowel_signs": 1, "preposed": 1, "ipa_count": 1, "consonant_nuclei": 1, "computed_tone": 1,
-    "internal_apostrophe": 1, "apostrophe_elision": 2, "collapse_geminates": 1, "context_beam": 1,
+    "internal_apostrophe": 1, "apostrophe_elision": 2, "apostrophe_suffixes": 1, "collapse_geminates": 1, "context_beam": 1,
     "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 2, "joined_words": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
     "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 2, "tonic_after_diphthong": 1,
     "ipa_diphthongs": 2, "marked_nucleus": 1, "mark_onsets": 1, "mark_closed": 1, "mark_prefix": 1, "allophony_geminate": 1,
@@ -270,6 +270,7 @@ def _ops(t, v, out: set) -> None:
 FIELD_SEMANTICS = {
     ("word", "internal_apostrophe"): "internal_apostrophe",
     ("word", "apostrophe_elision"): "apostrophe_elision",
+    ("word", "apostrophe_suffixes"): "apostrophe_suffixes",
     ("word", "collapse_geminates"): "collapse_geminates",
     ("word", "context_beam"): "context_beam",
     ("word", "clitic_marks"): "clitic_marks",
@@ -308,10 +309,10 @@ FIELD_SEMANTICS = {
 
 
 #: The spec version (docs/ir/o2i-ir-v1.md, 8.6): ``1.<minor>``.
-SPEC_VERSION = (1, 6)
+SPEC_VERSION = (1, 7)
 
 #: The minor of the spec that introduced a manifest name. A name that is not here is minor 0.
-INTRODUCED = {"composition": 1, "node.boundary": 1, "mark_closed": 2, "mark_prefix": 2, "neutral_endings": 3, "compound_parts": 4, "compound_first_parts": 5, "joined_words": 6}
+INTRODUCED = {"composition": 1, "node.boundary": 1, "mark_closed": 2, "mark_prefix": 2, "neutral_endings": 3, "compound_parts": 4, "compound_first_parts": 5, "joined_words": 6, "apostrophe_suffixes": 7}
 
 
 def min_spec_version(ir: dict) -> str:
