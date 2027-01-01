@@ -312,8 +312,12 @@ GOLD_PINS_JSON = os.path.join(REPO_ROOT, "benchmarks", "gold_pins.json")
 with open(GOLD_PINS_JSON, encoding="utf-8") as _fh:
     GOLD_PINS = json.load(_fh)
 
+#: The commit of CUNY-CL/wikipron that the direct loaders read. Tests assert
+#: counts of these files, so the commit moves only together with the counts.
+_WIKIPRON_REVISION = "d282e848a211ea31cfd730f0ced8bc8cdab9e83d"
 _WIKIPRON_BASE = (
-    "https://raw.githubusercontent.com/CUNY-CL/wikipron/master/data/scrape/tsv/"
+    "https://raw.githubusercontent.com/CUNY-CL/wikipron/"
+    f"{_WIKIPRON_REVISION}/data/scrape/tsv/"
 )
 _WIKIPRON_FILES = {
     # --- Iberian ---
@@ -1545,10 +1549,15 @@ def _fetch_upstream(dataset: str, path: str) -> str:
 
 # ─── dataset loaders ────────────────────────────────────────────────────────
 
+def wikipron_cache_name(fname: str) -> str:
+    """The cache name of the WikiPron file *fname* at the pinned commit."""
+    return f"wikipron_{_WIKIPRON_REVISION}_{fname}"
+
+
 def load_wikipron(lang: str, limit: int) -> List[Tuple[str, str]]:
     """WikiPron broad transcriptions (community-curated Wiktionary IPA)."""
     fname = _WIKIPRON_FILES[lang]
-    text = _fetch(_WIKIPRON_BASE + fname, fname)
+    text = _fetch(_WIKIPRON_BASE + fname, wikipron_cache_name(fname))
     pairs = []
     for line in text.strip().splitlines():
         parts = line.split("\t")
@@ -1588,7 +1597,7 @@ def load_wikipron_nor(lang: str, limit: int) -> List[Tuple[str, str]]:
     the two would hide both.
     """
     fname = _WIKIPRON_FILES_MACRO[lang]
-    text = _fetch(_WIKIPRON_BASE + fname, fname)
+    text = _fetch(_WIKIPRON_BASE + fname, wikipron_cache_name(fname))
     pairs = []
     for line in text.strip().splitlines():
         parts = line.split("\t")

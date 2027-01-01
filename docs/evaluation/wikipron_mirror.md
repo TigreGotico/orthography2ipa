@@ -14,7 +14,7 @@ The mirror is published under CC BY-SA 4.0. Its rows come from Wiktionary, so th
 
 The mirror exists for two reasons.
 
-The first is reproducibility. WikiPron publishes its scrapes on a branch that it keeps editing. A benchmark that reads that branch scores against other data from one week to the next, with no code change. An upstream edit then looks the same as an engine regression. The mirror pins one commit and records the upstream SHA-256 of each file, so a refresh gives a diff and not a mystery. The plain `wikipron` row still reads the upstream branch, so only the restored row has this protection.
+The first is reproducibility. WikiPron publishes its scrapes on a branch that it keeps editing. A benchmark that reads that branch scores against other data from one week to the next, with no code change. An upstream edit then looks the same as an engine regression. The mirror pins one commit and records the upstream SHA-256 of each file, so a refresh gives a diff and not a mystery. The plain `wikipron` row has the same protection, because its words come from a pinned dataset.
 
 The second reason is the lossy orthography. WikiPron pairs a pronunciation with the MediaWiki page title. Several language style policies keep diacritics out of titles and put them back only on the headword line. The dataset catalogue says what that loss does to a score and what the restored row measures.
 
