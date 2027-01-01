@@ -96,6 +96,11 @@ def test_onsets_are_sounds():
     assert guard.count({"stress": {"onset_clusters": ["pl"], "mark_onsets": ["pj"]}}) == {}
 
 
+def test_the_sounds_of_a_suffix_after_an_apostrophe_are_no_words():
+    assert guard.count({"apostrophe_suffixes": {"s": "s", "tjes": "tjəs"}}) == {}
+    assert guard.count({"apostrophe_suffixes": {"s": "s", "homme": "ɔm"}}) == {"apostrophe_suffixes.long": 1}
+
+
 def test_an_unknown_base_fails():
     with pytest.raises(subprocess.CalledProcessError):
         guard.at_ref("no-such-ref")
