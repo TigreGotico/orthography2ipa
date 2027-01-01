@@ -93,7 +93,7 @@ LECT_CASES = 48
 AGREE = 4
 EXTRA = {"pt-PT": ["os jogos"], "pt-BR": ["d'escola", "t'espera", "d'água"], "en-GB": ["herr"],
          "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"],
-         "nl-NL": ["officiële", "initieel"]}
+         "nl-NL": ["officiële", "initieel", "programma's"]}
 VERSION_ERROR = "unsupported primitive version"
 #: Vector files of an IR with a fragment: stem -> (code, fragment, words).
 FRAGMENT_VECTORS = {

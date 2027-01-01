@@ -1177,6 +1177,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     "constrain_onsets": InheritanceMode.BASE_SCALAR,
     "word_internal_apostrophe": InheritanceMode.BASE_SCALAR,
     "apostrophe_elision": InheritanceMode.BASE_SCALAR,
+    "apostrophe_suffixes": InheritanceMode.BASE_SCALAR,
     "phonemes": InheritanceMode.OWN_ONLY,
     "orthography_kind": InheritanceMode.OWN_ONLY,
     "iso639_3": InheritanceMode.OWN_ONLY,
@@ -1469,6 +1470,16 @@ class LanguageSpec:
 
     It is inherited along the ``graphemes_base`` edge
     (:attr:`InheritanceMode.BASE_SCALAR`), like :attr:`constrain_onsets`.
+    """
+
+    apostrophe_suffixes: Optional[Dict[str, str]] = None
+    """Suffixes that follow an apostrophe, each with its IPA: Dutch
+    ``{"s": "s"}`` for ``baby's``.
+
+    The word before the apostrophe is read as a word of its own, with its
+    lexicon entry, and the IPA of the suffix follows it. An entry for the
+    whole word wins. Needs :attr:`word_internal_apostrophe`, and is inherited
+    like it.
     """
 
     apostrophe_elision: bool = False

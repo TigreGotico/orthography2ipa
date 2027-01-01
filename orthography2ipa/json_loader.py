@@ -711,6 +711,7 @@ def load_json_spec(code: str) -> LanguageSpec:
         word_internal_apostrophe=bool(
             base_scalars.get("word_internal_apostrophe", False)),
         apostrophe_elision=bool(base_scalars.get("apostrophe_elision", False)),
+        apostrophe_suffixes=base_scalars.get("apostrophe_suffixes"),
         iso639_3=raw.get("iso639_3"),
         phoible_id=raw.get("phoible_id"),
         wals_code=raw.get("wals_code"),

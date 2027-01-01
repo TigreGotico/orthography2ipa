@@ -196,6 +196,7 @@ class Interpreter:
         self.word = ir["word"]
         self._exceptions = dict(self.word["exceptions"])
         self._fragment_words = dict(self.word.get("words", ()))
+        self._apostrophe_suffixes = dict(self.word.get("apostrophe_suffixes", ()))
         self._tokens: Dict[str, Tuple[Token, ...]] = {}
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
@@ -718,6 +719,9 @@ class Interpreter:
         elided clitic counts only before the first hyphen."""
         if self._whole_word_override(word, lexicon) is not None:
             return True
+        suffixed = self._apostrophe_suffix(word)
+        if suffixed is not None and self._whole_word_override(suffixed[0], lexicon) is not None:
+            return True
         return any(self._whole_word_override(host, lexicon) is not None
                    for apostrophe, host in self._elided_hosts(word)
                    if not any(self._c(c, "hyphen") for c in word[:apostrophe]))
@@ -794,6 +798,15 @@ class Interpreter:
                     and (self._c(host[0], "orth_vowel") or self._c(host[0], "elision_h"))):
                 splits.append((i, host))
         return splits
+
+    def _apostrophe_suffix(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (host, IPA of the suffix) when a suffix of
+        ``word.apostrophe_suffixes`` follows its last apostrophe (3.5.5)."""
+        if not self._apostrophe_suffixes:
+            return None
+        cut = next((i for i in range(len(word) - 1, 0, -1) if self._c(word[i], "apostrophe")), 0)
+        ipa = self._apostrophe_suffixes.get(self.casefold(word[cut + 1:]))
+        return (word[:cut], ipa) if cut and ipa is not None and self._c(word[cut - 1], "alpha") else None
 
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
@@ -2934,8 +2947,11 @@ class Interpreter:
         paths = []
         plain = override is None and key is None
         elided = self._elided_hosts(word) if plain else []
-        split = self.noncohering_split(word) if plain and not elided else None
-        if elided:
+        suffixed = self._apostrophe_suffix(word) if plain and not elided else None
+        split = self.noncohering_split(word) if plain and not elided and not suffixed else None
+        if suffixed is not None:
+            ipa = self.transcribe_word(suffixed[0], width, lexicon).ipa + suffixed[1]
+        elif elided:
             host = self.transcribe_word(elided[-1][1], width, lexicon)
             ipa, paths = host.ipa, host.paths
             starts = [0] + [apostrophe + 1 for apostrophe, _ in elided]

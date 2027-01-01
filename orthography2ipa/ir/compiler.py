@@ -1578,6 +1578,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "exceptions": sorted((spec.word_exceptions or {}).items()),
             "internal_apostrophe": int(spec.word_internal_apostrophe),
             "apostrophe_elision": int(spec.apostrophe_elision),
+            **({"apostrophe_suffixes": sorted(map(list, spec.apostrophe_suffixes.items()))}
+               if spec.apostrophe_suffixes and spec.word_internal_apostrophe else {}),
             "collapse_geminates": int(spec.collapse_geminates),
             "context_beam": int(spec.has_positional_data() or any(r.stress for r in spec.allophone_rules)),
             "clitic_marks": sorted({SECONDARY_MARK, spec.stress.stress_mark if spec.stress else "ˈ"}),
@@ -1751,6 +1753,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         ir["sandhi"] = sandhi
     elision = bool(spec.apostrophe_elision and spec.word_internal_apostrophe
                    and not any(m in key for key in table for m in "'’"))
+    for suffix, ipa in (spec.apostrophe_suffixes or {}).items():
+        all_chars.update(suffix + ipa)
     if spec.grammatical_endings:
         ir["endings"] = _endings(spec)
         all_chars.update(c for e in ir["endings"]["table"] for r in (e.get("ipa", ""), *e["alts"]) for c in r)

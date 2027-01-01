@@ -27,7 +27,7 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 6}
+M.SPEC_VERSION = {1, 7}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
@@ -36,7 +36,7 @@ M.SEMANTICS = {
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 2, collapse_geminates = 1, context_beam = 1,
+  internal_apostrophe = 1, apostrophe_elision = 2, apostrophe_suffixes = 1, collapse_geminates = 1, context_beam = 1,
   clitic_marks = 1, silent_stress_marks = 1, overrides = 2, joined_words = 1, words = 1, allophone_map = 1, hiatus = 2,
   semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
   ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
@@ -311,7 +311,7 @@ local LAYOUT = Ob{
   entries = Lt(Ob{key = S_, cands = Lt(S_), costs = Lt(I_), bits = I_, trie = I_, onset = Lt(S_),
                   positional = Lt(Pr(PRED, Lt(S_)))}),
   fallback = SSET,
-  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_,
+  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_, apostrophe_suffixes = Lt(Lt(S_)),
             collapse_geminates = I_, context_beam = I_, tone_dock = Lt(S_), clitic_marks = SSET, silent_stress_marks = SSET,
             virama_final = S_},
   beam = Ob{tilde = S_},
@@ -1370,6 +1370,8 @@ end
 -- counts only before the first hyphen.
 function P:_run_override(word)
   if self:_whole_word_override(word) ~= nil then return true end
+  local host = self:_apostrophe_suffix(word)
+  if host ~= nil and self:_whole_word_override(host) ~= nil then return true end
   for _, split in ipairs(self:_elided_hosts(word)) do
     local hyphened = false
     for _, c in ipairs(chars(sl(word, 0, split[1]))) do
@@ -1467,6 +1469,23 @@ function P:_elided_hosts(word)
     end
   end
   return splits
+end
+
+-- The host of word and the IPA of its suffix, when a suffix of
+-- word.apostrophe_suffixes follows its last apostrophe (3.5.5).
+function P:_apostrophe_suffix(word)
+  local rows = self.word.apostrophe_suffixes
+  if rows == nil then return nil end
+  local cut = 0
+  for i = slen(word) - 1, 1, -1 do
+    if self:_c(at(word, i), "apostrophe") then cut = i; break end
+  end
+  if cut == 0 or not self:_c(at(word, cut - 1), "alpha") then return nil end
+  local key = self:casefold(sl(word, cut + 1))
+  for _, row in ipairs(rows) do
+    if row[1] == key then return sl(word, 0, cut), row[2] end
+  end
+  return nil
 end
 
 function P:_override_for(word)
@@ -4058,6 +4077,8 @@ function P:transcribe_word(word, width)
     end
     return ipa
   end
+  local host, tail = self:_apostrophe_suffix(word)
+  if host ~= nil then return self:transcribe_word(host, width) .. tail end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
     local ipa = self:transcribe_word(base, width)

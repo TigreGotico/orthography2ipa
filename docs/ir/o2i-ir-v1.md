@@ -119,6 +119,7 @@ word.exceptions: list of list of s
 word.words: list of list of s
 word.internal_apostrophe: i
 word.apostrophe_elision: i
+word.apostrophe_suffixes: list of list of s
 word.collapse_geminates: i
 word.context_beam: i
 word.tone_dock: list of s
@@ -865,6 +866,18 @@ The `allophony` part of a fragment is a list of rows. A row has the keys of an `
 #### 3.5.4 Composition
 
 The `composition` part of a fragment is a `composition` table with the layout of a spec (3.4.1). The part needs `langs`. The table of the last fragment in scope replaces the table of the spec as a whole. The compiler refuses a table with no `first` row, a row with no `element`, an element that two rows have, a string that is not lowercase NFC, and an unknown key.
+
+#### 3.5.5 Suffix after an apostrophe
+
+`word.apostrophe_suffixes` is an optional list of `[suffix, ipa]` rows sorted by suffix, with the semantics version `apostrophe_suffixes`. The compiler writes it when the spec has `apostrophe_suffixes` and `word_internal_apostrophe`.
+
+```
+apostrophe_suffix(word):                                     # _apostrophe_suffix
+  i = the last index > 0 with bit apostrophe at word[i], else none
+  keep (word[:i], ipa) when word[i-1] has bit alpha and casefold(word[i+1:]) is a suffix of a row
+```
+
+The step runs for a word with no override (3.5) and no elided host. The interpreter transcribes `word[:i]` as a word of its own, with its override, and appends `ipa`. The suffix changes no stress and no vowel of the host: Dutch `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word, and it has no beam candidates.
 
 ### 3.6 Allophony (S7)
 
@@ -1620,7 +1633,8 @@ join_listed(words):
     i += 1
 
 run_override(word):
-  override_whole(word) hits, or override_whole(host) hits for some (apostrophe, host) in elided_hosts(word)
+  override_whole(word) hits, or apostrophe_suffix(word) is (host, ipa) and override_whole(host) hits,
+  or override_whole(host) hits for some (apostrophe, host) in elided_hosts(word)
   where word[0 .. apostrophe] holds no char with bit hyphen
 ```
 
@@ -1924,6 +1938,7 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `written_split` | `syllable.written_split` string set |
 | `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
+| `apostrophe_suffixes` | `word.apostrophe_suffixes`, rows of suffix and IPA |
 | `doubled_letters_geminate` | rescoring flag |
 | `grammatical_endings` | ending table |
 | `codas`, `coda_no_inherent_vowel`, `consonant_nuclei`, `dependent_vowels`, `preposed_vowels`, `inherent_vowel_final`, `virama_final_vowel` | tokenizer entry bits and tables |
@@ -1964,6 +1979,7 @@ An optional field that changes output has its own version too. The manifest list
 |---|---|
 | `word.internal_apostrophe` | `internal_apostrophe` |
 | `word.apostrophe_elision` | `apostrophe_elision` |
+| `word.apostrophe_suffixes` | `apostrophe_suffixes` |
 | `word.collapse_geminates` | `collapse_geminates` |
 | `word.context_beam` | `context_beam` |
 | `word.clitic_marks` | `clitic_marks` |
@@ -2116,6 +2132,7 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 | 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
 | 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
 | 1.6 | A hyphenated key in `word.exceptions` or `word.words`, which reads a hyphen run as one word (3.11) | `joined_words` |
+| 1.7 | The field `word.apostrophe_suffixes` (3.5.5) | `apostrophe_suffixes` |
 
 ## 9. Semantic changes from the rules engine
 

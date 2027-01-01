@@ -212,6 +212,7 @@ ABLATIONS: Dict[str, Callable[[dict], None]] = {
     "compound_first_parts": lambda ir: _drop(ir, "stress", "first_parts"),
     "coda_liquid": lambda ir: _clear(ir, "stress", "coda_liquid"),
     "joined_words": _joined_words,
+    "apostrophe_suffixes": lambda ir: _drop(ir, "word", "apostrophe_suffixes"),
     "mutate": _mutate,
     "accent2": lambda ir: _drop(ir, "stress", "accent2"),
     "fold": lambda ir: _clear(ir, "char_maps", "fold"),

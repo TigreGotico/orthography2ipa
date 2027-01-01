@@ -102,6 +102,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     "StressRules.compound_first_parts": {"values": ((("k", 1),),), "context": {"final_stress_endings": ("k", "a")}},
     "StressRules.derivation_endings": {"values": (("aka",),), "context": {"compound_first_parts": (("k", 1),), "final_stress_endings": ("k", "a")}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
+    "LanguageSpec.apostrophe_suffixes": {"values": ({"k": "a"},), "context": {"word_internal_apostrophe": True}},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),
                                  "context": {"positional_graphemes":
