@@ -98,7 +98,7 @@
   },
   "nl-BE": {
    "allophone_rules.word_contains_grapheme": 79,
-   "allophone_rules.word_contains_grapheme_not": 44,
+   "allophone_rules.word_contains_grapheme_not": 43,
    "grammatical_endings": 12,
    "graphemes.long": 3,
    "positional_graphemes.long": 7,
