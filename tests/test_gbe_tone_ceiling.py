@@ -62,7 +62,7 @@ def _strip_tone(s: str) -> str:
 
 
 def _gold_pairs(tsv_name):
-    path = os.path.join(_CACHE, tsv_name)
+    path = os.path.join(_CACHE, benchmark.wikipron_cache_name(tsv_name))
     if not os.path.exists(path):
         pytest.skip(f"gold cache {tsv_name} not populated")
     pairs = []
