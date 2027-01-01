@@ -186,7 +186,7 @@ def test_the_claims_of_the_page_hold():
                 got = (_run(_interpreter(code, None), mode, text), _run(_interpreter(code, index), mode, text))
                 assert got == (before, after), line
                 checked += 1
-    assert checked == 23
+    assert checked == 24
 
 
 def test_the_unsupported_part_changes_no_ir():

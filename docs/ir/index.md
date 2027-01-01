@@ -54,7 +54,7 @@ flowchart LR
 
 ## The fragment merge
 
-A fragment is a JSON object with an `ir_version` and any of ten parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
+A fragment is a JSON object with an `ir_version` and any of eleven parts. The compiler checks every fragment and merges the parts of the fragments in scope. The diagram shows where each part lands in the IR. [fragments.md](fragments.md) has one example for each part.
 
 ```mermaid
 flowchart LR
