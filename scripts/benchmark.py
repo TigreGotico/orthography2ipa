@@ -1549,10 +1549,15 @@ def _fetch_upstream(dataset: str, path: str) -> str:
 
 # ─── dataset loaders ────────────────────────────────────────────────────────
 
+def wikipron_cache_name(fname: str) -> str:
+    """The cache name of the WikiPron file *fname* at the pinned commit."""
+    return f"wikipron_{_WIKIPRON_REVISION}_{fname}"
+
+
 def load_wikipron(lang: str, limit: int) -> List[Tuple[str, str]]:
     """WikiPron broad transcriptions (community-curated Wiktionary IPA)."""
     fname = _WIKIPRON_FILES[lang]
-    text = _fetch(_WIKIPRON_BASE + fname, fname)
+    text = _fetch(_WIKIPRON_BASE + fname, wikipron_cache_name(fname))
     pairs = []
     for line in text.strip().splitlines():
         parts = line.split("\t")
@@ -1592,7 +1597,7 @@ def load_wikipron_nor(lang: str, limit: int) -> List[Tuple[str, str]]:
     the two would hide both.
     """
     fname = _WIKIPRON_FILES_MACRO[lang]
-    text = _fetch(_WIKIPRON_BASE + fname, fname)
+    text = _fetch(_WIKIPRON_BASE + fname, wikipron_cache_name(fname))
     pairs = []
     for line in text.strip().splitlines():
         parts = line.split("\t")

@@ -141,7 +141,7 @@ The dataset card describes the Portal as a ten-region lexicon, but the dataset f
 
 The Italian file (`it`) writes `n` for the nasal before a consonant. The `it` row folds the engine's `ŋ`, `ɱ` and `nʲ` into `n`, so the row cannot test nasal place assimilation.
 
-`_WIKIPRON_FILES` maps each tag to one file under `data/scrape/tsv/` of the upstream repository. The loader reads the upstream branch and caches each file. The harness uses the broad file of a language where upstream publishes one. For a language that upstream scraped only narrow, such as Russian (`rus_cyrl_narrow.tsv`), it uses the narrow file. Some mappings need a note:
+`_WIKIPRON_FILES` maps each tag to one file under `data/scrape/tsv/` of the upstream repository. The loader reads one commit of that repository, `_WIKIPRON_REVISION`, and caches each file under a name with the commit. The harness uses the broad file of a language where upstream publishes one. For a language that upstream scraped only narrow, such as Russian (`rus_cyrl_narrow.tsv`), it uses the narrow file. Some mappings need a note:
 
 | Tag | WikiPron file | Note |
 |---|---|---|
