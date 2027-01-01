@@ -100,3 +100,9 @@ def test_apical_and_laminal_are_further_apart_than_either_from_plain():
     contrast = phonetic_distance("s̺", "s̻")
     assert contrast > phonetic_distance("s̺", "s")
     assert contrast > phonetic_distance("s̻", "s")
+
+
+@pytest.mark.parametrize("phone", ["", "\u0361", "\u035c"])
+def test_a_phone_without_a_letter_raises(phone):
+    with pytest.raises(ValueError, match="empty"):
+        vectorize_phones(phone)

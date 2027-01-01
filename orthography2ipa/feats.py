@@ -508,11 +508,12 @@ def vectorize_phones(phones: str) -> List[Union[bool, None]]:
     """
     global _phone_memory
 
+    # A tie bar only joins symbols.
+    phones = phones and phones.replace("\u0361", "").replace("\u035c", "")
     if not phones:
         raise ValueError("Phone is empty or None.")
 
-    # --- Step 1: normalize irregular phones; a tie bar only joins symbols ---
-    phones = phones.replace("\u0361", "").replace("\u035c", "")
+    # --- Step 1: normalize irregular phones ---
     if phones in _bad_phones:
         phones = _bad_phones[phones]
 
