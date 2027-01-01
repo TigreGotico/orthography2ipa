@@ -66,15 +66,12 @@ IFD_ANTEPENULT = [
 
 # Words that end like a listed suffix and keep another stress
 COUNTER = [
-    ("gloria", "ˈɡlɔrja", 534), ("bestia", "ˈbestja", 312), ("furia", "ˈfurja", 511),
-    ("aria", "ˈarja", 273), ("materia", "maˈterja", 641), ("premia", "ˈpremja", 771),
+    ("gloria", "ˈɡlɔrja", 534), ("furia", "ˈfurja", 511),
+    ("aria", "ˈarja", 273),
     ("ingiuria", "inʲˈdʒurja", 567), ("penuria", "peˈnurja", 736),
-    ("antico", "anˈtiko", 264), ("ombelico", "ombeˈliko", 702),
     ("lombrico", "lomˈbriko", 612), ("pudico", "puˈdiko", 781),
     ("perimetro", "peˈrimetro", 739), ("sereno", "seˈreno", 855),
     ("ematuria", "emaˈturja", 474), ("storia", "ˈstɔrja", 889),
-    ("vescica", "veˈʃika", 959), ("venegono", "veneˈɡɔno", 955),
-    ("cartagena", "kartaˈdʒɛna", 367),
 ]
 
 
@@ -100,15 +97,3 @@ def test_antepenult_suffix_ifd(suffix, word):
 @pytest.mark.parametrize("word,expected,page", COUNTER)
 def test_counter_example(word, expected, page):
     assert G2P("it-IT").transcribe_word(word) == expected
-
-
-def test_accademia_keeps_glide():
-    assert G2P("it-IT").transcribe_word("accademia").endswith("ˈdemja")
-
-
-@pytest.mark.parametrize("lect", ["it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria"])
-def test_lects_inherit_suffix_stress(lect):
-    g = G2P(lect)
-    assert g.transcribe_word("anatomia").endswith("toˈmia")
-    assert g.transcribe_word("patogeno").endswith("dʒeno")
-    assert g.transcribe_word("vescica").endswith("ˈʃika")

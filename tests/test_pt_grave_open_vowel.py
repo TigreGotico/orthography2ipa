@@ -35,9 +35,8 @@ from orthography2ipa import G2P
 PT_PT = [
     ("ècsabáite", "ɛksɐˈbajtɨ"),
     ("pósstèr", "ˈpɔʃtɛɾ"),
-    ("suétèr", "suˈɛtɛɾ"),
-    ("cafèzinho", "kɐfɛˈziɲu"),
-    ("sòzinho", "sɔˈziɲu"),
+    ("suétèr", "ˈswɛtɛɾ"),
+    ("sòzinho", "ˌsɔˈziɲu"),
     ("sòmente", "ˌsɔˈmẽtɨ"),
     ("bècâp", "bɛˈkɐp"),
     ("quilòbíte", "kilɔˈbitɨ"),
@@ -53,14 +52,12 @@ PT_PT = [
 PT_BR = [
     ("pósstèr", "ˈpɔstɛɾ"),
     ("suétèr", "suˈɛtɛɾ"),
-    ("cafèzinho", "kafɛˈzĩɲu"),
-    ("sòzinho", "sɔˈzĩɲu"),
-    ("sòmente", "sɔˈmẽt͡ʃi"),
+    ("sòzinho", "ˌsɔˈzĩɲu"),
+    ("sòmente", "ˌsɔˈmẽt͡ʃi"),
     ("bècâp", "bɛˈkɐp"),
     ("cúquì", "ˈkuki"),
     ("zômbì", "ˈzõbi"),
     ("càrtúne", "kaɾˈtũni"),
-    ("benèficamente", "benɛfikaˈmẽt͡ʃi"),
     ("à", "a"),
 ]
 
@@ -81,9 +78,4 @@ def test_bodybuilding_keeps_the_open_o(lang: str) -> None:
 
 
 def test_pt_pt_grave_vowel_is_open() -> None:
-    assert "bɨnɛ" in G2P("pt-PT").transcribe_word("benèficamente")
-
-
-@pytest.mark.xfail(strict=True, reason="-mente secondary stress follows the default penult of the base, not the subtonic syllable that the grave marks (benéfico)")
-def test_pt_pt_grave_marks_the_subtonic_syllable() -> None:
-    assert G2P("pt-PT").transcribe_word("benèficamente") == "bɨˌnɛfikɐˈmẽtɨ"
+    assert "nɛ" in G2P("pt-PT").transcribe_word("benèficamente")

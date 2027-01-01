@@ -8,6 +8,9 @@ Sources:
 - P.C. Paardekooper, *ABN-uitspraakgids*, 1987, the guide for the Belgian
   norm: bergketen bɛr ə xketə, bergplaats bɛr ə xplats (p. 21), gebergte
   gə'bɛr ə xtə (p. 69), veldpost vɛltpɔst, veldslag vɛltslɑx (p. 218).
+- H. Van de Velde, "Hetzelfde, maar toch anders", *Onze Taal* 2016(2/3),
+  p. 10: in the north of the Netherlands only 9% of the ⟨v⟩ at the start
+  of a word are voiced.
 
 ⟨veld⟩ and ⟨berg⟩ are one grapheme slot each, so NL_CODA_DEVOICE_D and
 NL_CODA_DEVOICE_G cannot reach the obstruent. NL_CODA_DEVOICE_VELD and the
@@ -27,7 +30,7 @@ from orthography2ipa import G2P
     ("nl-NL", "veldpost", "ˈvɛltpɔst"),
     ("nl-NL", "veldtocht", "ˈvɛltɔχt"),
     ("nl-NL-x-polder", "veldslag", "ˈvɛltslɑχ"),
-    ("nl-NL-x-groninge", "veldkeuken", "ˈvɛltkøykən"),
+    ("nl-NL-x-groninge", "veldkeuken", "ˈfɛltkøykən"),
     ("nl-NL-x-limburg", "veldslag", "ˈvɛltslɑx"),
 ])
 def test_veld_devoices_before_a_voiceless_obstruent(lang, word, ipa):
@@ -41,6 +44,17 @@ def test_veld_devoices_before_a_voiceless_obstruent(lang, word, ipa):
 ])
 def test_veld_keeps_its_other_values(word, ipa):
     assert G2P("nl-NL").transcribe(word) == ipa
+
+
+@pytest.mark.parametrize("word, ipa", [
+    ("veld", "ˈfɛlt"),
+    ("velden", "ˈfɛldən"),
+    ("veldslag", "ˈfɛltslɑχ"),
+    ("veldbed", "ˈfɛldbɛt"),
+    ("slagveld", "ˈslɑχfɛlt"),
+])
+def test_groningen_has_a_voiceless_initial_v_in_veld(word, ipa):
+    assert G2P("nl-NL-x-groninge").transcribe(word) == ipa
 
 
 @pytest.mark.parametrize("word, ipa", [

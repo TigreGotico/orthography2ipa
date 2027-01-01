@@ -9,6 +9,7 @@ with plain Python strings.
 from __future__ import annotations
 
 import dataclasses
+import fnmatch
 import hashlib
 import io
 import itertools
@@ -17,7 +18,9 @@ import re
 import subprocess
 import tarfile
 import tempfile
+import typing
 import unicodedata
+from collections import Counter
 from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
@@ -45,7 +48,7 @@ from orthography2ipa.transforms import (DIALECT_PROFILES, IPAChainShift, IPALexi
 from orthography2ipa.phonemes import ir_phonemes
 from orthography2ipa.ir.tables import grapheme_tables
 from orthography2ipa.types import GraphemePosition as P
-from orthography2ipa.types import LanguageSpec, ScriptType, StressRules
+from orthography2ipa.types import AllophoneRule, LanguageSpec, ScriptType, StressRules
 from orthography2ipa.version import VERSION_STR
 from orthography2ipa.vowels import (
     base_vowel_letter, grapheme_is_vowel, grapheme_vowel_axis, is_back_vowel,
@@ -362,6 +365,15 @@ def _V(k):
 _N0 = _or(_V(0), _eb(0, "carries_nucleus"))
 
 
+def _stem_nucleus(k: int = 0) -> list:
+    """A part starts at slot i-k, or up to 3 consonants earlier with no vowel between."""
+    here = ["boundary", -k]
+    return here if k == 3 else _or(here, _and(_not(_V(-k - 1)), _stem_nucleus(k + 1)))
+
+
+_STEM_NUCLEUS = _stem_nucleus()
+
+
 def _final_or_last_audible(k: int) -> list:
     """Slot i+k is the word's last slot, or the last before a silent suffix."""
     return _or(_and(_EX(k), _not(_EX(k + 1))),
@@ -388,6 +400,8 @@ def _positional_rules(spec: LanguageSpec, declared: Dict[P, List[str]]) -> List[
         (P.WORD_FINAL, _and(_not(_EX(1)), _not(took_preposed)) if spec.preposed_vowels else _not(_EX(1))),
         (P.STEM_INITIAL, ["boundary", 0]),
         (P.INTERVOCALIC, _and(_V(-1), _V(1))),
+        (P.NUCLEUS_STEM_OPEN, _and(_N0, ["syll", "open"], _STEM_NUCLEUS)),
+        (P.NUCLEUS_STEM_CLOSED, _and(_N0, ["syll", "closed"], _STEM_NUCLEUS)),
         (P.NUCLEUS_STRESSED_OPEN, _and(_N0, ["syll", "open"], has, eq)),
         (P.NUCLEUS_STRESSED_CLOSED, _and(_N0, ["syll", "closed"], has, eq)),
         (P.NUCLEUS_UNSTRESSED_OPEN, _and(_N0, ["syll", "open"], has, unstressed)),
@@ -435,8 +449,10 @@ INERT_POSITIONS = (P.INTERVOCALIC_CROSS_WORD, P.ONSET, P.CODA, P.CONSONANTAL, P.
 
 def _uses_boundary(spec: LanguageSpec) -> bool:
     """True when a positional entry or an allophone rule reads a morpheme boundary."""
-    return (any(P.STEM_INITIAL in pos for pos in (spec.positional_graphemes or {}).values())
-            or any(r.stem_initial is not None or r.stem_final is not None for r in spec.allophone_rules))
+    readers = {P.STEM_INITIAL, P.NUCLEUS_STEM_OPEN, P.NUCLEUS_STEM_CLOSED}
+    return (any(readers & set(pos) for pos in (spec.positional_graphemes or {}).values())
+            or any(r.stem_initial is not None or r.stem_final is not None or r.stem_follows
+                   for r in spec.allophone_rules))
 
 
 def _composition_table(table) -> dict:
@@ -482,6 +498,8 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
             slot.append(_and(["syll", "has_stress"], _not(["syll", "idx_eq_stressed"])))
         elif rule.stress == "pretonic":
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_lt_stressed"]))
+        elif rule.stress == "secondary":
+            slot.append(_and(["syll", "has_stress"], ["syll", "idx_in_secondary"]))
         else:
             slot.append(_and(["syll", "has_stress"], ["syll", "idx_gt_stressed"]))
     if rule.syllable_position is not None:
@@ -514,6 +532,8 @@ def _allophone_rule(rule, spec: LanguageSpec, atoms: Sequence[str], keys: Dict[s
         wanted = getattr(rule, name)
         if wanted is not None:
             slot.append(["boundary", k] if wanted else _not(["boundary", k]))
+    if rule.stem_follows:
+        slot.append(["boundary", rule.stem_follows])
     if rule.word_contains_grapheme:
         slot.append(["word_has", sorted(rule.word_contains_grapheme)])
     if rule.word_contains_grapheme_not:
@@ -775,7 +795,6 @@ def _readings_of(spec: LanguageSpec, entries: Dict[str, Tuple[str, ...]]) -> Set
         out.update(_applied(rule, p) for p in rule.phonemes)
     for values in (spec.allophones or {}).values():
         out.update(values)
-    out.update((spec.word_exceptions or {}).values())
     return out
 
 
@@ -789,17 +808,29 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     A caller *spec* replaces the registry spec of *code*, and its IR is not kept.
     *fragments* are plugin fragments (docs/ir/o2i-ir-v1.md, 3.5) merged into the document.
     """
-    drops = DIALECT_PROFILES[dialect_profile].drop_allophone_rules if dialect_profile else ()
-    if drops:
+    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
+    allophone_rows = merge_allophony_fragments(fragments, registry.resolve(code))
+    if allophone_rows:
         if spec is None:
             spec = _registry_spec(code, data_ref)
-        unknown = set(drops) - {rule.id for rule in spec.allophone_rules}
+        spec = dataclasses.replace(spec, allophone_rules=_with_allophone_rows(spec, allophone_rows))
+    composition = merge_composition_fragments(fragments, registry.resolve(code))
+    if composition:
+        if spec is None:
+            spec = _registry_spec(code, data_ref)
+        spec = dataclasses.replace(spec, composition=composition)
+    profile = DIALECT_PROFILES[dialect_profile] if dialect_profile else None
+    if profile and (profile.drop_allophone_rules or profile.drop_fragment_rules):
+        if spec is None:
+            spec = _registry_spec(code, data_ref)
+        ids = {rule.id for rule in spec.allophone_rules}
+        unknown = {d for d in profile.drop_allophone_rules if not fnmatch.filter(ids, d)}
         if unknown:
             raise ValueError(f"drop_allophone_rules of dialect profile '{dialect_profile}' names no "
                              f"allophone rule of '{code}': {sorted(unknown)}")
+        drops = profile.drop_allophone_rules + profile.drop_fragment_rules
         spec = dataclasses.replace(spec, allophone_rules=tuple(
-            r for r in spec.allophone_rules if r.id not in drops))
-    stress_part = merge_stress_fragments(fragments, registry.resolve(code))
+            r for r in spec.allophone_rules if not any(fnmatch.fnmatchcase(r.id, d) for d in drops)))
     if stress_part:
         if spec is None:
             spec = _registry_spec(code, data_ref)
@@ -827,6 +858,9 @@ def build_ir(code: str, data_ref: Optional[str] = None, *, dialect_profile: Opti
     words, sandhi = merge_fragments(fragments, ir["ir_version"], registry.resolve(code))
     if words:
         ir["word"] = {**ir["word"], "words": sorted(words.items())}
+    compounds = merge_compound_fragments(fragments, registry.resolve(code))
+    if compounds:
+        ir["word"] = {**ir["word"], "compounds": compounds}
     if sandhi:
         ir["sandhi"] = [*ir.get("sandhi", ()), *sandhi]
     # The spec tables act as a first fragment: a plugin fragment's table replaces the spec's.
@@ -972,7 +1006,7 @@ def fragment_digest(fragment: dict) -> str:
 
 
 _FRAGMENT_PARTS = {"ir_version", "langs", "words", "sandhi", "syllable", "unsupported", "contact", "respell",
-                   "stress"}
+                   "stress", "allophony", "composition", "compounds"}
 _SANDHI_PAIR_KEYS = {"left", "right", "left_out", "right_out", "left_spelling", "right_spelling",
                      "left_joined_spelling", "right_joined_spelling"}
 _SANDHI_PAUSE_KEYS = {"left", "left_out", "left_spelling", "left_joined_spelling", "pause"}
@@ -1001,7 +1035,7 @@ def merge_fragments(fragments: Sequence[dict], ir_version: int,
         unknown = sorted(set(fragment) - _FRAGMENT_PARTS)
         if unknown:
             raise ValueError(f"fragment part {unknown[0]!r} is not supported; "
-                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress' and 'unsupported' are")
+                             f"only 'langs', 'words', 'sandhi', 'syllable', 'contact', 'respell', 'stress', 'allophony', 'composition', 'compounds' and 'unsupported' are")
         if fragment.get("ir_version") != ir_version:
             raise ValueError(f"fragment ir_version {fragment.get('ir_version')!r} is not {ir_version}")
         _check_langs(fragment)
@@ -1063,6 +1097,186 @@ def merge_stress_fragments(fragments: Sequence[dict], code: str) -> dict:
         _check_langs(fragment)
         if in_scope(fragment, code):
             merged.update(part)
+    return merged
+
+
+#: The keys of an ``allophony`` row: those of a spec rule and its citation, the place and the scope.
+_ALLOPHONY_ROW_KEYS = {f.name for f in dataclasses.fields(AllophoneRule)} | {
+    "source_id", "locator", "citation_status", "before", "langs"}
+
+
+def _check_row_values(row: dict, where: str) -> None:
+    """Each value of an ``allophony`` row has the type of the field of :class:`AllophoneRule`."""
+    for key, kind in _ROW_TYPES.items():
+        if key not in row:
+            continue
+        value = row[key]
+        if kind is list:
+            # The phoneme of a silent letter is "".
+            good = isinstance(value, list) and value and all(
+                isinstance(v, str) and (v or key == "phonemes") for v in value)
+        else:
+            good = type(value) is kind
+        if not good:
+            name = "a non-empty list of strings, none of them empty," if kind is list else f"a value of type {kind.__name__}"
+            raise ValueError(f"{where} key {key!r}: {name} is required")
+
+
+def _field_type(hint) -> type:
+    kinds = {kind for kind in (hint, *typing.get_args(hint)) if kind in (str, bool, int)}
+    return list if "Tuple" in str(hint) else kinds.pop()
+
+
+_ROW_TYPES = {**{name: _field_type(hint) for name, hint in typing.get_type_hints(AllophoneRule).items()},
+              "source_id": str, "locator": str, "citation_status": str, "before": str}
+
+
+def merge_allophony_fragments(fragments: Sequence[dict], code: str) -> List[dict]:
+    """The ``allophony`` rows of the *fragments* in scope for the resolved *code*
+    (docs/ir/o2i-ir-v1.md, 3.5.3), in fragment order. Every row is checked, in scope or not.
+
+    Raises:
+        ValueError: a part that is not a list, a fragment with the part and no ``langs``, or a
+            row with an unknown key or without ``id``, ``phonemes`` and one of ``surface`` and ``append``.
+    """
+    merged: List[dict] = []
+    for index, fragment in enumerate(fragments):
+        rows = fragment.get("allophony")
+        if rows is None:
+            continue
+        if not isinstance(rows, list):
+            raise ValueError(f"fragment {index} allophony: a list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"fragment {index} allophony: an allophony part needs langs")
+        _check_langs(fragment)
+        served = {registry.resolve(lang) for lang in fragment["langs"]}
+        for row in rows:
+            if not isinstance(row, dict) or "id" not in row or "phonemes" not in row \
+                    or not ("surface" in row or "append" in row):
+                raise ValueError(f"fragment {index} allophony: a row needs 'id', 'phonemes', "
+                                 "and 'surface' or 'append'")
+            unknown = sorted(set(row) - _ALLOPHONY_ROW_KEYS)
+            if unknown:
+                raise ValueError(f"fragment {index} allophony row {row['id']!r}: unknown key {unknown[0]!r}")
+            _check_row_values(row, f"fragment {index} allophony row {row['id']!r}")
+            _check_langs(row)
+            other = {registry.resolve(lang) for lang in row.get("langs") or ()} - served
+            if other:
+                raise ValueError(f"fragment {index} allophony row {row['id']!r}: "
+                                 f"{sorted(other)[0]!r} is not in the langs of the fragment")
+        if in_scope(fragment, code):
+            merged += [row for row in rows if in_scope(row, code)]
+    return merged
+
+
+def _with_allophone_rows(spec: LanguageSpec, rows: Sequence[dict]) -> Tuple[AllophoneRule, ...]:
+    """The rules of *spec* with each row in front of the rule that ``before`` names, or at the end."""
+    ids = {rule.id for rule in spec.allophone_rules}
+    twice = [row_id for row_id, count in Counter(row["id"] for row in rows).items() if count > 1]
+    if twice:
+        raise ValueError(f"fragment allophony row {twice[0]!r}: two rows with this id serve '{spec.code}'")
+    placed: Dict[Optional[str], List[AllophoneRule]] = {}
+    for row in rows:
+        if row["id"] in ids:
+            raise ValueError(f"fragment allophony row {row['id']!r}: '{spec.code}' has a rule with this id")
+        if row.get("before") is not None and row["before"] not in ids:
+            raise ValueError(f"fragment allophony row {row['id']!r}: '{spec.code}' has no rule {row['before']!r}")
+        placed.setdefault(row.get("before"), []).append(json_loader.build_allophone_rule(row))
+    rules: List[AllophoneRule] = []
+    for rule in spec.allophone_rules:
+        rules += [*placed.get(rule.id, ()), rule]
+    return (*rules, *placed.get(None, ()))
+
+
+_COMPOSITION_ROW_KEYS = {"element", "stems", "onset", "notes", "source_id", "locator", "citation_status"}
+
+
+def _check_letters(value, where: str) -> None:
+    if not isinstance(value, list) or not all(
+            isinstance(v, str) and v and v == unicodedata.normalize("NFC", v).lower() for v in value):
+        raise ValueError(f"{where}: lowercase NFC strings in a list are required")
+
+
+def merge_composition_fragments(fragments: Sequence[dict], code: str) -> Optional[dict]:
+    """The ``composition`` table of the last of the *fragments* that has one and is in scope for the
+    resolved *code* (docs/ir/o2i-ir-v1.md, 3.5.4). Every table is checked, in scope or not.
+
+    Raises:
+        ValueError: a table with no ``first`` list or with an unknown key, or a fragment with the part and no ``langs``.
+    """
+    merged = None
+    for index, fragment in enumerate(fragments):
+        table = fragment.get("composition")
+        if table is None:
+            continue
+        if not isinstance(table, dict) or not isinstance(table.get("first"), list) or not table["first"]:
+            raise ValueError(f"fragment {index} composition: an object with a non-empty 'first' list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"fragment {index} composition: a composition part needs langs")
+        _check_langs(fragment)
+        unknown = sorted(set(table) - {"first", "second", "notes"})
+        if unknown:
+            raise ValueError(f"fragment {index} composition: unknown key {unknown[0]!r}")
+        _check_letters(table.get("second", []), f"fragment {index} composition key 'second'")
+        for row in table["first"]:
+            if not isinstance(row, dict) or not isinstance(row.get("element"), str) or set(row) - _COMPOSITION_ROW_KEYS:
+                raise ValueError(f"fragment {index} composition row {row!r}: 'element' is required, "
+                                 f"and the only other keys are {sorted(_COMPOSITION_ROW_KEYS - {'element'})}")
+            where = f"fragment {index} composition element {row['element']!r}"
+            _check_letters([row["element"]], where)
+            for key in ("stems", "onset"):
+                if key in row:
+                    _check_letters(row[key], f"{where} key {key!r}")
+            if len(row["element"]) == 1 and not row.get("stems"):
+                raise ValueError(f"{where}: an element of one letter needs stems")
+        elements = Counter(row["element"] for row in table["first"])
+        if max(elements.values()) > 1:
+            raise ValueError(f"fragment {index} composition: two rows for {elements.most_common(1)[0][0]!r}")
+        if in_scope(fragment, code):
+            merged = table
+    return merged
+
+
+_JOIN_KEYS = ("left", "right", "left_out", "right_out")
+
+
+def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[dict]:
+    """The ``compounds`` table of the last of the *fragments* that has one and is in scope for the
+    resolved *code* (docs/ir/o2i-ir-v1.md, 3.5.6). Every table is checked, in scope or not.
+
+    Raises:
+        ValueError: a table with no ``last_parts``, an unknown key or a malformed row, or a fragment with the
+            part and no ``langs``.
+    """
+    merged = None
+    for index, fragment in enumerate(fragments):
+        table = fragment.get("compounds")
+        if table is None:
+            continue
+        where = f"fragment {index} compounds"
+        if not isinstance(table, dict) or not table.get("last_parts"):
+            raise ValueError(f"{where}: an object with a non-empty 'last_parts' list is required")
+        if fragment.get("langs") is None:
+            raise ValueError(f"{where}: a compounds part needs langs")
+        _check_langs(fragment)
+        unknown = sorted(set(table) - {"last_parts", "joins", "notes"})
+        if unknown:
+            raise ValueError(f"{where}: unknown key {unknown[0]!r}")
+        _check_letters(table["last_parts"], f"{where} key 'last_parts'")
+        for part in table["last_parts"]:
+            if not part.isalpha():
+                raise ValueError(f"{where} last part {part!r}: each char must be a letter")
+        if not isinstance(table.get("joins", []), list):
+            raise ValueError(f"{where} key 'joins': a list is required")
+        for row in table.get("joins", ()):
+            if (not isinstance(row, dict) or set(row) - {"langs"} != set(_JOIN_KEYS)
+                    or not all(isinstance(row[key], str) for key in _JOIN_KEYS) or not row["left"]):
+                raise ValueError(f"{where} join {row!r}: the strings {', '.join(_JOIN_KEYS)} are required, left not "
+                                 "empty, and the only other key is langs")
+            _check_langs(row)
+        if in_scope(fragment, code):
+            merged = {"last_parts": sorted(set(table["last_parts"])),
+                      "joins": [[row[key] for key in _JOIN_KEYS] for row in table.get("joins", ()) if in_scope(row, code)]}
     return merged
 
 
@@ -1371,6 +1585,9 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             combos = itertools.islice(itertools.product(*pieces), _MAX_DECOMPOSED_COMBOS)
             fallback[c] = tuple("".join(x) for x in combos)
     readings.update(r for rs in fallback.values() for r in rs)
+    # A word row stands for a whole word, so it is not a part of a joined spelling unit.
+    slot_readings = frozenset(readings)
+    readings.update((spec.word_exceptions or {}).values())
 
     entries: List[dict] = []
     for key in sorted(set(table) | set(fallback), key=lambda s: [ord(c) for c in s]):
@@ -1407,6 +1624,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "exceptions": sorted((spec.word_exceptions or {}).items()),
             "internal_apostrophe": int(spec.word_internal_apostrophe),
             "apostrophe_elision": int(spec.apostrophe_elision),
+            **({"apostrophe_suffixes": sorted(map(list, spec.apostrophe_suffixes.items()))}
+               if spec.apostrophe_suffixes and spec.word_internal_apostrophe else {}),
             "collapse_geminates": int(spec.collapse_geminates),
             "context_beam": int(spec.has_positional_data() or any(r.stress for r in spec.allophone_rules)),
             "clitic_marks": sorted({SECONDARY_MARK, spec.stress.stress_mark if spec.stress else "ˈ"}),
@@ -1419,7 +1638,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
                                              for p in pos if p in INERT_POSITIONS})},
     }
     aperture = any(p in pos for pos in (spec.positional_graphemes or {}).values()
-                   for p in (P.OPEN_SYLLABLE, P.CLOSED_SYLLABLE, P.NUCLEUS_STRESSED_OPEN,
+                   for p in (P.NUCLEUS_STEM_OPEN, P.NUCLEUS_STEM_CLOSED, P.OPEN_SYLLABLE, P.CLOSED_SYLLABLE, P.NUCLEUS_STRESSED_OPEN,
                              P.NUCLEUS_STRESSED_CLOSED, P.NUCLEUS_UNSTRESSED_OPEN,
                              P.NUCLEUS_UNSTRESSED_CLOSED))
     if expand_allophones:
@@ -1470,6 +1689,7 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "alternating": int(st.secondary_stress == "alternating"),
             "prefixes": sorted(st.unstressed_prefixes, key=lambda a: (-len(a), a)),
             "coda_liquid": int(st.coda_liquid_capture),
+            **({"mark_prefix": 1} if st.mark_at_prefix_boundary else {}),
             **({"iambic": {"max_onset": st.max_onset}} if st.iambic_length else {}),
             **({"accent2": {"mark": st.accent2_mark, "finals": sorted(st.accent2_final_letters)}}
                if st.accent2_mark else {}),
@@ -1488,11 +1708,23 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             "contact_units": sorted((g for g in spec.graphemes if g), key=lambda a: (-len(a), a)),
             "silent_units": sorted(g for g, v in spec.graphemes.items() if g and not any(v)),
         }
+        if st.second_stress_beginnings:
+            stress["second"] = sorted(st.second_stress_beginnings, key=lambda a: (-len(a), a))
         if st.stress_words:
             words = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.stress_words}
             if len(words) != len(st.stress_words):
                 raise ValueError("stress_words: two keys are the same word in lowercase NFC")
             stress["words"] = [[w, n] for w, n in sorted(words.items())]
+        if st.compound_parts:
+            stress["compounds"] = {"parts": sorted(st.compound_parts), "links": list(st.compound_links)}
+        if st.compound_first_parts:
+            first = {unicodedata.normalize("NFC", w.lower()): n for w, n in st.compound_first_parts}
+            if len(first) != len(st.compound_first_parts):
+                raise ValueError("compound_first_parts: two keys are the same word in lowercase NFC")
+            stress["first_parts"] = {"words": [[w, n] for w, n in sorted(first.items())],
+                                     "endings": sorted(st.derivation_endings)}
+        if st.neutral_endings:
+            stress["neutral"] = [[e, list(bases)] for e, bases in sorted(st.neutral_endings, key=lambda p: (-len(p[0]), p[0]))]
         if st.quantity_sensitive:
             stress["weight"] = {"max_onset": st.max_onset,
                                 "superheavy_final": int(st.superheavy_final_attracts)}
@@ -1502,25 +1734,38 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
             stress["ipa_diphthongs"] = list(st.ipa_diphthongs)
         if st.constrain_mark_onsets:
             mo = st.max_onset if st.max_onset_declared else None
-            ijudge = _ipa_judge(mo, st.onset_clusters)
+            mark_clusters = st.onset_clusters + st.mark_onsets
+            ijudge = _ipa_judge(mo, mark_clusters)
             pieces: Set[str] = set()
             for a in readings:
                 pieces.update(segment_ipa(a, _MARK_ATOMS))
-            for a, b in itertools.product(readings, repeat=2):
+            for a, b in itertools.product(slot_readings, repeat=2):
                 pieces.update(segment_ipa(a + b, _MARK_ATOMS))
-            units = sorted(u for u in pieces if u and all(
+            # A mark in a word row or in a joined reading is not part of a consonant.
+            units = sorted(u for u in pieces if u and not {st.stress_mark, SECONDARY_MARK, "ˈ"}.intersection(u) and all(
                 unidata.category(ch)[0] == "L" or unicodedata.combining(ch) for ch in u)
                 and not any(is_ipa_vowel(ch) for ch in u))
             stress["mark_onsets"] = {
                 "max": -1 if mo is None else mo,
                 "velar": "ŋ",
-                "table": _onset_table(ijudge, units, st.onset_clusters),
+                "table": _onset_table(ijudge, units, mark_clusters),
             }
+            if st.mark_closed_vowels:
+                stress["mark_closed"] = {
+                    "vowels": sorted(st.mark_closed_vowels),
+                    "table": sorted(segment_ipa(o, _MARK_ATOMS) for o in st.mark_closed_onsets)}
         if st.noncohering_suffixes:
             stress["noncohering"] = {
                 "suffixes": list(st.noncohering_suffixes),
                 "exceptions": sorted({unicodedata.normalize("NFC", w.casefold())
                                       for w in st.noncohering_exceptions})}
+            if st.noncohering_bases:
+                stress["noncohering"]["bases"] = sorted(
+                    [unicodedata.normalize("NFC", b.casefold()), unicodedata.normalize("NFC", s)]
+                    for b, s in st.noncohering_bases)
+            if st.noncohering_base_final:
+                stress["noncohering"]["final"] = sorted(map(list, st.noncohering_base_final))
+                all_chars.update(s for _, s in st.noncohering_base_final)
         if spec.script_type == ScriptType.ABUGIDA:
             stress["ipa_count"] = 1
         ir["stress"] = stress
@@ -1554,6 +1799,8 @@ def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sa
         ir["sandhi"] = sandhi
     elision = bool(spec.apostrophe_elision and spec.word_internal_apostrophe
                    and not any(m in key for key in table for m in "'’"))
+    for suffix, ipa in (spec.apostrophe_suffixes or {}).items():
+        all_chars.update(suffix + ipa)
     if spec.grammatical_endings:
         ir["endings"] = _endings(spec)
         all_chars.update(c for e in ir["endings"]["table"] for r in (e.get("ipa", ""), *e["alts"]) for c in r)

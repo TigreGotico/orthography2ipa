@@ -41,6 +41,54 @@
     ],
     "aauw": [
       "aːu"
+    ],
+    "uy": [
+      "ɑy"
+    ],
+    "uij": [
+      "ɑy"
+    ],
+    "eij": [
+      "aːi"
+    ],
+    "éi": [
+      "aːi"
+    ],
+    "éí": [
+      "aːi"
+    ],
+    "íj": [
+      "aːi"
+    ],
+    "úi": [
+      "ɑy"
+    ],
+    "úí": [
+      "ɑy"
+    ],
+    "óu": [
+      "aːu"
+    ],
+    "óú": [
+      "aːu"
+    ],
+    "áu": [
+      "aːu"
+    ],
+    "áú": [
+      "aːu"
+    ],
+    "óuw": [
+      "aːu"
+    ],
+    "óúw": [
+      "aːu"
+    ],
+    "áuw": [
+      "aːu"
+    ],
+    "áúw": [
+      "aːu"
     ]
   },
   "quality": "skeleton",
@@ -66,6 +114,16 @@
       "url": "https://www.lotpublications.nl/Documents/379_fulltext.pdf",
       "pages": "pp. 75, 114, 119",
       "notes": "Coda r in ten urban accents; cited for the coda ⟨r⟩ feature that the spec does not model, because the corpus is sampled by city and not by sociolect."
+    },
+    {
+      "id": "int2023",
+      "author": "Instituut voor de Nederlandse Taal",
+      "year": 2023,
+      "title": "Dutch IPA data (ipa-dict, nl)",
+      "publisher": "open-dict-data",
+      "url": "https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt",
+      "pages": null,
+      "notes": "CC BY. An automated conversion of INT data sources, not manually revised"
     }
   ],
   "wikipedia": [
@@ -74,79 +132,30 @@
   ],
   "grammatical_endings_base": "nl-NL",
   "word_exceptions": {
-    "foto's": "ˈfoutous",
-    "foto’s": "ˈfoutous",
-    "auto's": "ˈaːutous",
-    "auto’s": "ˈaːutous",
-    "opa's": "ˈoupaːs",
-    "opa’s": "ˈoupaːs",
-    "oma's": "ˈoumaːs",
-    "oma’s": "ˈoumaːs",
-    "taxi's": "ˈtɑksis",
-    "taxi’s": "ˈtɑksis",
-    "kilo's": "ˈkilous",
-    "kilo’s": "ˈkilous",
-    "risico's": "ˈrizikous",
-    "risico’s": "ˈrizikous",
-    "camera's": "ˈkaːməraːs",
-    "camera’s": "ˈkaːməraːs",
-    "drama's": "ˈdraːmaːs",
-    "drama’s": "ˈdraːmaːs",
-    "thema's": "ˈteimaːs",
-    "thema’s": "ˈteimaːs",
-    "firma's": "ˈfɪɹmaːs",
-    "firma’s": "ˈfɪɹmaːs",
-    "zebra's": "ˈzeibraːs",
-    "zebra’s": "ˈzeibraːs",
-    "alibi's": "ˈaːlibis",
-    "alibi’s": "ˈaːlibis",
-    "ski's": "ˈskis",
-    "ski’s": "ˈskis",
-    "accu's": "ˈɑkys",
-    "accu’s": "ˈɑkys",
-    "kiwi's": "ˈkiʋis",
-    "kiwi’s": "ˈkiʋis",
-    "logo's": "ˈlouχous",
-    "logo’s": "ˈlouχous",
-    "motto's": "ˈmɔtous",
-    "motto’s": "ˈmɔtous",
-    "disco's": "ˈdɪskous",
-    "disco’s": "ˈdɪskous",
-    "salto's": "ˈsɑltous",
-    "salto’s": "ˈsɑltous",
-    "echo's": "ˈɛχous",
-    "echo’s": "ˈɛχous",
-    "sauna's": "ˈsaːunaːs",
-    "sauna’s": "ˈsaːunaːs",
-    "stigma's": "ˈstɪχmaːs",
-    "stigma’s": "ˈstɪχmaːs",
-    "dogma's": "ˈdɔχmaːs",
-    "dogma’s": "ˈdɔχmaːs",
-    "schema's": "ˈsχeimaːs",
-    "schema’s": "ˈsχeimaːs",
-    "saldo's": "ˈsɑldous",
-    "saldo’s": "ˈsɑldous",
-    "conto's": "ˈkɔntous",
-    "conto’s": "ˈkɔntous",
-    "cello's": "ˈsɛlous",
-    "cello’s": "ˈsɛlous",
-    "solo's": "ˈsoulous",
-    "solo’s": "ˈsoulous",
-    "judo's": "ˈjydous",
-    "judo’s": "ˈjydous",
-    "bami's": "ˈbaːmis",
-    "bami’s": "ˈbaːmis",
-    "kano's": "ˈkaːnous",
-    "kano’s": "ˈkaːnous",
-    "demo's": "ˈdeimous",
-    "demo’s": "ˈdeimous",
-    "mini's": "ˈminis",
-    "mini’s": "ˈminis",
-    "panda's": "ˈpɑndaːs",
-    "panda’s": "ˈpɑndaːs",
-    "lama's": "ˈlaːmaːs",
-    "lama’s": "ˈlaːmaːs",
-    "cobra's": "ˈkoubraːs",
-    "cobra’s": "ˈkoubraːs"
-  }
+    "touche": "ˈtaːuʃ",
+    "da's": "dɑs"
+  },
+  "allophone_rules": [
+    {
+      "id": "NL_UY_BEFORE_VOWEL",
+      "phonemes": [
+        "ɑy"
+      ],
+      "surface": "yj",
+      "grapheme": [
+        "uy"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "o",
+        "u",
+        "è",
+        "é"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: thuya ˈtyː.jaː, gruyere ɡryː.ˈjɛː.rə. The ⟨y⟩ of a loan starts the next syllable. Dutch names have ⟨uy⟩ before ⟨e⟩ (Nuyens, Luyendijk), so ⟨e⟩ is not in the list."
+    }
+  ]
 }

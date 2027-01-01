@@ -326,6 +326,11 @@ def _capture_coda_liquids(
 _VELAR_NASAL = "ŋ"
 
 
+def _lists_glide_onsets(onsets: Collection[str]) -> bool:
+    """Whether a declared inventory lists its onsets on a glide, so that the list decides them also."""
+    return any(sonority_class(o[-1]) == SONORITY_GLIDE for o in onsets)
+
+
 class _OnsetJudge:
     """Decides whether an orthographic consonant run is a licit onset.
 
@@ -361,6 +366,7 @@ class _OnsetJudge:
         #: Declared, they decide every complex onset in place of the shapes.
         self._onsets = frozenset(
             spec.stress.onset_clusters if spec.stress else ())
+        self._glide_onsets = _lists_glide_onsets(self._onsets)
         #: Verdicts, keyed by the consonant run asked about. The runs come
         #: from words the caller supplies, so the key space is unbounded and
         #: the cache is bounded to match.
@@ -504,7 +510,7 @@ class _OnsetJudge:
         onset before it, as in :class:`_IpaOnsetJudge`.
         """
         last = self._segment(units[-1])
-        if last is not None and sonority_class(last) == SONORITY_GLIDE:
+        if last is not None and sonority_class(last) == SONORITY_GLIDE and not self._glide_onsets:
             return len(units) == 2 or self.licit("".join(units[:-1]))
         segments = [self._segment(u) for u in units]
         return None not in segments and "".join(segments) in self._onsets
@@ -617,6 +623,7 @@ class _IpaOnsetJudge(_OnsetJudge):
         self.max_onset = max_onset
         self._atoms = tuple(atoms) + _MARK_ATOMS
         self._onsets = frozenset(onset_clusters)
+        self._glide_onsets = _lists_glide_onsets(self._onsets)
         self._cache = {}
 
     def graphemes_of(self, run: str) -> List[str]:
@@ -659,9 +666,10 @@ class _IpaOnsetJudge(_OnsetJudge):
         stop, which the sibilant appendix licenses for everyone. Neither is
         derivable from a transcription, so a spec that knows its own onset
         inventory declares it in ``stress.onset_clusters``, and that list
-        then decides every complex onset. A simple onset, and a rise onto a
-        glide, stay licit under any inventory: no language forbids them, and
-        no declaration has to repeat them.
+        then decides every complex onset. A simple onset stays licit under
+        any inventory. A rise onto a glide stays licit also, unless the
+        inventory lists an onset on a glide: Dutch opens a syllable with /tʋ/
+        (twee) and not with /rʋ/ (ver-wachten).
         """
         if not self._onsets:
             return super()._licit(run)
@@ -673,7 +681,7 @@ class _IpaOnsetJudge(_OnsetJudge):
         if self._opens_with_velar_nasal(units[0]):
             return False
         last = self._segment(units[-1])
-        if last is not None and sonority_class(last) == SONORITY_GLIDE:
+        if last is not None and sonority_class(last) == SONORITY_GLIDE and not self._glide_onsets:
             # A glide rides on whatever onset precedes it — Spanish ⟨Adrián⟩
             # is a-drián, not ad-rián — so it is stripped and the rest of the
             # cluster judged on its own. One member left is a simple onset.
@@ -713,6 +721,8 @@ def _rebalance_onsets(
     syllables: List[str],
     nucleus: Sequence[bool],
     judge: "_OnsetJudge",
+    closed_vowels: Collection[str] = (),
+    closed_onsets: Collection[str] = (),
 ) -> List[str]:
     """Move whatever the language cannot license as an onset into the coda.
 
@@ -726,6 +736,9 @@ def _rebalance_onsets(
     word of the language IS a licit onset of that language.
 
     *nucleus* is the :func:`_nucleus_mask` of the word the syllables divide.
+
+    After a vowel of *closed_vowels*, a whole run of two or more units stays
+    together only when it is in *closed_onsets* (Dutch as·pect, but a·pril).
     """
     if len(syllables) < 2:
         return syllables
@@ -745,6 +758,8 @@ def _rebalance_onsets(
         keep = 0
         for k in range(len(units), 0, -1):
             tail = "".join(units[len(units) - k:])
+            if k == len(units) > 1 and out[-1][-1] in closed_vowels and tail not in closed_onsets:
+                continue
             if judge.licit(tail):
                 keep = len(tail)
                 break
@@ -795,8 +810,8 @@ def syllabify_for_mark(ipa: str, rules: StressRules) -> List[str]:
             sylls = _capture_coda_liquids(sylls, nucleus)
         return sylls
     judge = _ipa_judge(rules.max_onset if rules.max_onset_declared else None,
-                       rules.onset_clusters)
-    sylls = _rebalance_onsets(sylls, nucleus, judge)
+                       rules.onset_clusters + rules.mark_onsets)
+    sylls = _rebalance_onsets(sylls, nucleus, judge, rules.mark_closed_vowels, rules.mark_closed_onsets)
     if rules.coda_liquid_capture:
         sylls = _capture_coda_liquids(sylls, nucleus)
     return sylls
@@ -1156,9 +1171,9 @@ def hiatus_positions(word: str, spec: LanguageSpec) -> FrozenSet[int]:
     :func:`_final_diphthong_candidates`) is kept only when it starts the
     syllable the stress rules stress, over the division that splits every
     candidate. Portuguese ⟨rainha⟩ divides ra-i-nha and the paroxytone default
-    stresses the ⟨i⟩, so it is kept; the ⟨i⟩ of ⟨ruindade⟩ is not stressed,
+    stresses the ⟨i⟩, so it is kept; the ⟨i⟩ of ⟨airbag⟩ is not stressed,
     and that word keeps its diphthong (Acordo Ortográfico 1990, Base X, 2.º
-    and Base XIV, 1.º). ⟨saiu⟩ divides sa-iu, and its final ⟨u⟩ stresses the
+    and Base XIV, 1.º). A candidate from ``atonic_onsets`` is always kept. ⟨saiu⟩ divides sa-iu, and its final ⟨u⟩ stresses the
     ⟨iu⟩ (Base X, 6.º).
     """
     rules = spec.stress
@@ -1209,6 +1224,107 @@ def _plugin_stress(word, syllables, lang):
     return plugin.stressed_index(word, list(syllables), lang)
 
 
+def _first_part(lowered: str, rules: StressRules) -> int:
+    """The length of the longest listed first part of a compound, or 0 for another word."""
+    return max((len(first) for first, _ in rules.compound_first_parts
+                if lowered.startswith(first) and len(lowered) - len(first) >= 3
+                and any(map(is_orthographic_vowel, lowered[len(first):]))
+                and lowered[len(first):] not in rules.derivation_endings), default=0)
+
+
+def _compound_part(lowered: str, rules: StressRules) -> int:
+    """The length of the second part of a compound, or 0 for another word."""
+    def has_vowel(text: str) -> bool:
+        return any(map(is_orthographic_vowel, text))
+
+    start = _first_part(lowered, rules)
+    for part in sorted(rules.compound_parts, key=len, reverse=True):
+        first = lowered[:-len(part)]
+        if len(first) < start or not lowered.endswith(part) or not has_vowel(first):
+            continue
+        # a compound has a hyphen between two vowels that make a digraph (zee-eend)
+        if first[-1] + part[0] in rules.diphthongs and has_vowel(first[-1]) and has_vowel(part[0]):
+            continue
+        for prefix in sorted(rules.unstressed_prefixes, key=len, reverse=True):
+            if first.startswith(prefix):
+                # a prefix and the consonants of the stem are no first part (be|sp|reek), but a word is (geld|boom)
+                listed = {w for w, _ in rules.stress_words}
+                if first == prefix or not has_vowel(first[len(prefix):]) and not any(
+                        first.endswith(link) and first[:len(first) - len(link)] in listed
+                        for link in ("", *rules.compound_links)):
+                    return 0
+                break
+        return len(part)
+    return 0
+
+
+def _known_stress(word: str, rules: StressRules, sylls: Sequence[str], syllables,
+                  neutral: bool = True) -> Optional[int]:
+    """The stress that a table of *rules* gives, or None where only the default applies.
+    ``syllables(word)`` divides a base of ``neutral_endings``."""
+    n = len(sylls)
+    lowered = word.lower()
+    # a listed word has its stress counted from the end
+    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", lowered), 0)
+    if 0 < n_from_end <= n:
+        return n - n_from_end
+    if n <= 1:
+        return None
+
+    # 1. written accent overrides every list below
+    if rules.marked_vowels:
+        marked = set(rules.marked_vowels)
+        for idx, syllable in enumerate(sylls):
+            if any(ch in marked for ch in syllable):
+                return idx
+
+    # the stress of a compound is that of its first part (Dutch telefoondraad)
+    start = _first_part(lowered, rules)
+    if start:
+        return min(dict(rules.compound_first_parts)[lowered[:start]], n) - 1
+    length = _compound_part(lowered, rules)
+    if length:
+        first = lowered[:-length]
+        for link in ("", *rules.compound_links):
+            stem = first[:len(first) - len(link)]
+            if stem and first.endswith(link):
+                index = _known_stress(stem, rules, syllables(stem), syllables)
+                if index is not None:
+                    return min(index, n - 1)
+        return min(_default_stress(first, rules, syllables(first)), n - 1)
+
+    # 2. oxytone endings — longest first so '-im' wins over '-m'
+    for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return n - 1
+
+    # 3. forced paroxytone endings
+    for ending in sorted(rules.penult_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return n - 2
+
+    # 4. forced proparoxytone endings — the end-anchored twin of rule 3,
+    #    for the two-syllable pre-stressed suffixes (English -ity, -ography).
+    for ending in sorted(rules.antepenult_stress_endings, key=len, reverse=True):
+        if lowered.endswith(ending):
+            return max(0, n - 3)
+
+    # the start-anchored twin of the ending rules (English about, control, remember)
+    if lowered.startswith(rules.second_stress_beginnings):
+        return 1
+
+    # an inflected word has the stress of its base (Dutch minuut, minuten)
+    for ending, bases in sorted(rules.neutral_endings if neutral else (), key=lambda p: len(p[0]), reverse=True):
+        if len(ending) < len(lowered) and lowered.endswith(ending):
+            for base in bases:
+                stem = lowered[:-len(ending)] + base
+                index = _known_stress(stem, rules, syllables(stem), syllables, len(base) < len(ending))
+                if index is not None and index < n:
+                    return index
+            return None
+    return None
+
+
 def detect_stress(
     word: str,
     rules: StressRules,
@@ -1219,7 +1335,8 @@ def detect_stress(
     """Return the 0-based index of the stressed syllable of *word*.
 
     Precedence: written accents (``rules.marked_vowels``), ``final_stress_endings``,
-    ``penult_stress_endings``, ``antepenult_stress_endings``, then
+    ``penult_stress_endings``, ``antepenult_stress_endings``,
+    ``second_stress_beginnings``, ``neutral_endings``, then
     ``rules.default_position``. A default that falls wholly inside an
     ``unstressed_prefixes`` entry moves to the first syllable after the prefix, unless
     that syllable is final and open or has a ``schwa_rimes`` rime. A monosyllable is
@@ -1246,35 +1363,15 @@ def detect_stress(
         if index is not None:
             return max(0, min(index, n - 1))
 
-    # a listed word has its stress counted from the end
-    n_from_end = dict(rules.stress_words).get(unicodedata.normalize("NFC", word.lower()), 0)
-    if 0 < n_from_end <= n:
-        return n - n_from_end
+    known = _known_stress(word, rules, sylls, lambda stem: _syllables_for(stem, lang, rules.diphthongs,
+                                                                          syllabifier=syllabifier))
+    return _default_stress(word, rules, sylls) if known is None else known
 
-    # 1. written accent overrides everything
-    if rules.marked_vowels:
-        marked = set(rules.marked_vowels)
-        for idx, syllable in enumerate(sylls):
-            if any(ch in marked for ch in syllable):
-                return idx
 
+def _default_stress(word: str, rules: StressRules, sylls: Sequence[str]) -> int:
+    """The stress of a word that no table of *rules* knows."""
+    n = len(sylls)
     lowered = word.lower()
-
-    # 2. oxytone endings — longest first so '-im' wins over '-m'
-    for ending in sorted(rules.final_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return n - 1
-
-    # 3. forced paroxytone endings
-    for ending in sorted(rules.penult_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return n - 2
-
-    # 4. forced proparoxytone endings — the end-anchored twin of rule 3,
-    #    for the two-syllable pre-stressed suffixes (English -ity, -ography).
-    for ending in sorted(rules.antepenult_stress_endings, key=len, reverse=True):
-        if lowered.endswith(ending):
-            return max(0, n - 3)
 
     # 5. default position, clamped into the word.
     #    Positive values anchor from the start (1 = first syllable).
@@ -1484,6 +1581,15 @@ def _split_first_nucleus(syll: str) -> Optional[Tuple[str, str]]:
     return syll[:i], syll[i:]
 
 
+def _one_nucleus(written: str, head: str, tail: str, rules: StressRules) -> bool:
+    """Whether the cut divides an entry of ``ipa_diphthongs`` whose first half is not the last letter of *written*.
+
+    Dutch *officiële* [ɔfiˈʃeilə] has one nucleus for ⟨ië⟩. Italian *trofia* has two.
+    """
+    return any(head.endswith(d[:i]) and tail.startswith(d[i:]) and written[-1:].lower() != d[0]
+               for d in rules.ipa_diphthongs or () for i in range(1, len(d)))
+
+
 def _align_written_syllables(
     syllables: Sequence[str],
     ipa_sylls: Sequence[str],
@@ -1515,6 +1621,8 @@ def _align_written_syllables(
     for k in range(1, len(syllables)):
         kind = contacts.get(k)
         cut = _split_first_nucleus(pending) if kind else None
+        if kind == _HIATUS and cut is not None and _one_nucleus(syllables[k - 1], *cut, rules):
+            cut = None
         if kind == _MERGE and cut is not None:
             slots.append(len(out))
             continue
@@ -1548,9 +1656,12 @@ def _glide_anchored_index(
     Occitan ⟨Califòrnia⟩ is ca-li-fò-rni-a, and ka-li-fɔɾ-njɔ in the transcription, so
     end-anchoring moves the mark onto the /i/ and gives the wrong stressed vowel.
 
-    The merge sites are counted, and the function returns an index only when their
-    number exactly accounts for the missing syllables. Otherwise the loss has another
-    cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
+    The sites that the transcription shows as merged (:func:`_merged_sites`) must account
+    for the missing syllables. The final syllable may be missing too. It is when the
+    transcription ends in a consonant, Alentejo ⟨caíque⟩ [kɐˈik] and ⟨genuíno⟩ [ʒɨˈnwin],
+    or when its last syllable opens with a vowel and the last written one does not:
+    ⟨saúde⟩ [sɐˈy]. If they do not, all the merge sites are counted. Otherwise the loss has
+    another cause, and the caller keeps the end-anchored default. ⟨sciéncia⟩ needs the count
     and not the accent: its site sci|én is before the stressed ⟨én⟩, so the index
     shifts down by one and the mark stays on [e].
     """
@@ -1568,13 +1679,48 @@ def _glide_anchored_index(
         # and the site read off it is an artefact. ⟨segue⟩ carries no accent,
         # so it never reaches the count below.
         return None
-    sites = _hiatus_merge_sites(syllables)
-    if len(syllables) - len(sites) != len(ipa_sylls):
-        return None
+    sites = _merged_sites(syllables, ipa_sylls)
+    lost = len(syllables) - len(sites) - len(ipa_sylls)
+    if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
+            not _ends_in_vowel("".join(ipa_sylls))
+            or _is_vowel_char(ipa_sylls[-1][0]) and not is_basic_vowel_letter(syllables[-1][0]))):
+        sites = _hiatus_merge_sites(syllables)
+        if len(syllables) - len(sites) != len(ipa_sylls):
+            return None
     shifted = stress_index - sum(1 for site in sites if site <= stress_index)
     if not 0 <= shifted < len(ipa_sylls):
         return None
     return shifted
+
+
+def _merged_sites(syllables: Sequence[str],
+                  ipa_sylls: Sequence[str]) -> List[int]:
+    """The sites of :func:`_hiatus_merge_sites` that the transcription merged.
+
+    A site whose second vowel still opens an IPA syllable did not merge:
+    ⟨violência⟩ is vi-o-lên-ci-a, and viu-lẽ-sjɐ divides vi-u-lẽ-sjɐ, so the
+    site i|o keeps its hiatus and the site i|a is a glide. A glide inside the
+    syllable before it shows a merge too: ⟨possuía⟩ is pos-su-í-a, and pu-swi-ɐ
+    merged u|í and not í|a.
+    """
+    merged: List[int] = []
+    glided = -1
+    for site in _hiatus_merge_sites(syllables):
+        slot = site - len(merged)
+        inner = (0 < slot <= len(ipa_sylls) and slot - 1 != glided
+                 and sum(map(is_basic_vowel_letter, syllables[site - 1])) == 1
+                 and _inner_glide(ipa_sylls[slot - 1]))
+        if inner or slot >= len(ipa_sylls) or not (
+                _is_vowel_char(ipa_sylls[slot][0]) or ipa_sylls[slot][0] in _GLIDES):
+            merged.append(site)
+            glided = slot - 1
+    return merged
+
+
+def _inner_glide(syll: str) -> bool:
+    """Whether *syll* holds a glide between its onset and its vowel."""
+    return any(syll[i] in _GLIDES and _is_vowel_char(syll[i + 1])
+               for i in range(1, len(syll) - 1))
 
 
 def _lost_after_stress(
@@ -1596,12 +1742,7 @@ def _lost_after_stress(
     """
     if _ends_in_vowel(ipa):
         return False
-    merged: List[int] = []
-    for site in _hiatus_merge_sites(syllables):
-        slot = site - len(merged)
-        if slot >= len(ipa_sylls) or not (_is_vowel_char(ipa_sylls[slot][0])
-                                          or ipa_sylls[slot][0] in _GLIDES):
-            merged.append(site)
+    merged = _merged_sites(syllables, ipa_sylls)
     return (len(syllables) - len(merged) != len(ipa_sylls)
             or any(site > stress_index for site in merged))
 
@@ -1751,11 +1892,12 @@ def apply_stress_mark(
                 else:
                     merged.append(syll)
             ipa_sylls = merged
-        elif (overflow < 0 and stress_index <= len(ipa_sylls) - 1
-              and (_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                   or _glide_anchored_index(
-                       syllables, ipa_sylls, stress_index,
-                       rules) is not None)):
+        elif (overflow < 0
+              and (_glide_anchored_index(
+                       syllables, ipa_sylls, stress_index, rules) is not None
+                   or stress_index <= len(ipa_sylls) - 1
+                   and _lost_after_stress(
+                       ipa, syllables, ipa_sylls, stress_index))):
             # The IPA has FEWER syllables than the orthography, the
             # start-anchored stress index still points inside it, AND the
             # transcription ends in a consonant while the spelling ended in a
@@ -1774,14 +1916,16 @@ def apply_stress_mark(
             # writes with a glide (see `_lost_after_stress`).
             #
             # The second licensed cause is glide formation, which merges two
-            # written syllables into one and can do it AFTER the stress. There
+            # written syllables into one and can do it AFTER the stress, or on
+            # both sides of it (⟨geociência⟩ → [ʒjuˈsjẽsjɐ]), where the written
+            # index is past the end of the transcription. There
             # the index is not the start-anchored one but the one
             # `_glide_anchored_index` counts, and the transcription is
             # vowel-final, which is what the apocope guard above refuses.
             glide_index = _glide_anchored_index(
                 syllables, ipa_sylls, stress_index, rules)
-            target_index = (stress_index if _lost_after_stress(
-                ipa, syllables, ipa_sylls, stress_index) else glide_index)
+            target_index = (stress_index if glide_index is None
+                            else glide_index)
             for sec in secondary_indices:
                 if 0 <= sec < len(ipa_sylls) and sec != target_index:
                     ipa_sylls[sec] = _prefix_mark(ipa_sylls[sec],

@@ -376,6 +376,7 @@ class StressRules:
     final_stress_endings: Tuple[str, ...] = ()
     penult_stress_endings: Tuple[str, ...] = ()
     antepenult_stress_endings: Tuple[str, ...] = ()
+    second_stress_beginnings: Tuple[str, ...] = ()
     unstressed_prefixes: Tuple[str, ...] = ()
     schwa_rimes: Tuple[str, ...] = ()
     marked_vowels: Tuple[str, ...] = ()
@@ -393,16 +394,27 @@ class StressRules:
     max_onset: int = 1
     max_onset_declared: bool = False
     onset_clusters: Tuple[str, ...] = ()
+    mark_onsets: Tuple[str, ...] = ()
     constrain_mark_onsets: bool = True
     cliticless_words: Tuple[str, ...] = ()
     stress_words: Tuple[Tuple[str, int], ...] = ()
+    neutral_endings: Tuple[Tuple[str, Tuple[str, ...]], ...] = ()
+    compound_parts: Tuple[str, ...] = ()
+    compound_links: Tuple[str, ...] = ()
+    compound_first_parts: Tuple[Tuple[str, int], ...] = ()
+    derivation_endings: Tuple[str, ...] = ()
     coda_liquid_capture: bool = False
+    mark_closed_vowels: Tuple[str, ...] = ()
+    mark_closed_onsets: Tuple[str, ...] = ()
+    mark_at_prefix_boundary: bool = False
     accent2_mark: str = ""
     accent2_final_letters: Tuple[str, ...] = ()
     secondary_stress: str = ""
     compound_stress: str = ""
     noncohering_suffixes: Tuple[str, ...] = ()
     noncohering_exceptions: Tuple[str, ...] = ()
+    noncohering_bases: Tuple[Tuple[str, str], ...] = ()
+    noncohering_base_final: Tuple[Tuple[str, str], ...] = ()
     iambic_length: bool = False
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()
@@ -444,6 +456,16 @@ class GraphemePosition(str, Enum):
     compound or prefixed word, as the spec's ``composition`` table finds it. It
     ranks before ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
     E.g., Italian ⟨s⟩ → [s] in *girasole*, against [z] in *casa*."""
+
+    NUCLEUS_STEM_OPEN = "nucleus_stem_open"
+    """The first vowel of the second part of a compound or prefixed word, in an
+    open syllable, as the spec's ``composition`` table finds the part. It ranks
+    after ``INTERVOCALIC``. Only the IR route (``G2P``) emits it.
+    E.g., Dutch ⟨e⟩ → [eː] in *uitkering*, against [ə] in *moeder*."""
+
+    NUCLEUS_STEM_CLOSED = "nucleus_stem_closed"
+    """``NUCLEUS_STEM_OPEN`` for a closed syllable.
+    E.g., Dutch ⟨e⟩ → [ɛ] in *slotvers*."""
 
     INTERVOCALIC_CROSS_WORD = "intervocalic_cross_word"
     """Between vowels across a word boundary (V#_V or V_#V).
@@ -902,6 +924,7 @@ class AllophoneRule:
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
     followed_by_grapheme_2: Tuple[str, ...] = ()
+    stem_follows: Optional[int] = None
 
     def __post_init__(self) -> None:
         if isinstance(self.phonemes, str):
@@ -953,10 +976,10 @@ class AllophoneRule:
                 f"mutually exclusive — a rule either rewrites the phoneme "
                 f"or inserts material next to it")
         if self.stress is not None and self.stress not in (
-                "stressed", "unstressed", "pretonic", "posttonic"):
+                "stressed", "unstressed", "pretonic", "posttonic", "secondary"):
             raise ValueError(
                 f"AllophoneRule {self.id!r}: stress must be 'stressed', "
-                f"'unstressed', 'pretonic', 'posttonic' or None, "
+                f"'unstressed', 'pretonic', 'posttonic', 'secondary' or None, "
                 f"got {self.stress!r}")
         if self.syllable_position is not None and self.syllable_position not in (
                 "onset", "coda", "nucleus"):
@@ -1154,6 +1177,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     "constrain_onsets": InheritanceMode.BASE_SCALAR,
     "word_internal_apostrophe": InheritanceMode.BASE_SCALAR,
     "apostrophe_elision": InheritanceMode.BASE_SCALAR,
+    "apostrophe_suffixes": InheritanceMode.BASE_SCALAR,
     "phonemes": InheritanceMode.OWN_ONLY,
     "orthography_kind": InheritanceMode.OWN_ONLY,
     "iso639_3": InheritanceMode.OWN_ONLY,
@@ -1187,6 +1211,7 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     # when the parent is the same language (same or no iso639_3).
     "stress": InheritanceMode.BASE_BLOCK,
     "composition": InheritanceMode.BASE_BLOCK,
+    "lexicon_base": InheritanceMode.OWN_ONLY,
     "word_exceptions": InheritanceMode.BASE_MERGE,
     # Suffix morphology is shared by a dialect that shares its graphemes —
     # en-US palatalizes ⟨-tion⟩ exactly as en-GB does — so a child opts in
@@ -1445,6 +1470,16 @@ class LanguageSpec:
 
     It is inherited along the ``graphemes_base`` edge
     (:attr:`InheritanceMode.BASE_SCALAR`), like :attr:`constrain_onsets`.
+    """
+
+    apostrophe_suffixes: Optional[Dict[str, str]] = None
+    """Suffixes that follow an apostrophe, each with its IPA: Dutch
+    ``{"s": "s"}`` for ``baby's``.
+
+    The word before the apostrophe is read as a word of its own, with its
+    lexicon entry, and the IPA of the suffix follows it. An entry for the
+    whole word wins. Needs :attr:`word_internal_apostrophe`, and is inherited
+    like it.
     """
 
     apostrophe_elision: bool = False
@@ -1843,10 +1878,16 @@ class LanguageSpec:
     """The morpheme-boundary table: ``first`` rows (``element``, optional
     ``stems``, ``onset`` and citation fields), ``second`` stems and ``notes``.
     The IR route reads it: it lets the position ``stem_initial`` and the rule
-    conditions ``stem_initial`` and ``stem_final`` see a compound or prefix
+    conditions ``stem_initial``, ``stem_final`` and ``stem_follows`` see a compound or prefix
     boundary. A spec with no block of its own takes the block of its
     ``graphemes_base``, else of the same-language ``inherits`` spec
     (:attr:`InheritanceMode.BASE_BLOCK`)."""
+
+    lexicon_base: Optional[str] = None
+    """The spec whose packaged lexicon this spec inherits, or ``None`` for no inheritance.
+    A spec that does not state it takes its ``graphemes_base`` when that is the same
+    language, and a JSON value of ``false`` turns the inheritance off. Only
+    :func:`orthography2ipa.packaged_lexicon` reads it: a spec holds no lexicon."""
 
     grapheme_weights: Optional[GraphemeWeights] = None
     """Optional per-candidate weights for :attr:`graphemes`.

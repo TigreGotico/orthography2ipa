@@ -6,6 +6,7 @@
   "script_type": "alphabet",
   "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
   "graphemes": {
@@ -211,7 +212,6 @@
       "intervocalic": [
         "ɾ"
       ],
-
       "word_final": [
         "ɾ"
       ]
@@ -223,13 +223,11 @@
       "intervocalic": [
         "z"
       ],
-
       "word_final": [
         "s"
       ]
     },
     "z": {
-
       "word_final": [
         "z"
       ]
@@ -241,6 +239,30 @@
     }
   },
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_INITIAL_HE_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for East Timorese Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
     {
       "id": "PT_PRETONIC_I_GLIDE",
       "phonemes": [],
@@ -266,6 +288,18 @@
       "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
     },
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Timorese Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",
@@ -273,10 +307,17 @@
     },
     {
       "id": "PT_INITIAL_EX_VOICED",
-      "phonemes": ["ʃ"],
+      "phonemes": [
+        "ʃ"
+      ],
       "surface": "z",
-      "grapheme": ["x"],
-      "preceded_by_grapheme": ["e", "ê"],
+      "grapheme": [
+        "x"
+      ],
+      "preceded_by_grapheme": [
+        "e",
+        "ê"
+      ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
       "notes": "Word-initial ⟨ex-⟩ before a vowel writes the ⟨x⟩ as [z]: exame [eˈzame]. The Portal da Língua Portuguesa Dicionário fonético (ILTEC), Díli variety (region dli), writes this consonant as [z] in exame [zˈa.mɨ], existir [ziʃ.tˈiɾ], exato [zˈak.tʊ], êxito [ˈe.zi.tʊ], exótico [zˈɔ.ti.kʊ] and exemplo [zˈẽm.plʊ]. The Portal leaves out the unstressed initial vowel in five of the six words; the spec keeps its vowel, and the tests compare from the [z] on. The rule matches the ⟨x⟩ slot after a word-initial ⟨e⟩ or ⟨ê⟩ when a vowel follows, as in pt-PT. ⟨ex⟩ before a consonant, ⟨exh⟩ and ⟨hex⟩ are not matched. Source check: the Portal details pages write this consonant as [z] in the Díli column: exame «Díli zˈa.mɨ», existir «Díli ziʃ.tˈiɾ», exato «Díli zˈak.tʊ», êxito «Díli ˈe.zi.tʊ», exótico «Díli zˈɔ.ti.kʊ», exemplo «Díli zˈẽm.plʊ». The pages give the reading of each listed word and do not state the rule. The Portal hosts a rule-based generator (Ashby et al. 2012), and a page does not say whether its reading is generated.",
@@ -295,6 +336,42 @@
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of this ending in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_TER_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Timorese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
       "id": "PT_SUFFIX_EZ_CLOSE",
@@ -916,7 +993,11 @@
     "source": "wikidata",
     "notes": "Dili. Portuguese is an L2 for nearly all speakers: the capital stands in for the country. [Wikidata Q9310 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "portal_lupo": {
       "conclusion": "mislabeled_gold",

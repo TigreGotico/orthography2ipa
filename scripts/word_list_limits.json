@@ -1,0 +1,290 @@
+{
+ "cap": {
+  "*": 100,
+  "word_exceptions": 200
+ },
+ "limits": {
+  "ar": {
+   "allophone_rules.word_contains_grapheme_not": 120
+  },
+  "arb": {
+   "allophone_rules.word_contains_grapheme_not": 120,
+   "graphemes.long": 128
+  },
+  "arz-EG": {
+   "graphemes.long": 126
+  },
+  "ayl": {
+   "graphemes.long": 112
+  },
+  "en-CA": {
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
+   "grammatical_endings": 19,
+   "word_exceptions": 52
+  },
+  "en-GB": {
+   "allophone_rules.word": 90,
+   "allophone_rules.word_contains_grapheme": 1196,
+   "allophone_rules.word_contains_grapheme_not": 1315,
+   "grammatical_endings": 127,
+   "graphemes.long": 1,
+   "stress.antepenult_stress_endings": 53,
+   "stress.cliticless_words": 3,
+   "stress.final_stress_endings": 4,
+   "stress.neutral_endings": 454,
+   "stress.penult_stress_endings": 150,
+   "word_exceptions": 200
+  },
+  "en-GB-x-scotland": {
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
+   "grammatical_endings": 19,
+   "word_exceptions": 51
+  },
+  "en-IE": {
+   "allophone_rules.word_contains_grapheme": 51,
+   "allophone_rules.word_contains_grapheme_not": 78,
+   "grammatical_endings": 19,
+   "word_exceptions": 51
+  },
+  "en-US": {
+   "allophone_rules.word": 47,
+   "allophone_rules.word_contains_grapheme": 552,
+   "allophone_rules.word_contains_grapheme_not": 688,
+   "grammatical_endings": 21,
+   "graphemes.long": 1,
+   "word_exceptions": 200
+  },
+  "fr-FR": {
+   "sandhi_rules.right_spelling": 278
+  },
+  "ie": {
+   "stress.antepenult_stress_endings": 163,
+   "stress.final_stress_endings": 228
+  },
+  "it-IT": {
+   "allophone_rules.word": 242,
+   "allophone_rules.word_contains_grapheme": 8,
+   "allophone_rules.word_contains_grapheme_not": 71,
+   "composition.first": 146,
+   "composition.first.stems": 285,
+   "stress.antepenult_stress_endings": 359,
+   "stress.closed_hiatus.onsets": 7,
+   "stress.closed_hiatus.pairs": 2,
+   "stress.final_stress_endings": 2,
+   "stress.hiatus_endings": 149,
+   "stress.neutral_endings": 200,
+   "stress.penult_stress_endings": 4,
+   "word_exceptions": 175
+  },
+  "it-IT-x-marche": {
+   "allophone_rules.word": 17,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 18
+  },
+  "it-IT-x-roma": {
+   "allophone_rules.word": 8,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 16
+  },
+  "it-IT-x-toscana": {
+   "word_exceptions": 13
+  },
+  "it-IT-x-umbria": {
+   "allophone_rules.word": 9,
+   "allophone_rules.word_contains_grapheme_not": 2,
+   "word_exceptions": 18
+  },
+  "nl-BE": {
+   "allophone_rules.word_contains_grapheme": 79,
+   "allophone_rules.word_contains_grapheme_not": 43,
+   "grammatical_endings": 12,
+   "graphemes.long": 3,
+   "positional_graphemes.long": 7,
+   "word_exceptions": 31
+  },
+  "nl-BE-x-antwerp": {
+   "positional_graphemes.long": 2,
+   "word_exceptions": 3
+  },
+  "nl-NL": {
+   "allophone_rules.word": 138,
+   "allophone_rules.word_contains_grapheme": 86,
+   "allophone_rules.word_contains_grapheme_not": 226,
+   "grammatical_endings": 12,
+   "graphemes.long": 11,
+   "positional_graphemes.long": 9,
+   "stress.antepenult_stress_endings": 107,
+   "stress.cliticless_words": 26,
+   "stress.final_stress_endings": 277,
+   "stress.neutral_endings": 1199,
+   "stress.penult_stress_endings": 473,
+   "stress.schwa_rimes": 10,
+   "stress.stress_words": 100,
+   "stress.syllable_tables.prefix_boundaries.entries": 369,
+   "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
+   "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
+   "stress.unstressed_prefixes": 80,
+   "word_exceptions": 43
+  },
+  "nl-NL-x-groninge": {
+   "word_exceptions": 2
+  },
+  "nl-NL-x-limburg": {
+   "allophone_rules.word_contains_grapheme": 49,
+   "allophone_rules.word_contains_grapheme_not": 24,
+   "grammatical_endings": 1,
+   "graphemes.long": 2,
+   "positional_graphemes.long": 5,
+   "word_exceptions": 19
+  },
+  "nl-NL-x-polder": {
+   "graphemes.long": 1,
+   "word_exceptions": 2
+  },
+  "pt-AO": {
+   "word_exceptions": 3
+  },
+  "pt-BR": {
+   "allophone_rules.word": 345,
+   "allophone_rules.word_contains_grapheme": 38,
+   "allophone_rules.word_contains_grapheme_not": 33,
+   "stress.cliticless_words": 41,
+   "stress.closed_hiatus.codas": 5,
+   "stress.closed_hiatus.onsets": 1,
+   "stress.closed_hiatus.pairs": 7,
+   "stress.closed_hiatus.written_codas": 2,
+   "stress.final_diphthongs.diphthongs": 2,
+   "stress.final_diphthongs.finals": 1,
+   "stress.final_stress_endings": 23,
+   "stress.noncohering_base_final": 1,
+   "stress.noncohering_exceptions": 77,
+   "stress.noncohering_suffixes": 9,
+   "stress.syllable_tables.prefix_boundaries.entries": 4,
+   "stress.syllable_tables.prefix_boundaries.entries.onset": 8,
+   "stress.syllable_tables.prefix_boundaries.entries.stems": 18,
+   "stress.syllable_tables.seams.closed_next.letters": 1,
+   "stress.syllable_tables.seams.closed_next.vowels": 10,
+   "stress.syllable_tables.seams.stems.entries": 26,
+   "stress.syllable_tables.seams.stems.next": 2,
+   "stress.syllable_tables.seams.suffixes.entries": 4,
+   "stress.syllable_tables.stem_cuts.entries": 37,
+   "stress.tonic_after_diphthong": 4,
+   "stress.written_join": 1,
+   "stress.written_split": 2,
+   "word_exceptions": 2
+  },
+  "pt-CV": {
+   "word_exceptions": 3
+  },
+  "pt-GW": {
+   "word_exceptions": 3
+  },
+  "pt-MO": {
+   "word_exceptions": 3
+  },
+  "pt-MZ": {
+   "word_exceptions": 3
+  },
+  "pt-PT": {
+   "allophone_rules.word": 871,
+   "allophone_rules.word_contains_grapheme": 247,
+   "allophone_rules.word_contains_grapheme_not": 156,
+   "sandhi_rules.right_joined_spelling": 238,
+   "stress.cliticless_words": 42,
+   "stress.closed_hiatus.atonic_onsets": 27,
+   "stress.closed_hiatus.codas": 5,
+   "stress.closed_hiatus.pairs": 7,
+   "stress.closed_hiatus.written_codas": 2,
+   "stress.final_diphthongs.diphthongs": 2,
+   "stress.final_diphthongs.finals": 1,
+   "stress.final_stress_endings": 22,
+   "stress.noncohering_exceptions": 77,
+   "stress.noncohering_suffixes": 9,
+   "stress.syllable_tables.prefix_boundaries.entries": 4,
+   "stress.syllable_tables.prefix_boundaries.entries.onset": 8,
+   "stress.syllable_tables.prefix_boundaries.entries.stems": 18,
+   "stress.syllable_tables.seams.closed_next.letters": 1,
+   "stress.syllable_tables.seams.closed_next.vowels": 10,
+   "stress.syllable_tables.seams.stems.entries": 26,
+   "stress.syllable_tables.seams.stems.next": 2,
+   "stress.syllable_tables.seams.suffixes.entries": 4,
+   "stress.syllable_tables.stem_cuts.entries": 37,
+   "stress.tonic_after_diphthong": 4,
+   "stress.written_join": 1,
+   "stress.written_split": 2,
+   "word_exceptions": 9
+  },
+  "pt-PT-x-acores": {
+   "word_exceptions": 16
+  },
+  "pt-PT-x-alentejo": {
+   "allophone_rules.word_contains_grapheme": 8,
+   "word_exceptions": 15
+  },
+  "pt-PT-x-alfena": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-algarve": {
+   "word_exceptions": 15
+  },
+  "pt-PT-x-aveiro": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-beira": {
+   "word_exceptions": 15
+  },
+  "pt-PT-x-braga": {
+   "allophone_rules.word": 41,
+   "word_exceptions": 3
+  },
+  "pt-PT-x-lisbon": {
+   "allophone_rules.word_contains_grapheme_not": 23
+  },
+  "pt-PT-x-madeira": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-medieval": {
+   "allophone_rules.word": 8,
+   "allophone_rules.word_contains_grapheme": 55,
+   "allophone_rules.word_contains_grapheme_not": 4,
+   "stress.cliticless_words": 41,
+   "stress.final_stress_endings": 14
+  },
+  "pt-PT-x-minho": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-porto": {
+   "allophone_rules.word": 41,
+   "word_exceptions": 3
+  },
+  "pt-PT-x-sao-miguel": {
+   "word_exceptions": 21
+  },
+  "pt-PT-x-terceira": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-tras-os-montes": {
+   "word_exceptions": 3
+  },
+  "pt-PT-x-viana": {
+   "word_exceptions": 3
+  },
+  "pt-ST": {
+   "word_exceptions": 3
+  },
+  "pt-TL": {
+   "word_exceptions": 3
+  },
+  "vi": {
+   "graphemes.long": 123
+  }
+ },
+ "ratchet": [
+  "en",
+  "it",
+  "nl",
+  "pt"
+ ]
+}

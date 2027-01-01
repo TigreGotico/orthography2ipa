@@ -110,10 +110,9 @@ class TestStressedEPrePalatal:
 
     def test_coelho(self):
         # co-E-lho: stressed <e> before <lh> (ʎ) -> [ɐ]. The pretonic <o> is
-        # unstressed and reduces to [u] like any other EP pretonic <o>, and
-        # <oe> is HIATUS, so the mark sits on the stressed nucleus: kuˈɐʎu
-        # (Mateus & d'Andrade 2000).
-        assert G2P(LISBON).transcribe_word("coelho") == "kuˈɐʎu"
+        # the glide [w] before the stressed vowel (Mateus & d'Andrade 1998,
+        # §1.3). Infopédia prints the same form: ˈkwɐʎu.
+        assert G2P(LISBON).transcribe_word("coelho") == "ˈkwɐʎu"
 
     def test_espelho(self):
         assert "ɐʎ" in G2P(LISBON).transcribe_word("espelho")
@@ -135,7 +134,7 @@ class TestStressedEPrePalatal:
         lisbon = G2P(LISBON).transcribe_word("coelho")
         base = G2P(BASE).transcribe_word("coelho")
         assert "ɐʎ" in lisbon          # Lisbon: [ˈkoɐʎu]
-        assert "ɐʎ" not in base        # base keeps the close vowel: [kuˈeʎu]
+        assert "ɐʎ" not in base        # base keeps the close vowel: [ˈkweʎu]
         assert "eʎ" in base
         assert lisbon != base
 

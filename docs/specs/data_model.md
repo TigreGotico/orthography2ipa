@@ -74,9 +74,9 @@ A `LanguageSpec` holds all the data for one language, dialect, historical stage 
 | Cross-references | `iso639_3`, `phoible_id`, `wals_code` | Identifiers in [ISO 639-3](https://iso639-3.sil.org/), [PHOIBLE](https://phoible.org) and [WALS](https://wals.info/). The [Glottolog](https://glottolog.org) and [Wikidata](https://www.wikidata.org/) ids come from `linguatag.catalog_ids(code)`. |
 | Classification | `family`, `family_path`, `clade`, `inherits`, `ancestors` | The derived family path, the clade flag and the typed ancestry |
 | Sound and spelling | `graphemes`, `allophones`, `phonemes`, `positional_graphemes`, `grapheme_weights` | The two maps, the declared inventory, the context-sensitive overrides and the candidate weights |
-| Whole words and endings | `word_exceptions`, `grammatical_endings` | Overrides for an irregular set of words, and suffix readings at the word end |
-| Morpheme boundaries | `composition` | First elements and second parts of compounds and prefixed words, so that the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` see a boundary. The IR route reads it |
-| Script behaviour | `inherent_vowel`, `inherent_vowel_final`, `virama_final_vowel`, `consonant_marks`, `dependent_vowels`, `preposed_vowels`, `coda_no_inherent_vowel`, `codas`, `consonant_nuclei`, `vowel_graphemes`, `fold_diacritics`, `optional_marks`, `word_internal_apostrophe`, `apostrophe_elision`, `doubled_letters_geminate`, `collapse_geminates`, `trailing_vowel_axis_digraphs`, `prevocalic_glide_backoff`, `constrain_onsets` | How the tokenizer and the syllabifier read the script |
+| Whole words and endings | `word_exceptions`, `grammatical_endings`, `lexicon_base` | Overrides for an irregular set of words, and suffix readings at the word end. `lexicon_base` names the spec whose packaged lexicon this spec inherits |
+| Morpheme boundaries | `composition` | First elements and second parts of compounds and prefixed words, so that the position `stem_initial` and the rule conditions `stem_initial`, `stem_final` and `stem_follows` see a boundary. The IR route reads it |
+| Script behaviour | `inherent_vowel`, `inherent_vowel_final`, `virama_final_vowel`, `consonant_marks`, `dependent_vowels`, `preposed_vowels`, `coda_no_inherent_vowel`, `codas`, `consonant_nuclei`, `vowel_graphemes`, `fold_diacritics`, `optional_marks`, `word_internal_apostrophe`, `apostrophe_elision`, `apostrophe_suffixes`, `doubled_letters_geminate`, `collapse_geminates`, `trailing_vowel_axis_digraphs`, `prevocalic_glide_backoff`, `constrain_onsets` | How the tokenizer and the syllabifier read the script |
 | Rules | `stress`, `allophone_rules`, `allophone_passes`, `sandhi_rules`, `tone_rules`, `tone_inventory`, `tone_marks_syllable_final`, `plugins` | Stress placement, post-lexical rewrites, cross-word rules, tone and the deprecated plugin of a stage |
 | Provenance | `quality`, `sources`, `wikipedia`, `urls`, `notes`, `audit`, `valid_ceiling` | The quality tier, the citations, the notes and the recorded audit results |
 | Place and time | `location`, `timespan`, `orthography_standard` | A representative point, the attestation period and the official spelling norm |
@@ -216,7 +216,7 @@ A dialect often shares most of its data with a base variety. The JSON of the dia
 | :--- | :--- | :--- |
 | `BASE_MERGE` | The own values overlay the values of the base key by key | `graphemes`, `allophones`, `positional_graphemes`, `word_exceptions`, `grammatical_endings` |
 | `OVERLAY_BY_ID` | The rules of the base come first, in order. An own rule with the same `id` replaces one, and an own rule with a new `id` goes at the end | `sandhi_rules`, `allophone_rules` |
-| `BASE_SCALAR` | The value follows the `graphemes_base` edge unless the spec states it | `constrain_onsets`, `word_internal_apostrophe`, `apostrophe_elision` |
+| `BASE_SCALAR` | The value follows the `graphemes_base` edge unless the spec states it | `constrain_onsets`, `word_internal_apostrophe`, `apostrophe_elision`, `apostrophe_suffixes` |
 | `BASE_BLOCK` | A spec that states the block keeps it whole. A spec that does not takes the block of its `graphemes_base`, else of the `inherits` spec when that is the same language (same or no `iso639_3`). `false` takes no block | `stress`, `composition` |
 | `NOT_INHERITED` | Each file states its own value on purpose | `grapheme_weights`, `allophone_passes` |
 | `OWN_ONLY` | The field never takes part in inheritance | Identity, classification, bibliography and script fields, such as `code`, `name`, `sources`, `timespan`, `vowel_graphemes` |
@@ -409,10 +409,13 @@ G2P("pt-PT", spec=undeclared).transcribe("baiuca")   # 'baˈjukɐ'
 2. A word that ends in a `final_stress_endings` entry is oxytone.
 3. A word that ends in a `penult_stress_endings` entry is paroxytone.
 4. A word that ends in an `antepenult_stress_endings` entry is proparoxytone.
-5. Otherwise `default_position` applies.
-6. Where the default falls on a syllable that lies wholly inside an `unstressed_prefixes` entry at the start of the word, the stress moves to the first syllable after the prefix. It does not move onto a final open syllable, or onto a final syllable whose rime is a `schwa_rimes` entry.
+5. A word that starts with a `second_stress_beginnings` entry has the stress on its second syllable.
+6. Otherwise `default_position` applies.
+7. Where the default falls on a syllable that lies wholly inside an `unstressed_prefixes` entry at the start of the word, the stress moves to the first syllable after the prefix. It does not move onto a final open syllable, or onto a final syllable whose rime is a `schwa_rimes` entry.
 
 An `antepenult_stress_endings` entry counts the third syllable from the end of the word. A word that is too short for that count takes its first syllable. English `-ity` (aˈbility), `-ify`, `-ography` and `-ology` are suffixes of this kind (Fudge 1984, *English Word-Stress*, ch. 3-4).
+
+A `second_stress_beginnings` entry is as long as the spelling needs to decide (English `contr` in *control*, `remem` in *remember*), and the stress is on the second syllable whatever its length. An `unstressed_prefixes` entry is a whole prefix, and the stress is on the syllable after it.
 
 When `quantity_sensitive` is set, the four ending rules do not apply. `detect_stress_by_weight` reads the transcription and picks the first match of this list:
 
@@ -424,7 +427,7 @@ The weights need a complete transcription. An abjad needs diacritized input, bec
 
 `max_onset_declared` is `True` when the spec states `max_onset`, and the loader sets it. A declared value is a hard cap on the onsets of the orthographic syllabifier and outranks its sonority reasoning. The default `1` is a placeholder and is not a cap, because a cap of `1` would split ⟨tr⟩ and ⟨bl⟩ in every language.
 
-`onset_clusters` replaces the built-in sonority shapes for every complex onset that the stress marker judges. It does the same for the bundled syllabifier when the spec sets `constrain_onsets`. A simple onset and a rise onto a glide stay licit under any inventory and need no entry. The built-in shapes fit Germanic, Slavic and Romance onsets. They miss Greek ⟨κτ πτ σμ⟩ and license /s/ plus a stop in Spanish, which has none.
+`onset_clusters` replaces the built-in sonority shapes for every complex onset that the stress marker judges. It does the same for the bundled syllabifier when the spec sets `constrain_onsets`. A simple onset and a rise onto a glide stay licit under any inventory and need no entry. The built-in shapes fit Germanic, Slavic and Romance onsets. They miss Greek ⟨κτ πτ σμ⟩ and license /s/ plus a stop in Spanish, which has none. `mark_onsets` adds onsets that hold for the place of the stress mark only.
 
 `cliticless_words` matches the word after lowercasing and NFC normalization, the key of an inline `word_exceptions` entry. So the spec lists the forms in the orthography of its input contract. The match cannot see syntax. A homograph that is a clitic in one reading and a full word in another (Gulf Arabic `يَا`, vocative particle or the verb *yā* "came") loses its stress in every occurrence. A written stress mark outranks the list: this is the one whole-word lookup that uses the raw word and not the mark-stripped key. Russian во́ keeps its stress, and clitic во does not (Watson 2002, *The Phonology and Morphology of Arabic*, ch. 3).
 

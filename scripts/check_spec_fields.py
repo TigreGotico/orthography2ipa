@@ -13,11 +13,14 @@ import dataclasses
 import enum
 import sys
 import typing
+from pathlib import Path
 from typing import Any, Dict, Iterator, List, Optional, Tuple
 
-from orthography2ipa import registry
-from orthography2ipa.ir.compiler import IRUnsupportedFeature, build_ir
-from orthography2ipa.types import GraphemePosition, LanguageSpec
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # python -I ignores PYTHONPATH
+
+from orthography2ipa import registry  # noqa: E402
+from orthography2ipa.ir.compiler import IRUnsupportedFeature, build_ir  # noqa: E402
+from orthography2ipa.types import GraphemePosition, LanguageSpec  # noqa: E402
 
 # Specs to probe, cheapest first. Together they set stress, closed hiatus,
 # final diphthongs, allophony, sandhi, tone, an inherent vowel and endings.
@@ -40,6 +43,7 @@ INERT: Dict[str, str] = {
     "LanguageSpec.iso639_3": "external identifier",
     "LanguageSpec.phoible_id": "external identifier",
     "LanguageSpec.wals_code": "external identifier",
+    "LanguageSpec.lexicon_base": "names the packaged lexicon to inherit; read by packaged_lexicon, not by G2P",
     "LanguageSpec.notes": "prose",
     "LanguageSpec.quality": "quality tier for reports",
     "LanguageSpec.sources": "citations",
@@ -68,7 +72,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
     # A script name adds behaviour only where it adds rewrites; elsewhere it
     # only grows the alphabet.
     "LanguageSpec.script": {"values": ("Gurmukhi", "Arabic")},
-    "AllophoneRule.stress": {"values": ("stressed", "unstressed", "pretonic", "posttonic")},
+    "AllophoneRule.stress": {"values": ("stressed", "unstressed", "pretonic", "posttonic", "secondary")},
     "AllophoneRule.syllable_position": {"values": ("onset", "coda")},
     "AllophoneRule.preceded_by": {"values": ("vowel", "consonant", "word_boundary")},
     "AllophoneRule.followed_by": {"values": ("vowel", "consonant", "word_boundary")},
@@ -85,9 +89,20 @@ HINTS: Dict[str, Dict[str, Any]] = {
                                                         "mutates_neighbor_side": "following"}},
     "StressRules.superheavy_final_attracts": {"context": {"quantity_sensitive": True}},
     "StressRules.max_onset": {"context": {"quantity_sensitive": True}},
+    "StressRules.mark_closed_onsets": {"context": {"mark_closed_vowels": ("a",)}},
     "StressRules.accent2_final_letters": {"context": {"accent2_mark": "ˋ"}},
+    "StressRules.noncohering_bases": {"values": ((("ka", "ká"),),),
+                                      "context": {"noncohering_suffixes": ("ka",)}},
+    "StressRules.noncohering_base_final": {"values": ((("ɐ", "a"),),),
+                                           "context": {"noncohering_suffixes": ("ka",)}},
     "StressRules.stress_words": {"values": ((("ka", 1),), (("ka", 2),))},
+    "StressRules.neutral_endings": {"values": ((("a", ("",)),),), "context": {"final_stress_endings": ("k",)}},
+    "StressRules.compound_parts": {"values": (("ka",),), "context": {"final_stress_endings": ("k", "a")}},
+    "StressRules.compound_links": {"values": (("k",),), "context": {"compound_parts": ("ka",), "final_stress_endings": ("k", "a")}},
+    "StressRules.compound_first_parts": {"values": ((("k", 1),),), "context": {"final_stress_endings": ("k", "a")}},
+    "StressRules.derivation_endings": {"values": (("aka",),), "context": {"compound_first_parts": (("k", 1),), "final_stress_endings": ("k", "a")}},
     "LanguageSpec.grapheme_weights": {"values": "weights"},
+    "LanguageSpec.apostrophe_suffixes": {"values": ({"k": "a"},), "context": {"word_internal_apostrophe": True}},
     # The table is compiled only where a position or a rule reads a boundary.
     "LanguageSpec.composition": {"values": ({"first": [{"element": "ab"}]},),
                                  "context": {"positional_graphemes":

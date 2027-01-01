@@ -213,6 +213,9 @@
     }
   ],
   "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp",
     "o": "o",
     "os": "oʃ",
     "no": "nu",
@@ -232,7 +235,6 @@
     "source": "wikidata",
     "notes": "Viseu — a representative locality of the Beiras (Beira Litoral, Alta and Baixa), an area far larger than any one town. [Wikidata Q117676 P625]"
   },
-  "word_exceptions_base": "pt-PT",
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

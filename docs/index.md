@@ -62,7 +62,7 @@ print(Counter(o2i.get(c).quality.value for c in o2i.available_codes(include_stub
 >>> orthography2ipa.transcribe("olá mundo", "pt")
 'ɔˈla ˈmũdu'
 >>> orthography2ipa.transcribe("hello world", "en")
-'ˈhɛləʊ ˈwɔːld'
+'ˈhɛləʊ ˈwɜːld'
 ```
 
 `available_codes()` returns the languages that have cited rules.

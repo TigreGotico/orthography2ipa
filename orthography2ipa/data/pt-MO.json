@@ -6,6 +6,7 @@
   "script_type": "alphabet",
   "inherits": "pt-PT",
   "graphemes_base": "pt-PT",
+  "lexicon_base": false,
   "allophones_base": "pt-PT",
   "positional_graphemes_base": "pt-PT",
   "positional_graphemes": {
@@ -108,8 +109,36 @@
     "source": "wikidata",
     "notes": "Macau — the territory this co-official variety is confined to. [Wikidata Q14773 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "allophone_rules": [
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_NASAL_LIQUID",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Portuguese. This spec switches the PT_PRETONIC_I_GLIDE rules off, and this rule extends them to a nasal vowel."
+    },
+    {
+      "id": "PT_INITIAL_HE_OPEN",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macau Portuguese. The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
+    },
     {
       "id": "PT_PRETONIC_I_GLIDE",
       "phonemes": [],
@@ -135,6 +164,18 @@
       "notes": "DISABLED for Macanese Portuguese. UNSOURCED: the PT_PRETONIC_I_GLIDE rules follow Infopédia for European Portuguese. No source read writes the pretonic ⟨i⟩ glide for this variety, so the ⟨i⟩ stays a full vowel."
     },
     {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Portuguese. UNSOURCED: the PT_PRETONIC_U_GLIDE rules follow Infopédia for European Portuguese. No source read writes the glide of a pretonic ⟨o u⟩ for this variety, so the vowel stays."
+    },
+    {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
       "surface": "ɐj",
@@ -151,6 +192,42 @@
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of this ending in this variety was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_TER_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Portuguese. No source for the stressed vowel of these words in this variety was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
       "id": "PT_SUFFIX_EZ_CLOSE",

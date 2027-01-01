@@ -41,3 +41,13 @@ def test_a_word_scores_once_against_every_reading(monkeypatch):
     assert benchmark.load_pinned_gold("x", "pt-PT", 10) == [
         ("casa", "ˈkaza"), ("casa", "ˈkazɐ"), ("mar", "ˈmaɾ")]
     assert benchmark.load_pinned_gold("x", "pt-PT", 1) == [("casa", "ˈkaza"), ("casa", "ˈkazɐ")]
+
+
+def test_the_direct_wikipron_loaders_read_one_commit():
+    assert re.fullmatch(
+        r"https://raw\.githubusercontent\.com/CUNY-CL/wikipron/[0-9a-f]{40}/data/scrape/tsv/",
+        benchmark._WIKIPRON_BASE)
+
+
+def test_a_cached_file_of_another_commit_is_not_read():
+    assert benchmark._WIKIPRON_REVISION in benchmark.wikipron_cache_name("pam_latn_broad.tsv")

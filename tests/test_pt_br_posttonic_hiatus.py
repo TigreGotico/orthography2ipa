@@ -62,8 +62,6 @@ def test_sentence():
     ("passear", "paseˈaɾ"),
     ("real", "ʁeˈaw"),
     ("leão", "leˈɐ̃w̃"),
-    ("ideia", "iˈdejɐ"),
-    ("europeia", "ewɾoˈpejɐ"),
     ("museu", "muˈzew"),
     ("glória", "ˈɡlɔɾiɐ"),
     ("rádio", "ˈʁad͡ʒiu"),

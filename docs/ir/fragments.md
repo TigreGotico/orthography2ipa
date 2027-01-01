@@ -12,16 +12,19 @@ A fragment is a small JSON document that adds the data of a library to the IR of
 
 ## What a fragment is
 
-A fragment is a JSON object with an `ir_version` and any of eight parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
+A fragment is a JSON object with an `ir_version` and any of eleven parts. `ir_version` must equal the `ir_version` of the IR, which is 1. The compiler checks every fragment, also a fragment that is out of scope, and it refuses an unknown part with `ValueError`. A typo therefore fails at once.
 
 | Part | Holds | Lands in the IR as | Section |
 | :--- | :--- | :--- | :--- |
 | `langs` | The codes of the languages that the fragment applies to | nothing: it is the scope | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
-| `words` | Whole words with their IPA | `word.words`, after the exceptions and the lexicon | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
+| `words` | Whole words with their IPA | `word.words`, after the lexicon and before the exceptions | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
 | `respell` | A spelling rewrite that runs before the rules | `respell` | [3.2.1](o2i-ir-v1.md#321-respell-s2b) |
 | `sandhi` | Rules between words | `sandhi`, after the rules of the spec | [3.10.1](o2i-ir-v1.md#3101-sandhi) |
 | `syllable` | Tables of the written syllable splitter | `syllable` | [3.7.6](o2i-ir-v1.md#376-fragment-syllable-tables) |
 | `stress` | Keys of the `stress` block of a spec | `stress` and `syllable`, with the keys replaced | [3.5.2](o2i-ir-v1.md#352-stress) |
+| `allophony` | Sound rules for the stems that they list | `allophony.rules`, between the rules of the spec | [3.5.3](o2i-ir-v1.md#353-allophony) |
+| `composition` | The table of first parts and their second parts | `composition`, in place of the table of the spec | [3.5.4](o2i-ir-v1.md#354-composition) |
+| `compounds` | The last parts that keep their own reading in a compound, and the sounds at the seam | `word.compounds` | [3.5.6](o2i-ir-v1.md#356-listed-last-part-of-a-compound) |
 | `contact` | Loanwords read through a donor language | `contact`, and the donor IRs | [3.5.1](o2i-ir-v1.md#351-contact) |
 | `unsupported` | Names of the rules that the library keeps in Python | no IR field | [3.5](o2i-ir-v1.md#35-overrides-and-grammatical-endings-s3-s8b) |
 
@@ -33,7 +36,7 @@ Each example below is a file in the repository, and a test compiles it and check
 
 ## `words`
 
-`words` maps a word to its IPA. A key is lowercase NFC. A later fragment wins on a duplicate word. The table ranks after the exceptions of the spec and after the lexicon of the host.
+`words` maps a word to its IPA. A key is lowercase NFC. A later fragment wins on a duplicate word. The table ranks after the lexicon of the host and before the exceptions of the spec. The exception of a cliticless word comes first.
 
 `docs/ir/examples/fragments/words.json`:
 
@@ -140,18 +143,69 @@ pt-PT syllables facebookiano: fa.ce.bo.o.ki.a.no -> fa.ce.boo.ki.a.no
 
 ## `stress`
 
-The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. Each key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate.
+The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. Each key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate. The key `neutral_endings` maps an ending to the base endings that give the word its stress ([o2i-ir-v1.md, 3.8.1](o2i-ir-v1.md)).
 
 `tests/data/ir_fragment_stress_words.json`:
 
 ```json
-{"ir_version": 1, "langs": ["pt-PT"], "stress": {"stress_words": {"campus": 2, "internet": 1, "cônjuge": 2, "abut": 3}}}
+{"ir_version": 1, "langs": ["pt-PT"], "stress": {"stress_words": {"cactus": 2, "abut": 1, "cônjuge": 2, "tofu": 3}}}
 ```
 
 ```text
-pt-PT transcribe campus: kɐ̃ˈpuʃ -> ˈkɐ̃puʃ
-pt-PT transcribe internet: ĩˈtɛɾnɨt -> ĩtɨɾˈnɛt
-pt-PT transcribe abut: ˈabut -> ˈabut
+pt-PT transcribe cactus: kɐkˈtuʃ -> ˈkaktuʃ
+pt-PT transcribe abut: ˈabut -> ɐˈbut
+pt-PT transcribe tofu: tuˈfu -> tuˈfu
+```
+
+## `allophony`
+
+The `allophony` part is a list of sound rules. A row has the keys of an `allophone_rules` row of a spec. It is the place for a sound that only some stems have: the stems stand in `word_contains_grapheme`, so the rule also reads a compound that no lexicon lists. It needs `langs`. Two more keys are optional: `before` names the rule of the spec that the row goes in front of, and `langs` narrows the row to some languages of the fragment. A row with no `before` goes after the rules of the spec.
+
+`tests/data/ir_fragment_allophony.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL", "nl-BE"],
+ "allophony": [{"id": "X_TIE_AFTER_OBSTRUENT", "phonemes": ["t"], "surface": "s", "grapheme": ["t"],
+                "preceded_by_grapheme": ["c", "n", "p"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["functie", "vakantie"]},
+               {"id": "X_TIE", "phonemes": ["t"], "surface": "ts", "grapheme": ["t"], "followed_by_grapheme": ["ie"],
+                "word_contains_grapheme": ["informatie"], "langs": ["nl-NL"]}]}
+```
+
+```text
+nl-NL transcribe functiegroep: ˈfʏŋktiχrup -> ˈfʏŋksiχrup
+nl-NL transcribe informatieavond: ˈɪnfɔɹmaːtiaːvɔnt -> ˈɪnfɔɹmaːtsiaːvɔnt
+nl-BE transcribe informatieavond: ˈɪnfɔrmaːtiaːvɔnt -> ˈɪnfɔrmaːtiaːvɔnt
+```
+
+## `composition`
+
+The `composition` part is the table that finds the start of the second part of a compound or of a prefixed word. It has the layout of the `composition` block of a spec and it replaces that block. It needs `langs`.
+
+`tests/data/ir_fragment_composition.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL"],
+ "composition": {"first": [{"element": "college", "stems": ["geld"]}]}}
+```
+
+```text
+nl-NL transcribe collegegeldavond: ˈkɔləχəχəldaːvɔnt -> ˈkɔləχəχɛldaːvɔnt
+```
+
+## `compounds`
+
+The `compounds` part lists the words that keep their own reading at the end of a compound. `joins` gives the sounds at the seam, in the languages of its own `langs` when it has the key. The part needs `langs`.
+
+`docs/ir/examples/fragments/compounds.json`:
+
+```json
+{"ir_version": 1, "langs": ["nl-NL"], "words": {"deal": "ˈdil"},
+ "compounds": {"last_parts": ["deal"], "joins": [{"left": "k", "right": "d", "left_out": "ɡ", "right_out": "d"}]}}
+```
+
+```text
+nl-NL transcribe boekdeal: ˈbuɡdəɑl -> ˈbuɡdil
 ```
 
 ## `contact`

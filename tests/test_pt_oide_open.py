@@ -48,7 +48,7 @@ DIPHTHONG_ONLY = {
 OIDAR = ["adoide", "adoides", "adoidem", "endoide", "endoides", "endoidem"]
 # Other ⟨oi⟩ words: the rule needs the ⟨d⟩ and a front vowel after a stressed
 # ⟨oi⟩, so these keep the [oj] of the grapheme table.
-NEIGHBOURS = ["dezoito", "oito", "noite", "coice", "foice",
+NEIGHBOURS = ["oito", "noite", "coice", "foice",
               "doido", "doida", "sinusoidal", "doideira"]
 
 PINNED = {

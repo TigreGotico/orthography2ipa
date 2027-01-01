@@ -27,19 +27,19 @@ local M = {}
 
 M.SUPPORTED_IR_VERSIONS = {[1] = true}
 -- The semantics version of every primitive and predicate node (8.1).
-M.SPEC_VERSION = {1, 1}
+M.SPEC_VERSION = {1, 8}
 M.SEMANTICS = {
   codepoint_map = 1, contact = 1, respell = 1, pattern = 1, trie = 1, bits = 1, predicate = 1, candidates = 1,
   beam = 1, splitter = 1, decision = 1, sequencer = 1, segment = 1, word_has = 1,
   spell_gate = 1, positional_rewrite = 1, gated_map = 1, aligned_rewrite = 1,
-  allophony = 1, mark_placement = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
+  allophony = 1, mark_placement = 4, second_beginnings = 1, neutral_endings = 1, compound_parts = 1, compound_first_parts = 1, sandhi = 1, sandhi_spelling = 1, sandhi_joined = 1, sandhi_pause = 1, sandhi_word = 1, rewrite = 1, endings = 1, inherent = 1,
   written_onsets = 1, vowel_letters = 1, secondary = 1, aperture = 1, prefixes = 1, coda_liquid = 1, mutate = 1, accent2 = 1,
   fold = 1, tone_dock = 1, iambic = 1, prevocalic_backoff = 1,
   ipa_count = 1, consonant_nuclei = 1, computed_tone = 1,
-  internal_apostrophe = 1, apostrophe_elision = 1, collapse_geminates = 1, context_beam = 1,
-  clitic_marks = 1, silent_stress_marks = 1, overrides = 1, words = 1, allophone_map = 1, hiatus = 2,
-  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 1, tonic_after_diphthong = 1,
-  ipa_diphthongs = 1, marked_nucleus = 1, mark_onsets = 1, allophony_geminate = 1,
+  internal_apostrophe = 1, apostrophe_elision = 2, apostrophe_suffixes = 1, last_parts = 1, collapse_geminates = 1, context_beam = 1,
+  clitic_marks = 1, silent_stress_marks = 1, overrides = 2, joined_words = 1, words = 1, allophone_map = 1, hiatus = 2,
+  semivowels = 1, cliticless = 1, compound_last = 1, noncohering = 2, tonic_after_diphthong = 1,
+  ipa_diphthongs = 2, marked_nucleus = 1, mark_onsets = 1, mark_closed = 1, mark_prefix = 1, allophony_geminate = 1,
   written_split = 1, written_join = 1, written_codas = 1, cut_pairs = 1, glide_hiatus = 1, stem_cuts = 1, prefix_cuts = 1, seams = 1, seam_closed_next = 1, foreign_nuclei = 1,
   weight = 1, virama_final = 1, vowel_signs = 1, preposed = 1, composition = 1, ["node.boundary"] = 1,
   ["node.and"] = 1, ["node.or"] = 1, ["node.not"] = 1, ["node.true"] = 1, ["node.false"] = 1,
@@ -205,6 +205,8 @@ local function chars(s)
   return out
 end
 local SPACE, APOS, RSQUO, LENGTH, HYPHEN = C(32), C(39), C(0x2019), C(0x2D0), C(0x2D)
+-- The most words of a hyphen run that are looked up as one spelling (3.11).
+local MAX_JOINED_PARTS = 8
 M.C, M.from_cps, M.to_cps = C, from_cps, to_cps
 
 -- ═══ JSON ══════════════════════════════════════════════════════════════════
@@ -309,7 +311,8 @@ local LAYOUT = Ob{
   entries = Lt(Ob{key = S_, cands = Lt(S_), costs = Lt(I_), bits = I_, trie = I_, onset = Lt(S_),
                   positional = Lt(Pr(PRED, Lt(S_)))}),
   fallback = SSET,
-  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_,
+  word = Ob{exceptions = Lt(Lt(S_)), words = Lt(Lt(S_)), internal_apostrophe = I_, apostrophe_elision = I_, apostrophe_suffixes = Lt(Lt(S_)),
+            compounds = Ob{last_parts = SSET, joins = Lt(Lt(S_))},
             collapse_geminates = I_, context_beam = I_, tone_dock = Lt(S_), clitic_marks = SSET, silent_stress_marks = SSET,
             virama_final = S_},
   beam = Ob{tilde = S_},
@@ -326,12 +329,13 @@ local LAYOUT = Ob{
   stress = Ob{mark = S_, secondary_mark = S_, alternating = I_, prefixes = Lt(S_),
               schwa_rimes = SSET, coda_liquid = I_, accent2 = Ob{mark = S_, finals = SSET},
               iambic = Ob{max_onset = I_}, marked = SSET, final = Lt(S_), penult = Lt(S_),
-              antepenult = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), compound_last = I_,
+              antepenult = Lt(S_), second = Lt(S_), default = I_, cliticless = SSET, words = Lt(Pr(S_, I_)), neutral = Lt(Pr(S_, Lt(S_))), compounds = Ob{parts = SSET, links = Lt(S_)}, first_parts = Ob{words = Lt(Pr(S_, I_)), endings = SSET}, compound_last = I_,
               mark_diphthongs = Lt(S_), tonic_after_diphthong = Lt(S_), stand_in = S_, apply = I_,
               contact_units = Lt(S_), silent_units = SSET, ipa_diphthongs = Lt(S_), marked_nucleus = I_, ipa_count = I_,
               mark_onsets = Ob{max = I_, velar = S_, table = Lt(Lt(S_))},
+              mark_closed = Ob{vowels = SSET, table = Lt(Lt(S_))}, mark_prefix = I_,
               weight = Ob{max_onset = I_, superheavy_final = I_},
-              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET}},
+              noncohering = Ob{suffixes = Lt(S_), exceptions = SSET, bases = Lt(Lt(S_)), final = Lt(Lt(S_))}},
   atoms = Ob{mark = Lt(S_), affricates = Lt(S_)},
   allophony = Ob{passes = I_, atoms = Lt(S_), geminate = I_, rules = Lt(RULE)},
   sandhi = Lt(Ob{left = PAT, right = PAT, obligatory = I_, left_out = TPL, right_out = TPL,
@@ -725,6 +729,17 @@ function M.new(doc, donors)
   self._fragment_words = {}
   self._lexicon = {}
   for _, p in ipairs(self.word.words or {}) do self._fragment_words[p[1]] = p[2] end
+  if self.word.compounds ~= nil then
+    self._last_parts, self._last_part_lengths = setof(self.word.compounds.last_parts), {}
+    local lengths = {}
+    for part in pairs(self._last_parts) do
+      if not lengths[slen(part)] then
+        lengths[slen(part)] = true
+        self._last_part_lengths[#self._last_part_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._last_part_lengths, function(a, b) return a > b end)
+  end
   self.stress = ir.stress
   self._marked = ir.stress and T(ir.stress.marked_nucleus) and setof(ir.stress.marked) or nil
   self.syll = ir.syllable or {}
@@ -743,14 +758,56 @@ function M.new(doc, donors)
   self._hiatus_cache = {}
   self._syll_cache = {}
   self._seg_cache = setmetatable({}, {__mode = "k"})
+  self._cliticless = setof(T(self.stress) and self.stress.cliticless or {})
   if T(self.stress) then
-    self._cliticless = setof(self.stress.cliticless)
     self._stress_words = {}
     for _, pair in ipairs(self.stress.words or {}) do self._stress_words[pair[1]] = pair[2] end
+    self._neutral, self._neutral_lengths = {}, {}
+    for _, pair in ipairs(self.stress.neutral or {}) do
+      local length = slen(pair[1])
+      self._neutral[pair[1]] = pair[2]
+      if self._neutral_lengths[#self._neutral_lengths] ~= length then
+        self._neutral_lengths[#self._neutral_lengths + 1] = length
+      end
+    end
+    local compounds = self.stress.compounds or {parts = {}, links = {}}
+    self._compound_parts, self._compound_lengths, self._compound_links = {}, {}, {""}
+    local seen = {}
+    for part in pairs(setof(compounds.parts)) do
+      self._compound_parts[part] = true
+      if not seen[slen(part)] then
+        seen[slen(part)] = true
+        self._compound_lengths[#self._compound_lengths + 1] = slen(part)
+      end
+    end
+    table.sort(self._compound_lengths, function(a, b) return a > b end)
+    for _, link in ipairs(compounds.links) do self._compound_links[#self._compound_links + 1] = link end
+    local first = self.stress.first_parts or {words = {}, endings = {}}
+    self._first_parts, self._first_lengths, self._derivation_endings = {}, {}, setof(first.endings)
+    local lengths = {}
+    for _, pair in ipairs(first.words) do
+      self._first_parts[pair[1]] = pair[2]
+      if not lengths[slen(pair[1])] then
+        lengths[slen(pair[1])] = true
+        self._first_lengths[#self._first_lengths + 1] = slen(pair[1])
+      end
+    end
+    table.sort(self._first_lengths, function(a, b) return a > b end)
+    self._compound_seams = {}
+    for _, d in ipairs(self.stress.mark_diphthongs) do
+      if slen(d) == 2 and self:_c(at(d, 0), "orth_vowel") and self:_c(at(d, 1), "orth_vowel") then
+        self._compound_seams[d] = true
+      end
+    end
     local onsets = self.stress.mark_onsets
     if T(onsets) then
       self._mark_table = {}
       for _, t in ipairs(onsets.table) do self._mark_table[concat(t, "\1")] = true end
+    end
+    local closed = self.stress.mark_closed
+    if T(closed) then
+      self._closed_table = {}
+      for _, t in ipairs(closed.table) do self._closed_table[concat(t, "\1")] = true end
     end
   end
   self._hiatus_endings = self.syll.hiatus_endings or {}
@@ -1260,25 +1317,26 @@ end
 function P:_group_words(text, words)
   local tokens = self:tokenize(text)
   local current = {}
-  local joined, after_hyphen = false, false
+  local joined, after_hyphen = "", ""
   local function flush()
     if #current > 0 then
-      words[#words + 1] = {surface = concat(current), hyphen_joined = joined, pausal = false}
+      words[#words + 1] = {surface = concat(current), hyphen_joined = joined ~= "", hyphen = joined, pausal = false}
       current = {}
     end
   end
   for _, token in ipairs(tokens) do
     if token.kind == WS then
       flush()
-      after_hyphen = false
+      after_hyphen = ""
     elseif token.kind == PUNCT and self:_internal_apostrophe(text, token) then
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT and self:_opens_listed_word(text, token) then
       flush()
-      joined, after_hyphen = after_hyphen, false
+      joined, after_hyphen = after_hyphen, ""
       current[#current + 1] = token.grapheme
     elseif token.kind == PUNCT then
-      after_hyphen = #current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen")
+      after_hyphen = (#current > 0 and slen(token.grapheme) == 1 and self:_c(token.grapheme, "hyphen"))
+        and token.grapheme or ""
       flush()
       if #words > 0 then
         for _, c in ipairs(chars(token.grapheme)) do
@@ -1287,11 +1345,53 @@ function P:_group_words(text, words)
       end
     else
       local tail = sl(sl(text, token.position, token.position + token.length), slen(token.grapheme))
-      if #current == 0 then joined, after_hyphen = after_hyphen, false end
+      if #current == 0 then joined, after_hyphen = after_hyphen, "" end
       current[#current + 1] = token.grapheme .. tail
     end
   end
   flush()
+end
+
+-- words with one word for each hyphen run whose run spelling has an
+-- override, the longest run at each position first (3.11).
+function P:_join_listed(words)
+  local out = {}
+  local i = 1
+  while i <= #words do
+    local last = i
+    while last < #words and last - i + 1 < MAX_JOINED_PARTS and words[last + 1].hyphen_joined do last = last + 1 end
+    local word, taken = words[i], i
+    for stop = last, i + 1, -1 do
+      local parts = {words[i].surface}
+      for k = i + 1, stop do parts[#parts + 1] = words[k].hyphen .. words[k].surface end
+      local surface = concat(parts)
+      if self:_run_override(self:respell(surface)) then
+        word = {surface = surface, hyphen_joined = words[i].hyphen_joined, hyphen = words[i].hyphen,
+                pausal = words[stop].pausal, run = true}
+        taken = stop
+        break
+      end
+    end
+    out[#out + 1] = word
+    i = taken + 1
+  end
+  return out
+end
+
+-- Whether _override_for reads word, a run spelling. An elided clitic
+-- counts only before the first hyphen.
+function P:_run_override(word)
+  if self:_whole_word_override(word) ~= nil then return true end
+  local host = self:_apostrophe_suffix(word)
+  if host ~= nil and self:_whole_word_override(host) ~= nil then return true end
+  for _, split in ipairs(self:_elided_hosts(word)) do
+    local hyphened = false
+    for _, c in ipairs(chars(sl(word, 0, split[1]))) do
+      if self:_c(c, "hyphen") then hyphened = true; break end
+    end
+    if not hyphened and self:_whole_word_override(split[2]) ~= nil then return true end
+  end
+  return false
 end
 
 function P:_apostrophe_token(token)
@@ -1342,10 +1442,16 @@ function P:_whole_word_override(word)
       if contains(keys[k], RSQUO) then keys[#keys + 1] = sreplace(keys[k], RSQUO, APOS) end
     end
   end
+  for k = 1, #keys do
+    local plain = sreplace(sreplace(keys[k], C(0x2010), HYPHEN), C(0x2011), HYPHEN)
+    if plain ~= keys[k] then keys[#keys + 1] = plain end
+  end
   for _, k in ipairs(keys) do
-    local hit = self._exceptions[k]
-    if hit == nil then hit = self._lexicon[self:nfc(k)] end
-    if hit == nil then hit = self._fragment_words[self:nfc(k)] end
+    local row, listed = self._exceptions[k], self:nfc(k)
+    if row ~= nil and self._cliticless[listed] then return row end
+    local hit = self._lexicon[listed]
+    if hit == nil then hit = self._fragment_words[listed] end
+    if hit == nil then hit = row end
     if hit ~= nil then return hit end
   end
   return nil
@@ -1377,35 +1483,100 @@ function P:_elided_hosts(word)
   return splits
 end
 
+-- The host of word and the IPA of its suffix, when a suffix of
+-- word.apostrophe_suffixes follows its last apostrophe (3.5.5).
+function P:_apostrophe_suffix(word)
+  local rows = self.word.apostrophe_suffixes
+  if rows == nil then return nil end
+  local cut = 0
+  for i = slen(word) - 1, 1, -1 do
+    if self:_c(at(word, i), "apostrophe") then cut = i; break end
+  end
+  if cut == 0 or not self:_c(at(word, cut - 1), "alpha") then return nil end
+  local key = self:casefold(sl(word, cut + 1))
+  for _, row in ipairs(rows) do
+    if row[1] == key then return sl(word, 0, cut), row[2] end
+  end
+  return nil
+end
+
+-- A sound that ends the host and begins the suffix is written once.
+local function join_suffix(ipa, suffix)
+  return ipa .. (endswith(ipa, sl(suffix, 0, 1)) and sl(suffix, 1) or suffix)
+end
+
+-- word as its first and its last part, when the longest part of word.compounds
+-- that ends it leaves a word before it, and word is no such part (3.5.6).
+function P:_last_part(word)
+  if self._last_parts == nil then return nil end
+  local lowered = self:casefold(word)
+  if self._last_parts[lowered] then return nil end
+  local size = slen(lowered)
+  for _, length in ipairs(self._last_part_lengths) do
+    if size - length >= 3 and self._last_parts[sl(lowered, size - length)] then
+      local first = sl(lowered, 0, size - length)
+      local fits = self:_has_vowel(first)
+      for _, c in ipairs(chars(lowered)) do fits = fits and self:_c(c, "alpha") end
+      for _, prefix in ipairs(self.stress and self.stress.prefixes or {}) do fits = fits and first ~= prefix end
+      if fits then return sl(word, 0, slen(word) - length), sl(word, slen(word) - length) end
+    end
+  end
+  return nil
+end
+
+-- The readings of the two parts of a compound as one: the stress of the first
+-- part, then the first row of joins that fits the seam.
+function P:_join_parts(first, last)
+  local mark = self.stress and self.stress.mark or ""
+  last = sreplace(last, mark, "")
+  if not contains(first, mark) then first = mark .. first end
+  for _, row in ipairs(self.word.compounds.joins) do
+    if endswith(first, row[1]) and startswith(last, row[2]) then
+      return sl(first, 0, slen(first) - slen(row[1])) .. row[3] .. row[4] .. sl(last, slen(row[2]))
+    end
+  end
+  return first .. last
+end
+
 function P:_override_for(word)
   local override = self:_whole_word_override(word)
   if override ~= nil then return override end
   for _, split in ipairs(self:_elided_hosts(word)) do
     local host_ipa = self:_whole_word_override(split[2])
     if host_ipa ~= nil then
-      return self:_join_clitic(self:_clitic_ipa(word, split[1]), host_ipa)
+      return self:_join_clitic(word, split[1], host_ipa)
     end
   end
   return nil
 end
 
-function P:_join_clitic(clitic, host_ipa)
+function P:_join_clitic(word, apostrophe, host_ipa)
+  local clitic = self:_clitic_ipa(word, apostrophe, host_ipa)
   if not inset(self.word.clitic_marks, sl(host_ipa, 0, 1)) then return clitic .. host_ipa end
   local vowel = false
   for _, c in ipairs(chars(clitic)) do if self:_c(c, "ipa_vowel") then vowel = true; break end end
   if not vowel then return at(host_ipa, 0) .. clitic .. sl(host_ipa, 1) end
-  local segments = self:segment(clitic, self._affricates)
+  local segments = self:segment(clitic, self._mark_atoms)
   if self:_c(at(segments[#segments], 0), "ipa_vowel") then return clitic .. host_ipa end
   return concat(segments, "", 1, #segments - 1) .. at(host_ipa, 0) .. segments[#segments] .. sl(host_ipa, 1)
 end
 
-function P:_clitic_ipa(word, apostrophe)
-  local paths = self:_word_paths(word, 1)
-  if #paths == 0 then return "" end
+function P:_clitic_ipa(word, apostrophe, host_ipa)
+  local following = slen(word)
+  for i = apostrophe + 1, slen(word) - 1 do
+    if self:_c(at(word, i), "apostrophe") then following = i; break end
+  end
+  word = sl(word, 0, following)
   local count = 0
   for _, t in ipairs(self:grapheme_tokens(word)) do
     if t.position < apostrophe then count = count + 1 end
   end
+  local sounds = {}
+  for _, c in ipairs(chars(host_ipa)) do
+    if not inset(self.word.clitic_marks, c) then sounds[#sounds + 1] = c end
+  end
+  local paths = self:_word_paths(word, 1, count, concat(sounds))
+  if #paths == 0 then return "" end
   return concat(lsl(paths[1][1], 0, count))
 end
 
@@ -1538,6 +1709,7 @@ function P:_syll(rel, ctx, i)
   local st = ctx.stressed
   if rel == "has_stress" then return st ~= nil and idx ~= nil end
   if st == nil or idx == nil then return false end
+  if ctx.second ~= nil and idx >= ctx.second[1] then st = ctx.second[2] end
   if rel == "idx_eq_stressed" then return idx == st end
   if rel == "idx_lt_stressed" then return idx < st end
   if rel == "idx_gt_stressed" then return idx > st end
@@ -1618,9 +1790,9 @@ end
 -- ─── S7: allophony ─────────────────────────────────────────────────────────
 
 local NO_BOUNDS = {}
-local function Ctx(entries, tokens, syll_idx, stressed, secondary, cands, source, aperture, bounds)
+local function Ctx(entries, tokens, syll_idx, stressed, secondary, second, cands, source, aperture, bounds)
   return {entries = entries, tokens = tokens, syll_idx = syll_idx, stressed = stressed,
-          secondary = secondary or {}, cands = cands, source = source or "", aperture = aperture,
+          secondary = secondary or {}, second = second, cands = cands, source = source or "", aperture = aperture,
           bounds = bounds or NO_BOUNDS}
 end
 
@@ -1685,13 +1857,13 @@ local function join_graphemes(tokens)
   return concat(out)
 end
 
-function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+function P:_rescore_pass(runs, tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
   local out = copy(cands)
   for _, run in ipairs(runs) do
     local start, e = run[1], run[2]
     local toks = lsl(tokens, start, e)
     local ctx = Ctx(lsl(entries, start, e), toks, syll_idx and lsl(syll_idx, start, e) or nil,
-                    stressed, secondary, lsl(cands, start, e), join_graphemes(toks), nil, bounds)
+                    stressed, secondary, second, lsl(cands, start, e), join_graphemes(toks), nil, bounds)
     for loc = 0, e - start - 1 do
       local new = self:_rescore_slot(ctx, loc)
       if new ~= nil then out[start + loc + 1] = ssort(new, by_cost_then_ipa) end
@@ -1841,6 +2013,10 @@ function P:_inserted_vowel_context(ctx, i)
   local new = {}
   for k, v in pairs(ctx) do new[k] = v end
   new.syll_idx, new.stressed = syll_idx, stressed
+  if ctx.second ~= nil then
+    local first, tonic = ctx.second[1], ctx.second[2]
+    new.second = {first > before and first + 1 or first, tonic > before and tonic + 1 or tonic}
+  end
   return new
 end
 
@@ -1979,7 +2155,7 @@ function P:_expand(beam, branches, width)
 end
 
 -- Beam paths of word: {segments, cost, graphemes}, best first.
-function P:_word_paths(word, width)
+function P:_word_paths(word, width, before, before_ipa)
   local tokens = self:tokenize(word)
   local g_tokens, entries = {}, {}
   for _, t in ipairs(tokens) do
@@ -1987,7 +2163,7 @@ function P:_word_paths(word, width)
   end
   local syll_idx, stressed, runs, aperture
   local bounds = self:_boundaries(word)
-  local secondary = {}
+  local secondary, second = {}, nil
   if T(self.word.context_beam) and #g_tokens > 0 then
     runs = {{0, #g_tokens}}
     local sylls = {}
@@ -1996,6 +2172,7 @@ function P:_word_paths(word, width)
       stressed = #sylls > 1 and self:detect_stress(word, sylls) or 0
       if self:_is_cliticless(word) then stressed = NO_STRESS end
       secondary = self:secondary_positions(#sylls, stressed)
+      second = self:_second_part(word, sylls, stressed)
     end
     syll_idx = self:_map_tokens_to_syllables(g_tokens, sylls)
     if self.syll.silent_tail ~= nil then aperture = self:_aperture(sylls, syll_idx) end
@@ -2017,7 +2194,7 @@ function P:_word_paths(word, width)
   for _, run in ipairs(runs) do
     local start, e = run[1], run[2]
     local ctx = Ctx(lsl(entries, start, e), lsl(g_tokens, start, e),
-                    syll_idx and lsl(syll_idx, start, e) or nil, stressed, secondary, nil, nil,
+                    syll_idx and lsl(syll_idx, start, e) or nil, stressed, secondary, second, nil, nil,
                     aperture and lsl(aperture, start, e) or nil, bounds)
     for loc = 0, e - start - 1 do
       cands[start + loc + 1] = self:_branches(ctx, loc, g_tokens[start + loc + 1])
@@ -2025,7 +2202,11 @@ function P:_word_paths(word, width)
   end
   if T(self._allo) then
     for _ = 1, self._allo.passes do
-      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
+    end
+    if before ~= nil and before < #cands and before_ipa ~= "" then
+      cands[before + 1] = {{before_ipa, 0}}
+      cands = self:_rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
     end
   end
   self:_constrain_nasal_carriers(cands)
@@ -2387,6 +2568,22 @@ function P:_bundled(word, hiatus)
   return sylls
 end
 
+-- the length of the prefix that ends its own syllable in low, or 0
+function P:_prefix_cut(low)
+  for _, r in ipairs(self.syll.prefix_cuts or {}) do
+    if startswith(low, r.prefix) then
+      local stem = sl(low, slen(r.prefix))
+      if stem ~= "" and inset(r.onset, at(stem, 0)) then
+        for _, t in ipairs(r.stems) do
+          if startswith(stem, t) then return slen(r.prefix) end
+        end
+      end
+      break
+    end
+  end
+  return 0
+end
+
 -- 3.7.6: the offsets where the fragment tables start a syllable, and the
 -- spans they join into one nucleus, as {start = length}.
 function P:_fragment_cuts(word)
@@ -2459,17 +2656,8 @@ function P:_fragment_cuts(word)
       for _, o in ipairs(sc[2]) do cuts[k + o] = true end
     end
   end
-  for _, r in ipairs(sy.prefix_cuts or {}) do
-    if startswith(low, r.prefix) then
-      local stem = sl(low, slen(r.prefix))
-      if inset(r.onset, sl(stem, 0, 1)) then
-        for _, t in ipairs(r.stems) do
-          if startswith(stem, t) then cuts[slen(r.prefix)] = true; break end
-        end
-      end
-      break
-    end
-  end
+  local prefix = self:_prefix_cut(low)
+  if prefix > 0 then cuts[prefix] = true end
   local seams = sy.seams
   if T(seams) then
     local cps = to_cps(low)
@@ -2596,10 +2784,8 @@ function P:hiatus_positions(word)
             if startswith(rest, g) then hit = false; break end
           end
         end
-        if not hit then
-          for _, o in ipairs(rule.atonic_onsets or {}) do
-            if startswith(rest, o) then hit = true; atonic[k] = true; break end
-          end
+        for _, o in ipairs(rule.atonic_onsets or {}) do
+          if startswith(rest, o) then hit = true; atonic[k] = true; break end
         end
         if hit then found[#found + 1] = k end
       end
@@ -2635,12 +2821,14 @@ function P:hiatus_positions(word)
   return out
 end
 
-function P:detect_stress(word, sylls)
+-- The stress that a table of the spec gives, or nil where only the default applies.
+function P:_known_stress(word, sylls, neutral)
   local n = #sylls
-  if n <= 1 then return 0 end
   local st = self.stress
-  local n_from_end = self._stress_words[self:nfc(self:lower(word))]
+  local lowered = self:lower(word)
+  local n_from_end = self._stress_words[self:nfc(lowered)]
   if n_from_end ~= nil and n_from_end >= 1 and n_from_end <= n then return n - n_from_end end
+  if n <= 1 then return nil end
   if T(st.marked) then
     local marked = setof(st.marked)
     for idx, syllable in ipairs(sylls) do
@@ -2649,10 +2837,134 @@ function P:detect_stress(word, sylls)
       end
     end
   end
-  local lowered = self:lower(word)
+  local index = self:_compound_stress(lowered)
+  if index ~= nil then return min(index, n - 1) end
   for _, ending in ipairs(st.final) do if endswith(lowered, ending) then return n - 1 end end
   for _, ending in ipairs(st.penult) do if endswith(lowered, ending) then return n - 2 end end
   for _, ending in ipairs(st.antepenult) do if endswith(lowered, ending) then return max(0, n - 3) end end
+  for _, beginning in ipairs(st.second or {}) do if startswith(lowered, beginning) then return 1 end end
+  local size = slen(lowered)
+  for _, length in ipairs(neutral and self._neutral_lengths or {}) do
+    local bases = length < size and self._neutral[sl(lowered, size - length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do
+        local stem = sl(lowered, 0, size - length) .. base
+        local index = self:_known_stress(stem, self:syllables(stem), slen(base) < length)
+        if index ~= nil and index < n then return index end
+      end
+      return nil
+    end
+  end
+  return nil
+end
+
+function P:_has_vowel(text)
+  for _, ch in ipairs(chars(text)) do if self:_c(ch, "orth_vowel") then return true end end
+  return false
+end
+
+-- Whether first, with or without a link, is an entry of the word table.
+function P:_listed(first)
+  for _, link in ipairs(self._compound_links) do
+    if endswith(first, link) and self._stress_words[sl(first, 0, slen(first) - slen(link))] ~= nil then return true end
+  end
+  return false
+end
+
+-- The length of the longest listed first part of a compound, or 0 for another word.
+function P:_first_part(lowered)
+  local size = slen(lowered)
+  for _, length in ipairs(self._first_lengths) do
+    if size - length >= 3 and self._first_parts[sl(lowered, 0, length)] then
+      local rest = sl(lowered, length)
+      if self:_has_vowel(rest) and not self._derivation_endings[rest] then return length end
+    end
+  end
+  return 0
+end
+
+-- The length of the second part of a compound, or 0 for another word.
+function P:_compound_part(lowered)
+  local size, start = slen(lowered), self:_first_part(lowered)
+  for _, length in ipairs(self._compound_lengths) do
+    local cut = size - length
+    if cut > 0 and cut >= start and self._compound_parts[sl(lowered, cut)] then
+      local first = sl(lowered, 0, cut)
+      if self:_has_vowel(first) and not self._compound_seams[sl(lowered, cut - 1, cut + 1)] then
+        for _, prefix in ipairs(self.stress.prefixes or {}) do
+          if startswith(first, prefix) then
+            if first == prefix or not self:_has_vowel(sl(first, slen(prefix))) and not self:_listed(first) then
+              return 0
+            end
+            break
+          end
+        end
+        return length
+      end
+    end
+  end
+  return 0
+end
+
+-- The stress of the first part of a compound, or nil for another word.
+function P:_compound_stress(lowered)
+  local start = self:_first_part(lowered)
+  if start > 0 then return self._first_parts[sl(lowered, 0, start)] - 1 end
+  local length = self:_compound_part(lowered)
+  if length == 0 then return nil end
+  local first = sl(lowered, 0, slen(lowered) - length)
+  for _, link in ipairs(self._compound_links) do
+    if slen(link) < slen(first) and endswith(first, link) then
+      local stem = sl(first, 0, slen(first) - slen(link))
+      local index = self:_known_stress(stem, self:syllables(stem), true)
+      if index ~= nil then return index end
+    end
+  end
+  return self:detect_stress(first, self:syllables(first))
+end
+
+-- The first syllable of the second part of a compound, and the syllable that
+-- is stressed when the part is a word, or nil.
+function P:_second_part(word, sylls, stressed)
+  local lowered = self:lower(word)
+  local length = self:_compound_part(lowered)
+  local finish = #sylls
+  if length == 0 then
+    lowered, length = self:_compound_base(lowered)
+    finish = #self:syllables(lowered)
+  end
+  if length == 0 or stressed < 0 then return nil end
+  local part = sl(lowered, slen(lowered) - length)
+  local own = self:syllables(part)
+  local start = finish - #own
+  if start <= stressed or start >= #sylls then return nil end
+  return {start, min(start + self:detect_stress(part, own), #sylls - 1)}
+end
+
+-- The compound that lowered is, with an ending added, and the length of its second part.
+function P:_compound_base(lowered)
+  local size = slen(lowered)
+  for _, ending_length in ipairs(self._neutral_lengths) do
+    local bases = ending_length < size and self._neutral[sl(lowered, size - ending_length)] or nil
+    if bases then
+      for _, base in ipairs(bases) do
+        local stem = sl(lowered, 0, size - ending_length) .. base
+        local length = startswith(lowered, stem) and self:_compound_part(stem) or 0
+        if length > 0 then return stem, length end
+      end
+      break
+    end
+  end
+  return lowered, 0
+end
+
+function P:detect_stress(word, sylls)
+  local n = #sylls
+  if n <= 1 then return 0 end
+  local known = self:_known_stress(word, sylls, true)
+  if known ~= nil then return known end
+  local st = self.stress
+  local lowered = self:lower(word)
   local pos = st.default
   local index = pos >= 1 and min(pos - 1, n - 1) or max(0, n + pos)
   for _, prefix in ipairs(st.prefixes or {}) do
@@ -2821,7 +3133,7 @@ end
 
 -- ─── S9f: mark placement ───────────────────────────────────────────────────
 
-function P:_licit_onset(run)
+function P:_licit_onset(run, before)
   if run == "" then return true end
   if not self:_letters_or_marks(run) then return false end
   local units = self:segment(run, self._mark_atoms)
@@ -2829,6 +3141,10 @@ function P:_licit_onset(run)
   if onsets.max >= 0 and #units > onsets.max then return false end
   if startswith(units[1], onsets.velar) then return false end
   if #units == 1 then return true end
+  local closed = self.stress.mark_closed
+  if T(closed) and before ~= "" and inset(closed.vowels, at(before, -1)) then
+    return self._closed_table[concat(units, "\1")] == true
+  end
   return self._mark_table[concat(units, "\1")] == true
 end
 
@@ -2857,7 +3173,7 @@ function P:_rebalance(syllables, nucleus, split, licit, cuts)
         local units = split(onset)
         for kk = #units, 1, -1 do
           local tail = concat(units, "", #units - kk + 1, #units)
-          if licit(tail) then keep = slen(tail); break end
+          if licit(tail, kk == #units and out[#out] or "") then keep = slen(tail); break end
         end
       end
       local on = slen(onset)
@@ -2888,7 +3204,7 @@ function P:syllabify_for_mark(ipa)
   if st.mark_onsets ~= nil then
     sylls = self:_rebalance(sylls, nucleus,
       function(run) return self:segment(run, self._mark_atoms) end,
-      function(run) return self:_licit_onset(run) end)
+      function(run, before) return self:_licit_onset(run, before) end)
   end
   if T(st.coda_liquid) then sylls = self:_capture_coda_liquids(sylls, nucleus) end
   return sylls
@@ -2931,6 +3247,32 @@ function P:_merge_sites(syllables)
     if a ~= "" and b ~= "" and self:_c(at(a, -1), "basic_vowel") and self:_c(at(b, 0), "basic_vowel") then out[#out + 1] = i end
   end
   return out
+end
+
+function P:_merged_sites(syllables, ipa_sylls)
+  local merged, glided = {}, -1
+  for _, site in ipairs(self:_merge_sites(syllables)) do
+    local slot = site - #merged
+    local inner = false
+    if 0 < slot and slot <= #ipa_sylls and slot - 1 ~= glided then
+      local vowels = 0
+      for _, ch in ipairs(chars(syllables[site])) do if self:_c(ch, "basic_vowel") then vowels = vowels + 1 end end
+      inner = vowels == 1 and self:_inner_glide(ipa_sylls[slot])
+    end
+    if inner or slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
+                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
+      merged[#merged + 1] = site
+      glided = slot - 1
+    end
+  end
+  return merged
+end
+
+function P:_inner_glide(syll)
+  for i = 1, slen(syll) - 2 do
+    if self:_c(at(syll, i), "glide") and self:_vowel_char(at(syll, i + 1)) then return true end
+  end
+  return false
 end
 
 function P:_contact_units(run) return self:_units_by(run, self.stress.contact_units, P.casefold) end
@@ -2980,6 +3322,21 @@ function P:_split_first_nucleus(syll)
   return {sl(syll, 0, i), sl(syll, i)}
 end
 
+-- Whether the cut divides an entry of ipa_diphthongs whose first half is not the last letter of written.
+function P:_one_nucleus(written, head, tail)
+  local last = self:lower(sl(written, math.max(slen(written) - 1, 0)))
+  for _, d in ipairs(self.stress.ipa_diphthongs or {}) do
+    if last ~= sl(d, 0, 1) then
+      for i = 1, slen(d) - 1 do
+        if slen(head) >= i and sl(head, slen(head) - i) == sl(d, 0, i) and startswith(tail, sl(d, i), 0) then
+          return true
+        end
+      end
+    end
+  end
+  return false
+end
+
 function P:_align(syllables, ipa_sylls)
   local contacts = self:_vowel_contacts(syllables)
   if next(contacts) == nil then return nil end
@@ -2990,6 +3347,7 @@ function P:_align(syllables, ipa_sylls)
   for k = 1, #syllables - 1 do
     local kind = contacts[k]
     local cut = kind and self:_split_first_nucleus(pending) or nil
+    if kind == "hiatus" and cut ~= nil and self:_one_nucleus(syllables[k], cut[1], cut[2]) then cut = nil end
     if kind == "merge" and cut ~= nil then
       slots[#slots + 1] = #out
     else
@@ -3020,9 +3378,20 @@ function P:_glide_anchored(syllables, ipa_sylls, stress_index)
   if syllables == nil or #ipa_sylls == 0 or not (0 <= stress_index and stress_index < #syllables) then
     return nil
   end
-  if not T(self.stress.marked) or not self:_any_marked(syllables[stress_index + 1]) then return nil end
-  local sites = self:_merge_sites(syllables)
-  if #syllables - #sites ~= #ipa_sylls then return nil end
+  if not T(self.stress.marked) then return nil end
+  local sites = self:_merged_sites(syllables, ipa_sylls)
+  local lost = #syllables - #sites - #ipa_sylls
+  -- A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+  local end_lost = #sites > 0 and lost == 1
+    and self:_c(at(syllables[#syllables], slen(syllables[#syllables]) - 1), "basic_vowel")
+    and not self:_ends_in_vowel(table.concat(ipa_sylls))
+  if not end_lost and not self:_any_marked(syllables[stress_index + 1]) then return nil end
+  if lost ~= 0 and (lost ~= 1 or stress_index == #syllables - 1 or not (
+      not self:_ends_in_vowel(table.concat(ipa_sylls))
+      or self:_vowel_char(at(ipa_sylls[#ipa_sylls], 0)) and not self:_c(at(syllables[#syllables], 0), "basic_vowel"))) then
+    sites = self:_merge_sites(syllables)
+    if #syllables - #sites ~= #ipa_sylls then return nil end
+  end
   local shifted = stress_index
   for _, site in ipairs(sites) do if site <= stress_index then shifted = shifted - 1 end end
   if 0 <= shifted and shifted < #ipa_sylls then return shifted end
@@ -3039,14 +3408,7 @@ end
 
 function P:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
   if self:_ends_in_vowel(ipa) then return false end
-  local merged = {}
-  for _, site in ipairs(self:_merge_sites(syllables)) do
-    local slot = site - #merged
-    if slot >= #ipa_sylls or not (self:_vowel_char(at(ipa_sylls[slot + 1], 0))
-                                  or self:_c(at(ipa_sylls[slot + 1], 0), "glide")) then
-      merged[#merged + 1] = site
-    end
-  end
+  local merged = self:_merged_sites(syllables, ipa_sylls)
   if #syllables - #merged ~= #ipa_sylls then return true end
   for _, s in ipairs(merged) do if s > stress_index then return true end end
   return false
@@ -3127,11 +3489,11 @@ function P:apply_stress_mark(ipa, stress_index, syllables, ipa_syllables, second
         end
       end
       ipa_sylls = merged
-    elseif overflow < 0 and stress_index <= #ipa_sylls - 1 and (
-        self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-        or self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil) then
-      local lost = self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-      local target = lost and stress_index or self:_glide_anchored(syllables, ipa_sylls, stress_index)
+    elseif overflow < 0 and (
+        self:_glide_anchored(syllables, ipa_sylls, stress_index) ~= nil
+        or stress_index <= #ipa_sylls - 1
+        and self:_lost_after_stress(ipa, syllables, ipa_sylls, stress_index)) then
+      local target = self:_glide_anchored(syllables, ipa_sylls, stress_index) or stress_index
       for _, sec in ipairs(secondary) do
         if 0 <= sec and sec < #ipa_sylls and sec ~= target then
           ipa_sylls[sec + 1] = self:_prefix_mark(ipa_sylls[sec + 1], smark)
@@ -3174,6 +3536,46 @@ function P:_vowel_offsets(ipa)
   for i, c in ipairs(chars(ipa)) do
     if self:_c(c, "ipa_vowel") then out[#out + 1] = i - 1 end
   end
+  return out
+end
+
+function P:_merge_silent_syllables(word, ipa, path, sylls, idx)
+  if idx < 0 or #sylls - idx < 2 or path == nil or #path[3] == 0 then return sylls end
+  local sounds = #self:syllabify_for_mark(ipa)
+  local joined = concat(path[1])
+  if #sylls <= sounds or joined ~= ipa and #self:syllabify_for_mark(joined) ~= sounds then return sylls end
+  local tokens = self:grapheme_tokens(word)
+  local pairs_ = self:_token_index(tokens, path[3], path[1])
+  local ending = #pairs_ == #path[3] - 1
+  if #pairs_ ~= #path[3] and not ending then return sylls end
+  local owner = self:_map_tokens_to_syllables(tokens, sylls)
+  local voiced, ends, acc = {}, {}, 0
+  for k = 1, #sylls do acc = acc + slen(sylls[k]); ends[k - 1] = acc end
+  for _, pr in ipairs(pairs_) do
+    local offsets, token, k = self:_vowel_offsets(pr[2]), tokens[pr[1] + 1], owner[pr[1] + 1]
+    if #offsets > 0 then voiced[k] = true end
+    if #offsets > 0 and offsets[1] > 0 and token.position + token.length > ends[k]
+        and self:_c(sl(word, token.position, token.position + 1), "orth_vowel")
+        and self:_c(sl(word, ends[k], ends[k] + 1), "orth_vowel") then return sylls end
+  end
+  for i = 0, idx do
+    if not voiced[i] then return sylls end
+  end
+  local out = {}
+  if ending then
+    if idx + 1 >= sounds then return sylls end
+    for i = 1, sounds do out[i] = sylls[i] end
+    for i = sounds + 1, #sylls do out[sounds] = out[sounds] .. sylls[i] end
+    return out
+  end
+  for i = 0, #sylls - 1 do
+    if i > idx and not voiced[i] then
+      out[#out] = out[#out] .. sylls[i + 1]
+    else
+      out[#out + 1] = sylls[i + 1]
+    end
+  end
+  if #out ~= sounds then return sylls end
   return out
 end
 
@@ -3336,6 +3738,40 @@ function P:_cut_written_syllables(word, ipa, path, syllables, division)
   return division
 end
 
+-- division with the consonants at the prefix boundary of word split there
+function P:_cut_prefix(word, ipa, path, division)
+  local prefix = self:_prefix_cut(self:lower(word))
+  if prefix == 0 or path == nil or #path[3] == 0 then return division end
+  local whole = concat(path[1])
+  if whole ~= ipa and self:_collapse_geminates(whole) ~= ipa then return division end
+  local tokens = self:grapheme_tokens(word)
+  local pairs_ = self:_token_index(tokens, path[3], path[1])
+  if #pairs_ ~= #path[3] then return division end
+  local cut, offset = 0, 0
+  for _, pr in ipairs(pairs_) do
+    local token = tokens[pr[1] + 1]
+    if token.position < prefix and prefix < token.position + token.length then return division end
+    if token.position >= prefix then cut = offset; break end
+    offset = offset + slen(pr[2])
+  end
+  if whole ~= ipa then cut = slen(self:_collapse_geminates(sl(whole, 0, cut))) end
+  local left, right
+  for _, v in ipairs(self:_vowel_offsets(ipa)) do
+    if v < cut then left = v elseif right == nil then right = v end
+  end
+  if left == nil or right == nil then return division end
+  local sylls = (division and #division > 0) and division or self:syllabify_for_mark(ipa)
+  local edges, acc, done = {0}, 0, false
+  for _, s in ipairs(sylls) do
+    acc = acc + slen(s)
+    if not done and acc > left then edges[#edges + 1] = cut; done = true end
+    if not (left < acc and acc <= right) then edges[#edges + 1] = acc end
+  end
+  local out = {}
+  for k = 1, #edges - 1 do out[k] = sl(ipa, edges[k], edges[k + 1]) end
+  return out
+end
+
 -- ─── S9: word finalisation ─────────────────────────────────────────────────
 
 function P:_collapse_geminates(ipa)
@@ -3374,11 +3810,13 @@ function P:_finalize(word, ipa, path, collapse)
     local sylls = ipa_count and self:syllabify_for_mark(ipa) or self:syllables(word)
     local idx = self:detect_stress(word, sylls)
     local folded = nil
+    if not ipa_count then sylls = self:_merge_silent_syllables(word, ipa, path, sylls, idx) end
     if not ipa_count then folded = self:_fold_inserted_nuclei(word, ipa, path) end
     local division = self:_cut_written_syllables(word, ipa, path, sylls, folded)
     local sec = {}
     for k in pairs(self:secondary_positions(#sylls, idx)) do sec[#sec + 1] = k end
     sort(sec)
+    if T(self.stress.mark_prefix) then division = self:_cut_prefix(word, ipa, path, division) end
     local accent2 = self.stress.accent2
     local mark
     if T(accent2) and #sylls >= 2 and idx == #sylls - 2 and word ~= ""
@@ -3624,7 +4062,12 @@ function P:noncohering_split(word)
     local n = slen(suffix)
     if slen(key) > n and endswith(key, suffix) and self:_c(at(key, -n - 1), "orth_vowel") then
       local cut = slen(word) - n
-      return sl(word, 0, cut), sl(word, cut)
+      local base = sl(word, 0, cut)
+      local plain = sl(key, 0, slen(key) - n)
+      for _, row in ipairs(nc.bases or {}) do
+        if row[1] == plain then base = row[2]; break end
+      end
+      return base, sl(word, cut)
     end
   end
   return nil
@@ -3675,9 +4118,28 @@ end
 function P:transcribe_word(word, width)
   local override = self:_override_for(word)
   if override ~= nil then return self:_finalize(word, override, nil, false) end
+  local elided = self:_elided_hosts(word)
+  if #elided > 0 then
+    local ipa = self:transcribe_word(elided[#elided][2], width)
+    for k = #elided, 1, -1 do
+      local start = k > 1 and elided[k - 1][1] + 1 or 0
+      ipa = self:_join_clitic(sl(word, start), elided[k][1] - start, ipa)
+    end
+    return ipa
+  end
+  local host, tail = self:_apostrophe_suffix(word)
+  if host ~= nil then return join_suffix(self:transcribe_word(host, width), tail) end
+  local first, last = self:_last_part(word)
+  if first ~= nil then
+    return self:_join_parts(self:transcribe_word(first, width), self:transcribe_word(last, width))
+  end
   local base, suffix = self:noncohering_split(word)
   if base ~= nil then
-    return sreplace(self:transcribe_word(base, width), self.stress.mark, self.stress.secondary_mark)
+    local ipa = self:transcribe_word(base, width)
+    for _, row in ipairs(self.stress.noncohering.final or {}) do
+      if endswith(ipa, row[1]) then ipa = sl(ipa, 0, slen(ipa) - slen(row[1])) .. row[2]; break end
+    end
+    return sreplace(ipa, self.stress.mark, self.stress.secondary_mark)
       .. self:transcribe_word(suffix, width)
   end
   local contact = self:_contact_ipa(word)
@@ -3706,7 +4168,7 @@ function P:_mark_compounds(words, ipa_words)
   return out
 end
 
-function P:_sandhi(words, surfaces, pausal, joined)
+function P:_sandhi(words, surfaces, pausal, joined, right_joined)
   local result = copy(words)
   for i = 1, #result do
     local left = to_cps(result[i])
@@ -3733,7 +4195,7 @@ function P:_sandhi(words, surfaces, pausal, joined)
       for _, rule in ipairs(self.ir.sandhi) do
         if left_done and right_done then break end
         if not T(rule.pause) and not T(rule.word) and self:_side_holds(rule, "left", left, surfaces[i], joined[i])
-            and self:_side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1]) then
+            and self:_side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1]) then
           if rule.left_out ~= nil and not left_done then
             result[i] = self:_sub(rule.left, rule.left_out, left)
             left_done = true
@@ -3751,7 +4213,8 @@ end
 
 -- The side pattern finds a match in the IPA and, when the rule has them, the
 -- spelling pattern finds a match in the surface of the word and the joined
--- spelling pattern in its joined spelling.
+-- spelling pattern in its joined spelling. A word with no joined spelling
+-- fails a joined spelling pattern.
 function P:_at_holds(at, i, pausal)
   local start, after_pause = i == 1, i > 1 and pausal[i - 1]
   if at == nil then return true end
@@ -3769,7 +4232,7 @@ function P:_side_holds(rule, side, ipa, surface, joined)
     return false
   end
   local pair = rule[side .. "_joined_spelling"]
-  return pair == nil or psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil
+  return pair == nil or (joined ~= nil and psearch(pair, to_cps(joined), 0, group_count(pair)) ~= nil)
 end
 
 function P:_sub(node, template, s)
@@ -3806,6 +4269,7 @@ function P:transcribe(text, width)
   local prepared = self:prepare(text)
   local words = {}
   self:_group_words(prepared, words)
+  words = self:_join_listed(words)
   if #words == 0 then return "" end
   words[#words].pausal = true
   local ipa_words = {}
@@ -3814,18 +4278,21 @@ function P:transcribe(text, width)
     ipa_words = self:_mark_compounds(words, ipa_words)
   end
   if T(self.ir.sandhi) then
-    local surfaces, pausal, joined = {}, {}, {}
+    local surfaces, pausal, joined, right_joined, plain = {}, {}, {}, {}, {}
     for k, w in ipairs(words) do
       surfaces[k], pausal[k] = w.surface, w.pausal
+      plain[k] = w.run and sreplace(sreplace(w.surface, C(0x2010), HYPHEN), C(0x2011), HYPHEN) or w.surface
       -- A word joined to the one before by a hyphen: that word, "-" and its own
       -- surface (docs/ir/o2i-ir-v1.md, 3.10.1).
       if k > 1 and w.hyphen_joined then
-        joined[k] = words[k - 1].surface .. HYPHEN .. w.surface
+        joined[k] = plain[k - 1] .. HYPHEN .. plain[k]
       else
-        joined[k] = w.surface
+        joined[k] = plain[k]
       end
+      -- A run that no hyphen joins to the word before is no right member of a pair.
+      if w.hyphen_joined or not w.run then right_joined[k] = joined[k] end
     end
-    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined)
+    ipa_words = self:_sandhi(ipa_words, surfaces, pausal, joined, right_joined)
   end
   local kept = {}
   for _, w in ipairs(ipa_words) do if w ~= "" then kept[#kept + 1] = w end end

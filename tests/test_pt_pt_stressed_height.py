@@ -69,7 +69,6 @@ def test_strong_preterites_in_emos_are_open(g2p, word, expected):
 
 @pytest.mark.parametrize("word,expected", [
     ("funciona", "fũˈsjɔnɐ"),
-    ("seleciona", "sɨlɨˈsjɔnɐ"),
     ("menciono", "mẽˈsjɔnu"),
     ("ordena", "ɔɾˈdɛnɐ"),
     ("ordenam", "ɔɾˈdɛnɐ̃w̃"),

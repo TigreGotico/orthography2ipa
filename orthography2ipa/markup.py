@@ -5,7 +5,7 @@
 ``ph`` replaces the rules, stress marks included. The element text is the
 spelling, which cross-word rules read. The precedence is::
 
-    <phoneme ph="…">  >  spec word_exceptions  >  caller's lexicon  >  the rules
+    <phoneme ph="…">  >  caller's lexicon  >  spec word_exceptions  >  the rules
 
 ## The inventory is still the law
 

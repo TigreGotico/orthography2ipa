@@ -43,7 +43,7 @@ The conditions on the slot itself:
 | Condition | Values | Fires when |
 |---|---|---|
 | `word_initial`, `word_final` | `true` or `false` | the grapheme is, or is not, at that word edge |
-| `stress` | `"stressed"`, `"unstressed"`, `"pretonic"`, `"posttonic"` | the syllable has, or lacks, primary stress, or stands before or after it (engine path only) |
+| `stress` | `"stressed"`, `"unstressed"`, `"pretonic"`, `"posttonic"`, `"secondary"` | the syllable has, or lacks, primary stress, stands before or after it, or has the secondary stress of `StressRules.secondary_stress` (engine path only). `"unstressed"` includes a syllable with secondary stress |
 | `syllable_position` | `"onset"`, `"coda"`, `"nucleus"` | a vowel is a nucleus, a consonant before a vowel is an onset, and any other consonant is a coda |
 | `grapheme` | list of graphemes | the slot's own source grapheme is one of them |
 | `word` | list of words | the whole source word is one of them |

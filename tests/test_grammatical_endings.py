@@ -79,12 +79,12 @@ def test_fr_no_regression(fr, word, expected):
 
 # ── English: suffix palatalization ────────────────────────────────────
 @pytest.mark.parametrize("word,expected", [
-    ("nation", "ˈnæʃən"),
-    ("station", "ˈstæʃən"),
-    ("motion", "ˈmɒʃən"),
+    ("nation", "ˈneɪʃən"),
+    ("station", "ˈsteɪʃən"),
+    ("motion", "ˈməʊʃən"),
     ("mission", "ˈmɪʃən"),
     ("special", "ˈspɛʃəl"),
-    ("gracious", "ˈɡɹæʃəs"),
+    ("gracious", "ˈɡɹeɪʃəs"),
     # RP is non-rhotic: the ⟨ar⟩ nucleus loses its [ɹ] before the ⟨t⟩
     ("martial", "ˈmɑːʃəl"),
     # longest match wins: ⟨-stion⟩ keeps the /t/ as the affricate onset
@@ -92,7 +92,7 @@ def test_fr_no_regression(fr, word, expected):
     # same for ⟨-stial⟩/⟨-stious⟩: the ⟨t⟩ after ⟨s⟩ is not palatalized to
     # [ʃ] alone, since a bare [sʃ] cluster is phonotactically impossible
     # (Chomsky & Halle 1968; Wells 2008 LPD)
-    ("celestial", "ˈsɛlɛstʃəl"),
+    ("celestial", "sɪˈlɛstʃəl"),
     ("bestial", "ˈbɛstʃəl"),
 ])
 def test_en_palatalized_suffixes(en, word, expected):
@@ -100,9 +100,9 @@ def test_en_palatalized_suffixes(en, word, expected):
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("house", "ˈhaʊz"),
-    ("mouse", "ˈmaʊz"),
-    ("louse", "ˈlaʊz"),
+    ("house", "ˈhaʊs"),
+    ("mouse", "ˈmaʊs"),
+    ("louse", "ˈlaʊs"),
     ("rouse", "ˈɹaʊz"),
 ])
 def test_en_ous_words_unchanged(en, word, expected):
@@ -113,7 +113,7 @@ def test_en_ous_words_unchanged(en, word, expected):
 
 
 def test_en_us_inherits_endings(en_us):
-    assert en_us.transcribe("nation") == "ˈnæʃən"
+    assert en_us.transcribe("nation") == "ˈneɪʃən"
     assert "ʃ" not in en_us.transcribe("house")
 
 
@@ -198,7 +198,7 @@ def test_en_endings_have_no_alternatives(en):
     one reading of the tail, no added candidates."""
     for word in ("nation", "question", "gracious"):
         assert all("ʃ" in c or "stʃ" in c for c in en.word_candidates(word, k=10))
-    assert en.word_candidates("nation", k=10)[0] == "ˈnæʃən"
+    assert en.word_candidates("nation", k=10)[0] == "ˈneɪʃən"
 
 
 # ── value-shape semantics ─────────────────────────────────────────────

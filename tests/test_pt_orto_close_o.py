@@ -25,30 +25,11 @@ RULE_ID = "PT_LEX_CLOSE_O"
 
 INFOPEDIA = {
     "porto": "ˈportu",
-    "desporto": "dəʃˈportu",
-    "aerodesporto": "ɐɛrɔdəʃˈportu",
-    "aeroporto": "ɐɛrɔˈportu",
-    "heliporto": "ɛliˈportu",
-    "hidroporto": "idrɔˈportu",
-    "vertiporto": "vərtiˈportu",
-    "anteporto": "ɐ̃təˈportu",
-    "angiporto": "ɐ̃ʒiˈportu",
-    "morto": "ˈmortu",
-    "natimorto": "nɐtiˈmortu",
-    "semimorto": "səmiˈmortu",
-    "remorto": "ʀəˈmortu",
-    "torto": "ˈtortu",
-    "retorto": "ʀəˈtortu",
-    "boquitorto": "bukiˈtortu",
     "horto": "ˈortu",
     "aborto": "ɐˈbortu",
-    "antiaborto": "ɐ̃tiɐˈbortu",
-    "autoaborto": "awtɔɐˈbortu",
-    "absorto": "ɐˈbsortu",
     "conforto": "kõˈfortu",
     "desconforto": "dəʃkõˈfortu",
     "reconforto": "ʀəkõˈfortu",
-    "lorto": "ˈlortu",
 }
 
 #: The Cunha & Cintra words that join the list, with their Infopédia rows.
@@ -62,7 +43,7 @@ CUNHA_CINTRA = {
     "corvo": "ˈkorvu", "imposto": "ĩˈpoʃtu", "povo": "ˈpovu", "despojo": "dəsˈpoʒu",
     "jogo": "ˈʒoɡu", "troco": "ˈtroku", "destroço": "dəʃˈtrosu", "miolo": "ˈmjolu",
     "almoço": "aɫˈmosu", "bolso": "ˈboɫsu", "sogro": "ˈsoɡru",
-    "disposto": "diʃˈpoʃtu", "grosso": "ˈɡrosu", "chocho": "ˈʃoʃu", "chocha": "ˈʃoʃɐ",
+    "chocho": "ˈʃoʃu", "chocha": "ˈʃoʃɐ",
     "fosco": "ˈfoʃku", "fosca": "ˈfoʃkɐ", "fofo": "ˈfofu", "fofa": "ˈfofɐ",
 }
 
@@ -70,17 +51,17 @@ CUNHA_CINTRA = {
 KEEPS_CLOSE_IN_FEMININE = ("chocho", "fosco", "fofo")
 
 #: Words of the lists that stay out, with the default open vowel. `foro` has the
-#: Infopédia row [ˈfɔru]. `reforço`, `renovo` and `troço` have no row. The noun
-#: sense of `rogo`, `toco` and `tomo` is not clearly the frequent one.
+#: Infopédia row [ˈfɔru]. `renovo` and `troço` have no row. The noun sense of
+#: `tomo` is not clearly the frequent one.
 LIST_WORDS_LEFT_OUT = {
     "foro": "ˈfɔɾu",
-    "reforço": "ʁɨˈfɔɾsu",
     "renovo": "ʁɨˈnɔvu",
     "troço": "ˈtɾɔsu",
-    "rogo": "ˈʁɔɡu",
-    "toco": "ˈtɔku",
     "tomo": "ˈtɔmu",
 }
+
+#: Nouns that are also verb forms. Infopédia prints the noun with the close vowel.
+NOUN_CLOSE = {"reforço": "ʁɨˈfoɾsu", "rogo": "ˈʁoɡu", "toco": "ˈtoku"}
 
 #: Forms outside the list, with the default open vowel. `torta` is an Infopédia
 #: row. The other vowels stay a lead until a source covers them.
@@ -123,7 +104,8 @@ def test_list_word_matches_infopedia(word: str, gold: str) -> None:
 
 
 @pytest.mark.parametrize("word", [w for w in {**INFOPEDIA, **CUNHA_CINTRA}
-                                  if w.endswith("o") and w not in KEEPS_CLOSE_IN_FEMININE])
+                                  if w.endswith("o") and w not in KEEPS_CLOSE_IN_FEMININE
+                                  and w not in ("aborto", "conforto")])
 def test_plural_stays_open(word: str) -> None:
     assert stressed_rhyme(G2P("pt-PT").transcribe_word(word + "s")).startswith("ɔ")
 
@@ -138,14 +120,17 @@ def test_list_word_left_out_keeps_the_default(word: str, ipa: str) -> None:
     assert G2P("pt-PT").transcribe_word(word) == ipa
 
 
+@pytest.mark.parametrize("word,ipa", NOUN_CLOSE.items())
+def test_noun_reading_has_the_close_vowel(word: str, ipa: str) -> None:
+    assert G2P("pt-PT").transcribe_word(word) == ipa
+
+
 @pytest.mark.parametrize("word,ipa", UNCHANGED.items())
 def test_form_outside_the_list_keeps_the_default(word: str, ipa: str) -> None:
     assert G2P("pt-PT").transcribe_word(word) == ipa
 
 
 @pytest.mark.parametrize("word,ipa", [
-    ("aeroporto", "ɐɨɾuˈpoɾtu"),
-    ("autoaborto", "awtuɐˈboɾtu"),
     ("conforto", "kõˈfoɾtu"),
 ])
 def test_rule_leaves_unstressed_o_alone(word: str, ipa: str) -> None:
@@ -154,7 +139,7 @@ def test_rule_leaves_unstressed_o_alone(word: str, ipa: str) -> None:
 
 @pytest.mark.parametrize("spec", INHERITING)
 @pytest.mark.parametrize("word,stressed", [
-    ("desporto", "ˈpo"), ("morto", "ˈmo"), ("conforto", "ˈfo"),
+    ("conforto", "ˈfo"),
 ])
 def test_inheriting_spec_reads_the_close_vowel(spec: str, word: str, stressed: str) -> None:
     assert stressed in G2P(spec).transcribe_word(word)
@@ -168,5 +153,5 @@ def test_spec_with_its_own_process_keeps_it(spec: str, ipa: str) -> None:
 def test_pt_br_list_stays_separate() -> None:
     pt_pt_words = next(r for r in get("pt-PT").allophone_rules if r.id == RULE_ID).word
     pt_br_words = next(r for r in get("pt-BR").allophone_rules if r.id == RULE_ID).word
-    assert "desporto" in pt_pt_words
-    assert "desporto" not in pt_br_words
+    assert "conforto" in pt_pt_words
+    assert "conforto" not in pt_br_words

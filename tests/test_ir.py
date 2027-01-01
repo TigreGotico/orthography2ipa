@@ -2,6 +2,7 @@
 reference interpreter (docs/ir/o2i-ir-v1.md)."""
 import ast
 import csv
+import dataclasses
 import hashlib
 import json
 import os
@@ -75,7 +76,7 @@ class TestCanonicalForm:
         vocabulary |= {"has_stress", "idx_eq_stressed", "idx_lt_stressed", "idx_gt_stressed",
                        "idx_eq_stressed_minus_1", "idx_in_secondary", "coda", "onset", "nucleus",
                        "lit", "group", "any", "set", "bol", "eol", "seq", "alt", "opt", "star",
-                       "plus", "ahead", "behind"}
+                       "plus", "ahead", "behind", "other", "later"}
         found = set()
 
         def walk(v):
@@ -148,7 +149,7 @@ class TestRevision:
 
     def test_an_unknown_syll_relation_is_refused(self, pt_ir):
         interp = Interpreter(pt_ir)
-        ctx = type("Ctx", (), {"syll_idx": [0], "stressed": 0, "secondary": ()})()
+        ctx = type("Ctx", (), {"syll_idx": [0], "stressed": 0, "secondary": (), "second": None})()
         with pytest.raises(ValueError, match="unknown syll relation 'idx_typo_stressed'"):
             interp._syll("idx_typo_stressed", ctx, 0)
 
@@ -581,7 +582,7 @@ class TestVowelLetters:
 
 class TestSecondaryStress:
     # Alternating feet leftward from the main stress (Hayes 1995 ch. 3).
-    @pytest.mark.parametrize("word,ipa", [("information", "ˌɪnfəˈmæʃən"), ("examination", "ɛkˌsæmɪˈnæʃən")])
+    @pytest.mark.parametrize("word,ipa", [("information", "ˌɪnfəˈmeɪʃən"), ("examination", "ɪɡˌzæmɪˈneɪʃən")])
     def test_english_feet(self, word, ipa):
         assert Interpreter(build_ir("en-GB")).transcribe(word) == ipa
 
@@ -765,6 +766,7 @@ def test_revision_does_not_depend_on_hash_seed():
 
 def test_transcription_revision(monkeypatch):
     from orthography2ipa import revision
+    monkeypatch.setattr(revision, "_packaged_path", lambda code, group: None)
     spec = revision.spec_revision("pt-PT")
     expected = lambda lexicon: "sha256:" + hashlib.sha256(f"{spec}\n{lexicon}".encode()).hexdigest()  # noqa: E731
     monkeypatch.setattr(revision, "lexicon_revision", lambda code, patches=False: f"sha256:lex{int(patches)}")
@@ -778,10 +780,10 @@ def test_transcription_revision(monkeypatch):
 
 def test_output_changing_fields_have_semantics_versions():
     names = set(layout.manifest(build_ir("pt-PT")).split(";"))
-    assert {"collapse_geminates=1", "apostrophe_elision=1", "clitic_marks=1", "compound_last=1",
-            "allophony_geminate=1", "tonic_after_diphthong=1", "hiatus=2", "overrides=1"} <= names
-    assert "ipa_diphthongs=1" in layout.manifest(build_ir("it-IT")).split(";")
-    assert "ipa_diphthongs=1" not in names
+    assert {"collapse_geminates=1", "apostrophe_elision=2", "clitic_marks=1", "compound_last=1",
+            "allophony_geminate=1", "tonic_after_diphthong=1", "hiatus=2", "overrides=2"} <= names
+    assert "ipa_diphthongs=2" in layout.manifest(build_ir("it-IT")).split(";")
+    assert "ipa_diphthongs=2" not in names
 
 
 @pytest.mark.parametrize("code", ["pt-PT", "pt-BR"])
@@ -818,3 +820,12 @@ class TestDialectDropAllophoneRules:
         monkeypatch.setitem(transforms.DIALECT_PROFILES, "galician", bad)
         with pytest.raises(ValueError, match="NO_SUCH_RULE"):
             build_ir("pt-PT", dialect_profile="galician")
+
+
+def test_word_rows_add_no_unit_with_a_stress_mark_to_the_onset_table():
+    # A unit like [bˌ] multiplies the table and the compile time.
+    spec = get("nl-NL")
+    rows = dataclasses.replace(spec, word_exceptions={**(spec.word_exceptions or {}),
+                                                      "qqb": "ˈab", "qqs": "ˌasˈa"})
+    table = [build_ir("nl-NL", spec=s)["stress"]["mark_onsets"]["table"] for s in (spec, rows)]
+    assert table[0] == table[1]

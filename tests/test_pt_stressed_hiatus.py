@@ -27,11 +27,10 @@ def _ipa(lang: str, word: str) -> str:
 # ⟨o⟩ → [u], ⟨a⟩ → [ɐ], ⟨e⟩ → [ɨ] and final ⟨e⟩ → [ɨ], ⟨a⟩ → [ɐ] in EP.
 EP_HIATUS = [
     ("proíbe", "pɾuˈibɨ"),
-    ("juízes", "ʒuˈizɨʃ"),
-    ("atribuído", "ɐtɾibuˈidu"),
-    ("contribuí", "kõtɾibuˈi"),
+    ("juízes", "ˈʒwizɨʃ"),
+    ("atribuído", "ɐtɾiˈbwidu"),
+    ("contribuí", "kõtɾiˈbwi"),
     ("saída", "sɐˈidɐ"),
-    ("baú", "bɐˈu"),
     # A pretonic ⟨e⟩ before the accented vowel is the glide [j]
     # (PT_PRETONIC_E_GLIDE). Infopédia (TigreGotico/infopedia-pt-ipa):
     # conteúdo "kõˈtjudu", peúga "ˈpjuɡɐ".

@@ -40,6 +40,9 @@ _ENTRY_NAMES = (
     "audible", "circumfix_tail", "vowel_nucleus", "prevocalic_backoff",
 )
 _NO_STRESS = -1
+#: The most words of a hyphen run that are looked up as one spelling (3.11).
+#: A bound keeps the cost of a long run linear.
+_MAX_JOINED_PARTS = 8
 
 WORD, WS, PUNCT, DIGIT, UNKNOWN = "grapheme", "whitespace", "punctuation", "digit", "unknown"
 
@@ -67,6 +70,7 @@ class WordResult:
     paths: Tuple[Tuple[Tuple[str, ...], int], ...] = ()
     forced: bool = False
     override: bool = False
+    key: Optional[str] = None  # Lexicon spelling before the mark stage.
 
 
 @dataclass
@@ -79,8 +83,12 @@ class Result:
 class _Word:
     surface: str
     hyphen_joined: bool = False
+    #: The hyphen char that joins this word to the one before, else empty.
+    hyphen: str = ""
     pausal: bool = False
     forced: Optional[str] = None
+    #: Whether 3.11 made this word from a hyphen run.
+    run: bool = False
     #: The spelling before the caller's mark stage, when it differs: the lexicon key.
     key: Optional[str] = None
 
@@ -115,6 +123,7 @@ class _Ctx:
     syll_idx: Optional[List[Optional[int]]] = None
     stressed: Optional[int] = None
     secondary: FrozenSet[int] = frozenset()
+    second: Optional[Tuple[int, int]] = None  # first and stressed syllable of the second part of a compound
     aperture: Optional[List[Optional[bool]]] = None
     cands: Optional[List[List[Tuple[str, int]]]] = None
     source: str = ""
@@ -187,16 +196,25 @@ class Interpreter:
         self.word = ir["word"]
         self._exceptions = dict(self.word["exceptions"])
         self._fragment_words = dict(self.word.get("words", ()))
+        self._apostrophe_suffixes = dict(self.word.get("apostrophe_suffixes", ()))
+        compounds = self.word.get("compounds") or {"last_parts": (), "joins": ()}
+        self._last_parts = frozenset(compounds["last_parts"])
+        self._last_part_lengths = sorted({len(part) for part in self._last_parts}, reverse=True)
+        self._joins = tuple(compounds["joins"])
         self._tokens: Dict[str, Tuple[Token, ...]] = {}
         self._words: Dict[Tuple[str, int], "WordResult"] = {}
         self._segments: Dict[Tuple[str, int], Tuple[Sequence[str], Tuple[str, ...]]] = {}
         self.stress = ir.get("stress")
+        self._bare_joins = tuple(row for row in self._joins if not self.stress or self.stress["mark"] not in row[0])
         self._marked = (frozenset(self.stress["marked"])
                         if self.stress and self.stress.get("marked_nucleus") else frozenset())
         self.syll = ir.get("syllable") or {}
         self._composition = ir.get("composition")
         self._bounds_cache: Dict[str, FrozenSet[int]] = {}
         self._allo = ir.get("allophony")
+        self._mutators = [r for r in self._allo["rules"] if "mutate_at" in r] if self._allo else []
+        self._segment_rules = [r for r in self._allo["rules"] if "seg" in r] if self._allo else []
+        self._rule_index: Dict[Tuple[str, int], List[dict]] = {}
         self._allophone_map = dict(ir["allophone_map"]) if "allophone_map" in ir else None
         self._mark_atoms = tuple(ir["atoms"]["mark"])
         self._affricates = tuple(ir["atoms"]["affricates"])
@@ -204,12 +222,28 @@ class Interpreter:
         self._hiatus_cache: Dict[str, FrozenSet[int]] = {}
         self._syll_cache: Dict[str, List[str]] = {}
         self.hooks = Hooks()
+        self._cliticless = frozenset(self.stress["cliticless"]) if self.stress else frozenset()
         if self.stress:
-            self._cliticless = frozenset(self.stress["cliticless"])
             self._stress_words = dict(self.stress.get("words", ()))
+            self._neutral = dict(self.stress.get("neutral", ()))
+            self._neutral_lengths = sorted({len(ending) for ending in self._neutral}, reverse=True)
+            compounds = self.stress.get("compounds") or {"parts": (), "links": ()}
+            self._compound_parts = frozenset(compounds["parts"])
+            self._compound_lengths = sorted({len(part) for part in self._compound_parts}, reverse=True)
+            self._compound_links = ("", *compounds["links"])
+            first = self.stress.get("first_parts") or {"words": (), "endings": ()}
+            self._first_parts = dict(first["words"])
+            self._first_lengths = sorted({len(part) for part in self._first_parts}, reverse=True)
+            self._derivation_endings = frozenset(first["endings"])
+            self._compound_seams = frozenset(d for d in self.stress["mark_diphthongs"]
+                                             if len(d) == 2 and all(self._c(ch, "orth_vowel") for ch in d))
             self._noncohering = self.stress.get("noncohering")
+            self._noncohering_bases = dict((self._noncohering or {}).get("bases", ()))
             onsets = self.stress.get("mark_onsets")
             self._mark_table = {tuple(t) for t in onsets["table"]} if onsets else None
+            closed = self.stress.get("mark_closed")
+            self._closed_vowels = frozenset(closed["vowels"]) if closed else frozenset()
+            self._closed_table = {tuple(t) for t in closed["table"]} if closed else None
         self._hiatus_endings = tuple(self.syll.get("hiatus_endings", ()))
         self._hiatus_on = bool(self.syll.get("closed_hiatus") or self.syll.get("final_diphthongs")
                                or self._hiatus_endings)
@@ -636,34 +670,66 @@ class Interpreter:
     def _group_words(self, text: str, words: List[_Word], lexicon) -> None:
         tokens = self.tokenize(text)
         current: List[str] = []
-        joined = after_hyphen = False
+        joined = after_hyphen = ""
 
         def flush():
             if current:
-                words.append(_Word("".join(current), joined))
+                words.append(_Word("".join(current), bool(joined), joined))
                 current.clear()
 
         for token in tokens:
             if token.kind == WS:
                 flush()
-                after_hyphen = False
+                after_hyphen = ""
             elif token.kind == PUNCT and self._internal_apostrophe(text, token):
                 current.append(token.grapheme)
             elif token.kind == PUNCT and self._opens_listed_word(text, token, lexicon):
                 flush()
-                joined, after_hyphen = after_hyphen, False
+                joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme)
             elif token.kind == PUNCT:
-                after_hyphen = bool(current) and len(token.grapheme) == 1 and self._c(token.grapheme, "hyphen")
+                after_hyphen = (token.grapheme if current and len(token.grapheme) == 1
+                                and self._c(token.grapheme, "hyphen") else "")
                 flush()
                 if words and any(self._c(c, "pause") for c in token.grapheme):
                     words[-1].pausal = True
             else:
                 tail = text[token.position:token.position + token.length][len(token.grapheme):]
                 if not current:
-                    joined, after_hyphen = after_hyphen, False
+                    joined, after_hyphen = after_hyphen, ""
                 current.append(token.grapheme + tail)
         flush()
+
+    def _join_listed(self, words: List[_Word], start: int, lexicon) -> None:
+        """Make one word of each hyphen run from *start* whose run spelling
+        has an override, the longest run at each position first (3.11)."""
+        i = start
+        while i < len(words) - 1:
+            end = i + 1
+            while end < len(words) and end - i < _MAX_JOINED_PARTS and words[end].hyphen_joined:
+                end += 1
+            for stop in range(end, i + 1, -1):
+                run = words[i:stop]
+                key = run[0].key or run[0].surface
+                key += "".join(w.hyphen + (w.key or w.surface) for w in run[1:])
+                if self._run_override(self.respell(key), lexicon):
+                    surface = run[0].surface + "".join(w.hyphen + w.surface for w in run[1:])
+                    words[i:stop] = [_Word(surface, run[0].hyphen_joined, run[0].hyphen, run[-1].pausal,
+                                           run=True, key=key if key != surface else None)]
+                    break
+            i += 1
+
+    def _run_override(self, word: str, lexicon) -> bool:
+        """Whether :meth:`_override_for` reads *word*, a run spelling. An
+        elided clitic counts only before the first hyphen."""
+        if self._whole_word_override(word, lexicon) is not None:
+            return True
+        suffixed = self._apostrophe_suffix(word)
+        if suffixed is not None and self._whole_word_override(suffixed[0], lexicon) is not None:
+            return True
+        return any(self._whole_word_override(host, lexicon) is not None
+                   for apostrophe, host in self._elided_hosts(word)
+                   if not any(self._c(c, "hyphen") for c in word[:apostrophe]))
 
     def _apostrophe_token(self, token: Token) -> bool:
         return len(token.grapheme) == 1 and self._c(token.grapheme, "apostrophe")
@@ -706,17 +772,19 @@ class Interpreter:
             keys.append(stripped)
         if self.word["internal_apostrophe"]:
             keys += [k.replace("’", "'") for k in keys if "’" in k]
+        keys += [k.replace("‐", "-").replace("‑", "-") for k in keys if "‐" in k or "‑" in k]
         for k in keys:
-            hit = self._exceptions.get(k)
-            if hit is not None:
-                return hit
-            if lexicon:
-                hit = lexicon.get(self.nfc(k))
+            listed = self.nfc(k)
+            row = self._exceptions.get(k)
+            # A lexicon holds the citation form of a clitic, and the row holds the form in running speech.
+            if row is not None and listed in self._cliticless:
+                return row
+            for table in (lexicon or {}, self._fragment_words):
+                hit = table.get(listed)
                 if hit is not None:
                     return hit
-            hit = self._fragment_words.get(self.nfc(k))
-            if hit is not None:
-                return hit
+            if row is not None:
+                return row
         return None
 
     def _elided_hosts(self, word: str) -> List[Tuple[int, str]]:
@@ -736,6 +804,67 @@ class Interpreter:
                 splits.append((i, host))
         return splits
 
+    def _apostrophe_suffix(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (host, IPA of the suffix) when a suffix of
+        ``word.apostrophe_suffixes`` follows its last apostrophe (3.5.5)."""
+        if not self._apostrophe_suffixes:
+            return None
+        cut = next((i for i in range(len(word) - 1, 0, -1) if self._c(word[i], "apostrophe")), 0)
+        ipa = self._apostrophe_suffixes.get(self.casefold(word[cut + 1:]))
+        return (word[:cut], ipa) if cut and ipa is not None and self._c(word[cut - 1], "alpha") else None
+
+    @staticmethod
+    def _suffix_after(ipa: str, suffix: str) -> str:
+        """*suffix* without a first sound that already ends *ipa*."""
+        return suffix[1:] if ipa.endswith(suffix[:1]) else suffix
+
+    def _last_part(self, word: str) -> Optional[Tuple[str, str]]:
+        """*word* as (first, last) when the longest part of ``word.compounds`` that
+        ends it leaves a word before it, and *word* is no such part (3.5.6)."""
+        lowered = self.casefold(word)
+        if lowered in self._last_parts:
+            return None
+        for length in self._last_part_lengths:
+            first = lowered[:-length]
+            if (len(first) >= 3 and lowered[-length:] in self._last_parts and self._has_vowel(first)
+                    and all(self._c(c, "alpha") for c in lowered)
+                    and not (self.stress and first in self.stress.get("prefixes", ()))):
+                return word[:-length], word[-length:]
+        return None
+
+    def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
+        """The two parts of *word*, each with its part of *key*. The key decides the cut,
+        and a combining mark of *word* stays with the letter before it. A key with other
+        letters, from a ``respell`` row that fits only one of the two, does not count."""
+        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
+        if key is not None and len(key) != len(letters):
+            key = None
+        listed = self._last_part(key or word)
+        if key is None or listed is None:
+            return listed and ((listed[0], None), (listed[1], None))
+        cut = letters[len(listed[0])]
+        return tuple((part, entry if entry != part else None) for part, entry in zip((word[:cut], word[cut:]), listed))
+
+    @staticmethod
+    def _seam(first: str, last: str, joins) -> Tuple[Tuple[str, str], Tuple[Tuple[str, str, str, str], ...]]:
+        """*first* and *last* after the first row of *joins* that fits them, and that row."""
+        for row in joins:
+            left, right, left_out, right_out = row
+            if first.endswith(left) and last.startswith(right):
+                return (first[:len(first) - len(left)] + left_out, right_out + last[len(right):]), (row,)
+        return (first, last), ()
+
+    def _join_parts(self, first: str, last: str, paths=()) -> Tuple[Tuple[str, str], tuple]:
+        """The readings of the two parts of a compound as they meet: the stress of the
+        first part, then the first row of ``joins`` that fits the seam (3.5.6). The
+        *paths* of the first part have no stress mark and try the row of the reading first."""
+        mark = self.stress["mark"] if self.stress else ""
+        last = last.replace(mark, "")
+        joined, row = self._seam(first if mark in first else mark + first, last, self._joins)
+        joins = (*((left.replace(mark, ""), right, left_out.replace(mark, ""), right_out)
+                   for left, right, left_out, right_out in row), *self._bare_joins) if paths else ()
+        return joined, tuple((self._seam("".join(segments), last, joins)[0], cost) for segments, cost in paths)
+
     def _override_for(self, word: str, lexicon) -> Optional[str]:
         override = self._whole_word_override(word, lexicon)
         if override is not None:
@@ -743,29 +872,37 @@ class Interpreter:
         for apostrophe, host in self._elided_hosts(word):
             host_ipa = self._whole_word_override(host, lexicon)
             if host_ipa is not None:
-                return self._join_clitic(self._clitic_ipa(word, apostrophe), host_ipa)
+                return self._join_clitic(word, apostrophe, host_ipa)
         return None
 
-    def _join_clitic(self, clitic: str, host_ipa: str) -> str:
+    def _join_clitic(self, word: str, apostrophe: int, host_ipa: str) -> str:
+        """The reading of the clitic before *apostrophe*, joined to *host_ipa*."""
+        clitic = self._clitic_ipa(word, apostrophe, host_ipa)
         if host_ipa[:1] not in self.word["clitic_marks"]:
             return clitic + host_ipa
         if not any(self._c(c, "ipa_vowel") for c in clitic):
             return host_ipa[0] + clitic + host_ipa[1:]
-        segments = self.segment(clitic, self._affricates)
+        segments = self.segment(clitic, self._mark_atoms)
         if self._c(segments[-1][0], "ipa_vowel"):
             return clitic + host_ipa
         return "".join(segments[:-1]) + host_ipa[0] + segments[-1] + host_ipa[1:]
 
-    def _clitic_ipa(self, word: str, apostrophe: int) -> str:
-        paths = self._word_paths(word, 1)
+    def _clitic_ipa(self, word: str, apostrophe: int, host_ipa: str) -> str:
+        """The clitic reads its own letters, and its sound rules see the first
+        sound of *host_ipa*: pt-BR d'escola has the affricate of [i]."""
+        following = next((i for i in range(apostrophe + 1, len(word)) if self._c(word[i], "apostrophe")), len(word))
+        word = word[:following]
+        count = sum(1 for t in self.grapheme_tokens(word) if t.position < apostrophe)
+        sounds = "".join(c for c in host_ipa if c not in self.word["clitic_marks"])
+        paths = self._word_paths(word, 1, before=(count, sounds))
         if not paths:
             return ""
-        count = sum(1 for t in self.grapheme_tokens(word) if t.position < apostrophe)
         return "".join(paths[0][0][:count])
 
     def noncohering_split(self, word: str) -> Optional[Tuple[str, str]]:
         """*word* as (base, suffix) when it ends in a suffix that starts a
-        stress domain of its own, or ``None``."""
+        stress domain of its own, or ``None``. A base of ``bases`` has the
+        spelling that it has as a word."""
         if not self.stress or self._noncohering is None:
             return None
         key = self.nfc(self.casefold(word))
@@ -776,7 +913,7 @@ class Interpreter:
             # assimilation to the suffix onset (feliz-mente [ʒm]).
             if key.endswith(suffix) and len(key) > len(suffix) and self._c(key[-len(suffix) - 1], "orth_vowel"):
                 cut = len(word) - len(suffix)
-                return word[:cut], word[cut:]
+                return self._noncohering_bases.get(key[:-len(suffix)], word[:cut]), word[cut:]
         return None
 
     def _is_cliticless(self, word: str, elided: bool = True) -> bool:
@@ -910,6 +1047,8 @@ class Interpreter:
             return st is not None and idx is not None
         if st is None or idx is None:
             return False
+        if ctx.second is not None and idx >= ctx.second[0]:
+            st = ctx.second[1]
         if rel == "idx_eq_stressed":
             return idx == st
         if rel == "idx_lt_stressed":
@@ -962,12 +1101,12 @@ class Interpreter:
 
     # ─── S7: allophony ───────────────────────────────────────────────
     def _rescore_pass(self, runs: List[Tuple[int, int]], tokens: List[Token], entries: List[int],
-                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary,
+                      cands: List[List[Tuple[str, int]]], syll_idx, stressed, secondary, second,
                       bounds: FrozenSet[int]) -> List[list]:
         out = list(cands)
         for start, end in runs:
             ctx = _Ctx(entries[start:end], tokens[start:end],
-                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
+                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary, second,
                        cands=cands[start:end], source="".join(t.grapheme for t in tokens[start:end]),
                        bounds=bounds)
             for local in range(end - start):
@@ -1000,8 +1139,8 @@ class Interpreter:
                 continue
             ipa = ctx.cands[j][0][0]
             marker = None
-            for rule in self._allo["rules"]:
-                if rule.get("mutate_at") != step or ipa not in rule["phonemes"]:
+            for rule in self._mutators:
+                if rule["mutate_at"] != step or ipa not in rule["phonemes"]:
                     continue
                 if marker is None:
                     marker = ctx
@@ -1041,10 +1180,21 @@ class Interpreter:
         return bool(0 <= before < n and self._slot_bits(ctx, before) & vowel
                     and 0 <= after < n and self._slot_bits(ctx, after) & vowel)
 
+    def _rules_for(self, ipa: str, entry: int) -> List[dict]:
+        """The allophone rules that name *ipa* and do not exclude the grapheme of *entry*, in order."""
+        found = self._rule_index.get((ipa, entry))
+        if found is None:
+            key = self.entries[entry]["key"]
+            found = self._rule_index[ipa, entry] = [
+                rule for rule in self._allo["rules"] if ipa in rule["phonemes"] and not any(
+                    q[0] == "entry_in" and q[1] == 0 and key not in q[2]
+                    for q in (rule["when"][1:] if rule["when"][0] == "and" else [rule["when"]]))]
+        return found
+
     def _realize(self, ipa: str, ctx: _Ctx, i: int) -> Optional[str]:
         twin = self._twin_side(ipa, ctx, i)
-        for rule in self._allo["rules"]:
-            if ipa in rule["phonemes"] and self._eval(rule["when"], ctx, i):
+        for rule in self._rules_for(ipa, ctx.entries[i]):
+            if self._eval(rule["when"], ctx, i):
                 k = rule["phonemes"].index(ipa)
                 if twin is not None and not rule["aware"][k] and not (
                         rule["trig_next" if twin > 0 else "trig_prev"]
@@ -1091,7 +1241,8 @@ class Interpreter:
         syll_idx = list(ctx.syll_idx)
         syll_idx[i] = before + 1
         stressed = ctx.stressed + 1 if ctx.stressed > before else ctx.stressed
-        return replace(ctx, syll_idx=syll_idx, stressed=stressed)
+        second = ctx.second and tuple(k + 1 if k > before else k for k in ctx.second)
+        return replace(ctx, syll_idx=syll_idx, stressed=stressed, second=second)
 
     def _realize_one_segment(self, seg: str, segments: List[str], k: int, ctx: _Ctx, i: int,
                              slot_ctx: _Ctx) -> Optional[str]:
@@ -1113,9 +1264,9 @@ class Interpreter:
             nxt = None
         initial = i == 0 and k == 0
         final = self._eval(["word_final"], ctx, i) and k == len(segments) - 1
-        for rule in self._allo["rules"]:
-            seg_rule = rule.get("seg")
-            if seg_rule is None or seg not in rule["phonemes"]:
+        for rule in self._segment_rules:
+            seg_rule = rule["seg"]
+            if seg not in rule["phonemes"]:
                 continue
             if seg_rule["initial"] >= 0 and bool(seg_rule["initial"]) != initial:
                 continue
@@ -1201,10 +1352,11 @@ class Interpreter:
         new.sort(key=lambda x: x[1])
         return new[:width]
 
-    def _slots(self, word: str, context: bool, allophony: bool = True):
+    def _slots(self, word: str, context: bool, allophony: bool = True, before: Optional[Tuple[int, str]] = None):
         """The grapheme tokens of *word* and each one's S6 candidates, after
         S7 when *allophony* holds. *context* gives the slots the word's stress
-        and syllable context; without it the slots read their runs alone."""
+        and syllable context; without it the slots read their runs alone.
+        *before* gives a slot and the IPA that stands there in the last S7 pass."""
         tokens = self.tokenize(word)
         g_tokens = [t for t in tokens if t.kind == WORD]
         entries = [t.entry for t in g_tokens]
@@ -1212,6 +1364,7 @@ class Interpreter:
         syll_idx = None
         stressed: Optional[int] = None
         secondary: FrozenSet[int] = frozenset()
+        second: Optional[Tuple[int, int]] = None
         aperture = None
         if context and g_tokens:
             runs = [(0, len(g_tokens))]
@@ -1223,6 +1376,7 @@ class Interpreter:
                 if self._is_cliticless(word):
                     stressed = _NO_STRESS
                 secondary = self.secondary_positions(len(sylls), stressed)
+                second = self._second_part(word, sylls, stressed)
             syll_idx = self._map_tokens_to_syllables(g_tokens, sylls)
             if "silent_tail" in self.syll:
                 aperture = self._aperture(sylls, syll_idx)
@@ -1241,7 +1395,7 @@ class Interpreter:
         cands: List[List[Tuple[str, int]]] = [[] for _ in g_tokens]
         for start, end in runs:
             ctx = _Ctx(entries[start:end], g_tokens[start:end],
-                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary,
+                       syll_idx[start:end] if syll_idx is not None else None, stressed, secondary, second,
                        aperture[start:end] if aperture is not None else None, bounds=bounds)
             for local in range(end - start):
                 cands[start + local] = self._branches(ctx, local, g_tokens[start + local])
@@ -1250,7 +1404,10 @@ class Interpreter:
                      for slot in self.hooks.rescore(word, g_tokens, cands, syll_idx, stressed)]
         if self._allo and allophony:
             for _ in range(self._allo["passes"]):
-                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, bounds)
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
+            if before and before[0] < len(cands) and before[1]:
+                cands[before[0]] = [(before[1], 0)]
+                cands = self._rescore_pass(runs, g_tokens, entries, cands, syll_idx, stressed, secondary, second, bounds)
         return g_tokens, cands
 
     def lattice(self, word: str) -> List[Tuple[Token, List[Tuple[str, int]]]]:
@@ -1260,11 +1417,11 @@ class Interpreter:
         return [(t, c) for t, c in zip(g_tokens, cands) if c]
 
     def _word_paths(self, word: str, width: int, context: Optional[bool] = None,
-                    allophony: bool = True):
+                    allophony: bool = True, before: Optional[Tuple[int, str]] = None):
         """Beam paths of *word*: [(segments, cost, graphemes)], best first."""
         if context is None:
             context = bool(self.word["context_beam"])
-        g_tokens, cands = self._slots(word, context, allophony)
+        g_tokens, cands = self._slots(word, context, allophony, before)
         self._constrain_nasal_carriers(cands)
         beam = [([], 0)]
         spelled = []
@@ -1494,10 +1651,21 @@ class Interpreter:
         else:
             sylls = self._vowel_groups(word, nucleus, self._marked_cuts(word, nucleus))
         if self._onsets:
-            return self._rebalance(sylls, nucleus, self._written_units, self._licit_written_onset, cuts)
+            return self._rebalance(sylls, nucleus, self._written_units,
+                                   lambda run, before: self._licit_written_onset(run), cuts)
         if cuts:
-            return self._rebalance(sylls, nucleus, list, lambda run: True, cuts)
+            return self._rebalance(sylls, nucleus, list, lambda run, before: True, cuts)
         return sylls
+
+    def _prefix_cut(self, low: str) -> int:
+        """The length of the prefix that ends its own syllable in *low*, or 0."""
+        for rule in self.syll.get("prefix_cuts", ()):
+            if low.startswith(rule["prefix"]):
+                stem = low[len(rule["prefix"]):]
+                if stem[:1] in rule["onset"] and any(stem.startswith(t) for t in rule["stems"]):
+                    return len(rule["prefix"])
+                break
+        return 0
 
     def _fragment_cuts(self, word: str) -> Tuple[FrozenSet[int], Dict[int, int]]:
         """3.7.6: the offsets where the fragment tables start a syllable, and the
@@ -1546,12 +1714,9 @@ class Interpreter:
             k = low.find(stem)
             if k >= 0:
                 cuts.update(k + o for o in offsets)
-        for rule in self.syll.get("prefix_cuts", ()):
-            if low.startswith(rule["prefix"]):
-                stem = low[len(rule["prefix"]):]
-                if stem[:1] in rule["onset"] and any(stem.startswith(t) for t in rule["stems"]):
-                    cuts.add(len(rule["prefix"]))
-                break
+        prefix = self._prefix_cut(low)
+        if prefix:
+            cuts.add(prefix)
         seams = self.syll.get("seams")
         if seams:
             cps = [ord(c) for c in low]
@@ -1640,7 +1805,7 @@ class Interpreter:
                         and not (len(rest) > 1 and (self._c(rest[1], "orth_vowel") or rest[1] == rest[0]))
                         and not any(rest.startswith(g) for g in rule["multi_keys"])):
                     found.append(k)
-                elif any(rest.startswith(o) for o in rule.get("atonic_onsets", ())):
+                if any(rest.startswith(o) for o in rule.get("atonic_onsets", ())):
                     found.append(k)
                     atonic.append(k)
         rule = self.syll.get("final_diphthongs")
@@ -1666,20 +1831,24 @@ class Interpreter:
             return frozenset()
         return frozenset(range(stressed % 2, stressed - 1, 2))
 
-    def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
+    def _known_stress(self, word: str, sylls: Sequence[str], neutral: bool = True) -> Optional[int]:
+        """The stress that a table of the spec gives, or None where only the default applies."""
         n = len(sylls)
-        if n <= 1:
-            return 0
         st = self.stress
-        n_from_end = self._stress_words.get(self.nfc(self.lower(word)), 0)
+        lowered = self.lower(word)
+        n_from_end = self._stress_words.get(self.nfc(lowered), 0)
         if 0 < n_from_end <= n:
             return n - n_from_end
+        if n <= 1:
+            return None
         if st["marked"]:
             marked = set(st["marked"])
             for idx, syllable in enumerate(sylls):
                 if any(ch in marked for ch in syllable):
                     return idx
-        lowered = self.lower(word)
+        index = self._compound_stress(lowered)
+        if index is not None:
+            return min(index, n - 1)
         for ending in st["final"]:
             if lowered.endswith(ending):
                 return n - 1
@@ -1689,6 +1858,113 @@ class Interpreter:
         for ending in st["antepenult"]:
             if lowered.endswith(ending):
                 return max(0, n - 3)
+        for beginning in st.get("second", ()):
+            if lowered.startswith(beginning):
+                return 1
+        for length in self._neutral_lengths if neutral else ():
+            bases = self._neutral.get(lowered[-length:]) if length < len(lowered) else None
+            if bases is not None:
+                for base in bases:
+                    stem = lowered[:-length] + base
+                    index = self._known_stress(stem, self.syllables(stem), len(base) < length)
+                    if index is not None and index < n:
+                        return index
+                return None
+        return None
+
+    def _compound_part(self, lowered: str) -> int:
+        """The length of the second part of a compound, or 0 for another word."""
+        prefixes = self.stress.get("prefixes", ())
+        start = self._first_part(lowered)
+        for length in self._compound_lengths:
+            first = lowered[:-length]
+            if len(first) < start or lowered[-length:] not in self._compound_parts or not self._has_vowel(first):
+                continue
+            seam = lowered[-length - 1:len(lowered) - length + 1]
+            if seam in self._compound_seams:
+                continue
+            for prefix in prefixes:
+                if first.startswith(prefix):
+                    if first == prefix or not self._has_vowel(first[len(prefix):]) and not self._listed(first):
+                        return 0
+                    break
+            return length
+        return 0
+
+    def _first_part(self, lowered: str) -> int:
+        """The length of the longest listed first part of a compound, or 0 for another word."""
+        for length in self._first_lengths:
+            rest = lowered[length:]
+            if (len(rest) >= 3 and lowered[:length] in self._first_parts and self._has_vowel(rest)
+                    and rest not in self._derivation_endings):
+                return length
+        return 0
+
+    def _has_vowel(self, text: str) -> bool:
+        return any(self._c(ch, "orth_vowel") for ch in text)
+
+    def _listed(self, first: str) -> bool:
+        """Whether *first*, with or without a link, is an entry of the word table."""
+        return any(first.endswith(link) and first[:len(first) - len(link)] in self._stress_words
+                   for link in self._compound_links)
+
+    def _compound_stress(self, lowered: str) -> Optional[int]:
+        """The stress of the first part of a compound, or None for another word."""
+        start = self._first_part(lowered)
+        if start:
+            return self._first_parts[lowered[:start]] - 1
+        length = self._compound_part(lowered)
+        if not length:
+            return None
+        first = lowered[:-length]
+        for link in self._compound_links:
+            stem = first[:len(first) - len(link)]
+            if stem and first.endswith(link):
+                index = self._known_stress(stem, self.syllables(stem))
+                if index is not None:
+                    return index
+        return self.detect_stress(first, self.syllables(first))
+
+    def _second_part(self, word: str, sylls: Sequence[str], stressed: int) -> Optional[Tuple[int, int]]:
+        """The first syllable of the second part of a compound, and the syllable
+        that is stressed when the part is a word, or None."""
+        lowered = self.lower(word)
+        length = self._compound_part(lowered)
+        end = len(sylls)
+        if not length:
+            lowered, length = self._compound_base(lowered)
+            end = len(self.syllables(lowered))
+        if not length or stressed < 0:
+            return None
+        part = lowered[-length:]
+        own = self.syllables(part)
+        start = end - len(own)
+        if start <= stressed or start >= len(sylls):
+            return None
+        return start, min(start + self.detect_stress(part, own), len(sylls) - 1)
+
+    def _compound_base(self, lowered: str) -> Tuple[str, int]:
+        """The compound that *lowered* is, with an ending added, and the length of its second part."""
+        for ending_length in self._neutral_lengths:
+            bases = self._neutral.get(lowered[-ending_length:]) if ending_length < len(lowered) else None
+            if bases is not None:
+                for base in bases:
+                    stem = lowered[:-ending_length] + base
+                    length = self._compound_part(stem) if lowered.startswith(stem) else 0
+                    if length:
+                        return stem, length
+                break
+        return lowered, 0
+
+    def detect_stress(self, word: str, sylls: Sequence[str]) -> int:
+        n = len(sylls)
+        if n <= 1:
+            return 0
+        known = self._known_stress(word, sylls)
+        if known is not None:
+            return known
+        st = self.stress
+        lowered = self.lower(word)
         pos = st["default"]
         index = min(pos - 1, n - 1) if pos >= 1 else max(0, n + pos)
         for prefix in st.get("prefixes", ()):
@@ -1834,7 +2110,7 @@ class Interpreter:
         return (default if n >= -default else -n) if default < 0 else -n
 
     # ─── S9f: mark placement ─────────────────────────────────────────
-    def _licit_onset(self, run: str) -> bool:
+    def _licit_onset(self, run: str, before: str) -> bool:
         if not run:
             return True
         if not all(self._c(ch, "alpha") or self._comb(ch) for ch in run):
@@ -1847,6 +2123,8 @@ class Interpreter:
             return False
         if len(units) == 1:
             return True
+        if before[-1:] in self._closed_vowels:
+            return tuple(units) in self._closed_table
         return tuple(units) in self._mark_table
 
     def _rebalance(self, syllables: List[str], nucleus: Sequence[bool], split, licit,
@@ -1872,7 +2150,7 @@ class Interpreter:
                 units = split(onset)
                 for k in range(len(units), 0, -1):
                     tail = "".join(units[len(units) - k:])
-                    if licit(tail):
+                    if licit(tail, out[-1] if k == len(units) else ""):
                         keep = len(tail)
                         break
             if keep >= len(onset):
@@ -1931,6 +2209,23 @@ class Interpreter:
                 if syllables[i - 1] and syllables[i]
                 and self._c(syllables[i - 1][-1], "basic_vowel") and self._c(syllables[i][0], "basic_vowel")]
 
+    def _merged_sites(self, syllables: Sequence[str], ipa_sylls: Sequence[str]) -> List[int]:
+        merged: List[int] = []
+        glided = -1
+        for site in self._merge_sites(syllables):
+            slot = site - len(merged)
+            inner = (0 < slot <= len(ipa_sylls) and slot - 1 != glided
+                     and sum(self._c(ch, "basic_vowel") for ch in syllables[site - 1]) == 1
+                     and self._inner_glide(ipa_sylls[slot - 1]))
+            if inner or slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
+                                                       or self._c(ipa_sylls[slot][0], "glide")):
+                merged.append(site)
+                glided = slot - 1
+        return merged
+
+    def _inner_glide(self, syll: str) -> bool:
+        return any(self._c(syll[i], "glide") and self._vowel_char(syll[i + 1]) for i in range(1, len(syll) - 1))
+
     def _contact_units(self, run: str) -> List[str]:
         units = self.stress["contact_units"]
         out: List[str] = []
@@ -1988,6 +2283,11 @@ class Interpreter:
             return None
         return syll[:i], syll[i:]
 
+    def _one_nucleus(self, written: str, head: str, tail: str) -> bool:
+        """Whether the cut divides an entry of ``ipa_diphthongs`` whose first half is not the last letter of *written*."""
+        return any(head.endswith(d[:i]) and tail.startswith(d[i:]) and written[-1:].lower() != d[0]
+                   for d in self.stress.get("ipa_diphthongs", ()) for i in range(1, len(d)))
+
     def _align(self, syllables: Sequence[str], ipa_sylls: Sequence[str]):
         contacts = self._vowel_contacts(syllables)
         if not contacts:
@@ -1999,6 +2299,8 @@ class Interpreter:
         for k in range(1, len(syllables)):
             kind = contacts.get(k)
             cut = self._split_first_nucleus(pending) if kind else None
+            if kind == "hiatus" and cut is not None and self._one_nucleus(syllables[k - 1], *cut):
+                cut = None
             if kind == "merge" and cut is not None:
                 slots.append(len(out))
                 continue
@@ -2021,11 +2323,21 @@ class Interpreter:
         if syllables is None or not ipa_sylls or not 0 <= stress_index < len(syllables):
             return None
         marked = set(self.stress["marked"])
-        if not marked or not any(ch in marked for ch in syllables[stress_index]):
+        if not marked:
             return None
-        sites = self._merge_sites(syllables)
-        if len(syllables) - len(sites) != len(ipa_sylls):
+        sites = self._merged_sites(syllables, ipa_sylls)
+        lost = len(syllables) - len(sites) - len(ipa_sylls)
+        # A plain syllable counts from the end, unless a dropped final vowel breaks that count.
+        end_lost = (sites and lost == 1 and self._c(syllables[-1][-1], "basic_vowel")
+                    and not self._ends_in_vowel("".join(ipa_sylls)))
+        if not end_lost and not any(ch in marked for ch in syllables[stress_index]):
             return None
+        if lost and (lost != 1 or stress_index == len(syllables) - 1 or not (
+                not self._ends_in_vowel("".join(ipa_sylls))
+                or self._vowel_char(ipa_sylls[-1][0]) and not self._c(syllables[-1][0], "basic_vowel"))):
+            sites = self._merge_sites(syllables)
+            if len(syllables) - len(sites) != len(ipa_sylls):
+                return None
         shifted = stress_index - sum(1 for site in sites if site <= stress_index)
         return shifted if 0 <= shifted < len(ipa_sylls) else None
 
@@ -2039,12 +2351,7 @@ class Interpreter:
     def _lost_after_stress(self, ipa: str, syllables, ipa_sylls, stress_index: int) -> bool:
         if self._ends_in_vowel(ipa):
             return False
-        merged: List[int] = []
-        for site in self._merge_sites(syllables):
-            slot = site - len(merged)
-            if slot >= len(ipa_sylls) or not (self._vowel_char(ipa_sylls[slot][0])
-                                              or self._c(ipa_sylls[slot][0], "glide")):
-                merged.append(site)
+        merged = self._merged_sites(syllables, ipa_sylls)
         return len(syllables) - len(merged) != len(ipa_sylls) or any(s > stress_index for s in merged)
 
     def _glide_to_diphthong(self, syllables, ipa_sylls: List[str], stress_index: int) -> List[str]:
@@ -2113,11 +2420,12 @@ class Interpreter:
                     else:
                         merged.append(syll)
                 ipa_sylls = merged
-            elif overflow < 0 and stress_index <= len(ipa_sylls) - 1 and (
-                    self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                    or self._glide_anchored(syllables, ipa_sylls, stress_index) is not None):
-                lost = self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)
-                target = stress_index if lost else self._glide_anchored(syllables, ipa_sylls, stress_index)
+            elif overflow < 0 and (
+                    self._glide_anchored(syllables, ipa_sylls, stress_index) is not None
+                    or stress_index <= len(ipa_sylls) - 1
+                    and self._lost_after_stress(ipa, syllables, ipa_sylls, stress_index)):
+                anchor = self._glide_anchored(syllables, ipa_sylls, stress_index)
+                target = stress_index if anchor is None else anchor
                 for sec in secondary:
                     if 0 <= sec < len(ipa_sylls) and sec != target:
                         ipa_sylls[sec] = self._prefix_mark(ipa_sylls[sec], self.stress["secondary_mark"])
@@ -2174,6 +2482,40 @@ class Interpreter:
                 folded.append(syllable)
             offset += len(syllable)
         return folded if len(folded) < len(syllables) else None
+
+    def _merge_silent_syllables(self, word: str, ipa: str, path, sylls: List[str], idx: int) -> List[str]:
+        """*sylls* with each syllable after *idx* that has no vowel in *ipa* joined to the
+        syllable before it (com.plete.ly, re.quire)."""
+        if idx < 0 or len(sylls) - idx < 2 or path is None or not path[2]:
+            return sylls
+        sounds = len(self.syllabify_for_mark(ipa))
+        joined = "".join(path[0])
+        if len(sylls) <= sounds or joined != ipa and len(self.syllabify_for_mark(joined)) != sounds:
+            return sylls
+        tokens = self.grapheme_tokens(word)
+        pairs = list(self._token_index(tokens, path[2], path[0]))
+        ending = len(pairs) == len(path[2]) - 1
+        if len(pairs) != len(path[2]) and not ending:
+            return sylls
+        owner = self._map_tokens_to_syllables(tokens, sylls)
+        voiced = {owner[t] for t, segment in pairs if self._vowel_offsets(segment)}
+        ends = list(accumulate(map(len, sylls)))
+        if not voiced.issuperset(range(idx + 1)) or any(
+                (self._vowel_offsets(segment) or [0])[0] > 0 and tokens[t].position + tokens[t].length > ends[owner[t]]
+                and self._c(word[tokens[t].position], "orth_vowel") and self._c(word[ends[owner[t]]], "orth_vowel")
+                for t, segment in pairs):
+            return sylls
+        if ending:
+            if idx + 1 >= sounds:
+                return sylls
+            return sylls[:sounds - 1] + ["".join(sylls[sounds - 1:])]
+        out: List[str] = []
+        for i, syll in enumerate(sylls):
+            if i > idx and i not in voiced:
+                out[-1] += syll
+            else:
+                out.append(syll)
+        return out if len(out) == sounds else sylls
 
     def _cut_written_syllables(self, word: str, ipa: str, path, syllables: List[str],
                                division: Optional[List[str]]) -> Optional[List[str]]:
@@ -2239,6 +2581,38 @@ class Interpreter:
         cut = [ipa[a:b] for a, b in zip(edges, edges[1:])]
         return cut if len(cut) > len(sylls) else division
 
+    def _cut_prefix(self, word: str, ipa: str, path, division: Optional[List[str]]) -> Optional[List[str]]:
+        """*division* with the consonants at the prefix boundary of *word* split there."""
+        prefix = self._prefix_cut(self.lower(word))
+        if not prefix or path is None or not path[2]:
+            return division
+        whole = "".join(path[0])
+        if whole != ipa and self._collapse_geminates(whole) != ipa:
+            return division
+        tokens = self.grapheme_tokens(word)
+        pairs = list(self._token_index(tokens, path[2], path[0]))
+        if len(pairs) != len(path[2]):
+            return division
+        at = offset = 0
+        for t, segment in pairs:
+            if tokens[t].position < prefix < tokens[t].position + tokens[t].length:
+                return division
+            if tokens[t].position >= prefix:
+                at = offset
+                break
+            offset += len(segment)
+        if whole != ipa:
+            at = len(self._collapse_geminates(whole[:at]))
+        nuclei = self._vowel_offsets(ipa)
+        left = max((v for v in nuclei if v < at), default=None)
+        right = min((v for v in nuclei if v >= at), default=None)
+        if left is None or right is None:
+            return division
+        sylls = division or self.syllabify_for_mark(ipa)
+        bounds = {b for b in accumulate(map(len, sylls)) if not left < b <= right} | {at}
+        edges = [0, *sorted(bounds)]
+        return [ipa[a:b] for a, b in zip(edges, edges[1:])]
+
     # ─── S9: word finalisation ───────────────────────────────────────
     def _collapse_geminates(self, ipa: str) -> str:
         out: List[str] = []
@@ -2271,8 +2645,12 @@ class Interpreter:
             ipa_count = self.stress.get("ipa_count")
             sylls = self.syllabify_for_mark(ipa) if ipa_count else self.syllables(word)
             idx = self.detect_stress(word, sylls)
+            if not ipa_count:
+                sylls = self._merge_silent_syllables(word, ipa, path, sylls, idx)
             folded = None if ipa_count else self._fold_inserted_nuclei(word, ipa, path)
             division = self._cut_written_syllables(word, ipa, path, sylls, folded)
+            if self.stress.get("mark_prefix"):
+                division = self._cut_prefix(word, ipa, path, division)
             accent2 = self.stress.get("accent2")
             mark = (accent2["mark"] if accent2 and len(sylls) >= 2 and idx == len(sylls) - 2
                     and word and self.lower(word[-1]) in accent2["finals"] else None)
@@ -2624,9 +3002,37 @@ class Interpreter:
                          key: Optional[str] = None) -> WordResult:
         override = forced if forced is not None else self._override_for(key or word, lexicon)
         paths = []
-        split = None if override is not None or key is not None else self.noncohering_split(word)
-        if split is not None:
+        plain = override is None and key is None
+        elided = self._elided_hosts(word) if plain else []
+        suffixed = self._apostrophe_suffix(word) if override is None and not elided else None
+        parts = self._last_part_keyed(word, key) if override is None and not elided and not suffixed else None
+        if parts is not None:
+            first, last = (self.transcribe_word(part, width, lexicon, key=entry) for part, entry in parts)
+            joined, paths = self._join_parts(first.ipa, last.ipa, first.paths)
+            return WordResult(word, "".join(joined), self._dropped(word), paths, False, first.override and last.override, key)
+        split = self.noncohering_split(word) if plain and not elided and not suffixed else None
+        if suffixed is not None:
+            listed = self._apostrophe_suffix(key) if key is not None else None
+            host = self.transcribe_word(suffixed[0], width, lexicon, key=listed and listed[0])
+            paths = tuple(((*segments, self._suffix_after("".join(segments), suffixed[1])), cost)
+                          for segments, cost in host.paths)
+            return WordResult(word, host.ipa + self._suffix_after(host.ipa, suffixed[1]), self._dropped(word), paths,
+                              False, host.override, key)
+        if elided:
+            host = self.transcribe_word(elided[-1][1], width, lexicon)
+            ipa, paths = host.ipa, host.paths
+            starts = [0] + [apostrophe + 1 for apostrophe, _ in elided]
+            for start, (apostrophe, _) in reversed(list(zip(starts, elided))):
+                part = word[start:]
+                clitic = self._clitic_ipa(part, apostrophe - start, ipa)
+                ipa = self._join_clitic(part, apostrophe - start, ipa)
+                paths = [((clitic, *segments), cost) for segments, cost in paths]
+        elif split is not None:
             base = self.transcribe_word(split[0], width, lexicon).ipa
+            for final, joined in self._noncohering.get("final", ()):
+                if base.endswith(final):
+                    base = base[:-len(final)] + joined
+                    break
             ipa = (base.replace(self.stress["mark"], self.stress["secondary_mark"])
                    + self.transcribe_word(split[1], width, lexicon).ipa)
         elif override is not None:
@@ -2638,7 +3044,7 @@ class Interpreter:
             best = paths[0] if paths else None
             ipa = self._finalize(word, word if best is None else "".join(best[0]), best, collapse=True)
         return WordResult(word, ipa, self._dropped(word), tuple((p[0], p[1]) for p in paths),
-                          forced is not None, override is not None)
+                          forced is not None, override is not None, key)
 
     def _contact_ipa(self, word: str) -> Optional[str]:
         """3.5.1: the reading of a loanword whose letters are all in the chars of
@@ -2687,7 +3093,7 @@ class Interpreter:
         return out
 
     def _sandhi(self, words: List[str], surfaces: List[str], pausal: List[bool],
-                joined: List[str]) -> List[str]:
+                joined: List[str], right_joined: List[Optional[str]]) -> List[str]:
         result = list(words)
         word_rules = [rule for rule in self.ir["sandhi"] if "word" in rule]
         for i in range(len(result)):
@@ -2713,7 +3119,7 @@ class Interpreter:
                 if "pause" in rule or "word" in rule:
                     continue
                 if not (self._side_holds(rule, "left", left, surfaces[i], joined[i])
-                        and self._side_holds(rule, "right", right, surfaces[i + 1], joined[i + 1])):
+                        and self._side_holds(rule, "right", right, surfaces[i + 1], right_joined[i + 1])):
                     continue
                 if "left_out" in rule and not left_done:
                     result[i] = self._sub(rule["left"], rule["left_out"], left)
@@ -2727,8 +3133,10 @@ class Interpreter:
     def _joined(words: List[_Word]) -> List[str]:
         """The joined spelling of each word: for a word joined to the one before by a
         hyphen, the surface of that word, ``-`` and its own surface; else its surface
-        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words."""
-        return [words[k - 1].surface + "-" + w.surface if k and w.hyphen_joined else w.surface
+        (docs/ir/o2i-ir-v1.md, 3.10.1). It spans at most two words. A word of a
+        hyphen run writes its own hyphens as ``-``."""
+        surfaces = [w.surface.replace("‐", "-").replace("‑", "-") if w.run else w.surface for w in words]
+        return [surfaces[k - 1] + "-" + surfaces[k] if k and w.hyphen_joined else surfaces[k]
                 for k, w in enumerate(words)]
 
     @staticmethod
@@ -2741,16 +3149,17 @@ class Interpreter:
         return {"start": start, "after_pause": after_pause, "start_or_after_pause": start or after_pause}[at]
 
     @staticmethod
-    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: str) -> bool:
+    def _side_holds(rule: dict, side: str, ipa: List[int], surface: str, joined: Optional[str]) -> bool:
         """The *side* pattern finds a match in the IPA and, when the rule has them, the
         spelling pattern finds a match in the surface of the word and the joined
-        spelling pattern in its joined spelling."""
+        spelling pattern in its joined spelling. A word with no joined spelling
+        fails a joined spelling pattern."""
         if pattern.search(rule[side], ipa, 0, pattern.group_count(rule[side])) is None:
             return False
         for key, text in ((side + "_spelling", surface), (side + "_joined_spelling", joined)):
             node = rule.get(key)
-            if node is not None and pattern.search(
-                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None:
+            if node is not None and (text is None or pattern.search(
+                    node, [ord(c) for c in text], 0, pattern.group_count(node)) is None):
                 return False
         return True
 
@@ -2778,6 +3187,7 @@ class Interpreter:
             self._group_words(self._run_text(text), words, lexicon)
             if unmarked and unmarked[0] != text:
                 self._key_words(words[start:], unmarked[0], lexicon)
+            self._join_listed(words, start, lexicon)
         if words:
             words[-1].pausal = True
         return words
@@ -2812,8 +3222,11 @@ class Interpreter:
         if self.stress is not None and self.stress["compound_last"]:
             ipa_words = self._mark_compounds(words, ipa_words)
         if self.ir.get("sandhi"):
+            joined = self._joined(words)
+            # A run that no hyphen joins to the word before is no right member of a pair.
+            right_joined = [None if w.run and not w.hyphen_joined else j for w, j in zip(words, joined)]
             ipa_words = self._sandhi(ipa_words, [w.surface for w in words], [w.pausal for w in words],
-                                     self._joined(words))
+                                     joined, right_joined)
         if self.hooks.sandhi is not None:
             rewritten = self.hooks.sandhi(list(ipa_words), [w.surface for w in words],
                                           [w.pausal for w in words])
@@ -2828,7 +3241,7 @@ class Interpreter:
         if ipa:
             ipa = self.nfc(ipa)
         return Result(ipa, tuple(WordResult(w.surface, self.nfc(iw) if iw else iw, r.dropped, r.paths, r.forced,
-                                            r.override)
+                                            r.override, r.key)
                                  for w, r, iw in zip(words, results, ipa_words)))
 
     def transcribe(self, text: str, *, width: int = 1, lexicon=None) -> str:

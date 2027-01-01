@@ -168,7 +168,11 @@
     "source": "wikidata",
     "notes": "the centre of the Trás-os-Montes e Alto Douro dialect area (Bragança, Chaves, Valpaços) — a province-level point, not a town. [Wikidata Q369458 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

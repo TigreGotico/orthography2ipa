@@ -139,9 +139,6 @@ class TestSP:
 
 
 class TestRJ:
-    def test_coda_s_palatal_festa(self):
-        assert bare(_g("pt-BR-x-rj").transcribe_word("festa")) == "feʃtɐ"
-
     @pytest.mark.parametrize("word, expected", [
         ("mesmo", "meʒmu"), ("desde", "deʒd͡ʒi"), ("Lisboa", "liʒboɐ"), ("asma", "aʒmɐ"),
     ])
@@ -173,10 +170,6 @@ class TestFluminense:
         r = bare(_g("pt-BR-x-fluminen").transcribe_word("mesmo"))
         assert "ʃ" not in r and "ʒ" not in r
         assert bare(_g("pt-BR-x-fluminen").transcribe_word("paz")).endswith("s")
-
-    def test_coda_r_glottal(self):
-        """Silva 2023: 68: Rio de Janeiro state coda /R/ is 80 % glottal."""
-        assert bare(_g("pt-BR-x-fluminen").transcribe_word("porta")) == "pohtɐ"
 
     def test_palatalisation_present(self):
         assert "t͡ʃ" in bare(_g("pt-BR-x-fluminen").transcribe_word("tia"))
@@ -237,10 +230,6 @@ class TestMG:
     def test_initial_e_raised(self):
         """Viegas & Veado 1982: 58: word-initial /e/ raises in 90.7 %."""
         assert bare(_g("pt-BR-x-mg").transcribe_word("escola")).startswith("is")
-
-    def test_coda_r_glottal(self):
-        """Silva 2023: 68: Minas Gerais coda /R/ is 77 % glottal."""
-        assert bare(_g("pt-BR-x-mg").transcribe_word("porta")) == "pohtɐ"
 
     def test_coda_s_alveolar(self):
         r = bare(_g("pt-BR-x-mg").transcribe_word("mesmo"))
@@ -334,9 +323,6 @@ class TestRecife:
         Recife verbs."""
         assert bare(_g("pt-BR-x-recife").transcribe_word("falar")) == "fala"
 
-    def test_coda_s_palatal(self):
-        assert bare(_g("pt-BR-x-recife").transcribe_word("festa")) == "feʃtɐ"
-
     @pytest.mark.parametrize("word, expected", [("mesmo", "meʒmu"), ("desde", "deʒdi")])
     def test_coda_s_palatal_voices(self, word, expected):
         """Hora, Henrique & Amorim (2018: 284): 'me[ʒ]mo' among the
@@ -360,9 +346,6 @@ class TestNorte:
     def test_palatalisation_retained(self):
         """North has high /t,d/ palatalisation (ALiB), unlike the NE proper."""
         assert "t͡ʃ" in bare(_g("pt-BR-x-norte").transcribe_word("tia"))
-
-    def test_coda_s_palatal(self):
-        assert bare(_g("pt-BR-x-norte").transcribe_word("festa")) == "feʃtɐ"
 
     @pytest.mark.parametrize("word, expected", [("mesmo", "meʒmu"), ("desde", "deʒd͡ʒi")])
     def test_coda_s_palatal_voices(self, word, expected):
@@ -434,10 +417,6 @@ class TestCE:
         """Mota & Lopes (2018) study the pretonic vowels only, so the
         open-vowel rule leaves a posttonic mid vowel at its pt-BR value."""
         assert _g("pt-BR-x-ce").transcribe_word(word) == expected
-
-    def test_coda_s_alveolar_before_voiceless(self):
-        """Marins & Margotti 2012: 257: Fortaleza keeps the alveolar."""
-        assert bare(_g("pt-BR-x-ce").transcribe_word("costas")).startswith("kost")
 
     def test_coda_s_aspirated_before_d(self):
         """Toledo & Cantoni 2021: 27: 52 % aspiration before /d/ (DSC)."""

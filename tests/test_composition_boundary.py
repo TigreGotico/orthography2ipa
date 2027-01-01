@@ -5,6 +5,7 @@ The expected strings are worked out by hand from the algorithm in 3.4.1: the mad
 spec maps every letter to itself, ⟨s⟩ to [S] at a stem start and to [z] between vowels,
 ⟨m⟩ and ⟨i⟩ to [M] and [I] at a stem start and ⟨a⟩ to [A] at a stem end (the last three as allophone rules).
 """
+import dataclasses
 import json
 import subprocess
 from pathlib import Path
@@ -17,7 +18,7 @@ from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.schema import LanguageSpecModel
-from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec
+from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec, StressRules
 from tests.tok_best import best_ipa
 
 REPO = Path(__file__).resolve().parent.parent
@@ -115,6 +116,24 @@ def test_the_position_stem_initial_ranks_after_word_final_and_before_intervocali
     assert entry["positional"][0][0] == ["boundary", 0]
 
 
+@pytest.mark.parametrize("word,ipa", [
+    ("giremet", "girEmit"),       # gir | e.met: open, no consonant after the boundary; the second ⟨e⟩ is not the first vowel
+    ("girstrepel", "girstrEpil"), # gir | stre.pel: three consonants after the boundary
+    ("girpelt", "girpƐlt"),       # gir | pelt: closed
+    ("girmopel", "girmopil"),     # gir | mo.pel: ⟨e⟩ is not the first vowel of the second part
+    ("gaspelt", "gaspilt"),       # no boundary
+])
+def test_the_first_vowel_of_a_second_part_has_its_own_positions(word, ipa, tmp_path):
+    spec = LanguageSpec(
+        code="xx-comp", name="Made up", family="Test", script="Latin",
+        graphemes={c: [c] for c in "abdegilmnoprstu"}, allophones={},
+        positional_graphemes={"e": {P.NUCLEUS_STEM_OPEN: ["E"], P.NUCLEUS_STEM_CLOSED: ["Ɛ"], P.DEFAULT: ["i"]}},
+        stress=StressRules(stress_mark="", default_position=-1), composition={"first": [{"element": "gir", "stems": ["eme", "strep", "pel", "mop"]}]})
+    doc = _ir_doc(spec)
+    assert Interpreter(doc).transcribe(word) == ipa
+    assert _lua(doc, [word], tmp_path) == [ipa]
+
+
 def test_the_legacy_tokenizer_loads_the_spec_and_ignores_the_table():
     assert isinstance(best_ipa(PhonetokTokenizer(_spec()), "girosole"), str)
 
@@ -159,16 +178,17 @@ def test_the_manifest_lists_the_names_only_when_the_ir_uses_them():
     assert layout.min_spec_version(_ir_doc()) == "1.1"
 
 
-def test_the_minimum_spec_version_of_two_shipped_languages():
-    assert layout.min_spec_version(build_ir("pt-PT")) == "1.0"
-    assert layout.min_spec_version(build_ir("it-IT")) == "1.1"
+def test_the_minimum_spec_version_of_three_shipped_languages():
+    assert layout.min_spec_version(build_ir("fr-FR")) == "1.0"
+    assert layout.min_spec_version(build_ir("pt-PT")) == "1.1"
+    assert layout.min_spec_version(build_ir("it-IT")) == "1.3"
 
 
 def test_the_spec_version_is_the_same_in_python_and_lua():
     import re
     lua = (REPO / "orthography2ipa" / "ir" / "interpreter.lua").read_text(encoding="utf-8")
     found = re.search(r"M\.SPEC_VERSION = \{(\d+), (\d+)\}", lua)
-    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 1)
+    assert (int(found.group(1)), int(found.group(2))) == layout.SPEC_VERSION == (1, 8)
 
 
 def test_every_introduced_name_is_a_known_name():
@@ -182,3 +202,14 @@ def test_the_boundary_cache_has_the_same_bound_in_python_and_lua():
     py = (REPO / "orthography2ipa" / "ir" / "interpreter.py").read_text(encoding="utf-8")
     bound = re.search(r"self\._bounds_count >= (\d+)", lua).group(1)
     assert re.search(rf"len\(self\._bounds_cache\) >= {bound}\b", py)
+
+
+def test_stem_follows_counts_the_slots_to_the_boundary(tmp_path):
+    # asal | to: the ⟨a⟩ at index 2 has two slots to the ⟨t⟩, the ⟨a⟩ at index 0 has four
+    rule = AllophoneRule(id="a_far", phonemes=("a",), surface="Q", stem_follows=2)
+    spec = dataclasses.replace(_spec(), allophone_rules=(rule,),
+                               composition={"first": [{"element": "asal", "stems": ["to"]}]})
+    doc = _ir_doc(spec)
+    assert Interpreter(doc).transcribe("asalto") == "azQlto"
+    assert Interpreter(doc).transcribe("asalmo") == "azalmo"
+    assert _lua(doc, ["asalto", "asalmo"], tmp_path) == ["azQlto", "azalmo"]

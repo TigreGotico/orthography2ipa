@@ -490,7 +490,7 @@ Stubs (40): Barama `bbg`, Bekwel `bkw`, Bubi `buw`, Bwisi `bwz`, Duma `dma`, Fan
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [Jola-Fonyi](https://tigregotico.github.io/orthography2ipa/#dyo) | `dyo` | skeleton | Atlantic-Congo |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [Mandinka](mnk.md) (page) | `mnk` | research | Mande |
 | [N'Ko (Manding koiné)](nqo.md) (page) | `nqo` | research | Mande |
 | [Guinea-Bissau Creole (Kriol)](https://tigregotico.github.io/orthography2ipa/#pov) | `pov` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -556,7 +556,7 @@ Stubs (47): Abron `abr`, Adangbe `adq`, Adamorobe Sign Language `ads`, Awutu `af
 | [Eastern Maninkakan](https://tigregotico.github.io/orthography2ipa/#emk) | `emk` | skeleton | Mande |
 | [Pular (Fula, Guinea)](fuf.md) (page) | `fuf` | research | Atlantic-Congo |
 | [Northern Kissi](https://tigregotico.github.io/orthography2ipa/#kqs) | `kqs` | skeleton | Atlantic-Congo |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [East Limba](https://tigregotico.github.io/orthography2ipa/#lma) | `lma` | skeleton | Atlantic-Congo |
 | [Mende](men.md) (page) | `men` | research | Mande |
 | [Mano](https://tigregotico.github.io/orthography2ipa/#mev) | `mev` | skeleton | Mande |
@@ -884,7 +884,7 @@ Stubs (1): Réunion Creole French `rcf`.
 | [Fula (Fulah / Fulfulde / Pular)](ff.md) (page) | `ff` | research | Atlantic-Congo |
 | [Pular (Fula, Guinea)](fuf.md) (page) | `fuf` | research | Atlantic-Congo |
 | [Mankanya](https://tigregotico.github.io/orthography2ipa/#knf) | `knf` | skeleton | Atlantic-Congo |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [Mandinka](mnk.md) (page) | `mnk` | research | Mande |
 | [N'Ko (Manding koiné)](nqo.md) (page) | `nqo` | research | Mande |
 | [Guinea-Bissau Creole (Kriol)](https://tigregotico.github.io/orthography2ipa/#pov) | `pov` | research | Indo-European > Italic > Romance > Ibero-Romance |
@@ -915,7 +915,7 @@ Stubs (1): Seychelles Sign Language `lsw`.
 | [Eastern Maninkakan](https://tigregotico.github.io/orthography2ipa/#emk) | `emk` | skeleton | Mande |
 | [Pular (Fula, Guinea)](fuf.md) (page) | `fuf` | research | Atlantic-Congo |
 | [Northern Kissi](https://tigregotico.github.io/orthography2ipa/#kqs) | `kqs` | skeleton | Atlantic-Congo |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [East Limba](https://tigregotico.github.io/orthography2ipa/#lma) | `lma` | skeleton | Atlantic-Congo |
 | [Loko](https://tigregotico.github.io/orthography2ipa/#lok) | `lok` | skeleton | Mande |
 | [Mende](men.md) (page) | `men` | research | Mande |
@@ -1143,7 +1143,7 @@ Stubs (28): Adhola `adh`, Ik `ikx`, Kumam `kdi`, Kakwa `keo`, Kupsabiny `kpz`, L
 | Spec | Code | Tier | Family |
 |:--|:--|:--|:--|
 | [Ki-Nubi (Nubi)](kcn.md) (page) | `kcn` | research | Afro-Asiatic > Semitic > Sudanic Creole Arabic |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [Guinea-Bissau Creole (Kriol)](https://tigregotico.github.io/orthography2ipa/#pov) | `pov` | research | Indo-European > Italic > Romance > Ibero-Romance |
 
 ### Western Sahara

@@ -111,6 +111,13 @@ def _sandhi_joined(ir: dict) -> None:
         rule.pop("right_joined_spelling", None)
 
 
+def _joined_words(ir: dict) -> None:
+    for name in ("exceptions", "words"):
+        if name in ir["word"]:
+            ir["word"][name] = [row for row in ir["word"][name]
+                                if not any(h in row[0] for h in "-\u2010\u2011")]
+
+
 def _mutate(ir: dict) -> None:
     for rule in (ir.get("allophony") or {}).get("rules", ()):
         rule.pop("mutate", None)
@@ -199,7 +206,14 @@ ABLATIONS: Dict[str, Callable[[dict], None]] = {
     "secondary": lambda ir: _clear(ir, "stress", "alternating"),
     "aperture": lambda ir: _drop(ir, "syllable", "silent_tail"),
     "prefixes": lambda ir: _clear(ir, "stress", "prefixes"),
+    "second_beginnings": lambda ir: _clear(ir, "stress", "second"),
+    "neutral_endings": lambda ir: _clear(ir, "stress", "neutral"),
+    "compound_parts": lambda ir: _drop(ir, "stress", "compounds"),
+    "compound_first_parts": lambda ir: _drop(ir, "stress", "first_parts"),
     "coda_liquid": lambda ir: _clear(ir, "stress", "coda_liquid"),
+    "joined_words": _joined_words,
+    "apostrophe_suffixes": lambda ir: _drop(ir, "word", "apostrophe_suffixes"),
+    "last_parts": lambda ir: _drop(ir, "word", "compounds"),
     "mutate": _mutate,
     "accent2": lambda ir: _drop(ir, "stress", "accent2"),
     "fold": lambda ir: _clear(ir, "char_maps", "fold"),

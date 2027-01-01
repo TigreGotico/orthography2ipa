@@ -469,21 +469,6 @@ def test_sp_word_initial_pretonic_en_raises_to_i():
 # ===========================================================================
 
 
-def test_rj_coda_r_velar():
-    """RJ_CODA_R_VELAR: a non-final coda /R/ is the velar fricative [x].
-
-    Rule notes: "Non-final coda /R/ (pre-consonantal: porta, carta) is the velar
-    fricative [x], the predominant cultured-Carioca variant (Callou 2010:138,
-    Callou 1987). Onset and intervocalic rhotics are untouched (they are not in
-    the coda)."
-
-    Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
-    """
-    assert _bare("pt-BR-x-rj", "porta") == "poxtɐ"
-    assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
-
-
 def test_rj_coda_r_final_aspiration():
     """RJ_CODA_R_FINAL: a word-final coda /R/ is the aspiration [h].
 
@@ -501,18 +486,6 @@ def test_rj_coda_r_final_aspiration():
 # ===========================================================================
 # pt-BR-x-fluminen — Fluminense
 # ===========================================================================
-
-
-def test_fluminense_coda_r_glottal():
-    """FLU_CODA_R_GLOTTAL: a non-final coda /R/ is the glottal fricative [h].
-
-    Rule notes: Silva (2023: 68, ALiB): 'no Rio de Janeiro, registramos 793
-    róticos, sendo 80% de glotal'.
-
-    Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
-    """
-    assert _bare("pt-BR-x-fluminen", "porta") == "pohtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
 
 
 def test_fluminense_coda_r_final_aspiration():
@@ -596,3 +569,15 @@ def test_mz_strong_rhotic_is_the_alveolar_trill():
     assert _bare("pt-MZ", "carro") == "karu"
     assert _bare("pt-PT", "carro") == "kaʁu"
     assert "ʁ" not in _bare("pt-MZ", "rato")
+
+
+def test_rj_coda_r_velar():
+    """A non-final coda /R/ is [x], the predominant cultured-Carioca variant
+    (Callou 2010: 138); the pt-BR base has the tap."""
+    assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
+    assert _bare("pt-BR", "carta") == "kaɾtɐ"
+
+
+def test_fluminense_coda_r_glottal():
+    """A non-final coda /R/ is [h] (Silva 2023: 68, ALiB: 80% of 793 tokens)."""
+    assert _bare("pt-BR-x-fluminen", "carta") == "kahtɐ"

@@ -4,6 +4,7 @@
   "script": "IPA-reconstruction",
   "script_type": "reconstruction",
   "graphemes_base": "sem",
+  "lexicon_base": false,
   "allophones_base": "sem",
   "inherits": "sem",
   "ancestors": [

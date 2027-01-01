@@ -439,8 +439,12 @@ class G2P:
 
     @staticmethod
     def _ir_surface(it, word: str) -> str:
-        """*word* as the word views index it: S1, then NFC."""
-        return unicodedata.normalize("NFC", it.prepare(word))
+        """*word* as the word views index it: S1, each grapheme in the case of
+        its key, as :meth:`transcribe` reads a word, then NFC."""
+        text = it.prepare(word)
+        letters = "".join(tok.grapheme + text[tok.position + len(tok.grapheme):tok.position + tok.length]
+                          for tok in it.tokenize(text))
+        return unicodedata.normalize("NFC", letters)
 
     def _ir_key(self, it, word: str, lexicon) -> str:
         """The spelling a word method transcribes: *word* itself when it has an
@@ -451,11 +455,11 @@ class G2P:
     def _ir_word(self, it, wr, width: int, lexicon) -> WordTranscription:
         """The :class:`WordTranscription` of the interpreter's word result *wr*."""
         override = wr.forced or wr.override
-        read = "" if wr.forced else self._rules_part(wr.word) if wr.override else wr.word
+        read = () if wr.forced else self._rules_parts(wr.word, wr.key)
         unmapped, coverage = self._unmapped_chars(wr.word, read)
         if unmapped:
             self._handle_unmapped(wr.word, unmapped)
-        confidence = 1.0 if override else lattice_confidence(self.ipa_lattice(wr.word))
+        confidence = 1.0 if override else lattice_confidence([s for part in read for s in self.ipa_lattice(part)])
         candidates = tuple(IPAPath(segs, cost / 1_000_000) for segs, cost in wr.paths) if width > 1 else ()
         return WordTranscription(word=unicodedata.normalize("NFC", wr.word), ipa=wr.ipa, candidates=candidates,
                                  unmapped=unmapped, coverage=coverage,
@@ -686,15 +690,15 @@ class G2P:
 
         A word with an override has lattice confidence ``1.0``.
         """
-        override = self._interpreter._override_for(word, self._ir_lexicon())
-        read = word if override is None else self._rules_part(word)
+        word = unicodedata.normalize("NFC", word)
+        read = self._rules_parts(word)
         unmapped, coverage = self._unmapped_chars(word, read)
-        if override is not None:
+        if not read or self._interpreter._override_for(word, self._ir_lexicon()) is not None:
             slots: List[SegmentSlot] = []
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
         else:
-            slots = self.ipa_lattice(word, beam_width=beam_width)
+            slots = [s for part in read for s in self.ipa_lattice(part, beam_width=beam_width)]
             per_slot = tuple(slot_confidence(s) for s in slots)
             lattice = lattice_confidence(slots)
         return ConfidenceBreakdown(
@@ -800,12 +804,20 @@ class G2P:
 
         Duplicates collapse, so the list can be shorter than *k*. An
         override, a hyphen-joined compound or a word that ends in a
-        ``noncohering_suffixes`` entry gives one reading. A word with no
-        pronounceable output gives an empty list.
+        ``noncohering_suffixes`` entry gives one reading. A word with an elided
+        clitic gives the readings of its host, each with the clitic, and so does a word
+        with a suffix after an apostrophe. A compound with a listed last part gives the
+        readings of its first part, each with the last part. A word
+        with no pronounceable output gives an empty list.
         """
         if k < 1:
             raise ValueError(f"k must be >= 1, got {k}")
         width = max(k, 8) if beam_width is None else beam_width
+        return [reading for reading in self._word_readings(word, k, width) if reading]
+
+    def _word_readings(self, word: str, k: int, width: int) -> List[str]:
+        """The candidates of *word*, with the empty reading of a silent host: a clitic
+        before such a host is a word of its own (fr-FR ``l'h``)."""
         it = self._interpreter
         lexicon = self._ir_lexicon()
         word = self._ir_key(it, word, lexicon)
@@ -813,16 +825,27 @@ class G2P:
         if override is not None:
             return [unicodedata.normalize("NFC", it._finalize(word, override, None, collapse=False))]
         if (self._ir_compound_elements(it, word, lexicon) is not None
-                or it.noncohering_split(word) is not None):
-            compound = self.transcribe_word(word)
-            return [compound] if compound else []
+                or not (elided := it._elided_hosts(word)) and it._apostrophe_suffix(word) is None
+                and it._last_part(word) is None
+                and it.noncohering_split(word) is not None):
+            return [self.transcribe_word(word)]
+        if (suffixed := it._apostrophe_suffix(word)) is not None and not elided:
+            readings = (reading + it._suffix_after(reading, suffixed[1])
+                        for reading in self._word_readings(suffixed[0], k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
+        if not elided and (parts := it._last_part(word)) is not None:
+            last = self.transcribe_word(parts[1])
+            readings = ("".join(it._join_parts(reading, last)[0]) for reading in self._word_readings(parts[0], k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
+        if elided:
+            apostrophe, host = elided[0]
+            readings = (it._join_clitic(word, apostrophe, reading)
+                        for reading in self._word_readings(host, k, width))
+            return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         paths = it._apply_ending(word, it._word_paths(word, width))
-        out: List[str] = []
-        for path in paths[:k] or [((word,), 0, ())]:
-            final = unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
-            if final and final not in out:
-                out.append(final)
-        return out
+        return list(dict.fromkeys(
+            unicodedata.normalize("NFC", it._finalize(word, "".join(path[0]), path, collapse=True))
+            for path in paths[:k] or [((word,), 0, ())]))
 
 
     def unmapped(self, text: str) -> Tuple[str, ...]:
@@ -835,17 +858,23 @@ class G2P:
         return tuple(tok.grapheme for tok in it.tokenize(self._ir_surface(it, text))
                      if tok.kind == ir_kinds.UNKNOWN and not _DIGIT_RE.match(tok.grapheme))
 
-    def _rules_part(self, word: str) -> str:
-        """The part of *word* that the rules read when the lexicon supplies it:
-        nothing for a whole-word entry, the elided clitic for an entry of its
-        host, else all of *word*."""
+    def _rules_parts(self, word: str, key: Optional[str] = None) -> Tuple[str, ...]:
+        """The parts of *word* that the rules read: none for a whole-word entry, the
+        elided clitic for an entry of its host, the parts of the host for a suffix
+        after an apostrophe, those of both parts for a compound with a listed last
+        part, else *word*. *key* is the spelling to look up in place of *word*."""
         it, lexicon = self._interpreter, self._ir_lexicon()
-        if it._whole_word_override(word, lexicon) is not None:
-            return ""
-        for apostrophe, host in it._elided_hosts(word):
-            if it._whole_word_override(host, lexicon) is not None:
-                return word[:apostrophe]
-        return word
+        if it._whole_word_override(key or word, lexicon) is not None:
+            return ()
+        if elided := it._elided_hosts(key or word):
+            return next((((key or word)[:apostrophe],) for apostrophe, host in elided
+                         if it._whole_word_override(host, lexicon) is not None), (word,))
+        if (suffixed := it._apostrophe_suffix(word)) is not None:
+            listed = it._apostrophe_suffix(key) if key is not None else None
+            return self._rules_parts(suffixed[0], listed and listed[0])
+        if (parts := it._last_part_keyed(word, key)) is not None:
+            return tuple(read for part in parts for read in self._rules_parts(*part))
+        return (word,)
 
     def _scan_chars(self, text: str) -> Tuple[List[str], int]:
         """The characters of the ``UNKNOWN`` and ``DIGIT`` tokens of *text*, and
@@ -864,12 +893,11 @@ class G2P:
                 total_chars += tok.length
         return unmapped, total_chars
 
-    def _unmapped_chars(self, word: str, read: Optional[str] = None) -> Tuple[Tuple[str, ...], float]:
-        """The unmapped characters of *read*, the part of *word* that the rules
-        read (all of it by default), and the fraction of the characters of
-        *word* that mapped. A letter that the lexicon or forced IPA supplies is
-        mapped."""
-        unmapped, _ = self._scan_chars(word if read is None else read)
+    def _unmapped_chars(self, word: str, read: Tuple[str, ...]) -> Tuple[Tuple[str, ...], float]:
+        """The unmapped characters of *read*, the parts of *word* that the rules
+        read, and the fraction of the characters of *word* that mapped. A letter
+        that the lexicon or forced IPA supplies is mapped."""
+        unmapped = [char for part in read for char in self._scan_chars(part)[0]]
         _, total_chars = self._scan_chars(word)
         if total_chars == 0:
             return (), 1.0

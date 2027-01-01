@@ -34,7 +34,8 @@ LAYOUT = O(
     entries=L(O(key=S, cands=L(S), costs=L(I), bits=I, trie=I, onset=L(S),
                 positional=L(("pair", PRED, L(S))))),
     fallback=SSET,
-    word=O(exceptions=L(L(S)), words=L(L(S)), internal_apostrophe=I, apostrophe_elision=I,
+    word=O(exceptions=L(L(S)), words=L(L(S)), internal_apostrophe=I, apostrophe_elision=I, apostrophe_suffixes=L(L(S)),
+           compounds=O(last_parts=SSET, joins=L(L(S))),
            collapse_geminates=I, context_beam=I, tone_dock=L(S), clitic_marks=SSET, silent_stress_marks=SSET,
            virama_final=S),
     beam=O(tilde=S),
@@ -48,13 +49,14 @@ LAYOUT = O(
                stem_cuts=L(("pair", S, L(I))), prefix_cuts=L(O(prefix=S, onset=SSET, stems=L(S))),
                seams=O(suffixes=L(O(pattern=PAT, cut=I)), stems=L(S), next=SSET, closed_next=O(letters=SSET, vowels=SSET)),
                foreign=O(pattern=PAT, nuclei=L(S), finals=L(("pair", S, L(S)))), hiatus_endings=L(S)),
-    stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S),
-             default=I, cliticless=SSET, words=L(("pair", S, I)), compound_last=I, mark_diphthongs=L(S),
+    stress=O(mark=S, secondary_mark=S, alternating=I, prefixes=L(S), schwa_rimes=SSET, coda_liquid=I, accent2=O(mark=S, finals=SSET), iambic=O(max_onset=I), marked=SSET, final=L(S), penult=L(S), antepenult=L(S), second=L(S),
+             default=I, cliticless=SSET, words=L(("pair", S, I)), neutral=L(("pair", S, L(S))), compounds=O(parts=SSET, links=L(S)), first_parts=O(words=L(("pair", S, I)), endings=SSET), compound_last=I, mark_diphthongs=L(S),
              tonic_after_diphthong=L(S), stand_in=S, apply=I, contact_units=L(S),
              silent_units=SSET, ipa_diphthongs=L(S), marked_nucleus=I, ipa_count=I,
              mark_onsets=O(max=I, velar=S, table=L(L(S))),
+             mark_closed=O(vowels=SSET, table=L(L(S))), mark_prefix=I,
              weight=O(max_onset=I, superheavy_final=I),
-             noncohering=O(suffixes=L(S), exceptions=SSET)),
+             noncohering=O(suffixes=L(S), exceptions=SSET, bases=L(L(S)), final=L(L(S)))),
     atoms=O(mark=L(S), affricates=L(S)),
     allophony=O(passes=I, atoms=L(S), geminate=I, rules=L(_RULE)),
     sandhi=L(O(left=PAT, right=PAT, obligatory=I, left_out=TPL, right_out=TPL,
@@ -84,12 +86,12 @@ SEMANTICS = {
     "codepoint_map": 1, "contact": 1, "respell": 1, "pattern": 1, "trie": 1, "bits": 1, "predicate": 1, "candidates": 1,
     "beam": 1, "splitter": 1, "decision": 1, "sequencer": 1, "segment": 1, "word_has": 1,
     "spell_gate": 1, "positional_rewrite": 1, "gated_map": 1, "aligned_rewrite": 1,
-    "allophony": 1, "mark_placement": 1, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
+    "allophony": 1, "mark_placement": 4, "sandhi": 1, "sandhi_spelling": 1, "sandhi_joined": 1, "sandhi_pause": 1, "sandhi_word": 1, "rewrite": 1, "endings": 1, "inherent": 1, "written_onsets": 1, "vowel_letters": 1, "secondary": 1, "aperture": 1, "prefixes": 1, "second_beginnings": 1, "neutral_endings": 1, "compound_parts": 1, "compound_first_parts": 1, "coda_liquid": 1, "mutate": 1, "accent2": 1, "fold": 1, "tone_dock": 1, "iambic": 1, "prevocalic_backoff": 1,
     "weight": 1, "virama_final": 1, "vowel_signs": 1, "preposed": 1, "ipa_count": 1, "consonant_nuclei": 1, "computed_tone": 1,
-    "internal_apostrophe": 1, "apostrophe_elision": 1, "collapse_geminates": 1, "context_beam": 1,
-    "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
-    "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 1, "tonic_after_diphthong": 1,
-    "ipa_diphthongs": 1, "marked_nucleus": 1, "mark_onsets": 1, "allophony_geminate": 1,
+    "internal_apostrophe": 1, "apostrophe_elision": 2, "apostrophe_suffixes": 1, "last_parts": 1, "collapse_geminates": 1, "context_beam": 1,
+    "clitic_marks": 1, "silent_stress_marks": 1, "overrides": 2, "joined_words": 1, "words": 1, "allophone_map": 1, "hiatus": 2,
+    "composition": 1, "node.boundary": 1, "semivowels": 1, "cliticless": 1, "compound_last": 1, "noncohering": 2, "tonic_after_diphthong": 1,
+    "ipa_diphthongs": 2, "marked_nucleus": 1, "mark_onsets": 1, "mark_closed": 1, "mark_prefix": 1, "allophony_geminate": 1,
     "written_split": 1, "written_join": 1, "written_codas": 1, "cut_pairs": 1, "glide_hiatus": 1, "stem_cuts": 1, "prefix_cuts": 1, "seams": 1, "seam_closed_next": 1, "foreign_nuclei": 1,
     "node.and": 1, "node.or": 1, "node.not": 1, "node.true": 1, "node.false": 1,
     "node.exists": 1, "node.ebit": 1, "node.entry_in": 1, "node.top_in": 1,
@@ -269,6 +271,8 @@ def _ops(t, v, out: set) -> None:
 FIELD_SEMANTICS = {
     ("word", "internal_apostrophe"): "internal_apostrophe",
     ("word", "apostrophe_elision"): "apostrophe_elision",
+    ("word", "apostrophe_suffixes"): "apostrophe_suffixes",
+    ("word", "compounds"): "last_parts",
     ("word", "collapse_geminates"): "collapse_geminates",
     ("word", "context_beam"): "context_beam",
     ("word", "clitic_marks"): "clitic_marks",
@@ -300,15 +304,17 @@ FIELD_SEMANTICS = {
     ("stress", "ipa_diphthongs"): "ipa_diphthongs",
     ("stress", "marked_nucleus"): "marked_nucleus",
     ("stress", "mark_onsets"): "mark_onsets",
+    ("stress", "mark_closed"): "mark_closed",
+    ("stress", "mark_prefix"): "mark_prefix",
     ("allophony", "geminate"): "allophony_geminate",
 }
 
 
 #: The spec version (docs/ir/o2i-ir-v1.md, 8.6): ``1.<minor>``.
-SPEC_VERSION = (1, 1)
+SPEC_VERSION = (1, 8)
 
 #: The minor of the spec that introduced a manifest name. A name that is not here is minor 0.
-INTRODUCED = {"composition": 1, "node.boundary": 1}
+INTRODUCED = {"composition": 1, "node.boundary": 1, "mark_closed": 2, "mark_prefix": 2, "neutral_endings": 3, "compound_parts": 4, "compound_first_parts": 5, "joined_words": 6, "apostrophe_suffixes": 7, "last_parts": 8}
 
 
 def min_spec_version(ir: dict) -> str:
@@ -333,6 +339,14 @@ def manifest(ir: dict) -> str:
             used.add("coda_liquid")
         if ir["stress"].get("prefixes"):
             used.add("prefixes")
+        if ir["stress"].get("second"):
+            used.add("second_beginnings")
+        if ir["stress"].get("neutral"):
+            used.add("neutral_endings")
+        if ir["stress"].get("compounds"):
+            used.add("compound_parts")
+        if ir["stress"].get("first_parts"):
+            used.add("compound_first_parts")
         if ir["stress"].get("weight"):
             used.add("weight")
         if ir["stress"].get("ipa_count"):
@@ -388,6 +402,9 @@ def manifest(ir: dict) -> str:
         used |= {"spell_gate", {"replace": "pattern", "sub": "pattern",
                                 "contextual": "positional_rewrite", "chain": "gated_map",
                                 "lexical": "aligned_rewrite"}[step["kind"]]}
+    if any(h in k for name in ("exceptions", "words") for k, _ in ir["word"].get(name, ())
+           for h in "-\u2010\u2011"):
+        used.add("joined_words")
     for path, name in FIELD_SEMANTICS.items():
         value = ir
         for key in path:

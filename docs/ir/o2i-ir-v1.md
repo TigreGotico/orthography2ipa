@@ -20,6 +20,8 @@ Other pages and other repositories cite the sections in this table. A section ke
 | 3.5 | Overrides, grammatical endings and the fragment parts | `#35-overrides-and-grammatical-endings-s3-s8b` |
 | 3.5.1 | The contact part of a fragment | `#351-contact` |
 | 3.5.2 | The stress part of a fragment | `#352-stress` |
+| 3.5.3 | The allophony part of a fragment | `#353-allophony` |
+| 3.5.4 | The composition part of a fragment | `#354-composition` |
 | 3.7.5 | The host syllabifier | `#375-host-syllabifier` |
 | 3.7.6 | The syllable part of a fragment | `#376-fragment-syllable-tables` |
 | 3.8.1 | The stress decision | `#381-the-decision` |
@@ -117,6 +119,10 @@ word.exceptions: list of list of s
 word.words: list of list of s
 word.internal_apostrophe: i
 word.apostrophe_elision: i
+word.apostrophe_suffixes: list of list of s
+word.compounds: object
+word.compounds.last_parts: sset
+word.compounds.joins: list of list of s
 word.collapse_geminates: i
 word.context_beam: i
 word.tone_dock: list of s
@@ -196,9 +202,17 @@ stress.marked: sset
 stress.final: list of s
 stress.penult: list of s
 stress.antepenult: list of s
+stress.second: list of s
 stress.default: i
 stress.cliticless: sset
 stress.words: list of pair of s and i
+stress.neutral: list of pair of s and list of s
+stress.compounds: object
+stress.compounds.parts: sset
+stress.compounds.links: list of s
+stress.first_parts: object
+stress.first_parts.words: list of pair of s and i
+stress.first_parts.endings: sset
 stress.compound_last: i
 stress.mark_diphthongs: list of s
 stress.tonic_after_diphthong: list of s
@@ -213,12 +227,18 @@ stress.mark_onsets: object
 stress.mark_onsets.max: i
 stress.mark_onsets.velar: s
 stress.mark_onsets.table: list of list of s
+stress.mark_closed: object
+stress.mark_closed.vowels: sset
+stress.mark_closed.table: list of list of s
+stress.mark_prefix: i
 stress.weight: object
 stress.weight.max_onset: i
 stress.weight.superheavy_final: i
 stress.noncohering: object
 stress.noncohering.suffixes: list of s
 stress.noncohering.exceptions: sset
+stress.noncohering.bases: list of list of s
+stress.noncohering.final: list of list of s
 atoms: object
 atoms.mark: list of s
 atoms.affricates: list of s
@@ -701,7 +721,7 @@ positional(slot i):
   return build(flat cands, entry costs)
 ```
 
-Lowering of the 41 emitted positions, in emission order:
+Lowering of the 43 emitted positions, in emission order:
 
 | Position | Predicate |
 |---|---|
@@ -713,6 +733,7 @@ Lowering of the 41 emitted positions, in emission order:
 | `word_final` (first rule) | `["not",["exists",1]]`, and for a spec with `preposed_vowels` `["and",["not",["exists",1]],["not",["and",["ebit",-1,preposed],["not",["reading_vowel",-1]]]]]`. A slot after a silent preposed vowel token is an onset, so a coda reading does not reach it. |
 | `stem_initial` | `["boundary",0]` |
 | `intervocalic` | `["and",["ebit",-1,vowel],["ebit",1,vowel]]` |
+| `nucleus_stem_open` / `nucleus_stem_closed` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],B0]`, where Bk is `["or",["boundary",-k],["and",["not",["ebit",-k-1,vowel]],Bk+1]]` and B3 is `["boundary",-3]` |
 | `nucleus_stressed_open` etc. (4) | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"],["syll","idx_eq_stressed"\|...]]` |
 | `open_syllable` / `closed_syllable` | `["and",<vowel or carries_nucleus>,["syll","open"\|"closed"]]` |
 | `nucleus_stressed`, `nucleus_secondary`, `nucleus_unstressed`, `first_pretonic`, `pretonic`, `posttonic` | `["syll",...]` relations, gated on `["syll","has_stress"]` |
@@ -739,11 +760,11 @@ The `composition` table lets a rule see the start of the second part of a compou
 4. When the row has `stems`, the word at `e` must start with one of them. Else the word at `e` must start with a string of `second`, or step 2 must find a row at `e` (chaining: `dermato|mio|sarcoma`). A row with `stems` does not chain.
 5. When a row qualifies, add `e` to the set, set `k` to `e` and go to step 2. When no row qualifies, stop.
 
-A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads. A grapheme that covers the boundary, such as a digraph, is neither.
+A suffix makes no boundary, because only `first` elements start a step. A boundary never lies at the word end (step 2). Each boundary offset is the start offset of a slot or it is inside a slot, and in the second case no slot starts there. A slot has the position `stem_initial` and satisfies `["boundary",0]` when its first letter is at a boundary. The slot before the boundary satisfies `["boundary",1]`, which the rule condition `stem_final` reads, and the rule condition `stem_follows: k` gives `["boundary",k]`. A grapheme that covers the boundary, such as a digraph, is neither.
 
-Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
+Cost: the steps run once per distinct word, at most one test per row per offset reached, and the result is cached by word. A spec with no table has no `composition` field, no predicate and no cost. The interpreters read the table and the predicate only. `stem_initial` ranks after `word_final` and before `intervocalic`, so a word-initial or word-final slot keeps its own position. `nucleus_stem_open` and `nucleus_stem_closed` rank after `intervocalic` and before the positions that read stress. They hold on the first vowel of the second part, with at most three consonant slots between the boundary and the vowel. The positions and the two conditions apply in `G2P` only: the tokenizer path of `PhonetokTokenizer` does not read them.
 
-Two limits apply. The search starts at the first letter of the word as the IR groups it, so a first element after an elided article is not found: with the table of it-IT, `dell'aerosol` keeps /z/ and `aerosol` has /s/. The table matches the letters as written, so a first element or a stem with a written accent needs its own row.
+One limit applies. The table matches the letters as written, so a first element or a stem with a written accent needs its own row. The host of an elided article is a word of its own (3.4.1), so the search starts at its first letter: `dell'aerosol` has /s/ as `aerosol` does.
 
 ### 3.5 Overrides and grammatical endings (S3, S8b)
 
@@ -754,10 +775,12 @@ override(word):
   key = casefold(word without the chars of word.silent_stress_marks)
   keys = [key]; s = strip edge punctuation(key); if s and s != key: keys += [s]
   if word_internal_apostrophe: keys += [k with U+2019 -> ' for k in keys if it has U+2019]
+  keys += [k with U+2010, U+2011 -> U+002D for k in keys if it has one]
   for k in keys:
-    if k in word.exceptions: return it
+    if k in word.exceptions and NFC(k) in stress.cliticless: return its exception
     if host lexicon has NFC(k): return it                   # H4
     if NFC(k) in word.words: return it
+    if k in word.exceptions: return it
   for (apostrophe, host) in elided_hosts(word):
     if override_whole(host) hits: return join(clitic_ipa(word, apostrophe), that)
   return none
@@ -776,11 +799,11 @@ The cliticless test (S5) uses the key `nfc(casefold(word))`: the word is cliticl
 
 So a host lexicon hit on the raw key beats an exception on the stripped key. The interpreter calls H4 inside the loop. Without a host, H4 never hits.
 
-`word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is `word.exceptions`, then the host lexicon, then `word.words`, looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
+`word.words` is the optional word table of plugin fragments, a list of `[key, ipa]` pairs sorted by key, with the semantics version `words`. A key is lowercase NFC. For each key `k` the order is the exception of a cliticless word, the host lexicon, `word.words`, and then `word.exceptions` (semantics version 2 of `overrides`). `word.words` is looked up with `NFC(k)` as the lexicon is. The compiler writes the table only when it is not empty, so an IR with no fragment has no `words` field and the same revision as before. The test for a leading apostrophe that opens a listed word counts a key of `word.words` as listed.
 
-A fragment is a JSON object with an `ir_version` and any of eight parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling`, `"pause": true` and `"scope": "word"` with `at` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
+A fragment is a JSON object with an `ir_version` and any of eleven parts. `langs` is a non-empty list of language codes, the scope of the fragment. The compiler merges a fragment into the IR of a code only when `registry.resolve` gives the same registered code for one code of `langs` and for the engine code. The match is exact after resolution: a fragment for `pt-PT` does not reach `pt-PT-x-lisbon`. A fragment without `langs` applies to every code. The IR does not hold `langs`: a fragment out of scope contributes nothing, so the IR of that code is byte-identical to its IR without the fragment. `syllable` holds the tables of the written splitter (3.7.6). `words` is the table `{key: ipa}`. `sandhi` is a list of rules, each with the pattern and template texts of a spec `SandhiRule` under the keys `left`, `right`, `left_out`, `right_out`, and optionally `left_spelling`, `right_spelling`, `left_joined_spelling`, `right_joined_spelling`, `"pause": true` and `"scope": "word"` with `at` (3.10.1). The compiler compiles the texts as it compiles the spec's rules and appends the rules to `sandhi` after the spec's own; `apply_sandhi=False` removes the spec's rules and keeps these. `contact` is a list of loanword entries (3.5.1). `respell` rewrites the spelling of a word before the override lookup and the graphemes (3.2.1). `stress` holds keys of the `stress` block of a spec and replaces them (3.5.2). `unsupported` is a list of names of the rules a plugin keeps as a host hook because no fragment part can express them; the IR does not hold it. `compile_spec(code, fragments=[...])` checks every fragment and merges the parts of the fragments in scope for `code`, and a later fragment wins on a duplicate word. The compiler raises `ValueError` that names the offender for any other part, an `ir_version` that differs from the document's, a word key that is not lowercase NFC, a key or value that is not a string, a `langs` that is not a non-empty list of strings or that has a code that names no registered language, a sandhi rule with a key its kind does not allow, with no output, or with a text the IR cannot compile, and an `unsupported` entry that is not a string, a `syllable` table or key that 3.7.6 does not name or a value of the wrong shape, and a `stress` key or value that 3.5.2 refuses. The revision covers the merged table and the rules, so it covers the fragment bytes. `Pipeline(fragments=...)` passes fragments to the compiler, and `export_to_loom --fragment PATH` does the same for each language of an export, and records the sorted names of the `unsupported` lists in the GGUF field `loom.phonemizer.unsupported`. The field is file-level: it lists the names of every fragment passed to the export, also of a fragment that is out of scope for some of its languages. The IR revision of each language in `loom.phonemizer.ruleset` covers the fragment bytes in its scope. The table is additive: a new optional table keeps `ir_version` (8.1). Edge punctuation is the char bit `edge_punct` (`_EDGE_PUNCT_RE`).
 
-The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the host's override. The join segments the clitic's IPA with primitive 11 and reads the `ipa_vowel` bit of each segment.
+The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the reading of the host. With an override of the host, the join takes the override. With no override, the interpreter transcribes the last host of `elided_hosts(word)` as a word of its own and joins the clitics to it from the last one to the first one, so the clitic changes no stress, no composition and no word condition of the host (Italian `l'ultima` [ˈlultima], semantics version 2 of `apostrophe_elision`). `noncohering_split` and the graphemes of the whole word do not apply to such a word. The clitic reads its own letters in the word up to the next apostrophe. After the allophone passes, the slot of the first letter of the host holds the host's reading without its stress marks, and one more pass runs, so a sound rule of the clitic sees the first sound of the host (pt-BR `d'escola` [d͡ʒisˈkɔlɐ]). The beam candidates of the word are the candidates of the host, each after the clitic. The join segments the clitic's IPA with primitive 11 on `atoms.mark`, so that a long affricate is one segment, and reads the `ipa_vowel` bit of each segment.
 
 `grammatical_endings` (`match_grammatical_ending`, `positional.py`, and `_apply_grammatical_ending`, `g2p.py`) compile to the top-level `endings` object, with the semantics version `endings`:
 
@@ -835,9 +858,49 @@ The result has no stress mark. A word with a char outside every `chars` takes th
 
 The `stress` part of a fragment is an object whose keys are keys of the `stress` block of a spec. A fragment with a `stress` part must have `langs`: the compiler refuses the part in a fragment without `langs`, because no key is meant for every language. For a fragment in scope, each key of the part replaces the value of that key in the spec as a whole. The compiler merges no row and gives no warning. A key that the part does not name keeps the value of the spec, and a later fragment wins over an earlier one for each key. A spec with no `stress` block takes its rules from the keys of the fragments. The compiler builds the IR `stress` fields from the merged block as it builds them from a spec, so a fragment with the whole `stress` block of the spec gives the IR of the spec without the fragment.
 
-The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `cliticless_words`, `stress_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
+The part can replace any key of the block, also a key that is not stress data in the narrow sense: `default_position`, `final_stress_endings`, `penult_stress_endings`, `antepenult_stress_endings`, `second_stress_beginnings`, `unstressed_prefixes`, `schwa_rimes`, `marked_vowels`, `stress_mark`, `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `tonic_after_diphthong`, `vowel_letters`, `quantity_sensitive`, `superheavy_final_attracts`, `max_onset`, `onset_clusters`, `constrain_mark_onsets`, `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary`, `cliticless_words`, `stress_words`, `coda_liquid_capture`, `secondary_stress`, `compound_stress`, `noncohering_suffixes`, `noncohering_exceptions`, `iambic_length`, `written_split`, `written_join`, `accent2_mark`, `accent2_final_letters`, `source` and `notes`. The keys that feed the syllable division (`diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings`, `onset_clusters`, `written_split`, `written_join`) compile into the IR `syllable` fields of the spec, and the tables of the `syllable` part (3.7.6) compile into the other fields of `syllable`. Both apply, whatever the order of the parts and of the fragments. The two sources meet in three places only: the `glides` of a `syllable` part add diphthongs to the `diphthongs` that the merged `stress` block gives; the `onsets` table of a `syllable` part replaces the onset table that the `stress` block gives; and, when the `syllable` part has no `onsets` table, its `foreign` units join the onset table that the `stress` block gives (`max_onset` and `onset_clusters`).
 
 The keys of the part must be keys of the `stress` block. Each value must have the type of its key (a list of strings for a list key, a boolean for a flag, a string, an integer). An entry of a list of endings, prefixes, rimes, vowels or words must not be an empty string. `default_position` must be -4 to -1 or 1 to 2, `max_onset` 1 to 3, `secondary_stress`, `compound_stress` and `source` must be one of their values, and `closed_hiatus` and `final_diphthongs` must be objects with a non-empty `pairs` or `diphthongs` list and lists of strings. A wrong key or value raises `ValueError` that names the index of the fragment in the list and the key. A null value in the part is refused, because the part replaces whole keys: give the empty value to clear a key. The check is stricter than a coercion: a float or a string for an integer, and a string or a number for a boolean, are refused. In the `stress` block of a spec, a null value of an optional key is an absent key. The key `syllable_tables` is refused: the `syllable` part holds the written syllable tables. The part adds no IR field, so it has no semantics version (8.1), and the revision covers it through the compiled IR.
+
+#### 3.5.3 Allophony
+
+The `allophony` part of a fragment is a list of rows. A row has the keys of an `allophone_rules` row of a spec, its citation keys included, and it must have `id`, `phonemes` and one of `surface` and `append`. The part needs `langs`. Two keys are not keys of a spec rule. `before` is the id of a rule of the spec: the compiler puts the row in front of that rule. A row with no `before` goes after the last rule of the spec. Rows with the same place keep the order of the fragments and of the list. `langs` narrows the row to some languages, with the test of 3.5, so two rows with one id can serve two languages. The compiler then builds `allophony.rules` (3.6.1) as from one spec with all the rules, and a dialect profile (3.10.2) drops a row that its `drop_allophone_rules` or its `drop_fragment_rules` names. `drop_fragment_rules` can name rules that no fragment supplies. The compiler raises `ValueError` for an unknown key, for a value of the wrong type, for an id that the spec or another row for the same language has, for a `langs` code that the fragment does not serve, and for a `before` that names no rule of the spec.
+
+#### 3.5.4 Composition
+
+The `composition` part of a fragment is a `composition` table with the layout of a spec (3.4.1). The part needs `langs`. The table of the last fragment in scope replaces the table of the spec as a whole. The compiler refuses a table with no `first` row, a row with no `element`, an element that two rows have, a string that is not lowercase NFC, and an unknown key.
+
+#### 3.5.5 Suffix after an apostrophe
+
+`word.apostrophe_suffixes` is an optional list of `[suffix, ipa]` rows sorted by suffix, with the semantics version `apostrophe_suffixes`. The compiler writes it when the spec has `apostrophe_suffixes` and `word_internal_apostrophe`.
+
+```
+apostrophe_suffix(word):                                     # _apostrophe_suffix
+  i = the last index > 0 with bit apostrophe at word[i], else none
+  keep (word[:i], ipa) when word[i-1] has bit alpha and casefold(word[i+1:]) is a suffix of a row
+```
+
+The step runs for a word with no override (3.5) and no elided host. The interpreter transcribes `word[:i]` as a word of its own, with its override and its stress, and joins `ipa` to its reading and to each of its beam candidates. The join writes a char once when it ends the host's IPA and begins `ipa`: Dutch `Max's` is [ˈmɑks]. The suffix changes no stress and no vowel of the host: `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word.
+
+#### 3.5.6 Listed last part of a compound
+
+The `compounds` part of a fragment gives a compound the reading that its last part has as a word. The rules read a compound letter by letter, so they give Dutch *reddingsteam* the vowels of a native word and not the [i] of the entry *team*. The part has the keys `last_parts`, a list of words of letters in lowercase NFC, and `joins`, an optional list of objects with the strings `left`, `right`, `left_out` and `right_out`. `right` can be empty and then fits each last part. `langs` narrows a join to some languages. The part needs `langs`, and the table of the last fragment in scope applies. The compiler writes it as `word.compounds`, with the semantics version `last_parts`, and a join as the list `[left, right, left_out, right_out]`.
+
+```
+last_part(word):                                             # _last_part
+  lw = casefold(word); if lw is in last_parts: return none
+  for p in last_parts that end lw, longest first:
+    first = lw without p
+    keep (word without its last len(p) chars, those chars) when first has 3 chars or more and one of them has bit orth_vowel,
+      each char of lw has bit alpha, and first is no entry of stress.prefixes
+join(first, last):                                           # _join_parts
+  remove stress.mark from last; put stress.mark before first if first has none
+  for the first row of joins where first ends with left and last begins with right: write left_out and right_out in their place
+```
+
+The step runs for a word with no override (3.5), no elided host and no suffix after an apostrophe. The interpreter transcribes each part as a word of its own, with its override, and joins the two readings. The first part can be such a compound again. A beam candidate of the first part takes the best reading of the last part, and has no stress mark. A host that changes the spelling of a word before the graphemes looks up the two parts of the original spelling. `noncohering_split`, `contact` and the allophone rules do not apply across the seam, so `joins` states what happens there (Dutch `["k", "d", "ɡ", "d"]`). A row with more sounds goes before a row that it contains.
+
+The list decides which words are compounds. A word of the list is not divided, so the list can hold words that only look like compounds: with *daten* and *soldaten* in it, Dutch *soldaten* is one word and *beroepssoldaten* ends in *soldaten*. The reading of a listed word with no override is the one of the rules.
 
 ### 3.6 Allophony (S7)
 
@@ -980,13 +1043,15 @@ This search finds every licit sequence of up to 5 units, because of the shape of
 - **Written table.** The compiler writes it when `constrain_onsets` holds, as the object `syllable.onsets` with the semantics version `written_onsets`: `units`, the lowercased grapheme keys, longest first; `velar`, the units whose first IPA segment opens with ŋ; `max`, the declared `max_onset` or -1; and `table`. The interpreter splits a run into units as `_OnsetJudge.graphemes_of` does: at each position the first unit equal to the lowercased slice, else one char, and then the chars with bit `combining` that follow. It splits each candidate suffix again before the lookup, as the rules-engine judge does, and looks up the lowercased units. The judge is `_OnsetJudge._licit` with `_declared`, `_two_member`, `_appendix_on` and the velar-nasal, glottal, geminate and three-member rules.
 - **IPA table.** Units are the segments that primitive 11 can produce on joined candidates: the compiler segments every concatenation of two adjacent readings it can see, adds the atoms and `_AFFRICATES`, and uses that set. A run whose unit is outside the set is not licit unless it is a single unit, as for the written table. The judge is `_IpaOnsetJudge._licit`, with the extra rise onto a glide.
 
-When the spec declares `onset_clusters`, the compiler uses that list as the judge, as the rules-engine code does. The table is a trie of licit unit sequences. The runtime test follows `_OnsetJudge._licit` in this order: the empty run is licit; a run that holds a char without bit `letter` or `mark` is not licit; a run of more units than `max_onset` is not licit; a run whose first unit opens with `ŋ` is not licit; a run of one unit is licit; a longer run is licit only when the table holds it. When `onset_clusters` makes `_declared` recurse on a glide-final run, the compiler builds the table up to the longest run the spec can produce, not only up to 3 units.
+When the spec declares `onset_clusters`, the compiler uses that list as the judge, as the rules-engine code does. The table is a trie of licit unit sequences. The runtime test follows `_OnsetJudge._licit` in this order: the empty run is licit; a run that holds a char without bit `letter` or `mark` is not licit; a run of more units than `max_onset` is not licit; a run whose first unit opens with `ŋ` is not licit; a run of one unit is licit; a longer run is licit only when the table holds it. When `onset_clusters` makes `_declared` recurse on a glide-final run, the compiler builds the table up to the longest run the spec can produce, not only up to 3 units. An `onset_clusters` list that holds an onset on a glide decides the glide-final runs also, so the judge does not recurse on them (Dutch /tʋ/ is an onset and /rʋ/ is not).
 
 At runtime the splitter segments the consonant run into units by trie match, and a run is licit when its unit sequence is in the table. A run of two or more units that is not in the table is not licit. The interpreter has no sonority, place or voicing test.
 
 #### 3.7.3 The IPA splitters
 
 `syllabify_for_mark` splits the word's IPA for mark placement: nucleus bits from `ipa_vowel`, `ipa_diphthongs` when declared, else `diphthongs`, then rebalance with the IPA table when `constrain_mark_onsets` holds, then coda-liquid capture when `stress.coda_liquid` is 1 (`coda_liquid_capture`, semantics version `coda_liquid`). Capture (`_capture_coda_liquids`) walks the syllables after the first. For each, it takes the onset (the leading chars that are combining or not a nucleus) and its chars without bit `combining`. When there are two or more, the first has bit `liquid` (in `_LIQUIDS`), the second lacks bit `glide`, and the previous syllable is not empty, the first char and the combining chars after it move to the end of the previous syllable.
+
+With `stress.mark_closed`, the rebalance has one more test. A run is the consonant units between two nuclei. When the syllable before the run ends in a char of `mark_closed.vowels` and the run has two or more units, the whole run is an onset only when its unit sequence is in `mark_closed.table`. If it is not, the rebalance tries the run without its first unit, as after a run that is not licit. Dutch /ɑ ɛ ɪ ɔ ʏ/ stand only in a closed syllable, so *arresteren* is ɑ.rɛs.teᵊ.rən.
 
 `syllabify_ipa` serves quantity-sensitive stress. It splits on IPA segments with `max_onset`, length marks and offglides (`_OFFGLIDES`). It segments the word's full IPA with primitive 11 and `atoms.affricates`. The first onset takes every leading consonant, the last coda every trailing one, and a medial cluster gives at most `stress.weight.max_onset` segments to the following onset.
 
@@ -1051,14 +1116,48 @@ silabificador writes the fragment of its own data with its script `scripts/loom_
 `detect_stress`, kept as written:
 
 ```
-decide(word, sylls):
-  n = len(sylls); if n <= 1: return 0
+known(word, sylls, neutral):
+  n = len(sylls)
   k = stress.words[nfc(plain_lower(word))]; if present and k <= n: return n-k
+  if n <= 1: return none
   if marked_vowels: return first syllable index holding a marked char
   lw = plain_lower(word)                                   # str.lower()
+  w = first_part(lw)
+  if w is not none: return min(number of w in stress.first_parts.words - 1, n-1)
+  for p in stress.compounds.parts, longest first:           # semantics version compound_parts
+    first = lw without p at its end; next p if lw does not end with p or first has no char with bit orth_vowel
+    if the last char of first and the first char of p are two orth_vowel chars that make an entry of stress.mark_diphthongs: next p
+    q = the longest entry of stress.prefixes that first starts with
+    if q exists and first is q: break
+    if q exists, first without q has no char with bit orth_vowel, and first is not listed: break
+                                                           # listed: first without "" or a link at its end is a key of stress.words
+    for link in "" and then stress.compounds.links, in order:
+      stem = first without link at its end; next link if first does not end with link or stem is empty
+      k = known(stem, syllables(stem), true); if k is not none: return min(k, n-1)
+    return min(decide(first, syllables(first)), n-1)
   for e in final endings, longest first:    if lw ends with e: return n-1
   for e in penult endings, longest first:   if lw ends with e: return n-2
   for e in antepenult endings, longest first: if lw ends with e: return max(0, n-3)
+  for b in stress.second, longest first: if lw starts with b: return 1      # semantics version second_beginnings
+  if neutral:                                               # semantics version neutral_endings
+    e = the longest ending of stress.neutral that lw ends with and that is shorter than lw
+    if e exists:
+      for base in the list of e, in order:
+        stem = lw without e, plus base
+        k = known(stem, syllables(stem), len(base) < len(e))
+        if k is not none and k < n: return k
+  return none
+
+first_part(lw):                                             # semantics version compound_first_parts
+  for w in stress.first_parts.words, longest first:
+    rest = lw without w at its start; next w if lw does not start with w
+    if rest has 3 chars or more, one of them has bit orth_vowel, and rest is not in stress.first_parts.endings: return w
+  return none
+
+decide(word, sylls):
+  n = len(sylls); if n <= 1: return 0
+  k = known(word, sylls, true); if k is not none: return k
+  lw = plain_lower(word)
   index = default_position resolved: pos>=1 -> min(pos-1, n-1); else max(0, n+pos)
   for p in stress.prefixes, longest first:                  # semantics version prefixes
     if lw starts with p:
@@ -1071,6 +1170,14 @@ decide(word, sylls):
 ```
 
 `stress.words` is the whole-word table. The spec key `stress_words` is an object `{"<word>": n}`, where `n` is an integer of 1 or more: the stressed syllable counted from the end (1 is the last syllable, 2 the penult, 3 the antepenult). The compiler lowercases each key with `str.lower()` and puts it in NFC, and refuses two keys that give the same word. It writes the field `words`, a list of `[key, n]` pairs sorted by key, only when the table is not empty, so an IR without a table has no `words` field and keeps its bytes and its `spec_revision`. The field has no semantics version of its own: the `decision` primitive covers it. The test is the first of the decision, before `marked_vowels` and every ending test. It compares the key with the word as the decision gets it; each hyphen-separated member of a compound is a word for this test (*campus-internet*). When `n` is larger than the number of syllables that the interpreter has for the word, the entry does not apply and the decision continues. A `words` or `overrides` entry of IPA keeps its precedence, because it replaces the whole reading before the decision runs.
+
+`stress.compounds` gives a compound the stress of its first part (Dutch *telefoondraad* has the stress of *telefoon*). The spec key `compound_parts` lists the second parts, and `compound_links` lists the letters that can join the parts (Dutch ⟨s⟩ in *fabrieksmuur*). The longest part that ends the word and leaves a vowel letter before it applies. When the rest is an entry of `unstressed_prefixes`, or such an entry and consonants only, the word is a derivation and the test ends: Dutch *bespreek* is not *besp* + *reek*. A first part of that form that is a word has an entry in `stress.words` (Dutch *geld*). Two vowel letters that make a digraph are not divided, because Dutch writes a hyphen between them in a compound (*zee-eend*). The first part takes its stress from the tables, with and then without a link, and else from the default, so a first part that is a compound is divided again. The test comes after `stress.words` and `marked_vowels` and before the ending lists.
+
+`stress.first_parts` lists words that begin a compound, each with its stressed syllable counted from the start (Dutch *machine* is 2, so *machinebouw* has the stress on ⟨chi⟩). The spec keys are `compound_first_parts`, an object `{"<word>": n}`, and `derivation_endings`. The test comes before the test of the second parts, because the longest second part can take letters of the first part: *garagebouw* is *garage* + *bouw* and not *gara* + *gebouw*. For the same reason a second part of `stress.compounds.parts` never begins before the end of the listed first part. The rest after the first part is in no list, and only its stress is known: the first part has the main stress. A rest that is a string of `derivation_endings` makes no compound, because such an ending can take the stress (*protest*, *protesteren*).
+
+The second part keeps the stress that it has as a word, as a secondary stress with no mark. When the main stress is before the second part, the `syll` relations of 3.6 compare a syllable of the second part with that stress and not with the main stress. The second part has as many syllables at the end of the word as it has alone. In an inflected word that `stress.neutral` takes back to a compound (Dutch *zaktelefoontje*), and the letters of the base begin the word, the second part is that of the base. A respelled base does not count, because *verzamelen* is not *verza* + *meel*. So ⟨e⟩ in Dutch *inruilpremie* is [eː], as in *premie*, although the main stress is on *inruil*.
+
+`stress.neutral` gives an inflected word the stress of its base (Dutch *minuten* has the stress of *minuut*). The spec key `neutral_endings` is an object `{"<ending>": ["<base ending>", ...]}`, and the compiler writes a list of pairs, longest ending first. Only the longest ending that matches applies. An ending with an empty list stops the test, so the word takes the default. The index counts syllables from the start of the base, and it stands for the word also. A base ending is not longer than its ending. A base as long as the word does not use the table again, so the test ends for every table. The default of the base is not used: when no table knows the base, the word takes its own default.
 
 `stress.source == "plugin"` is deprecated, no spec sets it, and IR v1 does not carry it. `plain_lower` is a separate char map, `char_maps.plain_lower`, equal to Python `str.lower()` on the known chars. The Turkish pairs are not in it, as the rules-engine decision lowercases with `str.lower()`. `rime` is `_rime`, which strips the onset by char bit `orth_vowel`.
 
@@ -1123,8 +1230,10 @@ S9f(word, ipa, path):
     return place(ipa, weight_index(sylls), none, sylls, [], none)    # 3.8.1
   if stress.ipa_count: sylls = ipa_split(ipa) else: sylls = syllables(word)
   idx = decide(word, sylls)                                      # 3.8.1
+  if not stress.ipa_count: sylls = merge_silent(word, ipa, path, sylls, idx)
   folded = none if stress.ipa_count else fold_inserted(word, ipa, path)
   division = cut_written(word, ipa, path, sylls, folded)
+  if stress.mark_prefix: division = cut_prefix(word, ipa, path, division)
   mark = none
   if stress.accent2 and len(sylls) >= 2 and idx == len(sylls) - 2
      and word not empty and lower(last char of word) in stress.accent2.finals:
@@ -1132,7 +1241,11 @@ S9f(word, ipa, path):
   return place(ipa, idx, sylls, division, sorted(secondary(len(sylls), idx)), mark)
 ```
 
+`cut_prefix` moves the boundary of the division to the end of a written prefix. The first rule of `syllable.prefix_cuts` that applies to `lower(word)` (3.7.6) gives the length of the prefix. The division does not change when no rule applies, when the word has no path, when the joined path segments are not the IPA (with `collapse_geminates` applied to them or not), when the segments do not map to the written tokens one to one, or when a token holds letters on the two sides of the boundary. Otherwise the offset `at` is the length of the IPA of the tokens before the boundary, with `collapse_geminates` applied when the IPA has it. When the IPA has a vowel before `at` and a vowel at or after it, the boundaries between these two vowels go away and `at` replaces them. A division of none starts from `ipa_split(ipa)`. Dutch *ontslaan* is ɔnt.slaːn and *ontwikkelen* is ɔnt.ʋɪ.kə.lən.
+
 `secondary` is the secondary set of 3.8.1. With `stress.ipa_count`, the decision, the secondary set and the placement all read the IPA syllables, because an abugida writes no letter for the inherent vowel.
+
+`merge_silent` (semantics version 4 of `mark_placement`) gives `sylls` back when `path` is none, when `sylls` is not longer than `ipa_split(ipa)`, or when the joined segments of `path` differ from `ipa` and have another number of syllables. A doubled consonant that is one consonant in `ipa` keeps the number. It also gives `sylls` back when a syllable up to `idx` has no vowel in its segments, or when a grapheme that starts with a vowel letter goes on into a syllable that starts with a vowel letter and its segment starts with a consonant. In these two cases the index of a written syllable is not the index of a syllable of the sound: Mirandese *biologia* is bi.o.lo.gi.a with ⟨io⟩ [jo], and Romanian *ziua* is zi.u.a with ⟨ua⟩ [wa]. Otherwise each written syllable `i` with `idx < i` whose graphemes have no vowel in their segments joins the syllable before it. The result counts only when it has as many syllables as `ipa_split(ipa)`; otherwise `merge_silent` gives `sylls` back. English *completely* is com.ple.te.ly in the spelling and has three syllables in the sound, and the merge gives com.plete.ly, so the mark stays on the second syllable. The last syllable counts too: *require* is re.qui.re in the spelling, and the ⟨e⟩ belongs to the grapheme ⟨ire⟩ of the syllable before it. When the last segment of `path` is the reading of an ending, no token carries it. `merge_silent` then gives `sylls` back if `idx + 1 >= len(ipa_split(ipa))`. Otherwise it joins the written syllables at the end, so that the count equals `len(ipa_split(ipa))`: *adventure* is a.dve.ntu.re, and the merge gives a.dve.nture.
 
 **Placement.** `place` takes the IPA, the stressed index (negative counts from the end), the written syllables or none, an IPA division or none, the sorted secondary indices and the mark. A slot that already holds a mark gets no second one.
 
@@ -1160,11 +1273,11 @@ place(ipa, idx, written, division, secondary, mark):
         if over > 0 and epenthetic(s, i == len(ipa_s) - 1): merged[last] += s; over -= 1
         else: merged += s
       ipa_s = merged
-    elif over < 0 and idx <= len(ipa_s) - 1:
-      lost = lost_after_stress(ipa, written, ipa_s, idx)
+    elif over < 0:
+      lost = idx <= len(ipa_s) - 1 and lost_after_stress(ipa, written, ipa_s, idx)
       anchor = glide_anchored(written, ipa_s, idx)
       if lost or anchor is not none:
-        target = idx if lost else anchor
+        target = idx if anchor is none else anchor
         for s in secondary: if 0 <= s < len(ipa_s) and s != target: ipa_s[s] = prefix(ipa_s[s], sec)
         ipa_s[target] = prefix(ipa_s[target], mark); return concat(ipa_s)
     from_end = max(1, n_orth - idx)
@@ -1225,6 +1338,7 @@ align(written, ipa_s):
   out = []; slots = [0]; pending = ipa_s[0]; j = 0
   for k in 1 .. len(written)-1:
     cut = split_first_nucleus(pending) if kind[k] else none
+    if kind[k] == hiatus and cut divides an entry d of stress.ipa_diphthongs and lower(last char of written[k-1]) != d[0]: cut = none
     if kind[k] == merge and cut: slots += len(out); continue
     if kind[k] == merge or cut is none:
       j += 1; if j == len(ipa_s): return none
@@ -1238,19 +1352,30 @@ align(written, ipa_s):
 **Lost and glide-anchored syllables.** A merge site is an index i ≥ 1 where `written[i-1]` and `written[i]` are not empty, the last char of `written[i-1]` has bit `basic_vowel`, and the first char of `written[i]` has bit `basic_vowel`.
 
 ```
-lost_after_stress(ipa, written, ipa_s, idx):
-  if the last char of ipa without bit combining is a vowel char: return false
-  merged = []
+merged_sites(written, ipa_s):
+  merged = []; glided = -1
   for site in merge sites of written:
     slot = site - len(merged)
-    if slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site
+    inner = 0 < slot <= len(ipa_s) and slot - 1 != glided and written[site-1] has one char with bit basic_vowel and some char i ≥ 1 of ipa_s[slot-1] has bit glide and char i+1 is a vowel char
+    if inner or slot >= len(ipa_s) or ipa_s[slot][0] is not a vowel char and lacks bit glide: merged += site; glided = slot - 1
+  return merged
+
+lost_after_stress(ipa, written, ipa_s, idx):
+  if the last char of ipa without bit combining is a vowel char: return false
+  merged = merged_sites(written, ipa_s)
   return len(written) - len(merged) != len(ipa_s) or some site in merged > idx
 
 glide_anchored(written, ipa_s, idx):
   if written is none or ipa_s empty or not 0 <= idx < len(written): return none
-  if stress.marked empty or no char of written[idx] is in stress.marked: return none
-  sites = merge sites of written
-  if len(written) - len(sites) != len(ipa_s): return none
+  if stress.marked empty: return none
+  sites = merged_sites(written, ipa_s)
+  lost = len(written) - len(sites) - len(ipa_s)
+  end_lost = sites not empty and lost == 1 and the last char of written[last] has bit basic_vowel and the last char of concat(ipa_s) without bit combining is not a vowel char
+  if no char of written[idx] is in stress.marked and not end_lost: return none
+  dropped = lost == 1 and idx < len(written) - 1 and (the last char of concat(ipa_s) without bit combining is not a vowel char or ipa_s[last][0] is a vowel char and written[last][0] lacks bit basic_vowel)
+  if lost != 0 and not dropped:
+    sites = merge sites of written
+    if len(written) - len(sites) != len(ipa_s): return none
   shifted = idx - count of sites <= idx
   return shifted if 0 <= shifted < len(ipa_s) else none
 ```
@@ -1391,6 +1516,9 @@ spelled(rule, side, k) = spelling(rule[side + "_spelling"], surfaces[k])
 
 joined[k] = surfaces[k-1] + "-" + surfaces[k]   if k > 0 and word k is hyphen_joined
           = surfaces[k]                         otherwise
+in joined, a word that 3.11 made from a run writes U+2010 and U+2011 as U+002D;
+a right side has no joined spelling for such a word when it is not hyphen_joined,
+and a right_joined_spelling then fails
 
 at_holds(at, i) = at is absent
                or (at == "start" and i == 0)
@@ -1400,13 +1528,13 @@ at_holds(at, i) = at is absent
 
 "Has" tests that the key is present: a rule with no `left_out` leaves the left word alone, and an empty template `[]` still applies and deletes the match. Each search reads the two words as they stood before this pair was rewritten. The last word of a text is always at a pause, so `words[i+1]` exists whenever `pausal[i]` is false. The compiler writes `obligatory`, and the v1 interpreter does not read it: `G2P` never passes `obligatory_only`, so every rule applies. `sub` is Python `re.sub` with count 0: it replaces every non-overlapping match from left to right. `left_out` and `right_out` are templates `[["lit", s], ["group", n], ...]`. An unmatched group is empty. 43 rules (46 fields) use a group in a template.
 
-`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. A rule with `word` set to 1 is a word-scope rule. It has `left`, `left_out` and optionally `left_spelling` and `at`, and no `right`, `right_out`, joined spelling or `pause`. It changes one word and has no right word. `at` is one of `start` (the first word of the input), `after_pause` (a word whose previous word is pausal) and `start_or_after_pause`; a rule with no `at` applies at every word. A fragment writes it as `"scope": "word"` and `"at"`, where `"at": "any"` is the same as no `at`. Before any pair or pause rule, the interpreter tests each word against the word-scope rules in list order, and the first rule that matches rewrites the word once. The pair rules and the pause rules then read the rewritten words. The position of a word does not depend on a rewrite: `pausal` comes from the punctuation. An `at` that is not one of the three values is an error in the interpreter. The semantics version of the field is `sandhi_word`. It is additive, and an IR with no word-scope rule has the manifest and the revision it had. An interpreter that does not know `sandhi_word` refuses an IR that uses it. The host hook H7 receives the surfaces, not the joined spellings.
+`left_spelling` and `right_spelling` are optional patterns that must also find a match in the surface of the word: the written text of the word as the word splitter returns it, casefolded, with a shadda written out as a doubled letter, with its other marks, and without the punctuation around it. So `^C` never matches, and a pattern names lowercase letters. They have the semantics version `sandhi_spelling`. `left_joined_spelling` and `right_joined_spelling` are optional patterns that must find a match in the joined spelling of the word: for a word that the splitter marks `hyphen_joined` (3.11), the surface of the word before it, U+002D `-` and its surface, whichever of the three hyphen chars the text wrote; for any other word, its surface. A joined spelling spans at most two words, so a pattern reads strings no longer than two surfaces, however long the hyphenated chain. A word that 3.11 made from a run is one word here, with the surface of the run, and its joined spelling writes each of its hyphens as U+002D. A `right_joined_spelling` never matches such a word when no hyphen joins it to the word before. In ⟨quatre-vingt-deux⟩ the joined spellings are `quatre`, `quatre-vingt` and `vingt-deux`. They have the semantics version `sandhi_joined`. A spec `SandhiRule` sets all four with fields of the same names, and a plugin fragment with keys of the same names (3.5). A pause rule may have `left_joined_spelling`. A rule with `pause` set to 1 is a pause rule. It has no `right`, `right_out`, `right_spelling` or `right_joined_spelling`, only the first matching pause rule of a word applies, and it changes the word at a pause only; the pair rules never see that word as the left of a pair. It has the semantics version `sandhi_pause`. The three are additive, and an IR with none of them has the manifest and the revision it had. A rule with `word` set to 1 is a word-scope rule. It has `left`, `left_out` and optionally `left_spelling` and `at`, and no `right`, `right_out`, joined spelling or `pause`. It changes one word and has no right word. `at` is one of `start` (the first word of the input), `after_pause` (a word whose previous word is pausal) and `start_or_after_pause`; a rule with no `at` applies at every word. A fragment writes it as `"scope": "word"` and `"at"`, where `"at": "any"` is the same as no `at`. Before any pair or pause rule, the interpreter tests each word against the word-scope rules in list order, and the first rule that matches rewrites the word once. The pair rules and the pause rules then read the rewritten words. The position of a word does not depend on a rewrite: `pausal` comes from the punctuation. An `at` that is not one of the three values is an error in the interpreter. The semantics version of the field is `sandhi_word`. It is additive, and an IR with no word-scope rule has the manifest and the revision it had. An interpreter that does not know `sandhi_word` refuses an IR that uses it. The host hook H7 receives the surfaces, not the joined spellings.
 
 The spec's own rules come first in the list. A plugin fragment adds rules after them (3.5). A word whose IPA is empty is a word: a rule reads it as the empty string, and a pair rule does not look past it.
 
 #### 3.10.2 Dialect profiles
 
-`apply_transform` runs on the joined sentence after empty words drop, and only when the caller passes `dialect_profile`. `G2P` passes the spelling `" ".join(w.surface for w in words)`, with every word kept, and no allophone weights. A profile is a compile option. The compiler writes it into the IR as a dialect program, and the interpreter runs it at S13. So the dialect output is part of the IR and of its revision. A profile can name base allophone rules in `drop_allophone_rules`: the compiler builds the IR from a copy of the base spec without these rules, and an id that names no base rule raises `ValueError`.
+`apply_transform` runs on the joined sentence after empty words drop, and only when the caller passes `dialect_profile`. `G2P` passes the spelling `" ".join(w.surface for w in words)`, with every word kept, and no allophone weights. A profile is a compile option. The compiler writes it into the IR as a dialect program, and the interpreter runs it at S13. So the dialect output is part of the IR and of its revision. A profile can name base allophone rules in `drop_allophone_rules`: the compiler builds the IR from a copy of the base spec without these rules, and an id that names no base rule raises `ValueError`. An entry that ends in `*` names each base rule whose id starts with the text before the `*`. `drop_fragment_rules` names rules that only a fragment supplies (3.5.3). An entry there that names no rule has no effect.
 
 A dialect program is an ordered list of steps. Each step has a gate (primitive 13) and an action (primitives 2, 14, 15 or 16). The compiler emits the steps in the order of `apply_transform`:
 
@@ -1514,9 +1642,30 @@ The counts come from `DIALECT_PROFILES` at `690611bb2`. Every context that a rul
 
 Word grouping follows `Interpreter._group_words`. Whitespace ends a word. Punctuation ends a word, except an apostrophe between letters when `word_internal_apostrophe` holds, and a leading apostrophe that opens a word exception. A hyphen sets `hyphen_joined` on the next word. Precisely: a punctuation token that is exactly one char with bit `hyphen` (U+002D, U+2010 or U+2011, `_HYPHENS` in `g2p.py`), after a word that has at least one char and before the next word token with nothing between them, marks that next word. Whitespace before the next word, a second punctuation char (⟨a--b⟩, ⟨a-,b⟩, ⟨a-'b⟩) or a hyphen with no word before it leaves the next word unjoined. So ⟨nord-est⟩, ⟨nord‐est⟩ (U+2010) and ⟨nord‑est⟩ (U+2011) join ⟨est⟩ to ⟨nord⟩, and ⟨nord - est⟩ and ⟨nord–est⟩ (U+2013 EN DASH, a punctuation char without bit `hyphen`) do not. A char that the spec does not class as punctuation stays inside the word surface: in fr-FR U+2212 MINUS SIGN, U+FE63 SMALL HYPHEN-MINUS and U+FF0D FULLWIDTH HYPHEN-MINUS keep ⟨nord−est⟩ one word, and the word path drops the unmapped char (9.3). A punctuation run with a pause char marks the previous word pausal. The last word is pausal. Digit and UNKNOWN tokens stay inside the word surface, and the word path drops them (9.3).
 
+**Run spellings.** A hyphen run is two or more words that the marks above join. The run spelling is the surfaces of these words with the hyphens between them as the text writes them. When the run spelling has an override (3.5), the run is one word. The step follows the grouping of each plain run of the input:
+
+```
+join_listed(words):
+  i = 0
+  while i < len(words):
+    end = i + 1
+    while end < len(words) and end - i < 8 and words[end].hyphen_joined: end += 1
+    for stop = end down to i + 2:                  # the longest run first
+      spelled = words[i].surface + words[i+1].hyphen + words[i+1].surface + ... + words[stop-1].surface
+      if run_override(respell(spelled)): make words[i .. stop-1] one word; break
+    i += 1
+
+run_override(word):
+  override_whole(word) hits, or apostrophe_suffix(word) is (host, ipa) and override_whole(host) hits,
+  or override_whole(host) hits for some (apostrophe, host) in elided_hosts(word)
+  where word[0 .. apostrophe] holds no char with bit hyphen
+```
+
+`hyphen` is the char that joins a word to the one before, as the text writes it. The override lookup also tries the spelling with U+002D for each U+2010 and U+2011 (3.5). The search goes from the left, so ⟨e-mail-adres⟩ with a row for `e-mail` only gives the words `e-mail` and `adres`, and `adres` keeps `hyphen_joined`. The merged word has the surface with its hyphens, the `hyphen_joined` of its first part and the `pausal` of its last part. A caller's mark stage keeps the lexicon key: the run is looked up by the run spelling of the keys of its parts, and the rules surface is the run spelling of their surfaces. A run with no override stays as the grouping made it. An elided clitic counts only before the first hyphen, so ⟨d'abat-jour⟩ takes a row of `abat-jour`, and ⟨abat-d'água⟩ does not take a row of `água` as a whole. A run is looked up to 8 words, so the cost of a long run is linear: at most 7 lookups start at each word. A row with more than 8 hyphen parts has no effect in a text. A key that the grouping cannot make from a run, such as ⟨rock-'n-roll⟩ with an apostrophe after a hyphen, has no effect in a text either. A rule with a surface pattern (3.10.1) sees the merged word whole. The IR does not hold a host lexicon (H4), so the manifest cannot keep an older host from reading a run of that lexicon by its parts.
+
 Compound stress (S10, `compound_stress == "last"`): in each hyphen-joined run, every primary mark but the last becomes the secondary mark.
 
-Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. The base's primary mark becomes the secondary mark, and the two readings join with no space.
+Non-cohering suffixes (`stress.noncohering`): a word that is not an override, is not in `exceptions`, and ends in an entry of `suffixes` after a base that is not empty and ends in an `orth_vowel` char is two stress domains. The first matching entry wins. The base and the suffix are each transcribed as a word. A base that is the first item of a row of `bases` (casefolded, NFC) is transcribed with the spelling in the second item. When the reading of the base ends in the first item of a row of `final`, the second item replaces that end; the first matching row wins. The base's primary mark becomes the secondary mark, and the two readings join with no space.
 
 ### 3.12 Output (S9b, S12, S14)
 
@@ -1536,7 +1685,7 @@ The interpreter holds no phonetic literal. Each IPA string that a rules-engine s
 | `beam.tilde` | U+0303 | The nasal mark that the beam tests on a nasal carrier (3.3.6). |
 | `atoms.mark`, `atoms.affricates` | the rules-engine `_MARK_ATOMS`, `_AFFRICATES` | The atoms of primitive 11 (3.6.3). |
 
-The length mark `ː` and the apostrophe fold U+2019 to `'` stay literals of the interpreter, as 3.6 and 3.2 state. So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
+The length mark `ː`, the apostrophe fold U+2019 to `'` and the hyphen fold U+2010 and U+2011 to U+002D stay literals of the interpreter, as 3.6, 3.2 and 3.5 state. So does the bound of 8 words on a joined spelling (3.11). So do the linking tie U+203F and the space U+0020 of step S14 (3.12).
 
 ## 4. Unicode
 
@@ -1794,27 +1943,33 @@ A new spec field compiles to the primitives of 2.3. It needs a compiler change a
 | `mutates_neighbor`, `mutates_neighbor_side` | rule `mutate` field (exists in the rescoring primitive) |
 | `accent2_mark`, `accent2_final_letters` | decision list entry: penult test and a char set on the last letter |
 | `antepenult_stress_endings` | decision list entry |
+| `second_stress_beginnings` | decision list entry: a prefix test on the lowercased word. The compiler writes `stress.second` only when the list is not empty |
 | `stress_words` | `stress.words`, the first test of the decision |
+| `neutral_endings` | `stress.neutral`, the last table test of the decision, before the default. The compiler writes it only when the object is not empty |
+| `compound_parts`, `compound_links` | `stress.compounds`, the table test before the ending lists. The compiler writes it only when `compound_parts` is not empty |
+| `compound_first_parts`, `derivation_endings` | `stress.first_parts`, the table test before `stress.compounds`. The compiler writes it only when `compound_first_parts` is not empty |
 | `unstressed_prefixes`, `schwa_rimes` | decision list prefix adjustment |
 | `tonic_after_diphthong` | mark placement string set |
 | `diphthongs`, `ipa_diphthongs`, `closed_hiatus`, `final_diphthongs`, `hiatus_endings` | splitter string tables |
 | `marked_vowel_is_nucleus` | `stress.marked_nucleus` |
 | `vowel_letters` | `syllable.vowel_letters` |
-| `max_onset` (declared), `onset_clusters`, `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
+| `max_onset` (declared), `onset_clusters`, `mark_onsets` (table of the mark only), `constrain_onsets`, `constrain_mark_onsets` | licit-onset tables, splitter flags |
 | `coda_liquid_capture` | splitter flag with a liquid bit |
+| `mark_closed_vowels`, `mark_closed_onsets`, `mark_at_prefix_boundary` | `stress.mark_closed`, `stress.mark_prefix` |
 | `secondary_stress`, `compound_stress`, `iambic_length` | flags of existing stages |
-| `noncohering_suffixes`, `noncohering_exceptions` | `stress.noncohering` suffix list and string set |
+| `noncohering_suffixes`, `noncohering_exceptions`, `noncohering_bases`, `noncohering_base_final` | `stress.noncohering` suffix list, string set, rows of base and spelling, and rows of final sounds |
 | `written_split` | `syllable.written_split` string set |
 | `written_join` | `syllable.written_join` string set |
 | `apostrophe_elision`, `word_internal_apostrophe` | char bits and the grouping rule |
+| `apostrophe_suffixes` | `word.apostrophe_suffixes`, rows of suffix and IPA |
 | `doubled_letters_geminate` | rescoring flag |
 | `grammatical_endings` | ending table |
 | `codas`, `coda_no_inherent_vowel`, `consonant_nuclei`, `dependent_vowels`, `preposed_vowels`, `inherent_vowel_final`, `virama_final_vowel` | tokenizer entry bits and tables |
 | `prevocalic_glide_backoff`, `trailing_vowel_axis_digraphs`, `vowel_graphemes` | entry bits |
 | `tone_rules` (`tones`, `classes`, `marks`, `table`, `dead_codas`, `no_mark`), `tone_marks_syllable_final` | tone table and bits |
 | `stress: false` | compiler emits no `stress` object |
-| `audit`, `valid_ceiling` | metadata: inert |
-| `composition`, position `stem_initial`, rule conditions `stem_initial` and `stem_final` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
+| `audit`, `valid_ceiling`, `lexicon_base` | metadata: inert |
+| `composition`, position `stem_initial`, rule conditions `stem_initial`, `stem_final` and `stem_follows` | `composition` table and the predicate `["boundary",k]` (3.4.1) |
 
 Result: one field in the diff did not fit the first draft of the primitive set. `word_contains_grapheme` is a substring test over the word, and no predicate over slots expresses it, because the data uses substrings that are not entries (pt-PT ⟨oicamente⟩, `ie` ⟨arch⟩). IR v1 adds primitive 12 for it. Every other field lowers to the primitives of 2.3. Four fields needed a mechanism the 7.30.0 engine did not have, and v1 carries each as a primitive: the tokenizer branches for preposed vowels and consonant nuclei, the tone stage and the neighbour mutation. The test shows that new fields mostly need only a compiler change, and that a field which reads a new kind of fact (here, the spelling as a string) still needs a new primitive.
 
@@ -1847,12 +2002,15 @@ An optional field that changes output has its own version too. The manifest list
 |---|---|
 | `word.internal_apostrophe` | `internal_apostrophe` |
 | `word.apostrophe_elision` | `apostrophe_elision` |
+| `word.apostrophe_suffixes` | `apostrophe_suffixes` |
+| `word.compounds` | `last_parts` |
 | `word.collapse_geminates` | `collapse_geminates` |
 | `word.context_beam` | `context_beam` |
 | `word.clitic_marks` | `clitic_marks` |
 | `word.silent_stress_marks` | `silent_stress_marks` |
 | `word.exceptions` | `overrides` |
 | `word.words` | `words` |
+| a key of `word.exceptions` or `word.words` with U+002D, U+2010 or U+2011 | `joined_words` |
 | `sandhi[].left_spelling`, `sandhi[].right_spelling` | `sandhi_spelling` |
 | `sandhi[].left_joined_spelling`, `sandhi[].right_joined_spelling` | `sandhi_joined` |
 | `sandhi[].pause` | `sandhi_pause` |
@@ -1872,12 +2030,17 @@ An optional field that changes output has its own version too. The manifest list
 | `syllable.foreign` | `foreign_nuclei` |
 | `stress.cliticless` | `cliticless` |
 | `stress.words` | none: the `decision` primitive covers it |
+| `stress.neutral` | `neutral_endings` |
+| `stress.compounds` | `compound_parts` |
+| `stress.first_parts` | `compound_first_parts` |
 | `stress.compound_last` | `compound_last` |
 | `stress.noncohering` | `noncohering` |
 | `stress.tonic_after_diphthong` | `tonic_after_diphthong` |
 | `stress.ipa_diphthongs` | `ipa_diphthongs` |
 | `stress.marked_nucleus` | `marked_nucleus` |
 | `stress.mark_onsets` | `mark_onsets` |
+| `stress.mark_closed` | `mark_closed` |
+| `stress.mark_prefix` | `mark_prefix` |
 | `allophony.geminate` | `allophony_geminate` |
 
 The other fields belong to a primitive that the manifest always lists when their table is present, such as `decision` for the stress endings and `mark_placement` for `mark_diphthongs`.
@@ -1895,13 +2058,13 @@ The normal form makes many equivalent predicates hash equal, but not all. A comp
 
 **Lexicon and provenance.** The IR revision covers the IR only: the spec data, the compile options and the interpreter primitives. It does not cover a lexicon.
 
-`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both:
+`orthography2ipa.spec_revision(lang)` is the IR revision of the IR that `G2P(lang)` runs. `lexicon_revision(lang, patches=)` covers the packaged lexicon. `transcription_revision(lang, patches=False)` covers the default path, which reads both, and an installed fragment:
 
 ```
 transcription_revision(lang, patches=False) = "sha256:" + sha256(spec_revision(lang) + "\n" + lexicon_revision(lang, patches=patches))
 ```
 
-When no installed package supplies the lexicon files, the lexicon term is the string `none`. phoonnx records `transcription_revision` for a voice trained on the default path, and `spec_revision` for a voice trained with an empty lexicon. The Python package exposes all three: `spec_revision`, `lexicon_revision` and `transcription_revision` of `orthography2ipa.revision`. `spec_revision` reads the IR from the precompiled documents of the package or from the user cache, and compiles only when neither holds it.
+When no installed package supplies the lexicon files, the lexicon term is the string `none`. When an installed package supplies a fragment for the code (`packaged_fragments(lang)`), the hash input ends with a newline and `"sha256:"` + the sha256 of the bytes of the fragment file. phoonnx records `transcription_revision` for a voice trained on the default path, and `spec_revision` for a voice trained with an empty lexicon. The Python package exposes all three: `spec_revision`, `lexicon_revision` and `transcription_revision` of `orthography2ipa.revision`. `spec_revision` reads the IR from the precompiled documents of the package or from the user cache, and compiles only when neither holds it.
 
 The loom exporter writes the IR revision in `loom.phonemizer.ruleset` and as the `revision` of each identity in `loom.phonemizer.identity`. Its `expect_revisions` argument takes IR revisions. The Lua interpreter never computes a revision. The IR revision covers the output of a loom file without a run-time lexicon; a host that calls `set_lexicon` records the lexicon itself.
 
@@ -1943,7 +2106,7 @@ The package must generate vectors from the Python reference interpreter into `te
 
 **Targeted cases.** The feature list is every name of `layout.SEMANTICS`, and every node of the spelling gates (`gate.*`) and of the dialect predicates (`dnode.*`). A case exercises a feature when the ablation of the feature changes the output of the Python interpreter on that case. The ablation of a predicate node wraps each node of that kind in `not`. The ablation of a field or a primitive removes the IR data that it reads (`scripts/ir_features.py`). For each feature, the generator names the first case that exercises it in `features.json`. When no case does, it adds the first input of the file's pool that does. The files of ar, ar with the arbtok sandhi fragment, car, el, gv, km, lo, ml, my, ru, sv, th, pt-PT with a fragment word table and pt-PT with `expand_allophones` carry the features that the other files lack. The test fails when a feature has no case, and prints the uncovered features. `UNREACHABLE` names the features that no case can show: four slot nodes and one dialect node that no compiled IR holds, one gate that no input reaches, and the `allophone_map` readings, which rank below the top reading at width 1.
 
-**Size budget.** The `ir` line of a file is at most 1 MiB, and the case lines of a file outside the 21 golden specs are at most 48 KiB together. es-PY is not in the corpus, because its IR is 13 MB. A spec PR that changes the output of a spec writes its file again with `--lang`, which keeps the targeted inputs that `features.json` names. Commands:
+**Size budget.** The `ir` line of a file is at most 1.5 MiB, and the case lines of a file outside the 21 golden specs are at most 48 KiB together. es-PY is not in the corpus, because its IR is 13 MB. A spec PR that changes the output of a spec writes its file again with `--lang`, which keeps the targeted inputs that `features.json` names. Commands:
 
 ```console
 python -I scripts/gen_ir_vectors.py --write    # write the files
@@ -1969,9 +2132,10 @@ These names keep their meaning, because outside code depends on them:
 | `phoneme_set(lang)` | `phonemes.py`, package root; the `phonemes` field of the IR that `G2P(lang)` runs, as a frozenset |
 | `phoneme_inventory(spec, lexicon=None)` | `inventory.py`, package root; phonematcher's coverage benchmark (`benchmarks/tasks/coverage.py`) reads it |
 | `packaged_lexicon(lang, patches=)`, `packaged_lexicon_sources(patches=)` | lexicon data for H4 |
+| `packaged_fragments(lang)` | the plugin fragments of an installed package (3.5) |
 | `spec_revision(lang)` | the IR revision of the spec (8.1): a hash of the manifest and the canonical IR |
 | `lexicon_revision(lang, patches=)` | unchanged |
-| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon (8.1) |
+| `transcription_revision(lang, patches=False)` | added: `spec_revision` plus the packaged lexicon and fragment (8.1) |
 | `exceptions.EngineSourceUnavailable` | unchanged |
 | `allophony.segment_ipa` | IPA utility; stays in Python, and interpreter primitive 11 implements the same rule |
 
@@ -1987,6 +2151,13 @@ The spec has a version `1.<minor>`. The major is the `ir_version` of 8.1. `1.0` 
 |---|---|---|
 | 1.0 | The IR of 8.1 to 8.5 | all names of `layout.SEMANTICS` before 1.1 |
 | 1.1 | The table `composition`, the predicate node `boundary`, the position `stem_initial` and the rule conditions `stem_initial` and `stem_final` (3.4.1) | `composition`, `node.boundary` |
+| 1.2 | The fields `stress.mark_closed` (3.7.3) and `stress.mark_prefix` (3.8.3) | `mark_closed`, `mark_prefix` |
+| 1.3 | The field `stress.neutral` (3.8.1) | `neutral_endings` |
+| 1.4 | The field `stress.compounds` (3.8.1) | `compound_parts` |
+| 1.5 | The field `stress.first_parts` (3.8.1) | `compound_first_parts` |
+| 1.6 | A hyphenated key in `word.exceptions` or `word.words`, which reads a hyphen run as one word (3.11) | `joined_words` |
+| 1.7 | The field `word.apostrophe_suffixes` (3.5.5) | `apostrophe_suffixes` |
+| 1.8 | The field `word.compounds` (3.5.6) | `last_parts` |
 
 ## 9. Semantic changes from the rules engine
 

@@ -8,6 +8,7 @@
   "iso639_3": "por",
   "allophone_passes": 2,
   "graphemes_base": "pt-BR",
+  "lexicon_base": false,
   "allophones_base": "pt-BR",
   "positional_graphemes_base": "pt-BR",
   "notes": "The traditional speech of the Cuiabá river valley (Baixada Cuiabana), Mato Grosso, as described by Almeida (2004) for riverside speakers with little schooling, about fifty years old, of Cuiabá-born parents (p. 149). /t d/ stay stops before [i] (pp. 151-152). ⟨ch x j⟩ and soft ⟨g⟩ are commonly the affricates [t͡ʃ d͡ʒ] (pp. 154-155). Coda /S/ is palato-alveolar, mainly word-finally (p. 153). Coda /l/ and coda /R/ are retroflex (pp. 157, 159). Onset strong /R/ is a trill (pp. 158-159), and word-final /R/ tends to drop (p. 159). Each of these alternates with the pt-BR form, even in one speaker; the spec gives the traditional form first. The ALiB rates /t d/ palatalisation in the capital as 'moderada' (Battisti & Dornelles Filho 2015: 226).",
@@ -128,19 +129,6 @@
       "notes": "DISABLED: /d/ stays a stop before [i]; see the positional before_i map."
     },
     {
-      "id": "CUIABA_TCH_SH",
-      "phonemes": [
-        "ʃ"
-      ],
-      "surface": "ʃ",
-      "syllable_position": "onset",
-      "preceded_by_grapheme": [
-        "t"
-      ],
-      "notes": "UNSOURCED: pt.wiktionary tchau gives /tʃaʊ/ for general Portuguese, not this rule for Cuiabá. The ⟨ch⟩ of ⟨tch⟩ stays [ʃ], so the ⟨t⟩ and the ⟨ch⟩ give one affricate, as in pt-BR. CUIABA_AFFRIC_SH would make it [t͡ʃ] after the [t] of the ⟨t⟩, a doubled stop. pt.wiktionary gives tchau as '/tʃaʊ/', with one affricate. The rule stands before CUIABA_AFFRIC_SH, and the first rule that matches wins.",
-      "citation_status": "unsourced"
-    },
-    {
       "id": "CUIABA_AFFRIC_SH",
       "phonemes": [
         "ʃ"
@@ -244,14 +232,14 @@
   },
   "sandhi_rules": [
     {
-    "id": "BR_FINAL_SH_VOICING",
-    "name": "final-sh-voicing-before-voiced-consonant",
-    "left_context": "ʃ$",
-    "right_context": "^[ˈˌ]?[bdɡvzʒmnɲlʎɾʁr]",
-    "transform": "ʒ",
-    "obligatory": true,
-    "notes": "A word-final chiado [ʃ] takes the voicing of a voiced consonant at the start of the next word: os dois [uʒ ˈdojʃ], as mesas [aʒ ˈmezɐʃ]. Barbosa & Albano (2004: 229): 'The archiphoneme /S/ surfaces either as a voiced or as a voiceless alveolar fricative. As in most varieties, it tends to assimilate the voicing of the following sound.' The place stays palatal because the spec writes the coda as [ʃ]. The class holds the trill [r], the voiced strong /R/ of this spec: os rios [uʒ ˈriuʃ]. BR_FINAL_S_VOICING of pt-BR uses the same right context without the [r]. Before a vowel (dez anos) this rule does not apply, and the output keeps [ʃ]. No source supports that [ʃ]: Brescancini (2015: 76) gives a voiced sibilant there, 'em fronteira de palavra diante de vogais é prevista a ocorrência apenas de [z] (mai[z] atrasada)', and the voiced palato-alveolar for Florianópolis. Issue #2052 holds that case."
-  }
+      "id": "BR_FINAL_SH_VOICING",
+      "name": "final-sh-voicing-before-voiced-consonant",
+      "left_context": "ʃ$",
+      "right_context": "^[ˈˌ]?[bdɡvzʒmnɲlʎɾʁr]",
+      "transform": "ʒ",
+      "obligatory": true,
+      "notes": "A word-final chiado [ʃ] takes the voicing of a voiced consonant at the start of the next word: os dois [uʒ ˈdojʃ], as mesas [aʒ ˈmezɐʃ]. Barbosa & Albano (2004: 229): 'The archiphoneme /S/ surfaces either as a voiced or as a voiceless alveolar fricative. As in most varieties, it tends to assimilate the voicing of the following sound.' The place stays palatal because the spec writes the coda as [ʃ]. The class holds the trill [r], the voiced strong /R/ of this spec: os rios [uʒ ˈriuʃ]. BR_FINAL_S_VOICING of pt-BR uses the same right context without the [r]. Before a vowel (dez anos) this rule does not apply, and the output keeps [ʃ]. No source supports that [ʃ]: Brescancini (2015: 76) gives a voiced sibilant there, 'em fronteira de palavra diante de vogais é prevista a ocorrência apenas de [z] (mai[z] atrasada)', and the voiced palato-alveolar for Florianópolis. Issue #2052 holds that case."
+    }
   ],
   "collapse_geminates": true
 }

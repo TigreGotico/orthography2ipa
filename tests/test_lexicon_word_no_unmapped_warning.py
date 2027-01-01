@@ -19,9 +19,9 @@ def test_a_lexicon_word_raises_no_unmapped_warning():
 
 def test_a_word_without_an_entry_still_warns():
     g2p = G2P("nl-NL", pipeline=Pipeline(lexicon={"jørgen": "jœrən"}))
-    with pytest.warns(UserWarning, match="U\\+00F8"):
-        word = g2p.transcribe_detailed("Bjørn").words[0]
-    assert word.unmapped == ("ø",)
+    with pytest.warns(UserWarning, match="U\\+0142"):
+        word = g2p.transcribe_detailed("Słup").words[0]
+    assert word.unmapped == ("ł",)
 
 
 def test_an_elided_clitic_before_a_lexicon_host_still_reports_its_dropped_letter():
@@ -39,3 +39,14 @@ def test_a_lexicon_word_has_the_same_confidence_in_both_views():
     word = g2p.transcribe_detailed("Jørgen").words[0]
     assert g2p.word_confidence("Jørgen") == word.confidence == 1.0
     assert g2p.confidence_breakdown("Jørgen").unmapped == ()
+
+
+@pytest.mark.parametrize("mode", ["ignore", "raise"])
+def test_marked_word_uses_the_original_lexicon_key_for_coverage(mode):
+    pipeline = Pipeline(lexicon={"jørgen": "jœrən"}, mark=lambda word: word.replace("e", "é"))
+    g2p = G2P("nl-NL", pipeline=pipeline, on_unmapped=mode)
+    word = g2p.transcribe_detailed("Jørgen").words[0]
+    assert word.word == "jørgén"
+    assert word.ipa.replace("ˈ", "") == "jœrən"
+    assert word.unmapped == ()
+    assert word.coverage == word.confidence == 1.0

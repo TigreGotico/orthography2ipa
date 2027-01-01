@@ -275,7 +275,7 @@ A stub has a name, a code and a place in the family tree, but no phonology yet. 
 | [Korean](ko.md) | `ko` | research | Koreanic |
 | [Kotava](avk.md) | `avk` | research | Constructed |
 | [Kpelle](kpe.md) | `kpe` | research | Mande |
-| [Krio](kri.md) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) | `kri` | research | English Creole |
 | [Kumyk](kum.md) | `kum` | research | Turkic |
 | [Kurdish (Kurmanji)](ku.md) | `ku` | research | Indo-European > Indo-Iranian > Iranian |
 | [Kurukh](kru.md) | `kru` | research | Dravidian |
@@ -1182,7 +1182,7 @@ Stubs (96): Jabutí `jbt`, Jad `jda`, Jadgali `jdg`, Jah Hut `jah`, Jahanka `jad
 | [Kotava](avk.md) (page) | `avk` | research | Constructed |
 | [Koyra Chiini Songhay](https://tigregotico.github.io/orthography2ipa/#khq) | `khq` | skeleton | Songhay |
 | [Kpelle](kpe.md) (page) | `kpe` | research | Mande |
-| [Krio](kri.md) (page) | `kri` | research | Indo-European > Germanic > Northwest Germanic > West Germanic |
+| [Krio](kri.md) (page) | `kri` | research | English Creole |
 | [Kristang (Papia Kristang, Malacca Creole Portuguese)](https://tigregotico.github.io/orthography2ipa/#mcm) | `mcm` | research | Indo-European > Italic > Romance > Ibero-Romance |
 | [Kuku](https://tigregotico.github.io/orthography2ipa/#ukv) | `ukv` | skeleton | Nilotic |
 | [Kumyk](kum.md) (page) | `kum` | research | Turkic |

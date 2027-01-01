@@ -72,7 +72,7 @@ def host_hooks(engine: G2P) -> List[str]:
 def lexicon_fragments(engines: Sequence[G2P]) -> List[dict]:
     """The ``words`` fragment of each engine with a pipeline lexicon, scoped to its language.
 
-    A fragment ranks after the spec exceptions and before the rules, as the lexicon does. Two
+    A fragment ranks before the spec exceptions and the rules, as the lexicon does. Two
     engines of one language need the same lexicon.
 
     Raises:

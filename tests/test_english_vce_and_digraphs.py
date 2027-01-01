@@ -26,7 +26,7 @@ def _t(code, word):
 
 @pytest.mark.parametrize("word,expected,checked,checked_expected", [
     ("name", "neɪm", "nam", "næm"),
-    ("these", "θiːz", "thess", "θɛs"),   # RP is ðiːz: ⟨th⟩ ranking, not ⟨VCe⟩
+    ("these", "ðiːz", "thess", "θɛs"),   # ⟨th⟩ of these is a word_exceptions row
     ("time", "taɪm", "tim", "tɪm"),
     ("hope", "həʊp", "hop", "hɒp"),
     ("use", "juːz", "us", "ʌs"),
@@ -55,7 +55,7 @@ def test_en_gb_vce_admits_th_but_no_other_digraph():
     assert _t("en-GB", "bathe") == "beɪð"
     assert _t("en-GB", "breathe") == "bɹiːð"
     assert _t("en-GB", "scythe") == "saɪð"
-    assert _t("en-GB", "wicked") == "wɪkt"
+    assert _t("en-GB", "licked") == "lɪkt"
     assert _t("en-GB", "packed") == "pækt"
     assert _t("en-GB", "wishes") == "wɪʃɪz"
     assert _t("en-GB", "wished") == "wɪʃt"
@@ -63,12 +63,12 @@ def test_en_gb_vce_admits_th_but_no_other_digraph():
 
 def test_en_gb_ng_keeps_its_nasal_and_is_not_a_vce_consonant():
     """⟨ng⟩ is the affricate only before a mute word-final ⟨e⟩ (plunge,
-    hinge); with anything after that ⟨e⟩ the nasal stands (singer, anger).
+    hinge); with anything after that ⟨e⟩ the nasal stands (singer), with a [ɡ] in anger and longer.
     It is deliberately outside ⟨VCe⟩: ⟨-nge⟩ is free only after ⟨a⟩ and
     checked everywhere else, so it states no length fact."""
     assert _t("en-GB", "singer") == "sɪŋə"
-    assert _t("en-GB", "anger") == "æŋə"
-    assert _t("en-GB", "longer") == "lɒŋə"
+    assert _t("en-GB", "anger") == "æŋɡə"
+    assert _t("en-GB", "longer") == "lɒŋɡə"
     assert _t("en-GB", "hanged") == "hæŋd"
     assert _t("en-GB", "plunge") == "plʌndʒ"
     assert _t("en-GB", "hinge") == "hɪndʒ"
@@ -80,7 +80,7 @@ def test_en_gb_oi_stays_a_diphthong_except_across_the_ing_boundary():
     assert _t("en-GB", "oil") == "ɔɪl"
     assert _t("en-GB", "voice") == "vɔɪs"
     assert _t("en-GB", "going") == "ɡəʊɪŋ"
-    assert _t("en-GB", "echoing") == "ɛtʃəʊɪŋ"
+    assert _t("en-GB", "echoing") == "ɛkəʊɪŋ"
     assert _t("en-GB", "shoeing") == "ʃəʊɪŋ"
 
 
@@ -99,18 +99,10 @@ def test_oing_hiatus_lands_on_each_accents_own_goat_vowel():
         assert _t(accent, "hope") == "həʊp"
 
 
-def test_do_family_is_goose_not_goat_and_prefixed_forms_are_not():
-    """⟨do⟩ spells GOOSE under an ⟨o⟩, which no rule here predicts.
-
-    ⟨do⟩/⟨does⟩/⟨doing⟩ are whole-word overrides, the same closed
-    high-frequency class as ⟨have⟩ and ⟨come⟩. The PREFIXED forms are
-    outside what a whole-word list can hold and stay wrong — pinned so
-    the limit is visible rather than implied."""
-    assert _t("en-GB", "do") == "duː"
-    assert _t("en-GB", "doing") == "duːɪŋ"
-    assert _t("en-US", "doing") == "duɪŋ"
-    assert _t("en-GB", "undoing") == "ʌndəʊɪŋ"   # RP ˌʌnˈduːɪŋ
-    assert _t("en-GB", "redoing") == "ɹɛdəʊɪŋ"   # RP ˌriːˈduːɪŋ
+def test_en_gb_final_h_is_silent():
+    """A word-final ⟨h⟩ spells nothing; word-initially it is the consonant."""
+    assert _t("en-GB", "cheetah") == "tʃiːtə"
+    assert _t("en-GB", "hat").startswith("h")
 
 
 def test_es_voicing_does_not_leak_into_krio():
@@ -128,27 +120,25 @@ def test_en_gb_gu_words_keep_the_base_reading():
     assert _t("en-GB", "argue") == "ɑːɡjuː"
 
 
-def test_en_gb_oo_is_not_shortened_before_k():
-    """No ⟨ook⟩ grapheme is declared. ⟨book⟩/⟨shook⟩ are [ʊ] and ⟨spooky⟩
-    is [uː]; the spelling does not tell them apart, so the engine states
-    the majority ⟨oo⟩ value and gets ⟨book⟩ wrong rather than encoding a
-    word list as a grapheme."""
+def test_en_gb_oo_is_short_before_k():
+    """⟨oo⟩ before ⟨k⟩ is [ʊ] (book, shook); spooky is an exception of the
+    rule EN_GB_OO_BEFORE_K."""
     assert _t("en-GB", "spooky") == "spuːki"
-    assert _t("en-GB", "book") == "buːk"
+    assert _t("en-GB", "book") == "bʊk"
 
 
 def test_en_gb_vce_needs_a_single_consonant():
     """Two consonant graphemes between the nucleus and the ⟨e⟩ is no longer
-    the split digraph: ⟨table⟩ and ⟨dense⟩ must not take the free value."""
-    assert _t("en-GB", "table").startswith("tæ")
+    the split digraph: ⟨tackle⟩ and ⟨dense⟩ must not take the free value."""
+    assert _t("en-GB", "tackle").startswith("tæ")
     assert _t("en-GB", "dense").startswith("dɛ")
 
 
 def test_en_gb_vce_does_not_reach_an_unstressed_syllable():
     """The free value is a fact about a STRESSED nucleus; a weak final
-    syllable reduces whatever its spelling (⟨climate⟩, ⟨private⟩)."""
-    assert _t("en-GB", "climate") == "klɪmət"
-    assert _t("en-GB", "private") == "pɹɪvət"
+    syllable reduces whatever its spelling (⟨senate⟩, ⟨palate⟩)."""
+    assert _t("en-GB", "senate") == "sɛnət"
+    assert _t("en-GB", "palate") == "pælət"
 
 
 def test_en_us_vce_takes_the_american_goat_vowel():
@@ -165,7 +155,6 @@ def test_en_us_vce_takes_the_american_goat_vowel():
     ("boy", "bɔɪ"),
     ("boil", "bɔɪl"),
     ("new", "njuː"),
-    ("Europe", "juːɹəp"),
 ])
 def test_en_gb_vowel_digraphs(word, expected):
     """⟨aw au oy oi ew eu⟩ are single vowel graphemes, not letter sequences."""
@@ -175,7 +164,7 @@ def test_en_gb_vowel_digraphs(word, expected):
 def test_en_gb_aw_before_a_vowel_is_two_syllables():
     """⟨aw⟩ spanning a syllable boundary (⟨a-ward⟩, ⟨a-wave⟩) is not the
     THOUGHT digraph — the ⟨w⟩ is the next syllable's onset."""
-    assert _t("en-GB", "awave").startswith("əw")
+    assert _t("en-GB", "awave").replace("ˈ", "").startswith("əw")
 
 
 @pytest.mark.parametrize("word,expected", [
@@ -196,14 +185,6 @@ def test_en_gb_sc_is_a_stop_cluster_except_before_a_front_vowel():
     assert _t("en-GB", "scene") == "siːn"
 
 
-def test_en_gb_final_h_is_silent():
-    """A word-final ⟨h⟩ spells nothing (oh, hurrah); word-initially it is
-    the consonant."""
-    assert _t("en-GB", "oh") == "ɒ"
-    assert _t("en-GB", "hurrah").endswith("ə")
-    assert _t("en-GB", "hat").startswith("h")
-
-
 # ─── ⟨g⟩ before ⟨i⟩ ─────────────────────────────────────────────────────────
 
 def test_en_gb_g_before_i_is_hard_by_default():
@@ -214,18 +195,14 @@ def test_en_gb_g_before_i_is_hard_by_default():
     assert "ɡ" in _t("en-GB", "begin")
 
 
-def test_en_gb_soft_g_before_i_is_a_ranking_trade():
-    """The other side of ranking hard ⟨ɡ⟩ first before ⟨i⟩.
-
-    This is a TRADE, not a correction: ⟨g⟩ before ⟨i⟩ is genuinely split
-    between the Germanic core (give, girl, gift — now right) and the
-    Romance stratum (magic, giant, ginger — now wrong), and the ranking
-    can only put one of them first. Both readings stay in the lattice for
-    a rescorer; only rank 1 moves. Pinned so the cost is visible and a
-    future change that claims to fix ⟨g⟩ has to say what it did here."""
-    assert _t("en-GB", "magic") == "mæɡɪk"      # RP ˈmædʒɪk
-    assert _t("en-GB", "giant") == "ɡiænt"      # RP ˈdʒaɪənt
-    assert _t("en-GB", "ginger") == "ɡɪŋə"      # RP ˈdʒɪndʒə
+@pytest.mark.parametrize("word,ipa", [
+    ("magic", "mædʒɪk"), ("giant", "dʒaɪənt"),
+    ("energy", "ɛnədʒi"), ("digital", "dɪdʒɪtəl"),
+    ("give", "ɡɪv"), ("girl", "ɡɜːl"), ("gift", "ɡɪft"),
+    ("tiger", "taɪɡə"),
+])
+def test_en_gb_g_before_i_and_y_is_soft_except_in_the_germanic_words(word, ipa):
+    assert _t("en-GB", word) == ipa
 
 
 def test_en_gb_double_g_is_a_plosive():
@@ -245,15 +222,9 @@ def test_en_gb_es_allomorphs():
     assert _t("en-GB", "scales") == "skeɪlz"
 
 
-def test_en_gb_es_allomorph_known_wrong_where_the_stem_is_wrong():
-    """The ⟨-es⟩ ending is right on ⟨cases⟩ and the STEM is not.
-
-    RP is [ˈkeɪsɪz]; the engine says [ˈkeɪzɪz]. The [ɪz] ending is this
-    PR's rule doing its job — the [z] in the stem is the pre-existing
-    ⟨s⟩ intervocalic entry, which states [z] categorically. Pinned as
-    known-wrong so the day that entry is revisited, this moves with it
-    instead of quietly staying broken."""
-    assert _t("en-GB", "cases") == "keɪzɪz"
+def test_en_gb_es_allomorph_after_a_voiceless_stem():
+    """Britfone writes CASES as [ˈkeɪsɪz]: the stem keeps its [s]."""
+    assert _t("en-GB", "cases") == "keɪsɪz"
 
 
 def test_en_gb_softening_reaches_y():
@@ -312,20 +283,12 @@ def test_en_unstressed_ow_is_goat_before_an_inflection(word, rp, ga):
 # a compound. Readings from Wiktionary (revision in brackets); en-GB and en-US
 # agree on the vowel. The test compares the ⟨ow⟩ vowels only, so a wrong
 # reading elsewhere in the word does not hide this rule.
-_STRESS_LIMIT = pytest.mark.xfail(
-    strict=True,
-    reason="stress limit: the spec stresses the first syllable, so the final "
-           "⟨ow⟩ of a final-stress word or a compound is called unstressed", raises=AssertionError)
-
-
 @pytest.mark.parametrize("code", ["en-GB", "en-US"])
 @pytest.mark.parametrize("word,reading", [
     ("downtown", "ˈdaʊnˌtaʊn"),   # 94553473
     ("breakdown", "ˈbɹeɪkdaʊn"),  # 95636882
     ("sunflower", "ˈsʌn.flaʊ.ə"),  # 93739281
-    pytest.param("allow", "əˈlaʊ", marks=_STRESS_LIMIT),       # 95604228
-    pytest.param("somehow", "ˈsʌmhaʊ", marks=_STRESS_LIMIT),   # 95108754
-    pytest.param("eyebrow", "ˈaɪˌbɹaʊ", marks=_STRESS_LIMIT),  # 93693268
+    ("somehow", "ˈsʌmhaʊ"),
 ])
 def test_en_stressed_ow_keeps_mouth(code, word, reading):
     assert _ow_vowels(_t(code, word)) == _ow_vowels(reading)

@@ -30,7 +30,8 @@ FINAL_UI = ["pauis"]
 
 #: A vowel, the stress mark, then the full vowel and the offglide of the
 #: diphthong, matched on the decomposed transcription.
-_IU = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈiw")
+#: pt-PT has the glide [w] for the ⟨u⟩ of possuiu (WikiPron "puswiw").
+_IU = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈiw|ˈswiw")
 _UI = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈuj")
 
 LANGS = ["pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-AO", "pt-UY"]

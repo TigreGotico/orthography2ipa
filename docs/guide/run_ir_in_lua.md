@@ -130,7 +130,7 @@ The speeds vary with the machine and its load. The first command reads one text 
 
 ## Step 6: add a lexicon entry
 
-`set_lexicon` takes a list of pairs. Each pair holds the code points of a word and the code points of its IPA. The interpreter NFC-normalises the word to make the key, so give the word in lowercase: the lookup uses the lowercase form of each text word. A later pair replaces an earlier pair with the same key. The lookup runs after the `exceptions` of the spec and before the fragment words, and a hit replaces the rules for that word. Save this as `lex.lua`:
+`set_lexicon` takes a list of pairs. Each pair holds the code points of a word and the code points of its IPA. The interpreter NFC-normalises the word to make the key, so give the word in lowercase: the lookup uses the lowercase form of each text word. A later pair replaces an earlier pair with the same key. The lookup runs before the fragment words and the `exceptions` of the spec, and a hit replaces the rules for that word. Save this as `lex.lua`:
 
 ```lua
 local M = dofile("orthography2ipa/ir/interpreter.lua")

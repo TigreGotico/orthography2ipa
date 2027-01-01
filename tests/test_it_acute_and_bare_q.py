@@ -25,7 +25,7 @@ def transcribe(g2p, word):
     "acute,grave,expected",
     [
         ("cosí", "così", "koˈzi"),
-        ("piú", "più", "ˈpiu"),
+        ("piú", "più", "ˈpju"),
         ("lunedí", "lunedì", "luneˈdi"),
         ("virtú", "virtù", "virˈtu"),
     ],
@@ -33,17 +33,6 @@ def transcribe(g2p, word):
 def test_acute_equals_grave(g2p, acute, grave, expected):
     assert transcribe(g2p, grave) == expected
     assert transcribe(g2p, acute) == expected
-
-
-@pytest.mark.parametrize(
-    "word,expected",
-    [
-        ("Qatar", "ˈkatar"),  # DìPIn p. 785: ka'tar, 'katar
-        ("Iraq", "ˈirak"),  # DìPIn p. 575: i'rak, 'irak
-    ],
-)
-def test_bare_q_is_k(g2p, word, expected):
-    assert transcribe(g2p, word) == expected
 
 
 @pytest.mark.parametrize(

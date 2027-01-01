@@ -336,14 +336,32 @@
    "partial": 0,
    "unsourced": 1
   },
+  "en-CA": {
+   "cited": 27,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
   "en-GB": {
-   "cited": 48,
+   "cited": 361,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "en-GB-x-scotland": {
+   "cited": 27,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "en-IE": {
+   "cited": 27,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "en-US": {
-   "cited": 16,
+   "cited": 159,
    "inferred": 0,
    "partial": 2,
    "unsourced": 0
@@ -601,25 +619,25 @@
    "unsourced": 0
   },
   "it-IT": {
-   "cited": 42,
+   "cited": 63,
    "inferred": 0,
    "partial": 5,
    "unsourced": 0
   },
   "it-IT-x-marche": {
-   "cited": 2,
+   "cited": 4,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "it-IT-x-roma": {
-   "cited": 1,
+   "cited": 3,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
   },
   "it-IT-x-umbria": {
-   "cited": 1,
+   "cited": 3,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -823,7 +841,7 @@
    "unsourced": 0
   },
   "nl-BE": {
-   "cited": 50,
+   "cited": 58,
    "inferred": 1,
    "partial": 0,
    "unsourced": 0
@@ -835,13 +853,25 @@
    "unsourced": 0
   },
   "nl-NL": {
-   "cited": 223,
-   "inferred": 2,
+   "cited": 274,
+   "inferred": 1,
    "partial": 21,
    "unsourced": 0
   },
+  "nl-NL-x-groninge": {
+   "cited": 1,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
   "nl-NL-x-limburg": {
-   "cited": 10,
+   "cited": 16,
+   "inferred": 0,
+   "partial": 0,
+   "unsourced": 0
+  },
+  "nl-NL-x-polder": {
+   "cited": 1,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0
@@ -931,9 +961,9 @@
    "unsourced": 1
   },
   "pt-BR": {
-   "cited": 57,
+   "cited": 66,
    "inferred": 3,
-   "partial": 24,
+   "partial": 25,
    "unsourced": 0
   },
   "pt-BR-x-bahia": {
@@ -952,7 +982,7 @@
    "cited": 8,
    "inferred": 0,
    "partial": 0,
-   "unsourced": 1
+   "unsourced": 0
   },
   "pt-BR-x-floripa": {
    "cited": 5,
@@ -1027,9 +1057,9 @@
    "unsourced": 2
   },
   "pt-PT": {
-   "cited": 63,
+   "cited": 118,
    "inferred": 11,
-   "partial": 70,
+   "partial": 71,
    "unsourced": 4
   },
   "pt-PT-x-acores": {
@@ -1039,7 +1069,7 @@
    "unsourced": 0
   },
   "pt-PT-x-alentejo": {
-   "cited": 4,
+   "cited": 7,
    "inferred": 0,
    "partial": 0,
    "unsourced": 0

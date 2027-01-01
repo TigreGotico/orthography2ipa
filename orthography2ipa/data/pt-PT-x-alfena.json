@@ -218,7 +218,11 @@
     "source": "wikidata",
     "notes": "Alfena (Valongo, Greater Porto) — the single locality the vowel-breaking variety is described for. [Wikidata Q1971893 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

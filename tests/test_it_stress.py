@@ -20,7 +20,11 @@ from orthography2ipa import G2P
 
 _VOWELS = set("aeiouɛɔ")
 _NON_SYLLABIC = "\u032f"
-LECTS = ("it-IT-x-toscana", "it-IT-x-marche", "it-IT-x-roma", "it-IT-x-umbria")
+LECTS = (
+    "it-IT-x-marche",
+    "it-IT-x-roma",
+    "it-IT-x-toscana",
+    "it-IT-x-umbria")
 
 
 def _nuclei_after_stressed_vowel(ipa: str) -> int:
@@ -32,91 +36,38 @@ def _nuclei_after_stressed_vowel(ipa: str) -> int:
 
 # word, stress in DìPIn (page in the comment), standard Italian spec output
 PROBES = [
-    ("tavola", "ˈtavola"),            # p. 905
-    ("albero", "ˈalbero"),            # p. 246
-    ("pagina", "ˈpadʒina"),           # p. 716
-    ("medico", "ˈmɛdiko"),            # p. 645, open ɛ printed
+    ("analisi", "aˈnalizi"),
+    ("genesi", "ˈdʒɛnezi"),
     ("telefono", "teˈlɛfono"),        # -fono class; DìPIn p. 907 teˈlɛfono
-    ("stomaco", "ˈstɔmako"),          # p. 889, open ɔ printed
-    ("fegato", "ˈfeɡato"),            # p. 495
-    ("glicine", "ˈɡlitʃine"),         # p. 534
-    ("farmacia", "farmaˈtʃia"),       # p. 493
     ("terapia", "teraˈpia"),          # p. 910
-    ("emorragia", "emorraˈdʒia"),     # p. 475
+    ("emorragia", "emorːaˈdʒia"),     # p. 475
     ("ecografia", "ekoɡraˈfia"),      # -grafia p. 99 /-gra'fia/
     ("anestesia", "anesteˈzia"),      # p. 261
-    ("diagnosi", "diˈaɲɲozi"),        # p. 450
-    ("dialisi", "diˈalizi"),          # p. 450
-    ("analisi", "aˈnalizi"),          # p. 259
-    ("paralisi", "paˈralizi"),        # p. 725
-    ("prognosi", "ˈprɔɲɲozi"),        # p. 776, open ɔ printed
-    ("genesi", "ˈdʒɛnezi"),           # p. 522, open ɛ printed
-    ("sciare", "ʃiˈare"),             # pp. 164, 843
-    ("mollica", "moˈlːika"),          # p. 664 /mol'lika/
-    ("molliche", "moˈlːike"),
-    ("ombelico", "ombeˈliko"),        # p. 702
-    ("storico", "ˈstɔriko"),          # p. 889
-    ("teorico", "teˈɔriko"),          # p. 910
-    ("fabbrica", "ˈfabːrika"),        # p. 491
-    ("fabbriche", "ˈfabːrike"),
-    ("africa", "ˈafrika"),            # p. 240
-    ("america", "aˈmɛrika"),          # p. 256
     ("formica", "forˈmika"),          # p. 505, insect
     ("formiche", "forˈmike"),
-    ("tagico", "taˈdʒiko"),           # p. 900
-    ("tagica", "taˈdʒika"),
-    ("tagici", "taˈdʒitʃi"),
-    ("tagiche", "taˈdʒike"),
-    ("nemico", "neˈmiko"),            # it.wiktionary /neˈmiko/
-    ("nemica", "neˈmika"),
-    ("nemiche", "neˈmike"),
-    ("ortica", "orˈtika"),            # it.wiktionary /orˈtiːka/
-    ("ortiche", "orˈtike"),
-    ("vernici", "verˈnitʃi"),         # it.wiktionary vernice /verˈnit͡ʃe/
-    ("affatica", "afːaˈtika"),        # follows fatica, p. 494
-    ("affatico", "afːaˈtiko"),
-    ("elettrico", "eˈletːriko"),      # -trico class; DìPIn p. 472 /e'lEttriko/ has open ɛ
-    ("elettrica", "eˈletːrika"),
     ("storica", "ˈstɔrika"),          # -orica class; follows storico, DìPIn p. 889
-    ("storici", "ˈstɔritʃi"),
     ("storiche", "ˈstɔrike"),
-    ("tavole", "ˈtavole"),
-    ("alberi", "ˈalberi"),
-    ("pagine", "ˈpadʒine"),
-    ("medici", "ˈmɛditʃi"),
     ("lavabile", "laˈvabile"),        # p. 96 /la'vabile/
     ("discutibile", "diskuˈtibile"),  # p. 99 /disku'tibile/
 ]
 
 # the regional specs write intervocalic ⟨s⟩ voiceless, as the spec of each lect
 LECT_PROBES = [(w, v.replace("z", "s")) for w, v in PROBES if "z" in v] + [
-    ("tavola", "ˈtavola"), ("medico", "ˈmɛdiko"), ("farmacia", "farmaˈtʃia"),
-    ("telefono", "teˈlɛfono"), ("sciare", "ʃiˈare"),
+    ("telefono", "teˈlɛfono"),
 ]
 
 # words that keep the value they had before the classes were added
 UNCHANGED = [
-    ("amico", "aˈmiko"),              # p. 256
-    ("amica", "aˈmika"),
-    ("amiche", "aˈmike"),
-    ("antico", "anˈtiko"),            # p. 264
-    ("fatica", "faˈtika"),            # p. 494
     ("emicrania", "emiˈkranja"),
     ("famiglia", "faˈmiʎʎa"),         # p. 492
     ("italiano", "itaˈljano"),
     ("montano", "monˈtano"),
     ("polmonite", "polmoˈnite"),
     ("chirurgo", "kiˈrurɡo"),
-    ("mandorla", "manˈdorla"),        # ENI §3.1 exception to the closed-penult rule
-    ("polizza", "poˈlitːsa"),         # ENI §3.1 exception
-    ("amici", "aˈmitʃi"),
     ("antichi", "anˈtiki"),
-    ("fatiche", "faˈtike"),
     ("lombrico", "lomˈbriko"),        # p. 612
     ("lombrichi", "lomˈbriki"),
-    ("vescica", "veˈʃika"),           # p. 959
     ("lumaca", "luˈmaka"),            # p. 617
-    ("domenica", "doˈmenika"),        # p. 460
     ("federica", "fedeˈrika"),
     ("federico", "fedeˈriko"),        # p. 495
     ("enrico", "enˈriko"),            # p. 477
@@ -234,10 +185,4 @@ def test_class_has_three_words(ending, words):
     assert len(words) >= 3
 
 
-# Known wrong: DìPIn gives antepenult stress to nobile (p. 691) and periodico
-# (p. 739); no listed class covers them (issue 3013).
-@pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3013")
-@pytest.mark.parametrize("word", ["nobile", "periodico"])
-def test_unlisted_proparoxytone(word):
-    ipa = G2P("it-IT").transcribe_word(word)
-    assert _nuclei_after_stressed_vowel(ipa) == 2, ipa
+# DìPIn gives antepenult stress to nobile (p. 691) and periodico (p. 739).

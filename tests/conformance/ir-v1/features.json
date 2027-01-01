@@ -16,12 +16,16 @@
   21
  ],
  "aperture": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "apostrophe_elision": [
   "fr-FR.jsonl",
   62
+ ],
+ "apostrophe_suffixes": [
+  "nl-NL.jsonl",
+  51
  ],
  "beam": [
   "ml.jsonl",
@@ -33,11 +37,11 @@
  ],
  "candidates": [
   "en-GB.jsonl",
-  49
+  200
  ],
  "clitic_marks": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-BR.jsonl",
+  70
  ],
  "cliticless": [
   "es-CO.jsonl",
@@ -59,9 +63,17 @@
   "it-IT.jsonl",
   54
  ],
+ "compound_first_parts": [
+  "pt-PT-compound-first-parts.jsonl",
+  7
+ ],
  "compound_last": [
   "pt-PT-x-medieval.jsonl",
-  21
+  20
+ ],
+ "compound_parts": [
+  "pt-PT-compound-parts.jsonl",
+  8
  ],
  "computed_tone": [
   "th.jsonl",
@@ -80,7 +92,7 @@
   0
  ],
  "decision": [
-  "el.jsonl",
+  "ru.jsonl",
   1
  ],
  "dnode.ahead_match": [
@@ -148,11 +160,11 @@
   3
  ],
  "gate.spell_search": [
-  "pt-PT@baixo_minhoto.jsonl",
-  3
+  "pt-PT@galician.jsonl",
+  2
  ],
  "gate.true": [
-  "pt-PT@baixo_minhoto.jsonl",
+  "pt-PT@galician.jsonl",
   0
  ],
  "gated_map": [
@@ -176,8 +188,8 @@
   0
  ],
  "internal_apostrophe": [
-  "en-GB.jsonl",
-  28
+  "fr-FR.jsonl",
+  60
  ],
  "ipa_count": [
   "km.jsonl",
@@ -187,13 +199,29 @@
   "it-IT.jsonl",
   16
  ],
+ "joined_words": [
+  "pt-PT-joined.jsonl",
+  19
+ ],
+ "last_parts": [
+  "nl-NL-last-parts.jsonl",
+  10
+ ],
+ "mark_closed": [
+  "nl-NL.jsonl",
+  46
+ ],
  "mark_onsets": [
   "ru.jsonl",
   10
  ],
  "mark_placement": [
-  "el.jsonl",
+  "ru.jsonl",
   0
+ ],
+ "mark_prefix": [
+  "nl-NL.jsonl",
+  47
  ],
  "marked_nucleus": [
   "ru.jsonl",
@@ -203,12 +231,16 @@
   "gv.jsonl",
   0
  ],
+ "neutral_endings": [
+  "pt-PT-neutral-endings.jsonl",
+  10
+ ],
  "node.and": [
   "lo.jsonl",
   0
  ],
  "node.boundary": [
-  "it-IT.jsonl",
+  "pt-PT-x-terceira.jsonl",
   0
  ],
  "node.ebit": [
@@ -268,8 +300,8 @@
   0
  ],
  "noncohering": [
-  "pt-PT-x-terceira.jsonl",
-  15
+  "pt-BR.jsonl",
+  80
  ],
  "overrides": [
   "ru.jsonl",
@@ -280,8 +312,8 @@
   3
  ],
  "positional_rewrite": [
-  "pt-PT@baixo_minhoto.jsonl",
-  3
+  "pt-PT@galician.jsonl",
+  0
  ],
  "predicate": [
   "lo.jsonl",
@@ -339,6 +371,10 @@
   "pt-PT.jsonl",
   209
  ],
+ "second_beginnings": [
+  "pt-PT-second-beginnings.jsonl",
+  4
+ ],
  "secondary": [
   "en-GB.jsonl",
   89
@@ -352,7 +388,7 @@
   18
  ],
  "sequencer": [
-  "el.jsonl",
+  "ru.jsonl",
   0
  ],
  "silent_stress_marks": [
@@ -360,7 +396,7 @@
   10
  ],
  "spell_gate": [
-  "pt-PT@baixo_minhoto.jsonl",
+  "pt-PT@galician.jsonl",
   0
  ],
  "splitter": [
@@ -372,8 +408,8 @@
   209
  ],
  "syll.closed": [
-  "en-GB.jsonl",
-  9
+  "fr-FR.jsonl",
+  22
  ],
  "syll.has_stress": [
   "ru.jsonl",
@@ -436,16 +472,12 @@
   1
  ],
  "words": [
-  "pt-PT+words.jsonl",
-  200
+  "pt-PT-joined.jsonl",
+  19
  ],
  "written_codas": [
-  "pt-PT.jsonl",
-  210
- ],
- "written_join": [
-  "pt-PT.jsonl",
-  208
+  "pt-BR.jsonl",
+  203
  ],
  "written_onsets": [
   "li.jsonl",

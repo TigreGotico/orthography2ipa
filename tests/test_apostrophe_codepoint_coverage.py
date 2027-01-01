@@ -85,7 +85,9 @@ def _lexibank_cache_name(repo):
 # every language of every dataset and tripping real network I/O for the
 # ones that are not cached (see module history / #1470 follow-up).
 _CACHE_FILENAME_RESOLVERS = {
-    "wikipron": lambda lang: benchmark._WIKIPRON_FILES.get(lang),
+    "wikipron": lambda lang: (
+        benchmark.wikipron_cache_name(benchmark._WIKIPRON_FILES[lang])
+        if lang in benchmark._WIKIPRON_FILES else None),
     "ipadict": lambda lang: (
         "ipadict_" + benchmark._IPADICT_FILES[lang]
         if lang in benchmark._IPADICT_FILES else None),

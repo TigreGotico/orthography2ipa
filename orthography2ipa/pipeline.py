@@ -32,8 +32,8 @@ class Pipeline:
     choice to the deprecated process-wide API), ``syllabifier``, ``expand``,
     ``mark``, ``rescore``, ``sandhi`` and ``fragments`` (plugin fragments, parts
     as in ``docs/ir/o2i-ir-v1.md`` section 3.5). Precedence for a word:
-    ``spec.word_exceptions``, ``lexicon``, fragment words, rules. Contract of each
-    stage: ``docs/guide/getting_started.md`` and ``docs/engine/plugins.md``.
+    ``lexicon``, fragment words, ``spec.word_exceptions``, rules. For a word of
+    ``cliticless_words`` the spec comes first. Contract of each stage: ``docs/guide/getting_started.md`` and ``docs/engine/plugins.md``.
 
     A pipeline makes no promise to be hashable: a dict lexicon is not, and a
     callable compares by identity. Key a cache on what builds the pipeline.

@@ -286,7 +286,7 @@ class AllophoneRuleModel(_Strict):
     append: str = ""
     word_initial: Optional[bool] = None
     word_final: Optional[bool] = None
-    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic"]] = None
+    stress: Optional[Literal["stressed", "unstressed", "pretonic", "posttonic", "secondary"]] = None
     syllable_position: Optional[Literal["onset", "coda", "nucleus"]] = None
     preceded_by: Optional[Literal[
         "vowel", "consonant", "consonant_cluster", "coda", "coda_nasal", "front_vowel",
@@ -312,6 +312,7 @@ class AllophoneRuleModel(_Strict):
     preceded_by_surface_phoneme_2: Optional[List[str]] = None
     stem_initial: Optional[bool] = None
     stem_final: Optional[bool] = None
+    stem_follows: Optional[int] = Field(default=None, ge=1)
     requires_other_nucleus: Optional[bool] = None
     followed_by_nucleus: Optional[bool] = None
     preceded_by_phoneme: Optional[List[str]] = None
@@ -537,6 +538,7 @@ class StressRulesModel(_Strict):
     final_stress_endings: Optional[List[str]] = None
     penult_stress_endings: Optional[List[str]] = None
     antepenult_stress_endings: Optional[List[str]] = None
+    second_stress_beginnings: Optional[List[str]] = None
     unstressed_prefixes: Optional[List[str]] = None
     schwa_rimes: Optional[List[str]] = None
     marked_vowels: Optional[List[str]] = None
@@ -555,14 +557,25 @@ class StressRulesModel(_Strict):
     superheavy_final_attracts: bool = True
     max_onset: int = Field(default=1, ge=1, le=3)
     onset_clusters: Optional[List[str]] = None
+    mark_onsets: Optional[List[str]] = None
     constrain_mark_onsets: bool = True
     cliticless_words: Optional[List[str]] = None
     stress_words: Optional[Dict[str, StrictInt]] = None
+    neutral_endings: Optional[Dict[str, List[str]]] = None
+    compound_parts: Optional[List[str]] = None
+    compound_links: Optional[List[str]] = None
+    compound_first_parts: Optional[Dict[str, StrictInt]] = None
+    derivation_endings: Optional[List[str]] = None
     coda_liquid_capture: bool = False
+    mark_closed_vowels: Optional[List[str]] = None
+    mark_closed_onsets: Optional[List[str]] = None
+    mark_at_prefix_boundary: bool = False
     secondary_stress: Literal["", "alternating"] = ""
     compound_stress: Literal["", "last"] = ""
     noncohering_suffixes: Optional[List[str]] = None
     noncohering_exceptions: Optional[List[str]] = None
+    noncohering_bases: Optional[Dict[str, str]] = None
+    noncohering_base_final: Optional[Dict[str, str]] = None
     iambic_length: bool = False
     written_split: Optional[List[str]] = None
     written_join: Optional[List[str]] = None
@@ -581,15 +594,29 @@ class StressRulesModel(_Strict):
             )
         return v
 
-    @field_validator("stress_words")
+    @field_validator("stress_words", "compound_first_parts")
     @classmethod
     def _stress_word_positions(cls, v: Optional[Dict[str, int]]) -> Optional[Dict[str, int]]:
         if v is not None and any(not w or n < 1 for w, n in v.items()):
-            raise ValueError("stress_words: a word must be non-empty and its position 1 or more")
+            raise ValueError("a word must be non-empty and its position 1 or more")
+        return v
+
+    @field_validator("neutral_endings")
+    @classmethod
+    def _neutral_bases(cls, v: Optional[Dict[str, List[str]]]) -> Optional[Dict[str, List[str]]]:
+        if v is not None and any(not e or any(len(b) > len(e) for b in bases) for e, bases in v.items()):
+            raise ValueError("neutral_endings: an ending must be non-empty and no base longer than its ending")
+        return v
+
+    @field_validator("noncohering_bases", "noncohering_base_final")
+    @classmethod
+    def _non_empty_pairs(cls, v: Optional[Dict[str, str]]) -> Optional[Dict[str, str]]:
+        if v is not None and any(not key or not value for key, value in v.items()):
+            raise ValueError("a noncohering map must hold non-empty strings")
         return v
 
     @field_validator("final_stress_endings", "penult_stress_endings",
-                     "antepenult_stress_endings", "unstressed_prefixes", "schwa_rimes",
+                     "antepenult_stress_endings", "second_stress_beginnings", "unstressed_prefixes", "schwa_rimes",
                      "marked_vowels", "cliticless_words", "noncohering_suffixes",
                      "noncohering_exceptions", "hiatus_endings")
     @classmethod
@@ -666,6 +693,7 @@ class LanguageSpecModel(_Strict):
     constrain_onsets: Optional[bool] = None
     word_internal_apostrophe: Optional[bool] = None
     apostrophe_elision: Optional[bool] = None
+    apostrophe_suffixes: Optional[Dict[str, str]] = None
     iso639_3: Optional[str] = Field(default=None, pattern=r"^[a-z]{3}$")
     phoible_id: Optional[str] = Field(default=None, min_length=1)
     wals_code: Optional[str] = Field(default=None, min_length=1)
@@ -679,6 +707,7 @@ class LanguageSpecModel(_Strict):
     # ``false`` takes no block: the spec opts out of the inherited one.
     stress: Union[StressRulesModel, Literal[False], None] = None
     composition: Optional[CompositionModel] = None
+    lexicon_base: Union[str, Literal[False], None] = None
     tone_rules: Optional[ToneRulesModel] = None
     tone_inventory: Optional[Dict[str, str]] = None
     tone_marks_syllable_final: Optional[bool] = None

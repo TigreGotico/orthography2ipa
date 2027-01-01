@@ -206,6 +206,15 @@
     ],
     "'": [
       ""
+    ],
+    "uy": [
+      "œy"
+    ],
+    "uij": [
+      "œy"
+    ],
+    "eij": [
+      "əi"
     ]
   },
   "allophones": {
@@ -393,6 +402,156 @@
     "notes": "Glottolog's representative point for Afrikaans."
   },
   "allophone_rules": [
+    {
+      "id": "NL_TI_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_AFTER_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_VOWEL_AFTER_S_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_VOWEL_AFTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_TSH_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_TI_SH_IEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_A",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IEE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_IER",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_CTI_GLIDE_AT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IELE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IEE_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
+    {
+      "id": "NL_IEE_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: its evidence is the INT pronunciation data or the Dutch spelling guide, which are Dutch only."
+    },
     {
       "id": "NL_OPEN_SYLLABLE_A",
       "phonemes": [],
@@ -910,12 +1069,6 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_OPHELIA_F",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
       "id": "NL_P_H_AFTER_LONG_VOWEL",
       "phonemes": [],
       "surface": "",
@@ -929,18 +1082,6 @@
     },
     {
       "id": "NL_OP_LAX_BEFORE_H",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
-      "id": "NL_TENSE_BEFORE_CLUSTER_I",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
-      "id": "NL_TENSE_BEFORE_CLUSTER_U",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
@@ -1156,12 +1297,6 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_INGENIEUR",
-      "phonemes": [],
-      "surface": "",
-      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
-    },
-    {
       "id": "NL_IN_GE_BOUNDARY",
       "phonemes": [],
       "surface": "",
@@ -1210,13 +1345,19 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_RSA_S_BLOCKED",
+      "id": "NL_PSA_ZW",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
       "id": "NL_RSA_F_BLOCKED",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_F_SONORANT",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
@@ -1271,6 +1412,12 @@
     },
     {
       "id": "NL_SH_H_BEFORE_CONSONANT",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_C_BEFORE_Y",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
@@ -1903,13 +2050,181 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_FULL_E_GOSPEL_SCHWA",
+      "id": "NL_EN_GELD_BOUNDARY",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_EN_GELD_BOUNDARY",
+      "id": "NL_THEEK",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_AF_LAX_BEFORE_R",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_P",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_K",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_K",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_F",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_CLUSTER3_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_RSA_F_AF",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_T_HEID",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_SUFFIX_AGE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_SUFFIX_AGE_PLURAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited Dutch open-syllable lengthening: authored from Booij (1995) for Netherlands Dutch and never verified for Afrikaans, whose vowel quantity/quality system diverged (and whose wikipron convention transcribes it differently). Re-enable only with Afrikaans-specific sourced rules (e.g. Donaldson 1993)."
+    },
+    {
+      "id": "NL_LINKING_EN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_T",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_EEN_G_BOUNDARY",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_C",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_PRETONIC_V",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_STR",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_LINKING_EN_NUMERAL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_ENG_G_FULL_VOWEL",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_A_TREMA_TENSE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_A_TREMA_LAX",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Disabled inherited nl-NL rule: the source describes Dutch, not Afrikaans."
+    },
+    {
+      "id": "NL_NG_EEN_GOOIEN",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_UY_BEFORE_VOWEL",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."

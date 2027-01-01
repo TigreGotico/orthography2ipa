@@ -258,7 +258,11 @@
     "source": "wikidata",
     "notes": "the historical Minho province — the Baixo-Minho zone (Braga, Guimarães, Vizela) the variety covers. [Wikidata Q512317 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

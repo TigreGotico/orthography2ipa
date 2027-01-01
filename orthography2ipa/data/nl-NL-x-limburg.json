@@ -13,6 +13,7 @@
     }
   ],
   "graphemes_base": "nl-NL",
+  "lexicon_base": false,
   "allophones_base": "nl-NL",
   "positional_graphemes_base": "nl-NL",
   "word_exceptions_base": "nl-NL",
@@ -53,6 +54,38 @@
         "v"
       ]
     },
+    "schl": {
+      "word_initial": [
+        "ʃl"
+      ],
+      "default": [
+        "sxl"
+      ]
+    },
+    "schm": {
+      "word_initial": [
+        "ʃm"
+      ],
+      "default": [
+        "sxm"
+      ]
+    },
+    "schn": {
+      "word_initial": [
+        "ʃn"
+      ],
+      "default": [
+        "sxn"
+      ]
+    },
+    "schw": {
+      "word_initial": [
+        "ʃʋ"
+      ],
+      "default": [
+        "sxʋ"
+      ]
+    },
     "sch": {
       "word_final": [
         "s"
@@ -69,80 +102,19 @@
     "gestel": "xəˈstɛl",
     "gezel": "xəˈzɛl",
     "gezwel": "xəˈzʋɛl",
-    "foto's": "ˈfoutous",
-    "foto’s": "ˈfoutous",
-    "auto's": "ˈɑutous",
-    "auto’s": "ˈɑutous",
-    "opa's": "ˈoupaːs",
-    "opa’s": "ˈoupaːs",
-    "oma's": "ˈoumaːs",
-    "oma’s": "ˈoumaːs",
-    "taxi's": "ˈtɑksis",
-    "taxi’s": "ˈtɑksis",
-    "kilo's": "ˈkilous",
-    "kilo’s": "ˈkilous",
-    "risico's": "ˈrizikous",
-    "risico’s": "ˈrizikous",
-    "camera's": "ˈkaːməraːs",
-    "camera’s": "ˈkaːməraːs",
-    "drama's": "ˈdraːmaːs",
-    "drama’s": "ˈdraːmaːs",
-    "thema's": "ˈteimaːs",
-    "thema’s": "ˈteimaːs",
-    "firma's": "ˈfɪrmaːs",
-    "firma’s": "ˈfɪrmaːs",
-    "zebra's": "ˈzeibraːs",
-    "zebra’s": "ˈzeibraːs",
-    "alibi's": "ˈaːlibis",
-    "alibi’s": "ˈaːlibis",
-    "ski's": "ˈskis",
-    "ski’s": "ˈskis",
-    "accu's": "ˈɑkys",
-    "accu’s": "ˈɑkys",
-    "kiwi's": "ˈkiʋis",
-    "kiwi’s": "ˈkiʋis",
-    "logo's": "ˈlouxous",
-    "logo’s": "ˈlouxous",
-    "motto's": "ˈmɔtous",
-    "motto’s": "ˈmɔtous",
-    "disco's": "ˈdɪskous",
-    "disco’s": "ˈdɪskous",
-    "salto's": "ˈsɑltous",
-    "salto’s": "ˈsɑltous",
-    "echo's": "ˈɛxous",
-    "echo’s": "ˈɛxous",
-    "sauna's": "ˈsɑunaːs",
-    "sauna’s": "ˈsɑunaːs",
-    "stigma's": "ˈstɪxmaːs",
-    "stigma’s": "ˈstɪxmaːs",
-    "dogma's": "ˈdɔxmaːs",
-    "dogma’s": "ˈdɔxmaːs",
-    "schema's": "ˈsxeimaːs",
-    "schema’s": "ˈsxeimaːs",
-    "saldo's": "ˈsɑldous",
-    "saldo’s": "ˈsɑldous",
-    "conto's": "ˈkɔntous",
-    "conto’s": "ˈkɔntous",
-    "cello's": "ˈsɛlous",
-    "cello’s": "ˈsɛlous",
-    "solo's": "ˈsoulous",
-    "solo’s": "ˈsoulous",
-    "judo's": "ˈjydous",
-    "judo’s": "ˈjydous",
-    "bami's": "ˈbaːmis",
-    "bami’s": "ˈbaːmis",
-    "kano's": "ˈkaːnous",
-    "kano’s": "ˈkaːnous",
-    "demo's": "ˈdeimous",
-    "demo’s": "ˈdeimous",
-    "mini's": "ˈminis",
-    "mini’s": "ˈminis",
-    "panda's": "ˈpɑndaːs",
-    "panda’s": "ˈpɑndaːs",
-    "lama's": "ˈlaːmaːs",
-    "lama’s": "ˈlaːmaːs",
-    "cobra's": "ˈkoubraːs",
-    "cobra’s": "ˈkoubraːs"
+    "nogal": "nɔˈxɑl",
+    "onderdrukken": "ˈɔndərdrʏkən",
+    "ongelijk": "ˈɔŋxəlɛik",
+    "overkomen": "ouvərˈkoumən",
+    "onderdruk": "ˈɔndərdrʏk",
+    "overleg": "ouvərˈlɛx",
+    "overwerkt": "ouvərˈʋɛrkt",
+    "regent": "rəˈxɛnt",
+    "verkoop": "ˈvɛrkoup",
+    "overleggen": "ouvərˈlɛxən",
+    "overstromen": "ˈouvərstroumən",
+    "record": "ˈrɛkərt",
+    "da's": "dɑs"
   },
   "quality": "skeleton",
   "iso639_3": "nld",
@@ -270,6 +242,156 @@
       "notes": "Disabled: the coda /r/ of Dutch Limburg is not the approximant of nl-NL. Van Bezooijen & van den Berg (2004, Taal en Tongval themanr. 17, p. 94) describe the region of one listener group: 'Het zuiden van Limburg, met een concentratie in Geleen. Dit is een gebied met vrijwel uitsluitend huig-r. De Gooise r komt hier nauwelijks of niet voor, evenmin als de tongpunt-r.' The Gooise r is the coda approximant: 'the approximant realisation of postvocalic r, the so-called Gooise r' (p. 86, abstract), and 'Het is, zoals gezegd, een approximant' (p. 91). So a coda /r/ keeps the consonantal [r] of the onset: door [ˈdoᵊr], vaart [ˈvaːrt]. nl-NL quotes Gussenhoven (1992, p. 46), '(the majority of speakers have a uvular, rather than alveolar, realization of /r/)', and declares its symbol: 'the [r] of the onset stands for the uvular of most speakers as well'. This is a background statement with no measurement, and it names South Limburg (Geleen); the spec's teacher towns are Geleen, Sittard and Roermond. Sebregts (2014) measures no city in Dutch Limburg; his ten cities are Amsterdam, Rotterdam, The Hague, Utrecht, Leiden, Nijmegen, Antwerp, Bruges, Ghent and Hasselt (pp. 49-50)."
     },
     {
+      "id": "NL_NG_COMPOUND_AAN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "aa"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "i"
+      ],
+      "word_contains_grapheme": [
+        "aangele",
+        "aangeb",
+        "aangif",
+        "aanges",
+        "aangen"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
+    },
+    {
+      "id": "NL_NG_COMPOUND_GE",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "e",
+        "ee"
+      ],
+      "followed_by_grapheme_2": [
+        "b",
+        "d",
+        "t",
+        "z",
+        "h",
+        "w",
+        "s",
+        "sch",
+        "v",
+        "m",
+        "k"
+      ],
+      "word_contains_grapheme": [
+        "ngebied",
+        "ngetal",
+        "ngezin",
+        "ngedacht",
+        "ngehalte",
+        "ngewelf",
+        "ngesteen",
+        "ngeheim",
+        "ngevecht",
+        "ngebruik",
+        "ngeweer",
+        "ngebouw",
+        "ngemeent",
+        "ngestern",
+        "ngemengd",
+        "ngevuld",
+        "ngewijd",
+        "ngeschikt",
+        "ngeschal",
+        "ngestalte",
+        "ngeest",
+        "ngesprek",
+        "ngetuig",
+        "ngezon",
+        "ngekond",
+        "ngedrag"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
+    },
+    {
+      "id": "NL_NG_COMPOUND",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "r",
+        "l"
+      ],
+      "word_contains_grapheme": [
+        "ngroen",
+        "ngroep",
+        "ngranaat",
+        "ngrens",
+        "ngras",
+        "ngodd",
+        "ngordel",
+        "ngordijn",
+        "ncongres",
+        "ngoed",
+        "ngaren",
+        "ngarnaal",
+        "nglas",
+        "ngaas",
+        "ngroeve",
+        "ngravure",
+        "ngaard"
+      ],
+      "word_contains_grapheme_not": [
+        "slangedrag",
+        "jongedrag",
+        "ingeweer",
+        "krangeweer",
+        "ngoedeem"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: the ⟨n⟩ ends one part of the compound and the ⟨g⟩ starts the next one: telefoongesprek, kerngezin, regengebied, kroongoed /ˈkroːŋ.ɣuːt/. The rule lists the letters of the second part. ANS §1.5.2.2: ⟨n⟩ takes the place of articulation of the obstruent that follows it in the next part of the word."
+    },
+    {
       "id": "NL_ON_G_BOUNDARY",
       "phonemes": [
         "ŋ"
@@ -336,7 +458,7 @@
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): congres kɔŋ.ˈɣrɛs, aangrijpen, steengroeve. The ⟨g⟩ before ⟨r⟩ opens the next syllable. After another vowel ⟨ng⟩ is usually the end of the first part and stays [ŋ]: belangrijk bə.ˈlɑŋ.rɛik, vindingrijk, kettingreactie."
     },
     {
-      "id": "NL_EN_G_BOUNDARY",
+      "id": "NL_EEN_G_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
@@ -345,7 +467,6 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "e",
         "ee"
       ],
       "preceded_by_2": "consonant",
@@ -365,14 +486,49 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: heengaan ˈheːŋ.ɣaːn, binnengaan ˈbɪ.nə.ɣaːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "INT pronunciation data: heengaan ˈheːŋ.ɣaːn. The ⟨g⟩ begins the second part, and the [n] has the place of the [χ] (ANS §1.5.2.2, table 3)."
+    },
+    {
+      "id": "NL_EN_G_BOUNDARY",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "x",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨a o u⟩ and ⟨oe ie ee⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: heengaan ˈheːŋ.ɣaːn, binnengaan ˈbɪ.nə.ɣaːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GE_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -397,14 +553,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨e⟩ + ⟨b d h k m s v w z⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: buitengewoon bœy.tə.ɣə.ˈʋoːn. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GI_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -423,14 +583,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ⟨i⟩ + ⟨d f s⟩ is the end of one part and the ⟨g⟩ of the next one in nearly all words: tegengif ˈteː.ɣə.ɣɪf. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GING_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -452,14 +616,18 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: ⟨eng⟩ + ging is the end of one part and the ⟨g⟩ of the next one in nearly all words: binnenging. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_EN_GELD_BOUNDARY",
       "phonemes": [
         "ŋ"
       ],
-      "surface": "ŋx",
+      "surface": "x",
       "grapheme": [
         "ng"
       ],
@@ -492,7 +660,11 @@
       "source_id": "int2023",
       "locator": "data/nl.txt",
       "citation_status": "cited",
-      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3)."
+      "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data: before the stem geld ⟨eng⟩ is the end of one part and the ⟨g⟩ of the next one: prijzengeld ˈprɛi.zə.ɣɛlt. The verbs in -engelen (aangezwengeld) keep [ŋ]. The data drops the [n] of -en; the spec keeps it, with the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ə",
+        "eː"
+      ]
     },
     {
       "id": "NL_NG_BEFORE_R_INITIAL",
@@ -513,6 +685,26 @@
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): ingrijpen ˈɪŋ.ɣrɛi.pə, ingredient, ongrijpbaar. The prefixes in- and on- end before the ⟨g⟩."
     },
     {
+      "id": "NL_NG_EEN_GOOIEN",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "ee"
+      ],
+      "followed_by_grapheme": [
+        "ooi"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: dooreengooien doːr.ˈeːŋ.ɣoː.jə. The adverb -een ends before the ⟨g⟩ of gooien."
+    },
+    {
       "id": "NL_AAN_G_BOUNDARY",
       "phonemes": [
         "ŋ"
@@ -522,7 +714,9 @@
         "ng"
       ],
       "preceded_by_grapheme": [
-        "aa"
+        "aa",
+        "áa",
+        "áá"
       ],
       "preceded_by_2": "word_boundary",
       "followed_by": "vowel",
@@ -530,6 +724,40 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "The rule of nl-NL with the velar fricative [x] of Limburg. INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): aangenaam ˈaːŋ.ɣə.naːm. ANS §1.2.1.3 has the same sequence in hangar (hɑŋɣar), and §1.5.2.2, table 3 gives the assimilated nasal."
+    },
+    {
+      "id": "NL_ENG_G_FULL_VOWEL",
+      "phonemes": [
+        "ŋ"
+      ],
+      "surface": "ŋx",
+      "grapheme": [
+        "ng"
+      ],
+      "preceded_by_grapheme": [
+        "e"
+      ],
+      "preceded_by_2": "consonant",
+      "followed_by_grapheme": [
+        "a",
+        "aa",
+        "o",
+        "oe",
+        "oo",
+        "ie",
+        "ee",
+        "u",
+        "ui",
+        "ou",
+        "r"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "After the full vowel [ɛ] the nasal stays before the ⟨g⟩ of the next part: INT mengras ˈmɛn.ɣrɑs. It has the place of the [χ] (ANS §1.5.2.2, table 3).",
+      "preceded_by_phoneme": [
+        "ɛ"
+      ]
     }
   ],
   "grammatical_endings_base": "nl-NL",

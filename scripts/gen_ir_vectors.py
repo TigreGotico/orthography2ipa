@@ -74,11 +74,11 @@ FEATURE_TARGETS = {
     "ar": ("ar", {}), "el": ("el", {}), "gv": ("gv", {}), "km": ("km", {}), "lo": ("lo", {}), "my": ("my", {}), "ml": ("ml", {}),
     "ru": ("ru", {}), "sv": ("sv", {}), "th": ("th", {}), "car": ("car", {}),
     "ar+arbtok": ("ar", {"fragments": (json.loads((DATA / "arbtok_sandhi_fragment.json").read_text(encoding="utf-8")),)}),
-    "pt-PT+words": ("pt-PT", {"fragments": ({"ir_version": 1, "words": {"asa": "ˈwx"}},)}),
     "pt-PT+allophones": ("pt-PT", {"expand_allophones": True}),
 }
 #: Features that no case can show, with the reason (#2722).
 UNREACHABLE = {
+    "written_join": "each spec that lists a cluster here has it in onset_clusters, so the onset split already keeps it",
     "cut_pairs": "no pair of the syllable fragment is an onset, so the onset split already cuts each one",
     "node.count": "the compiler emits no such node",
     "node.false": "the compiler emits no such node",
@@ -91,8 +91,9 @@ UNREACHABLE = {
 SAMPLE = 200
 LECT_CASES = 48
 AGREE = 4
-EXTRA = {"pt-PT": ["os jogos"],
-         "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"]}
+EXTRA = {"pt-PT": ["os jogos"], "pt-BR": ["d'escola", "t'espera", "d'água"], "en-GB": ["herr"],
+         "it-IT": ["girasole", "risalire", "risalto", "disegno", "presentire", "presentare"],
+         "nl-NL": ["officiële", "initieel", "programma's"]}
 VERSION_ERROR = "unsupported primitive version"
 #: Vector files of an IR with a fragment: stem -> (code, fragment, words).
 FRAGMENT_VECTORS = {
@@ -113,6 +114,21 @@ FRAGMENT_VECTORS = {
         "rapidamente", "feliz", "falar", "casa", "rapidamente feliz")),
     "pt-PT-stress-words": ("pt-PT", DATA / "ir_fragment_stress_words.json", (
         "campus", "Campus", "internet", "cônjuge", "conjuge", "abut", "campus-internet", "café", "casa")),
+    "pt-PT-neutral-endings": ("pt-PT", DATA / "ir_fragment_neutral_endings.json", (
+        "cactus", "cactuses", "cactusita", "Cactusitas", "minut", "minutes", "minutos", "casaca", "cactusito")),
+    "pt-PT-compound-parts": ("pt-PT", DATA / "ir_fragment_compound_parts.json", (
+        "minutsoral", "Minutoral", "cabelsoral", "cabeloral", "resoral", "soral", "minutsoralsoral", "caboral")),
+    "pt-PT-compound-first-parts": ("pt-PT", DATA / "ir_fragment_compound_first_parts.json", (
+        "minutecoral", "Minutesoral", "minutedama", "minuteismo", "minute", "minutelo", "remotapocasa")),
+    "nl-NL-last-parts": ("nl-NL", DATA / "ir_fragment_compounds.json", (
+        "reddingsteam", "Reddingsteams", "drugsdealer", "boekdealer", "sportteam", "treinstation", "hetteam", "steam", "team", "een reddingsteam in het station")),
+    "pt-PT-second-beginnings": ("pt-PT", DATA / "ir_fragment_second_beginnings.json", (
+        "mesanilo", "Mesanila", "mesano", "mesa")),
+    "pt-PT-joined": ("pt-PT", DATA / "ir_fragment_joined.json", (
+        "e-mail", "E-mail", "e‐mail", "e‑mail", "o e-mail, o wi-fi.", "e-mail-adres", "test-e-mail", "wi-fi-e-mail",
+        "e - mail", "e--mail", "e–mail", "bem-estar", "o abat-jour-azul", "d'abat-jour", "abat-d'água",
+        "um-dois-três-quatro-cinco-seis-sete-oito", "um-dois-três-quatro-cinco-seis-sete-oito-nove",
+        "o coro controlo-me", "Água fria")),
 }
 #: Texts for the ``syllable_text`` lines: stem -> texts. Each language has a
 #: different stress system; the texts hold punctuation, digits, a word with
@@ -122,6 +138,7 @@ SYLLABLE_TEXTS = {
               "O arroz passa no bairro.", "Assegurar a torre", "O guarda-chuva sub-humano, dá-lo",
               "O atleta do Atlântico", "O distribuidor subliminar, a carnaubal e a arduidade",
               "O setor agroindustrial", "A imbuia"),
+    "pt-BR": ("O setor agroindustrial",),
     "es-ES": ("La canción del árbol, 3 veces.", "¿Dónde está? Psst ε", "camión y pájaro"),
     "pl": ("Mój kot śpi. 12 razy ε", "uniwersytet, gramatyka, prst"),
     "fr-FR": ("Le château de Versailles, 1682 ε", "pst! la forêt"),
@@ -133,7 +150,7 @@ SYLLABLE_MODE_TEXTS = {
                               "O atleta do Atlântico")),
 }
 #: The size budget of one file: the IR line, and the case lines together.
-IR_BUDGET = 1 << 20
+IR_BUDGET = 3 << 19
 CASE_BUDGET = 48 << 10
 
 

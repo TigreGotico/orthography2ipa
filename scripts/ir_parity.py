@@ -39,8 +39,8 @@ REPO = Path(__file__).resolve().parent.parent
 def _legacy_onsets(it: Interpreter, code: str) -> None:
     """Counterfactual for 9.1: the runtime judge instead of the table."""
     st = registry.get(code).stress
-    judge = _ipa_judge(st.max_onset if st.max_onset_declared else None, st.onset_clusters)
-    it._licit_onset = judge.licit
+    judge = _ipa_judge(st.max_onset if st.max_onset_declared else None, st.onset_clusters + st.mark_onsets)
+    it._licit_onset = lambda onset, *_: judge.licit(onset)
 
 
 def _legacy_unknown(it: Interpreter, code: str) -> None:
@@ -114,7 +114,8 @@ def gold_words(code: str, limit: int, cache: Optional[str]) -> Tuple[str, List[s
         sys.path.insert(0, str(REPO / "scripts"))
         import benchmark
         benchmark.CACHE_DIR = cache
-        if code in benchmark._WIKIPRON_FILES and (Path(cache) / benchmark._WIKIPRON_FILES[code]).exists():
+        if code in benchmark._WIKIPRON_FILES and (
+                Path(cache) / benchmark.wikipron_cache_name(benchmark._WIKIPRON_FILES[code])).exists():
             words = [w for w, _ in benchmark.load_wikipron(code, limit)]
             return "wikipron", list(dict.fromkeys(words))
     return "word_exceptions", sorted(registry.get(code).word_exceptions or {})[:limit]

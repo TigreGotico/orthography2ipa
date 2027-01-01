@@ -1,4 +1,4 @@
-"""A plugin fragment's ``words`` table is IR data that ranks after the exceptions and the lexicon."""
+"""A plugin fragment's ``words`` table is IR data that ranks after the lexicon and before the exceptions."""
 import dataclasses
 import json
 import subprocess
@@ -37,10 +37,10 @@ def test_a_fragment_word_overrides_the_rules():
     assert engine.transcribe("Casa") == "ˈwx"
 
 
-def test_the_exception_beats_the_fragment():
+def test_the_fragment_beats_the_exception():
     spec = dataclasses.replace(get("pt-PT"), word_exceptions={"casa": "ˈeks"})
     engine = G2P("pt-PT", spec=spec, pipeline=Pipeline(fragments=(fragment(casa="ˈwx"),)))
-    assert engine.transcribe("casa") == "ˈeks"
+    assert engine.transcribe("casa") == "ˈwx"
 
 
 def test_the_runtime_lexicon_beats_the_fragment():
@@ -98,11 +98,19 @@ def test_both_interpreters_give_the_same_output_for_a_fragment_word(tmp_path):
     assert _lua(doc, "Casa mesa", tmp_path) == Interpreter(doc).transcribe("Casa mesa")
 
 
-def test_the_exception_beats_the_fragment_in_both_interpreters(tmp_path):
+def test_the_fragment_beats_the_exception_in_both_interpreters(tmp_path):
     spec = dataclasses.replace(get("pt-PT"), word_exceptions={"casa": "ˈeks"})
     doc = layout.encode(build_ir("pt-PT", spec=spec, fragments=(fragment(casa="ˈwx"),)))
-    assert Interpreter(doc).transcribe("casa") == "ˈeks"
-    assert _lua(doc, "casa", tmp_path) == "ˈeks"
+    assert Interpreter(doc).transcribe("casa") == "ˈwx"
+    assert _lua(doc, "casa", tmp_path) == "ˈwx"
+
+
+def test_the_exception_of_a_cliticless_word_beats_the_fragment_in_both_interpreters(tmp_path):
+    doc = layout.encode(build_ir("en-GB", fragments=(fragment(the="ˈðiː", one="ˈwx"),)))
+    row = Interpreter(layout.encode(build_ir("en-GB"))).transcribe("the")
+    assert row != "ˈðiː"
+    assert Interpreter(doc).transcribe("the one") == f"{row} ˈwx"
+    assert _lua(doc, "the one", tmp_path) == f"{row} ˈwx"
 
 
 def test_the_ruleset_names_the_revision_with_the_fragment(tmp_path):

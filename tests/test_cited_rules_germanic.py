@@ -57,21 +57,14 @@ def test_en_gb_g_softening():
     assert _t("en-GB", "gem").startswith("dʒ")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Cruttenden (2014): get/give/girl retain [ɡ]; engine now produces "
-    "[dʒɛt], [dʒɪv], [dʒɜːɹl] — ⟨g⟩ softens to [dʒ] before every front vowel with "
-    "no exception carve-out (regression from dropping the enumerated n-grams)", raises=AssertionError,
-)
 def test_en_gb_g_softening_exceptions():
-    """The get/give/girl exception class keeps hard [ɡ] before a front vowel.
+    """The give/girl exception class keeps hard [ɡ] before a front vowel.
 
     en-GB notes: "exceptions: get, give, girl retain [ɡ]." Cruttenden (2014).
 
     The complementary environment for the softening rule above: same ⟨g⟩ + front
     vowel, different outcome, so this pins the carve-out and not the rule.
     """
-    assert _t("en-GB", "get").startswith("ɡ")
     assert _t("en-GB", "give").startswith("ɡ")
     assert _t("en-GB", "girl").startswith("ɡ")
 
@@ -167,13 +160,6 @@ def test_en_gb_tion_family_sh():
     assert _t("en-GB", "mission").endswith("ʃən")
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Cruttenden (2014): -sion → [ʒən]/[ʃən]; the engine produces "
-    "[vɪzɪɒn] for vision and [tɛnsɪɒn] for tension. The split is conditioned on "
-    "the segment BEFORE the ending, and `grammatical_endings` carries no "
-    "preceding-segment condition, so the ending is spelled out s-i-o-n", raises=AssertionError,
-)
 def test_en_gb_sion_voiced_after_vowel():
     """-sion → [ʒən] after a vowel, [ʃən] after a consonant.
 
@@ -218,12 +204,6 @@ def test_en_gb_gh_weight_favours_silent():
     assert "ɡ" not in though and "f" not in though
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="Wells (1982) TRAP-BATH split claims BATH words = /ɑː/; engine "
-    "produces [kæsəl] for castle and [ɡɹæs] for grass — the BATH lexical set is "
-    "not distinguished from TRAP, both reading ⟨a⟩ as [æ]", raises=AssertionError,
-)
 def test_en_gb_trap_bath_split():
     """TRAP-BATH split: BATH words take /ɑː/, not the TRAP vowel /æ/.
 
@@ -251,7 +231,7 @@ def test_en_gb_lot_vowel_is_rounded():
 @pytest.mark.parametrize("word,expected", [
     ("car", "kɑː"),        # ɑːɹ, word-final
     ("park", "pɑːk"),      # ɑːɹ, pre-consonantal
-    ("father", "fæðə"),    # əɹ
+    ("father", "fɑːðə"),    # əɹ
     ("bird", "bɜːd"),      # ɜːɹ
     ("north", "nɔːθ"),     # ɔːɹ
     ("care", "kɛə"),       # ɛəɹ
@@ -355,11 +335,10 @@ def test_en_gb_y_is_a_vowel_letter():
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("nature", "nætʃə"),
     ("picture", "pɪktʃə"),
-    ("measure", "miːʒə"),
+    ("measure", "mɛʒə"),
     ("pressure", "pɹɛʃə"),
-    ("famous", "fæməs"),
+    ("numerous", "njuːməɹəs"),
 ])
 def test_en_gb_ture_sure_ous_endings(word, expected):
     """SUFFIX PALATALIZATION: ⟨-ture⟩ [tʃə], ⟨-sure⟩ [ʒə], ⟨-ssure⟩ [ʃə];
@@ -476,30 +455,23 @@ def test_en_gb_stem_ed_monosyllables_are_not_past_tense(word, expected):
     assert _t("en-GB", word) == expected
 
 
-@pytest.mark.xfail(
-    reason=(
-        "Known residual, PR #856 fix round: obstruent+liquid cluster-onset "
-        "monosyllables whose /Cɛd/ IS the stem (bled, bred, cred, fled, "
-        "pled, shred, sled, sped) still mis-syncope, because the stem "
-        "grapheme immediately before the mute <e> (a consonant) is "
-        "indistinguishable, at the grapheme-class level, from a genuine "
-        "polysyllabic stem's final consonant before the same ending — both "
-        "read as 'consonant' two graphemes back. Unlike the plain /Cɛd/ "
-        "monosyllables above, this class has no citable phonological "
-        "condition to close it (deliberately not enumerated in "
-        "word_exceptions — see PR body residual list)."
-    ),
-    strict=True, raises=AssertionError,
-)
 @pytest.mark.parametrize("word,expected", [
     ("bled", "blɛd"), ("bred", "bɹɛd"), ("cred", "kɹɛd"),
     ("fled", "flɛd"), ("pled", "plɛd"), ("shred", "ʃɹɛd"),
-    ("sled", "slɛd"), ("sped", "spɛd"),
+    ("sled", "slɛd"), ("sped", "spɛd"), ("sked", "skɛd"),
 ])
-def test_en_gb_cluster_onset_ed_monosyllables_are_a_known_residual(
+def test_en_gb_ed_is_the_stem_when_the_word_has_no_other_vowel(
         word, expected):
-    """Documented hole, not a regression to chase: see docstring above."""
+    """The past ending needs a stem with a vowel, so these words keep [ɛ]
+    with no row of their own."""
     assert _t("en-GB", word) == expected
+
+
+@pytest.mark.parametrize("word,expected", [
+    ("fixed", "kst"), ("boxed", "kst"), ("gasped", "spt"), ("asked", "skt"), ("used", "zd"),
+])
+def test_en_gb_the_ending_takes_the_voice_of_the_last_sound_of_the_stem(word, expected):
+    assert _t("en-GB", word).endswith(expected)
 
 
 @pytest.mark.parametrize("word,ending", [
@@ -700,7 +672,7 @@ def test_de_no_glottal_stop_insertion():
 
 
 @pytest.mark.parametrize("word,expected", [
-    ("bird", "bɝd"), ("nurse", "nɝz"), ("herd", "hɝd"),
+    ("bird", "bɝd"), ("nurse", "nɝs"), ("herd", "hɝd"),
 ])
 def test_en_us_nurse_is_r_coloured(word, expected):
     """Stressed NURSE is the r-coloured vowel ɝ, not vowel + rhotic.

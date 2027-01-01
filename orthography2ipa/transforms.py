@@ -137,7 +137,10 @@ class DialectTransform:
         requires_debiasing: If True, debias_lisbon() should be called
             before applying these rules when the input comes from eSpeak.
         drop_allophone_rules: Ids of base-spec allophone rules that the
-            compiled IR of this profile does not apply.
+            compiled IR of this profile does not apply. An id that ends in
+            ``*`` names each rule with that prefix.
+        drop_fragment_rules: The same for rules that only a fragment supplies,
+            so an engine with no fragment does not have them.
     """
     profile_code: str
     name: str
@@ -145,6 +148,7 @@ class DialectTransform:
     rules: List[AnyRule] = field(default_factory=list)
     requires_debiasing: bool = True
     drop_allophone_rules: Tuple[str, ...] = ()
+    drop_fragment_rules: Tuple[str, ...] = ()
 
 
 # ---------------------------------------------------------------------------
@@ -617,8 +621,12 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         rules=GALICIAN_EAST,
         requires_debiasing=True,
         # The Galician vowels do not reduce, and the glide sources cover only
-        # the reduced European Portuguese [ɨ].
-        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
+        # the reduced European Portuguese [ɨ]. The rules from
+        # Infopédia and Vigário (2003) describe European Portuguese.
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_INITIAL_HE_*", "PT_PRETONIC_I_GLIDE_NASAL*", "PT_PRETONIC_UI_RISING*",
+                              "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
+        drop_fragment_rules=("PT_PRETONIC_STEM_*", "PT_PRETONIC_SUPER_OPEN", "PT_INITIAL_E_ERGUER"),
     ),
     "galician_west": DialectTransform(
         profile_code="galician_west",
@@ -627,8 +635,12 @@ DIALECT_PROFILES: Dict[str, DialectTransform] = {
         rules=GALICIAN_WEST,
         requires_debiasing=True,
         # The Galician vowels do not reduce, and the glide sources cover only
-        # the reduced European Portuguese [ɨ].
-        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL"),
+        # the reduced European Portuguese [ɨ]. The rules from
+        # Infopédia and Vigário (2003) describe European Portuguese.
+        drop_allophone_rules=("PT_PRETONIC_E_GLIDE", "PT_PRETONIC_E_GLIDE_NASAL", "PT_PRETONIC_E_BEFORE_TCH",
+                              "PT_INITIAL_HE_*", "PT_PRETONIC_I_GLIDE_NASAL*", "PT_PRETONIC_UI_RISING*",
+                              "PT_MUTE_P*", "PT_FINAL_R_*", "PT_TRANS_VOICED_S"),
+        drop_fragment_rules=("PT_PRETONIC_STEM_*", "PT_PRETONIC_SUPER_OPEN", "PT_INITIAL_E_ERGUER"),
     ),
     # Leonese enclaves
     "leonese": DialectTransform(

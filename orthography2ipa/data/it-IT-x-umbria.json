@@ -5,23 +5,32 @@
   "graphemes_base": "it-IT",
   "word_exceptions_base": "it-IT",
   "word_exceptions": {
-    "anestesia": "anesteˈsia",
-    "diagnosi": "diˈaɲɲosi",
-    "dialisi": "diˈalisi",
-    "analisi": "aˈnalisi",
-    "paralisi": "paˈralisi",
-    "prognosi": "ˈprɔɲɲosi",
-    "genesi": "ˈdʒɛnesi",
-    "fantasia": "fantaˈsia",
-    "poesia": "poeˈsia",
-    "eresia": "ereˈsia",
-    "ipocrisia": "ipokriˈsia",
-    "fantasie": "fantaˈsie",
-    "poesie": "poeˈsie",
-    "eresie": "ereˈsie",
-    "ipocrisie": "ipokriˈsie"
+    "azzima": "aˈtːsima",
+    "azzimi": "aˈtːsimi",
+    "azzimo": "aˈtːsimo",
+    "desideri": "desiˈdɛri",
+    "esercito": "eˈsɛrtʃito",
+    "esili": "ˈɛsili",
+    "estasi": "ˈɛstasi",
+    "folle": "ˈfolːe",
+    "folli": "ˈfolːi",
+    "ipotesi": "iˈpɔtesi",
+    "pose": "ˈpɔse",
+    "prostesi": "ˈprɔstesi",
+    "razzi": "ˈratːsi",
+    "razzino": "raˈtːsino",
+    "rose": "ˈrɔse",
+    "rosoli": "ˈrɔsoli",
+    "sclerosi": "skleˈrɔsi",
+    "scorse": "ˈskorse"
   },
   "allophone_rules": [
+    {
+      "id": "IT_S_VOICED_AFTER_CI",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for this lect. The single ⟨s⟩ between vowels is voiceless here, after ⟨ci gi sci gli⟩ also (deciso)."
+    },
     {
       "id": "IT_Z_VOICED_WORD",
       "phonemes": [
@@ -52,6 +61,60 @@
         "chiesa"
       ],
       "notes": "DìPIn (Canepari 2026) gives chiesa as 'ˈkjɛza, -je- [tr ɛ, uml e]' (p. 390): the Umbrian reading is close [je], so the open-vowel word rule does not apply."
+    },
+    {
+      "id": "IT_E_OPEN_EBBE",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_3": "word_boundary",
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
+    },
+    {
+      "id": "IT_E_OPEN_EBBERO",
+      "phonemes": [
+        "e",
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "stressed",
+      "followed_by_grapheme": [
+        "bb"
+      ],
+      "followed_by_phoneme_2": [
+        "e"
+      ],
+      "followed_by_phoneme_3": [
+        "r"
+      ],
+      "source_id": "canepari2026",
+      "locator": "pp. 109-110 (-erebbe, -irebbe, ebbe, sarebbe)",
+      "citation_status": "cited",
+      "notes": "DìPIn (Canepari 2026) marks '-erebbe /-eˈrɛbbe/ {T ɛ, UMLR e}': the conditional and ebbe keep [e] in this lect.",
+      "word_contains_grapheme_not": [
+        "crebb"
+      ]
     }
   ],
   "positional_graphemes": {
@@ -227,6 +290,16 @@
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
+    {
+      "id": "canepari2026",
+      "author": "Canepari, L.",
+      "year": 2026,
+      "title": "Dizionario di pronuncia italiana neutra (DìPIn)",
+      "publisher": "Canipa",
+      "url": null,
+      "pages": "94-103",
+      "notes": "READ (saved extract and rendered pages). §3.10.1 p. 94 defines /-'-/ as stress on the syllable before the suffix. The suffix lists of pp. 96-103 give -abile, -evole, -ibile, -ico, -logo, -grafo, -metro, -fero, -fono and -issimo as proparoxytone, and p. 99 lists the stressed -ìa endings. The headwords of the word_exceptions rows are cited by page in the stress notes."
+    },
     {
       "id": "maiden_parry1997",
       "author": "Maiden, M. & Parry, M. (eds.)",

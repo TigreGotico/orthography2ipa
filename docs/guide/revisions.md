@@ -19,7 +19,7 @@ Each revision is a `"sha256:"` string. Each one covers a different part of the p
 | Spec revision | `orthography2ipa.spec_revision(code)` | The IR that `G2P(code)` runs: the spec data with its inheritance chains, the compile options, and the version of each primitive the IR uses. The loom exporter records this value |
 | Lexicon revision | `orthography2ipa.lexicon_revision(code, patches=False)` | The files of the packaged lexicon |
 
-`transcription_revision(code)` hashes the two together.
+`transcription_revision(code)` hashes the two together, with the packaged fragment of the code when one is installed.
 
 ## Step 1: read the package revisions
 

@@ -302,7 +302,74 @@
     "source": "glottolog",
     "notes": "Glottolog's representative point for Macanese."
   },
+  "drop_sandhi": ["PT_VERB_CLITIC_OPEN_O_VOICED", "PT_VERB_CLITIC_OPEN_O_PREVOCALIC", "PT_VERB_CLITIC_OPEN_E_VOICED", "PT_VERB_CLITIC_OPEN_E_PREVOCALIC", "PT_VERB_CLITIC_OPEN_O", "PT_VERB_CLITIC_OPEN_E"],
   "allophone_rules": [
+    {"id": "PT_E_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_E_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨e⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_O_BEFORE_MN_STRESSED", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_O_BEFORE_MN", "phonemes": [], "surface": "", "notes": "DISABLED: the rule gives the European Portuguese value of an ⟨o⟩ before ⟨mn⟩, and no source for this language was read."},
+    {"id": "PT_M_BEFORE_N", "phonemes": [], "surface": "", "notes": "DISABLED: the rule keeps the consonant of ⟨mn⟩ where European Portuguese has a nasal vowel mark, and the inventory of this spec has no such mark."},
+    {
+      "id": "PT_TRANS_VOICED_S",
+      "phonemes": [],
+      "surface": "",
+      "notes": "DISABLED: the [z] of trans- is a European Portuguese reading (Infopédia), and no source for this language was read."
+    },
+    {"id": "PT_INITIAL_HE_OPEN", "phonemes": [], "surface": "ɛ", "notes": "DISABLED for Macanese Creole (Patuá). The PT_INITIAL_HE rules extend the PT_INITIAL_E rules to an ⟨e⟩ after a silent ⟨h⟩, and this spec switches those rules off."},
+    {
+      "id": "PT_PRETONIC_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_U_GLIDE_LIQUID",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_I_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_E_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_FINAL_U_GLIDE_PLURAL",
+      "phonemes": [],
+      "surface": "w",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
+    {
+      "id": "PT_PRETONIC_I_GLIDE_ION",
+      "phonemes": [],
+      "surface": "j",
+      "notes": "DISABLED for Macanese Creole (Patuá). The rule writes a glide in European Portuguese. No source for this context in this language was read, so its output stays what it was; the pt-PT rule rests on sources of European Portuguese."
+    },
     {
       "id": "PT_EX_CONSONANT_GLIDE",
       "phonemes": [],
@@ -344,6 +411,42 @@
       "phonemes": [],
       "surface": "e",
       "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of this ending in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT rule rests on Infopédia readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_OPEN_O",
+      "phonemes": [],
+      "surface": "ɔ",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_PLURAL_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_OPEN_E",
+      "phonemes": [],
+      "surface": "ɛ",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_VERB_TER_CLOSE_E",
+      "phonemes": [],
+      "surface": "e",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
+    },
+    {
+      "id": "PT_WORD_CLOSE_O",
+      "phonemes": [],
+      "surface": "o",
+      "notes": "DISABLED for Macanese Creole (Patuá), a creole that inherits the pt-PT rule layer. No source for the stressed vowel of these words in Macanese Creole (Patuá) was read, so its output stays what it was; the pt-PT lists rest on Infopédia and WikiPron readings of standard European Portuguese."
     },
     {
       "id": "PT_SUFFIX_EZ_CLOSE",

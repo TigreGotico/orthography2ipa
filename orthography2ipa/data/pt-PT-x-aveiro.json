@@ -143,7 +143,11 @@
     "source": "wikidata",
     "notes": "Aveiro — the centre of the Beira Litoral coastal zone (Aveiro, Vagos). [Wikidata Q485581 P625]"
   },
-  "word_exceptions_base": "pt-PT",
+  "word_exceptions": {
+    "e": "i",
+    "maillot": "maˈjo",
+    "ketchup": "kɛˈt͡ʃɐp"
+  },
   "audit": {
     "clup_dialect": {
       "conclusion": "sample_too_small",

@@ -80,7 +80,7 @@ These names are public and importable, but no downstream repository uses them. T
 | :--- | :--- |
 | `g2p` | `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
 | `registry` | `ancestry_chain`, `available_families`, `MissingPlugin`, `UnknownVariantWarning` |
-| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `is_ipa_string` |
+| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
 | `types` | `Grapheme2IPA`, `AllophoneMap`, `PositionalGrapheme2IPA`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `OrthographyStandard`, `Location`, `SandhiRule`, `AllophoneRule`, `StressRules` |
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
@@ -104,9 +104,9 @@ The revision covers the spec, the compiler and the interpreter. It does not cove
 
 The code resolves as `G2P` resolves it, so an alias and its canonical code give one revision. The cache key needs the `.py` source of each engine module. An install that ships only byte code still transcribes, but `spec_revision` raises `orthography2ipa.exceptions.EngineSourceUnavailable`, a `RuntimeError`.
 
-`transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`. Record it for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
+`transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`, and of the packaged fragment file when an installed package supplies one for the code. The fragment counts when it is installed, whether or not the engine takes it. Record the value for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
 
-`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of the exceptions file and, with `patches=True`, the bytes of the patch file. The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
+`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
 ## Deprecated names
 
@@ -158,7 +158,7 @@ A word can hold characters that the grapheme table of the spec does not cover, s
 | `"log"` | One `logging.warning` per distinct `(lang, word)` pair |
 | `"raise"` | `UnmappedScriptError` for that word, in place of a result |
 
-`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. A letter that a lexicon entry or forced IPA supplies is mapped. Thus a supplied word does not warn, its `unmapped` is empty and its `coverage` is 1.0. When an entry supplies only the host of an elided clitic, the letters of the clitic still count. `transcribe_detailed`, `word_confidence` and `confidence_breakdown` give the same values. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
+`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. A letter that a lexicon entry or forced IPA supplies is mapped. Thus a supplied word does not warn, its `unmapped` is empty and its `coverage` is 1.0. When an entry supplies only the host of an elided clitic, the letters of the clitic still count. For a bare word without markup, `transcribe_detailed`, `word_confidence` and `confidence_breakdown` give the same values. When a mark stage changes the spelling, `transcribe_detailed` uses the original spelling for lexicon lookup. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
 
 ### Per-word confidence
 
@@ -177,7 +177,7 @@ The value is the weakest link of three signals, each normalised to `[0, 1]`. The
 
 `G2P.word_candidates(word, *, k=5, beam_width=None) -> List[str]` returns the top *k* full transcriptions of one word, best first. A caller that reranks the lattice then needs no copy of the word-final pipeline. Each string has passed the same word-final stages as `transcribe_word`. These are geminate collapse, the rewrite of grammatical endings, the stress mark, and the lexicon or `word_exceptions` override.
 
-The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
+The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with an elided clitic has the readings of its host, each with the clitic before it. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
 
 `G2P.candidates` is a different method. It returns the raw `IPAPath` beam paths, with none of those stages applied:
 
