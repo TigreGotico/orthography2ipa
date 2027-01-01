@@ -5,6 +5,7 @@ INT pronunciation data: team /ˈtim/, station /staː.ˈʃɔn/, busstation /ˈbʉ
 import json
 import shutil
 import subprocess
+import unicodedata
 from pathlib import Path
 
 import pytest
@@ -102,12 +103,19 @@ def test_the_letters_of_an_entry_are_mapped():
         engine.transcribe("łateam")
 
 
-@pytest.mark.parametrize("marked", ["réddingsteam", "reddingstéam"])
+@pytest.mark.parametrize("marked", ["réddingsteam", "reddingstéam", "bedríj\u0301fsteam", "stationteám", "wijkstatíon"])
 def test_a_mark_stage_keeps_the_last_part(marked):
+    """⟨j⟩ with an acute has no single character."""
+    bare = unicodedata.normalize("NFC", "".join(c for c in unicodedata.normalize("NFD", marked) if not unicodedata.combining(c)))
+    last = "tim" if bare.endswith("team") else "stɑtʃɔn"
     engine = G2P("nl-NL", pipeline=Pipeline(lexicon=ROWS, fragments=[FRAGMENT],
-                                            mark=lambda text: text.replace("reddingsteam", marked)))
-    for word in ("reddingsteam", "reddingsteam's"):
-        assert engine.transcribe(word).endswith("tim" if word[-1] == "m" else "tims")
+                                            mark=lambda text: text.replace(bare, marked)))
+    assert engine.transcribe(bare).endswith(last)
+    assert engine.transcribe(f"{bare}'s").endswith(f"{last}s")
+
+
+def test_the_confidence_does_not_depend_on_the_normal_form(engine):
+    assert engine.word_confidence(unicodedata.normalize("NFD", "diëtiststation")) == engine.word_confidence("diëtiststation") == 1
 
 
 def test_a_beam_path_has_no_stress_mark(engine):

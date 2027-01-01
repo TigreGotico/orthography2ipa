@@ -833,18 +833,14 @@ class Interpreter:
         return None
 
     def _last_part_keyed(self, word: str, key: Optional[str]) -> Optional[Tuple[Tuple[str, Optional[str]], ...]]:
-        """The two parts of *word*, each with its part of *key*. The key decides the
-        cut when it is as long as the word; else both must have a listed last part."""
-        parts = self._last_part(word)
-        if key is None:
-            return parts and ((parts[0], None), (parts[1], None))
-        listed = self._last_part(key)
-        if listed is not None and len(word) == len(key):
-            cut = len(listed[0])
-            parts = word[:cut], word[cut:]
-        if listed is None or parts is None:
-            return None
-        return tuple((part, entry if entry != part else None) for part, entry in zip(parts, listed))
+        """The two parts of *word*, each with its part of *key*. The key decides the cut,
+        and a combining mark of *word* stays with the letter before it."""
+        listed = self._last_part(key or word)
+        if key is None or listed is None:
+            return listed and ((listed[0], None), (listed[1], None))
+        letters = [i for i, c in enumerate(word) if not self._c(c, "combining")]
+        cut = letters[len(listed[0])]
+        return tuple((part, entry if entry != part else None) for part, entry in zip((word[:cut], word[cut:]), listed))
 
     @staticmethod
     def _seam(first: str, last: str, joins) -> Tuple[Tuple[str, str], Tuple[Tuple[str, str, str, str], ...]]:

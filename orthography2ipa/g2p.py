@@ -690,6 +690,7 @@ class G2P:
 
         A word with an override has lattice confidence ``1.0``.
         """
+        word = unicodedata.normalize("NFC", word)
         read = self._rules_parts(word)
         unmapped, coverage = self._unmapped_chars(word, read)
         if not read or self._interpreter._override_for(word, self._ir_lexicon()) is not None:
