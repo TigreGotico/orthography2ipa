@@ -17,7 +17,7 @@ from orthography2ipa.ir.interpreter import Interpreter
 
 LUA = Path(__file__).resolve().parent.parent / "scripts" / "ir_lua_cli.lua"
 
-ROWS = {"baby": "ˈbeibi", "e-mail": "ˈimeil", "foto's": "ˈwx"}
+ROWS = {"gps": "χeipeiɛs", "baby": "ˈbeibi", "e-mail": "ˈimeil", "foto's": "ˈwx"}
 
 
 @pytest.fixture(scope="module", params=["nl-NL", "nl-BE"])
@@ -58,6 +58,27 @@ def test_the_manifest_names_the_field():
     ir = build_ir("nl-BE")
     assert "apostrophe_suffixes=1" in layout.manifest(ir).split(";")
     assert layout.min_spec_version(ir) == "1.7"
+
+
+# The stress is the one of the host, also when its entry has no stress mark.
+@pytest.mark.parametrize("host", ["het", "de", "een", "me", "diëtist", "gps", "gelei"])
+@pytest.mark.parametrize("suffix, sounds", [("s", "s"), ("tje", "tjə")])
+def test_an_entry_with_no_stress_mark_gives_the_stress_of_the_host(code_rows, host, suffix, sounds):
+    ipa = code_rows.transcribe(host)
+    word = f"{host}'{suffix}"
+    assert code_rows.transcribe(word) == ipa + sounds[ipa.endswith(sounds[0]):]
+    assert code_rows.word_candidates(word, beam_width=1) == [code_rows.transcribe(word)]
+
+
+@pytest.fixture(scope="module", params=["nl-NL", "nl-BE"])
+def code_rows(request):
+    rows = {"diëtist": "dieitɪst", "gps": "χeipeiɛs", "gelei": "ʒəlɛi"}
+    return G2P(request.param, pipeline=Pipeline(lexicon=rows))
+
+
+def test_a_beam_path_writes_the_shared_sound_once():
+    [word] = G2P("nl-NL").transcribe_detailed("hans's", search="beam").words
+    assert "".join(word.candidates[0].segments) == "ɦɑns"
 
 
 # Hans, Max and Dennis end in the sound of the suffix.
@@ -107,7 +128,7 @@ def test_a_digit_or_a_mark_before_the_apostrophe_takes_no_suffix(engine):
 @pytest.mark.skipif(shutil.which("luajit") is None, reason="luajit is not installed")
 @pytest.mark.parametrize("code", ["nl-NL", "nl-BE"])
 def test_the_lua_interpreter_gives_the_same_readings(code, tmp_path):
-    words = ["baby's", "Baby’s", "programma's", "da's", "'s", "taxi'tje", "'s's", "x's", "Hans's", "Max’s", "abc'", "e-mail's",
+    words = ["baby's", "Baby’s", "programma's", "da's", "'s", "taxi'tje", "'s's", "x's", "Hans's", "Max’s", "gps'tje", "het's", "'t'tje", "abc'", "e-mail's",
              "video-auto's", "foto's, baby's en 's nachts"]
     ir = build_ir(code, fragments=[{"ir_version": 1, "words": ROWS}])
     path = tmp_path / "ir.json"

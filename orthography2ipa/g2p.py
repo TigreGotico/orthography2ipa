@@ -690,7 +690,8 @@ class G2P:
 
         A word with an override has lattice confidence ``1.0``.
         """
-        override = self._interpreter._override_for(word, self._ir_lexicon())
+        override = (self._interpreter._override_for(word, self._ir_lexicon())
+                    or self._interpreter._override_for(self._lattice_word(word), self._ir_lexicon()))
         read = word if override is None else self._rules_part(word)
         unmapped, coverage = self._unmapped_chars(word, read)
         if override is not None:
@@ -828,7 +829,7 @@ class G2P:
                 and it.noncohering_split(word) is not None):
             return [self.transcribe_word(word)]
         if (suffixed := it._apostrophe_suffix(word)) is not None and not elided:
-            readings = (it._join_suffix(reading, suffixed[1])
+            readings = (reading + it._suffix_after(reading, suffixed[1])
                         for reading in self._word_readings(suffixed[0], k, width))
             return list(dict.fromkeys(unicodedata.normalize("NFC", r) for r in readings))
         if elided:

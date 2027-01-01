@@ -877,7 +877,7 @@ apostrophe_suffix(word):                                     # _apostrophe_suffi
   keep (word[:i], ipa) when word[i-1] has bit alpha and casefold(word[i+1:]) is a suffix of a row
 ```
 
-The override lookup (H4) tries `override_whole(word[:i])` after `override_whole(word)` and before the elided hosts, and joins `ipa` to a hit. With no override and no elided host, the interpreter transcribes `word[:i]` as a word of its own and joins `ipa` to its reading and to each of its beam candidates. The join writes a char once when it ends the host's IPA and begins `ipa`: Dutch `Max's` is [ˈmɑks]. The suffix changes no stress and no vowel of the host: `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word.
+The step runs for a word with no override (3.5) and no elided host. The interpreter transcribes `word[:i]` as a word of its own, with its override and its stress, and joins `ipa` to its reading and to each of its beam candidates. The join writes a char once when it ends the host's IPA and begins `ipa`: Dutch `Max's` is [ˈmɑks]. The suffix changes no stress and no vowel of the host: `baby's` is the reading of `baby` and [s]. `noncohering_split`, `contact` and the graphemes of the whole word do not apply to such a word.
 
 ### 3.6 Allophony (S7)
 
