@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.4.3a4](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a4) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a3...12.4.3a4)
+
+**Merged pull requests:**
+
+- test: read the WikiPron files at a fixed commit [\#3530](https://github.com/TigreGotico/orthography2ipa/pull/3530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.4.3a3](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a3) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a2...12.4.3a3)
