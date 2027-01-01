@@ -1,5 +1,22 @@
 # Changelog
 
+## [12.4.3a4](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a4) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a3...12.4.3a4)
+
+**Merged pull requests:**
+
+- test: read the WikiPron files at a fixed commit [\#3530](https://github.com/TigreGotico/orthography2ipa/pull/3530) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [12.4.3a3](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a3) (2027-01-01)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a2...12.4.3a3)
+
+**Merged pull requests:**
+
+- ci: the word-list check reads the sounds of a suffix as sounds [\#3527](https://github.com/TigreGotico/orthography2ipa/pull/3527) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+- docs: choose another form of a function word with markup [\#3522](https://github.com/TigreGotico/orthography2ipa/pull/3522) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.4.3a2](https://github.com/TigreGotico/orthography2ipa/tree/12.4.3a2) (2026-12-31)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.4.3a1...12.4.3a2)

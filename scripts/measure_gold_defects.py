@@ -27,6 +27,7 @@ import json
 import os
 from collections import Counter
 
+from benchmark import wikipron_cache_name
 from bench_cache import bench_cache_dir
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -68,7 +69,7 @@ def main() -> int:
     ap.add_argument("--cache", default=bench_cache_dir())
     args = ap.parse_args()
     data = {"pt_tl": pt_tl(os.path.join(args.cache, "portuguese_pronunciation_lexicon.jsonl")),
-            "fa": fa(os.path.join(args.cache, "fas_arab_broad.tsv"))}
+            "fa": fa(os.path.join(args.cache, wikipron_cache_name("fas_arab_broad.tsv")))}
     with open(OUT, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
