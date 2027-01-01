@@ -777,10 +777,6 @@
         "ngaard"
       ],
       "word_contains_grapheme_not": [
-        "slangedrag",
-        "jongedrag",
-        "ingeweer",
-        "krangeweer",
         "ngoedeem"
       ],
       "source_id": "int2023",
@@ -1842,6 +1838,42 @@
       "locator": "data/nl.txt",
       "citation_status": "cited",
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ before the stress and after the first syllable is tense in ⟨reg⟩ after a prefix: onregelmatig ɔn.reː.ɣəl.ˈmaː.təx, congregatie kɔŋ.ɣreː.ˈɣaː.tsiː, geregistreerd. Belgian Dutch keeps the long monophthong."
+    },
+    {
+      "id": "NL_PRETONIC_E_BEFORE_LIQUID_ONSET",
+      "phonemes": [
+        "eː"
+      ],
+      "surface": "eː",
+      "grapheme": [
+        "e"
+      ],
+      "stress": "unstressed",
+      "followed_by_grapheme": [
+        "b",
+        "c",
+        "d",
+        "f",
+        "g",
+        "k",
+        "p",
+        "t"
+      ],
+      "followed_by_grapheme_2": [
+        "l",
+        "r",
+        "w"
+      ],
+      "followed_by_3": "vowel",
+      "word_contains_grapheme_not": [
+        "weg",
+        "vetw",
+        "eclect"
+      ],
+      "source_id": "int2023",
+      "locator": "data/nl.txt",
+      "citation_status": "cited",
+      "notes": "INT pronunciation data: depressief deː.prɛ.ˈsiːf, reflexief reː.flɛk.ˈsiːf, rekwisiet reː.kʋiː.ˈsiːt. A stop or ⟨f⟩ + ⟨l r⟩ and ⟨kw⟩ start the next syllable, so the ⟨e⟩ before them is open. The prefixes be- and ge- have a schwa. Belgian Dutch keeps the long monophthong."
     },
     {
       "id": "NL_MEDIAL_E_IN_REF_RES",
