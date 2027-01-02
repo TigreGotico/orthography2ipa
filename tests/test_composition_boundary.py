@@ -196,14 +196,6 @@ def test_every_introduced_name_is_a_known_name():
         assert name in layout.SEMANTICS
 
 
-def test_the_boundary_cache_has_the_same_bound_in_python_and_lua():
-    import re
-    lua = (REPO / "orthography2ipa" / "ir" / "interpreter.lua").read_text(encoding="utf-8")
-    py = (REPO / "orthography2ipa" / "ir" / "interpreter.py").read_text(encoding="utf-8")
-    bound = re.search(r"self\._bounds_count >= (\d+)", lua).group(1)
-    assert re.search(rf"len\(self\._bounds_cache\) >= {bound}\b", py)
-
-
 def test_stem_follows_counts_the_slots_to_the_boundary(tmp_path):
     # asal | to: the ⟨a⟩ at index 2 has two slots to the ⟨t⟩, the ⟨a⟩ at index 0 has four
     rule = AllophoneRule(id="a_far", phonemes=("a",), surface="Q", stem_follows=2)

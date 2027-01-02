@@ -1,5 +1,8 @@
 """The caches of an engine have a bound, and a full cache changes no reading."""
 
+import re
+from pathlib import Path
+
 import pytest
 
 from orthography2ipa import G2P
@@ -27,3 +30,9 @@ def test_a_full_cache_starts_again_and_gives_the_same_readings(code, monkeypatch
     assert max(sizes.values()) <= 1, sizes
     assert sizes["lattice"] and sizes["_tokens"] and sizes["_words"]
     assert bool(sizes["_hiatus_cache"]) == (code == "pt-PT")
+
+
+def test_lua_has_the_same_bound():
+    lua = Path(interpreter.__file__).with_name("interpreter.lua").read_text(encoding="utf-8")
+    assert int(re.search(r"^local CACHE_SIZE = (\d+)$", lua, re.M).group(1)) == interpreter._CACHE_SIZE
+    assert not re.findall(r"self\._(?:bounds|hiatus|syll)_cache\[\w+\] = ", lua)

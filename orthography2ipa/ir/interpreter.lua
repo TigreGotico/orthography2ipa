@@ -745,7 +745,7 @@ function M.new(doc, donors)
   self.syll = ir.syllable or {}
   self._composition = ir.composition
   self._bounds_cache = {}
-  self._bounds_count = 0
+  self._cached = {_bounds_cache = 0, _hiatus_cache = 0, _syll_cache = 0}
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then
     self._allophone_map = {}
@@ -1283,6 +1283,18 @@ function P:_backoff(text, pos, gkey, tokens)
   return gkey
 end
 
+-- The most results that one cache keeps. A full cache starts again, so the memory of a long process has a bound.
+local CACHE_SIZE = 16384
+
+function P:_remember(cache, key, value)
+  if self._cached[cache] >= CACHE_SIZE then
+    self[cache] = {}
+    self._cached[cache] = 0
+  end
+  self[cache][key] = value
+  self._cached[cache] = self._cached[cache] + 1
+end
+
 function P:_hiatus_prefix(text, pos, gkey)
   local start = pos
   while start > 0 and self:_c(at(text, start - 1), "letter_or_mark") do start = start - 1 end
@@ -1292,7 +1304,7 @@ function P:_hiatus_prefix(text, pos, gkey)
   local hiatus = self._hiatus_cache[word]
   if hiatus == nil then
     hiatus = self:hiatus_positions(word)
-    self._hiatus_cache[word] = hiatus
+    self:_remember("_hiatus_cache", word, hiatus)
   end
   for cut = 1, slen(gkey) - 1 do
     if hiatus[pos - start + cut] and self._trie_keys[sl(gkey, 0, cut)] then return sl(gkey, 0, cut) end
@@ -1841,12 +1853,7 @@ function P:_boundaries(text)
       hit[k] = true
       k = self:_composition_step(word, k)
     end
-    if self._bounds_count >= 65536 then
-      self._bounds_cache = {}
-      self._bounds_count = 0
-    end
-    self._bounds_cache[text] = hit
-    self._bounds_count = self._bounds_count + 1
+    self:_remember("_bounds_cache", text, hit)
   end
   return hit
 end
@@ -2339,7 +2346,7 @@ function P:syllables(word)
   if sylls == nil then
     local written = self:_known_only(word)
     sylls = self:_bundled(written, self:hiatus_positions(written))
-    self._syll_cache[word] = sylls
+    self:_remember("_syll_cache", word, sylls)
   end
   return copy(sylls)
 end
