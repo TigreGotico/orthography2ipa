@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.3a2](https://github.com/TigreGotico/orthography2ipa/tree/13.0.3a2) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.3a1...13.0.3a2)
+
+**Merged pull requests:**
+
+- docs\(pt\): quote Teyssier with the tap of the page [\#3557](https://github.com/TigreGotico/orthography2ipa/pull/3557) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [13.0.3a1](https://github.com/TigreGotico/orthography2ipa/tree/13.0.3a1) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.2a2...13.0.3a1)
@@ -364,10 +372,6 @@
 ## [11.4.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.4.1a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.4.0a2...11.4.1a1)
-
-**Merged pull requests:**
-
-- fix\(en\): stress of 1,668 frequent words, and over- and super- [\#3437](https://github.com/TigreGotico/orthography2ipa/pull/3437) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [11.4.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.4.0a2) (2026-12-26)
 
