@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 31 works, from 1980 to 2023. [Sources](#sources) lists them. The spec file writes all 135 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 31 works, from 1980 to 2026. [Sources](#sources) lists them. The spec file writes all 135 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -91,8 +91,8 @@ The spec cites 31 works. 28 of them have a DOI or a URL. The spec file holds a n
 27. <a id="src-int2023"></a>Instituut voor de Nederlandse Taal (2023). *Dutch IPA data (ipa-dict, nl)*. open-dict-data. [github.com](https://github.com/open-dict-data/ipa-dict/blob/master/data/nl.txt)
 28. <a id="src-ans_n_deletie"></a>Algemene Nederlandse Spraakkunst (2020). *Deletie van n (§1.5.2.7)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-16007638836670862)
 29. <a id="src-stroop2017"></a>Stroop, J. (2017). *‘Wij zeggen gewoon van Uitrecht’*. Neerlandistiek. [neerlandistiek.nl](https://neerlandistiek.nl/2017/08/wij-zeggen-gewoon-van-uitrecht)
-30. <a id="src-enwiktionary_nl"></a>Wiktionary contributors (None). *Wiktionary, the free dictionary: Dutch entries*. Wikimedia Foundation. [en.wiktionary.org](https://en.wiktionary.org/wiki/Category:Dutch_numerals)
-31. <a id="src-nlwiktionary"></a>Wiktionary contributors (None). *WikiWoordenboek*. Wikimedia Foundation. [nl.wiktionary.org](https://nl.wiktionary.org/wiki/honderdacht)
+30. <a id="src-enwiktionary_nl"></a>Wiktionary contributors (2026). *Wiktionary, the free dictionary: Dutch entries*. Wikimedia Foundation. [en.wiktionary.org](https://en.wiktionary.org/wiki/Category:Dutch_numerals)
+31. <a id="src-nlwiktionary"></a>Wiktionary contributors (2026). *WikiWoordenboek*. Wikimedia Foundation. [nl.wiktionary.org](https://nl.wiktionary.org/wiki/honderdacht)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
