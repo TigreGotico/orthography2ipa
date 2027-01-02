@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.1.0a1](https://github.com/TigreGotico/orthography2ipa/tree/13.1.0a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.3a3...13.1.0a1)
+
+**Merged pull requests:**
+
+- feat: add G2P.stress\_ipa to mark the stress of an IPA word [\#3563](https://github.com/TigreGotico/orthography2ipa/pull/3563) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [13.0.3a3](https://github.com/TigreGotico/orthography2ipa/tree/13.0.3a3) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.3a2...13.0.3a3)
