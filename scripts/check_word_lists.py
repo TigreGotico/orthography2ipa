@@ -19,14 +19,20 @@ letters, and the alternatives of a sandhi spelling pattern.
 - ``limits``: the limit per spec and field. In a ``ratchet`` language it equals
   the count, so a removal needs ``--lower``.
 
-The limits only go down. With ``--base``, the limits of the base ref are the
-ones that apply, and a limit that is higher than at the base fails.
+- ``closed``: the closed classes of a language that rule 7 allows, each with its
+  ``source`` and its ``words``. An entry that is one of these words, or several
+  of them in a row (*zes-en-twintig*), is not counted.
+
+The limits only go down. With ``--base``, the limits and the closed classes of
+the base ref are the ones that apply, and a limit that is higher than at the
+base fails. So a class goes in before the pull request that uses it.
 
     python -I scripts/check_word_lists.py --base origin/dev
     python -I scripts/check_word_lists.py --lower     # after a removal
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -65,8 +71,14 @@ FREE = frozenset({
 })
 
 
-def count(spec: dict) -> Dict[str, int]:
-    """The number of entries of each counted field of *spec*."""
+def closed_words(closed: dict, code: str) -> re.Pattern:
+    """A pattern of the entries that the closed classes of the language of *code* give."""
+    words = [word for part in closed.get(code.split("-")[0], ()) for word in map(re.escape, part["words"])]
+    return re.compile(f"(?:{'|'.join(words)})+" if words else "(?!)")
+
+
+def count(spec: dict, closed: re.Pattern = re.compile("(?!)")) -> Dict[str, int]:
+    """The number of entries of each counted field of *spec*, without those that match *closed*."""
     found: Counter = Counter()
 
     def walk(value, path: str, record: bool) -> None:
@@ -75,7 +87,7 @@ def count(spec: dict) -> Dict[str, int]:
         if isinstance(value, dict):
             named = record or path in OBJECTS
             if not named:
-                found[path] += len(value)
+                found[path] += sum(not closed.fullmatch(key) for key in value)
             for key, item in value.items():
                 walk(item, f"{path}.{key}".lstrip(".") if named else path, False)
         elif isinstance(value, list):
@@ -84,7 +96,7 @@ def count(spec: dict) -> Dict[str, int]:
                     found[path] += path not in RULES
                     walk(item, path, True)
                 else:
-                    found[path] += 1
+                    found[path] += not (isinstance(item, str) and closed.fullmatch(item))
 
     walk(spec, "", True)
     for table in ("graphemes", "positional_graphemes"):
@@ -96,12 +108,13 @@ def count(spec: dict) -> Dict[str, int]:
     return {field: n for field, n in sorted(found.items()) if n}
 
 
-def counts() -> Dict[str, Dict[str, int]]:
+def counts(closed: dict = {}) -> Dict[str, Dict[str, int]]:
+    """The entries per spec and field, without those of the *closed* classes."""
     out = {}
     for path in sorted(DATA.glob("*.json")):
         spec = json.loads(path.read_text(encoding="utf-8"))
         if isinstance(spec, dict) and "code" in spec:
-            out[path.stem] = count(spec)
+            out[path.stem] = count(spec, closed_words(closed, path.stem))
     return out
 
 
@@ -166,14 +179,14 @@ def main() -> int:
     ap.add_argument("--lower", action="store_true", help="write each limit that the present count is under")
     args = ap.parse_args()
     limits = json.loads(args.limits.read_text(encoding="utf-8"))
-    found = counts()
+    found = counts(limits.get("closed", {}))
     if args.lower:
         limits = lowered(limits, found)
         args.limits.write_text(json.dumps(limits, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     base = at_ref(args.base) if args.base else None
     problems = over(found, limits) + slack(found, limits)
     if base is not None:
-        problems = sorted({*problems, *over(found, base), *raised(base, limits)})
+        problems = sorted({*problems, *over(counts(base.get("closed", {})), base), *raised(base, limits)})
     print(f"{len(found)} specs, {sum(map(sum, (f.values() for f in found.values())))} entries counted, "
           f"{len(problems)} problems")
     if problems:
