@@ -19,6 +19,9 @@ letters, and the alternatives of a sandhi spelling pattern.
 - ``limits``: the limit per spec and field. In a ``ratchet`` language it equals
   the count, so a removal needs ``--lower``.
 
+The three lists of stressed endings count as one field, ``stress.endings``: an ending
+has its place in one of them by the syllable that it stresses.
+
 - ``closed``: the closed classes of a language that rule 7 allows, each with its
   ``source`` and its ``words``. An entry that is one of these words, or several
   of them in a row (*zes-en-twintig*), is not counted.
@@ -70,6 +73,10 @@ FREE = frozenset({
     *(f"allophone_rules.{c}" for c in _CONTEXTS),
 })
 
+#: Lists that one rule reads together, and the field that counts them.
+JOINT = {"stress.endings": ("stress.final_stress_endings", "stress.penult_stress_endings",
+                            "stress.antepenult_stress_endings")}
+
 
 def closed_words(closed: dict, code: str) -> re.Pattern:
     """A pattern of the entries that the closed classes of the language of *code* give."""
@@ -105,6 +112,8 @@ def count(spec: dict, closed: re.Pattern = re.compile("(?!)")) -> Dict[str, int]
     for rule in spec.get("sandhi_rules") or ():
         for field in SANDHI_SPELLINGS:
             found[f"sandhi_rules.{field}"] += (rule.get(field) or "").count("|")
+    for name, parts in JOINT.items():
+        found[name] = sum(found.pop(part, 0) for part in parts)
     return {field: n for field, n in sorted(found.items()) if n}
 
 
@@ -125,6 +134,21 @@ def limit(limits: dict, code: str, field: str) -> int:
     if code.split("-")[0] in limits["ratchet"]:
         return 0
     return limits["cap"].get(field, limits["cap"]["*"])
+
+
+def joint(limits: dict) -> dict:
+    """*limits* with one row for the lists of each ``JOINT`` field: the sum of their limits."""
+    rows = {code: dict(fields) for code, fields in limits["limits"].items()}
+    cap = dict(limits["cap"])
+    for name, parts in JOINT.items():
+        for code, fields in rows.items():
+            if any(part in fields for part in parts):
+                fields[name] = sum(limit(limits, code, part) for part in parts)
+                for part in parts:
+                    fields.pop(part, None)
+        if any(part in cap for part in parts):
+            cap[name] = sum(cap.pop(part, cap["*"]) for part in parts)
+    return {**limits, "limits": rows, "cap": cap}
 
 
 def over(found: Dict[str, Dict[str, int]], limits: dict) -> List[str]:
@@ -169,7 +193,7 @@ def at_ref(ref: str) -> Optional[dict]:
     subprocess.run(["git", "-C", str(REPO), "rev-parse", "--verify", "--quiet", f"{ref}^{{commit}}"],
                    check=True, stdout=subprocess.DEVNULL)
     shown = subprocess.run(["git", "-C", str(REPO), "show", f"{ref}:{LIMITS}"], capture_output=True, text=True)
-    return json.loads(shown.stdout) if shown.returncode == 0 else None
+    return joint(json.loads(shown.stdout)) if shown.returncode == 0 else None
 
 
 def main() -> int:
@@ -178,7 +202,7 @@ def main() -> int:
     ap.add_argument("--limits", type=Path, default=REPO / LIMITS, help="the limits file")
     ap.add_argument("--lower", action="store_true", help="write each limit that the present count is under")
     args = ap.parse_args()
-    limits = json.loads(args.limits.read_text(encoding="utf-8"))
+    limits = joint(json.loads(args.limits.read_text(encoding="utf-8")))
     found = counts(limits.get("closed", {}))
     if args.lower:
         limits = lowered(limits, found)

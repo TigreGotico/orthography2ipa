@@ -21,7 +21,7 @@ A fragment is a JSON object with an `ir_version` and any of eleven parts. `ir_ve
 | `respell` | A spelling rewrite that runs before the rules | `respell` | [3.2.1](o2i-ir-v1.md#321-respell-s2b) |
 | `sandhi` | Rules between words | `sandhi`, after the rules of the spec | [3.10.1](o2i-ir-v1.md#3101-sandhi) |
 | `syllable` | Tables of the written syllable splitter | `syllable` | [3.7.6](o2i-ir-v1.md#376-fragment-syllable-tables) |
-| `stress` | Keys of the `stress` block of a spec | `stress` and `syllable`, with the keys replaced | [3.5.2](o2i-ir-v1.md#352-stress) |
+| `stress` | Keys of the `stress` block of a spec | `stress` and `syllable`, with the word tables added and the other keys replaced | [3.5.2](o2i-ir-v1.md#352-stress) |
 | `allophony` | Sound rules for the stems that they list | `allophony.rules`, between the rules of the spec | [3.5.3](o2i-ir-v1.md#353-allophony) |
 | `composition` | The table of first parts and their second parts | `composition`, in place of the table of the spec | [3.5.4](o2i-ir-v1.md#354-composition) |
 | `compounds` | The last parts that keep their own reading in a compound, and the sounds at the seam | `word.compounds` | [3.5.6](o2i-ir-v1.md#356-listed-last-part-of-a-compound) |
@@ -143,7 +143,7 @@ pt-PT syllables facebookiano: fa.ce.bo.o.ki.a.no -> fa.ce.boo.ki.a.no
 
 ## `stress`
 
-The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. Each key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate. The key `neutral_endings` maps an ending to the base endings that give the word its stress ([o2i-ir-v1.md, 3.8.1](o2i-ir-v1.md)).
+The `stress` part holds keys of the `stress` block of a spec. It needs `langs`. The rows of `stress_words`, `neutral_endings`, `compound_parts` and `compound_first_parts` are added to the rows of the spec, and a row of the fragment wins. An empty table clears the table of the spec. When two fragments name the same table, the table of the later one applies. Each other key replaces the value of that key in the spec as a whole. The key `stress_words` maps a word to the stressed syllable counted from the end: 1 is the last syllable and 2 is the penultimate. The key `neutral_endings` maps an ending to the base endings that give the word its stress ([o2i-ir-v1.md, 3.8.1](o2i-ir-v1.md)).
 
 `tests/data/ir_fragment_stress_words.json`:
 

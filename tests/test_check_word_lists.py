@@ -107,9 +107,24 @@ def test_an_unknown_base_fails():
 
 
 def test_the_specs_are_inside_the_limits():
-    limits = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))
-    found = guard.counts()
+    limits = guard.joint(json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8")))
+    found = guard.counts(limits.get("closed", {}))
     assert guard.over(found, limits) + guard.slack(found, limits) == []
+
+
+def test_the_ending_lists_count_together():
+    """An ending can move between the three lists, and their sum cannot rise."""
+    old = {**LIMITS, "limits": {"it": {"stress.final_stress_endings": 1, "stress.penult_stress_endings": 2}}}
+    limits = guard.joint(old)
+    assert limits["limits"] == {"it": {"stress.endings": 3}}
+    assert guard.joint(limits) == limits
+    found = {"it": guard.count({"code": "it", "stress": {"final_stress_endings": ["a", "b"],
+                                                         "antepenult_stress_endings": ["c"]}})}
+    assert found == {"it": {"stress.endings": 3}}
+    assert guard.over(found, limits) + guard.slack(found, limits) == []
+    more = {"it": guard.count({"code": "it", "stress": {"final_stress_endings": ["a", "b", "c", "d"]}})}
+    assert guard.over(more, limits)
+    assert guard.raised(limits, {**limits, "limits": {"it": {"stress.endings": 4}}})
 
 
 CLOSED = {"it": [{"class": "numerals", "source": "a grammar", "words": ["sei", "venti"]}]}

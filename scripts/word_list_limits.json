@@ -3,6 +3,49 @@
   "*": 100,
   "word_exceptions": 200
  },
+ "closed": {
+  "nl": [
+   {
+    "class": "cardinals to 999,999, with eerste and derde, and the joint en",
+    "source": "Unicode CLDR, common/rbnf/nl.xml, the rulesets spellout-cardinal, number-en and spellout-ordinal",
+    "words": [
+     "een",
+     "twee",
+     "drie",
+     "vier",
+     "vijf",
+     "zes",
+     "zeven",
+     "acht",
+     "negen",
+     "tien",
+     "elf",
+     "twaalf",
+     "dertien",
+     "veertien",
+     "vijftien",
+     "zestien",
+     "zeventien",
+     "achttien",
+     "negentien",
+     "twintig",
+     "dertig",
+     "veertig",
+     "vijftig",
+     "zestig",
+     "zeventig",
+     "tachtig",
+     "negentig",
+     "honderd",
+     "duizend",
+     "eerste",
+     "derde",
+     "en",
+     "\u00ebn"
+    ]
+   }
+  ]
+ },
  "limits": {
   "ar": {
    "allophone_rules.word_contains_grapheme_not": 120
@@ -29,11 +72,9 @@
    "allophone_rules.word_contains_grapheme_not": 1315,
    "grammatical_endings": 127,
    "graphemes.long": 1,
-   "stress.antepenult_stress_endings": 53,
    "stress.cliticless_words": 3,
-   "stress.final_stress_endings": 4,
+   "stress.endings": 207,
    "stress.neutral_endings": 454,
-   "stress.penult_stress_endings": 150,
    "word_exceptions": 200
   },
   "en-GB-x-scotland": {
@@ -60,8 +101,7 @@
    "sandhi_rules.right_spelling": 278
   },
   "ie": {
-   "stress.antepenult_stress_endings": 163,
-   "stress.final_stress_endings": 228
+   "stress.endings": 396
   },
   "it-IT": {
    "allophone_rules.word": 242,
@@ -69,13 +109,11 @@
    "allophone_rules.word_contains_grapheme_not": 71,
    "composition.first": 146,
    "composition.first.stems": 285,
-   "stress.antepenult_stress_endings": 359,
    "stress.closed_hiatus.onsets": 7,
    "stress.closed_hiatus.pairs": 2,
-   "stress.final_stress_endings": 2,
+   "stress.endings": 365,
    "stress.hiatus_endings": 149,
    "stress.neutral_endings": 200,
-   "stress.penult_stress_endings": 4,
    "word_exceptions": 175
   },
   "it-IT-x-marche": {
@@ -102,7 +140,7 @@
    "grammatical_endings": 12,
    "graphemes.long": 3,
    "positional_graphemes.long": 7,
-   "word_exceptions": 31
+   "word_exceptions": 30
   },
   "nl-BE-x-antwerp": {
    "positional_graphemes.long": 2,
@@ -110,23 +148,21 @@
   },
   "nl-NL": {
    "allophone_rules.word": 138,
-   "allophone_rules.word_contains_grapheme": 86,
+   "allophone_rules.word_contains_grapheme": 85,
    "allophone_rules.word_contains_grapheme_not": 226,
    "grammatical_endings": 12,
    "graphemes.long": 11,
    "positional_graphemes.long": 9,
-   "stress.antepenult_stress_endings": 107,
-   "stress.cliticless_words": 26,
-   "stress.final_stress_endings": 277,
-   "stress.neutral_endings": 1199,
-   "stress.penult_stress_endings": 473,
-   "stress.schwa_rimes": 10,
+   "stress.cliticless_words": 25,
+   "stress.endings": 855,
+   "stress.neutral_endings": 1191,
+   "stress.schwa_rimes": 9,
    "stress.stress_words": 100,
    "stress.syllable_tables.prefix_boundaries.entries": 369,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
-   "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
+   "stress.syllable_tables.prefix_boundaries.entries.stems": 864,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 43
+   "word_exceptions": 42
   },
   "nl-NL-x-groninge": {
    "word_exceptions": 2
@@ -155,9 +191,9 @@
    "stress.closed_hiatus.onsets": 1,
    "stress.closed_hiatus.pairs": 7,
    "stress.closed_hiatus.written_codas": 2,
+   "stress.endings": 23,
    "stress.final_diphthongs.diphthongs": 2,
    "stress.final_diphthongs.finals": 1,
-   "stress.final_stress_endings": 23,
    "stress.noncohering_base_final": 1,
    "stress.noncohering_exceptions": 77,
    "stress.noncohering_suffixes": 9,
@@ -197,9 +233,9 @@
    "stress.closed_hiatus.codas": 5,
    "stress.closed_hiatus.pairs": 7,
    "stress.closed_hiatus.written_codas": 2,
+   "stress.endings": 22,
    "stress.final_diphthongs.diphthongs": 2,
    "stress.final_diphthongs.finals": 1,
-   "stress.final_stress_endings": 22,
    "stress.noncohering_exceptions": 77,
    "stress.noncohering_suffixes": 9,
    "stress.syllable_tables.prefix_boundaries.entries": 4,
@@ -250,7 +286,7 @@
    "allophone_rules.word_contains_grapheme": 55,
    "allophone_rules.word_contains_grapheme_not": 4,
    "stress.cliticless_words": 41,
-   "stress.final_stress_endings": 14
+   "stress.endings": 14
   },
   "pt-PT-x-minho": {
    "word_exceptions": 3

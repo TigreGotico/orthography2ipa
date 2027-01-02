@@ -1272,12 +1272,23 @@ def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[d
     return merged
 
 
+#: The word tables of a ``stress`` part: their rows are added to those of the spec (docs/ir/o2i-ir-v1.md, 3.5.2).
+_WORD_TABLES = frozenset({"stress_words", "neutral_endings", "compound_parts", "compound_first_parts"})
+
+
 def _with_stress_part(stress: Optional[StressRules], part: dict) -> StressRules:
-    """*stress* with the value of each key of *part* in place of its own."""
+    """*stress* with *part*: the rows of a word table are added, and a row of *part* wins over the
+    row with the same key; an empty table clears it. Each other value is replaced."""
     rules = json_loader.build_stress_rules(part)
+    if stress is None:
+        return rules
     keys = set(part) | {"max_onset_declared"} if "max_onset" in part else set(part)
     values = {key: getattr(rules, key) for key in keys}
-    return dataclasses.replace(stress, **values) if stress is not None else rules
+    for key in _WORD_TABLES & keys:
+        if values[key]:
+            rows = getattr(stress, key) + values[key]
+            values[key] = tuple(dict.fromkeys(rows)) if key == "compound_parts" else tuple(dict(rows).items())
+    return dataclasses.replace(stress, **values)
 
 
 def _registry_spec(code: str, data_ref: Optional[str]) -> LanguageSpec:

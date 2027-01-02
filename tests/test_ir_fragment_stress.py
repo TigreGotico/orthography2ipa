@@ -1,4 +1,4 @@
-"""The stress part of a plugin fragment (docs/ir/o2i-ir-v1.md, 3.5.2): each key replaces the spec's key."""
+"""The stress part of a plugin fragment (docs/ir/o2i-ir-v1.md, 3.5.2): the rows of a word table are added, and each other key replaces the spec's key."""
 import copy
 import dataclasses
 import json
@@ -67,6 +67,14 @@ def test_a_key_the_fragment_names_replaces_the_spec_value_as_a_whole():
     assert python_reading("feliz", only) == "ˈfɛliʃ"
     assert python_reading("tabu", only) == "ˈtabu"
     assert python_reading("falar", only) == "fɐˈlaɾ"
+
+
+def test_the_rows_of_a_word_table_are_added_to_those_of_the_spec():
+    words = lambda block: dict(build_ir("nl-NL", fragments=[{"ir_version": 1, "langs": ["nl-NL"], "stress": block}])["stress"].get("words", {}))
+    spec = words({})
+    assert spec["waarin"] == 1 and "kabouter" not in spec
+    assert words({"stress_words": {"kabouter": 2, "waarin": 2}}) == {**spec, "kabouter": 2, "waarin": 2}
+    assert words({"stress_words": {}}) == {}
 
 
 def test_a_key_the_fragment_does_not_name_keeps_the_spec_value():
