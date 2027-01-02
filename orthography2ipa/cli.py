@@ -14,7 +14,10 @@ import argparse
 import json
 import os
 import sys
-from typing import List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
+
+#: Faulty lexicon rows that ``transcribe --lexicon`` prints, before it gives only their number.
+_SHOWN_ROWS = 10
 
 
 def _language_counts() -> Tuple[int, int]:
@@ -245,15 +248,29 @@ def _cmd_syllables(args: argparse.Namespace) -> None:
     print(" ".join(str(k) for k in stressed))
 
 
+def _read_lexicon(source: str) -> Dict[str, str]:
+    """The lexicon at *source*, with a warning on stderr for each faulty row."""
+    from orthography2ipa.lexicon import parse_lexicon_text, resolve_lexicon_source, validate_lexicon_text
+
+    text = resolve_lexicon_source(source).read_text(encoding="utf-8-sig")
+    faulty: Dict[int, List[str]] = {}
+    for line, reason in validate_lexicon_text(text):
+        faulty.setdefault(line, []).append(reason)
+    for line, reasons in list(faulty.items())[:_SHOWN_ROWS]:
+        print(f"{source}:{line}: {'; '.join(reasons)}", file=sys.stderr)
+    if len(faulty) > _SHOWN_ROWS:
+        print(f"{source}: {len(faulty) - _SHOWN_ROWS} more faulty rows", file=sys.stderr)
+    return parse_lexicon_text(text)
+
+
 def _cmd_transcribe(args: argparse.Namespace) -> None:
     """Handle the ``transcribe`` subcommand."""
     from orthography2ipa.g2p import G2P
-    from orthography2ipa.lexicon import load_lexicon
     from orthography2ipa.pipeline import Pipeline
 
     try:
-        lexicon = load_lexicon(args.lexicon) if args.lexicon else None
-    except (OSError, ValueError) as exc:
+        lexicon = _read_lexicon(args.lexicon) if args.lexicon is not None else None
+    except (OSError, ValueError, ImportError) as exc:
         print(f"Cannot read the lexicon: {exc}", file=sys.stderr)
         sys.exit(1)
 

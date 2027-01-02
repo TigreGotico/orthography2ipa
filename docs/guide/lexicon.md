@@ -255,7 +255,7 @@ o2i.validate_lexicon_text("Cat\tkæt\nnoipa\ncat\tk at\n")
 #  (3, "IPA not NFC / not IPA-only: 'k at'")]
 ```
 
-The function checks that each line has one TAB and that neither column is empty. It checks that the word is NFC and lowercase, and that the IPA holds IPA characters only. It also flags a word that repeats an earlier line. `is_ipa_string` holds the IPA rule: phonetic letters, combining diacritics, and the length, stress, tie and tone marks. It rejects whitespace, digits and ASCII punctuation, except the prosodic boundaries `.`, `|` and `‖`.
+The function checks that each line has one TAB and that neither column is empty. It checks that the word is NFC and lowercase with no space beside it, and that the IPA holds IPA characters only. It also flags a word that repeats an earlier line. `is_ipa_string` holds the IPA rule: phonetic letters, combining diacritics, and the length, stress, tie and tone marks. It rejects whitespace, digits and ASCII punctuation, except the prosodic boundaries `.`, `|` and `‖`.
 
 Write the lexicon in the same broad IPA that the `graphemes` of the spec use. Then the output of the lexicon and the output of the rules are comparable.
 
