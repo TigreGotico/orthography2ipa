@@ -1,0 +1,666 @@
+sentence_id	n	written	spoken	reading	source	address	note
+nl-NL-001	1	Komt	komt	kɔmt	nl.wiktionary	https://nl.wiktionary.org/wiki/komt	
+nl-NL-001	2	u	u	/ˈyː/	INT	u	
+nl-NL-001	3	met	met	/ˈmɛt/	INT	met	
+nl-NL-001	4	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-001	5	werkgever	werkgever	/ˈʋɛrk.xeː.vər/	INT	werkgever	
+nl-NL-001	6	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-001	7	tot	tot	/ˈtɔt/	INT	tot	
+nl-NL-001	8	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-001	9	oplossing	oplossing	/ˈɔp.lɔ.sɪŋ/	INT	oplossing	
+nl-NL-001	10	over	over	/ˈoː.vər/	INT	over	
+nl-NL-001	11	de	de	/ˈdə/	INT	de	
+nl-NL-001	12	indeling	indeling	/ˈɪn.deː.lɪŋ/	INT	indeling	
+nl-NL-001	13	van	van	/ˈvɑn/	INT	van	
+nl-NL-001	14	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-001	15	ouderschapsverlof	ouderschapsverlof	/ˈɑu.dər.sxɑps.fər.lɔf/	INT	ouderschapsverlof	
+nl-NL-002	1	Vrijdag	vrijdag	/ˈvrɛi.dɑx/	INT	vrijdag	
+nl-NL-002	2	8	acht	/ˈɑxt/	INT	acht	
+nl-NL-002	3	januari	januari	/jaː.nyː.ˈʋaː.riː/	INT	januari	
+nl-NL-002	4	publiceert	publiceert	/pyː.bliː.ˈseː.rə/	INT	publiceren	headword publiceren; form adds -t
+nl-NL-002	5	het	het	/ˈət/	INT	het	
+nl-NL-002	6	CBS	cbs	ˌsebeˈʔɛs	nl.wiktionary	https://nl.wiktionary.org/wiki/CBS	letters
+nl-NL-002	7	voorlopige	voorlopige	/voːr.ˈloː.pəx/	INT	voorlopig	headword voorlopig; form adds -e
+nl-NL-002	8	cijfers	cijfers	ˈsɛifərs	nl.wiktionary	https://nl.wiktionary.org/wiki/cijfers	
+nl-NL-002	9	over	over	/ˈoː.vər/	INT	over	
+nl-NL-002	10	de	de	/ˈdə/	INT	de	
+nl-NL-002	11	sterfte	sterfte	/ˈstɛrf.tə/	INT	sterfte	
+nl-NL-002	12	in	in	/ˈɪn/	INT	in	
+nl-NL-002	13	week	week	/ˈʋeːk/	INT	week	
+nl-NL-002	14	51	eenenvijftig	ˈenəɱˌvɛiftəx	nl.wiktionary	https://nl.wiktionary.org/wiki/eenenvijftig	
+nl-NL-003	1	Bijna	bijna	/ˈbɛi.naː/	INT	bijna	
+nl-NL-003	2	de	de	/ˈdə/	INT	de	
+nl-NL-003	3	helft	helft	/ˈhɛlft/	INT	helft	
+nl-NL-003	4	van	van	/ˈvɑn/	INT	van	
+nl-NL-003	5	de	de	/ˈdə/	INT	de	
+nl-NL-003	6	bevolking	bevolking	/bə.ˈvɔl.kɪŋ/	INT	bevolking	
+nl-NL-003	7	bestelde	bestelde	/bə.ˈstɛ.lə/	INT	bestellen	headword bestellen; form adds -de
+nl-NL-003	8	maaltijden	maaltijden	/ˈmaːlˌtɛi̯.də(n)/	en.wiktionary	https://en.wiktionary.org/wiki/maaltijden	
+nl-NL-003	9	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-003	10	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-003	11	restaurant	restaurant	/rɛs.toː.ˈrɑnt/	INT	restaurant	
+nl-NL-003	12	fastfoodketen	fastfoodketen	/ˈfɑst.fuːtˌkeː.tə(n)/	en.wiktionary	https://en.wiktionary.org/wiki/fastfoodketen	
+nl-NL-003	13	of	of	/ˈɔf/	INT	of	
+nl-NL-003	14	cateraar	cateraar	'ketərar	nl.wiktionary	https://nl.wiktionary.org/wiki/cateraar	
+nl-NL-004	1	Klein	klein	/ˈklɛin/	INT	klein	
+nl-NL-004	2	chemisch	chemisch	/ˈxeː.miːs/	INT	chemisch	
+nl-NL-004	3	afval	afval	/ˈɑ.fɑl/	INT	afval	
+nl-NL-004	4	kca	kca	ˌkaseˈʔa	nl.wiktionary	https://nl.wiktionary.org/wiki/kca	letters
+nl-NL-004	5	kunt	kunt	kʏnt | /kɵnt/	nl.wiktionary	https://nl.wiktionary.org/wiki/kunt	
+nl-NL-004	6	u	u	/ˈyː/	INT	u	
+nl-NL-004	7	inleveren	inleveren	/ˈɪn.leː.və.rə/	INT	inleveren	
+nl-NL-004	8	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-004	9	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-004	10	gemeentedepot	gemeentedepot	/xə.ˈmeːn.tə/ + /deː.ˈpoː/	parts	gemeente, depot	compound
+nl-NL-004	11	chemokar	chemokar	'xemokɑr	nl.wiktionary	https://nl.wiktionary.org/wiki/chemokar	
+nl-NL-004	12	of	of	/ˈɔf/	INT	of	
+nl-NL-004	13	kca-depot	kca-depot	ˌkaseˈʔa + /deː.ˈpoː/	parts	https://nl.wiktionary.org/wiki/kca, depot	compound; first part is a letter word
+nl-NL-005	1	Vergeleken	vergeleken	/vər.ɣə.ˈlɛi.kə/	INT	vergelijken	headword vergelijken; form adds no ending; past participle with a vowel change
+nl-NL-005	2	met	met	/ˈmɛt/	INT	met	
+nl-NL-005	3	het	het	/ˈət/	INT	het	
+nl-NL-005	4	derde	derde	/ˈdɛr.də/	INT	derde	
+nl-NL-005	5	kwartaal	kwartaal	/kʋɑr.ˈtaːl/	INT	kwartaal	
+nl-NL-005	6	van	van	/ˈvɑn/	INT	van	
+nl-NL-005	7	vorig	vorig	/ˈvoː.rəx/	INT	vorig	
+nl-NL-005	8	jaar	jaar	/ˈjaːr/	INT	jaar	
+nl-NL-005	9	lag	lag	lɑx | /lɑχ/ | /lɑx/	nl.wiktionary	https://nl.wiktionary.org/wiki/lag	past tense of liggen; the reading lɑɡ is the English loan noun
+nl-NL-005	10	het	het	/ˈət/	INT	het	
+nl-NL-005	11	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-005	12	nareizigers	nareizigers	/ˈnaː/ + /ˈrɛi.zə.ɣər/	parts	na, reiziger	compound; form adds -s
+nl-NL-005	13	in	in	/ˈɪn/	INT	in	
+nl-NL-005	14	hetzelfde	hetzelfde	/hɛt.ˈsɛlv.də/	INT	hetzelfde	
+nl-NL-005	15	kwartaal	kwartaal	/kʋɑr.ˈtaːl/	INT	kwartaal	
+nl-NL-005	16	dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-005	17	jaar	jaar	/ˈjaːr/	INT	jaar	
+nl-NL-005	18	29	negenentwintig	/ˈneː.ɣən.ɛn.tʋɪn.təx/	INT	negenentwintig	
+nl-NL-005	19	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-005	20	lager	lager	/ˈlaː.ɣər/	INT	lager	
+nl-NL-006	1	De	de	/ˈdə/	INT	de	
+nl-NL-006	2	twee	twee	/ˈtʋeː/	INT	twee	
+nl-NL-006	3	gemeenten	gemeenten	/ɣəˈmentən/ | /ɣəˈmentə/	nl.wiktionary	https://nl.wiktionary.org/wiki/gemeenten	
+nl-NL-006	4	met	met	/ˈmɛt/	INT	met	
+nl-NL-006	5	het	het	/ˈət/	INT	het	
+nl-NL-006	6	hoogste	hoogste	/ˈhoːxst/	INT	hoogst	headword hoogst; form adds -e
+nl-NL-006	7	aandeel	aandeel	/ˈaːn.deːl/	INT	aandeel	
+nl-NL-006	8	miljonairs	miljonairs	ˌmɪljoˈnɛːrs	nl.wiktionary	https://nl.wiktionary.org/wiki/miljonairs	
+nl-NL-006	9	liggen	liggen	/ˈlɪ.ɣə/	INT	liggen	
+nl-NL-006	10	in	in	/ˈɪn/	INT	in	
+nl-NL-006	11	Noord-Holland	noord-holland	/ˈnoːrt.hɔ.lɑnt/	INT	Noord-Holland	
+nl-NL-006	12	Bloemendaal	bloemendaal	/ˈblu.mə(n)ˌdaːl/	en.wiktionary	https://en.wiktionary.org/wiki/Bloemendaal	
+nl-NL-006	13	en	en	/ˈɛn/	INT	en	
+nl-NL-006	14	Laren	laren	/ˈlaː.rə/	INT	laren	place name; the file has the lower-case headword only
+nl-NL-007	1	Het	het	/ˈət/	INT	het	
+nl-NL-007	2	handelstekort	handelstekort	ˈhɑndəlstəˌkɔrt	nl.wiktionary	https://nl.wiktionary.org/wiki/handelstekort	
+nl-NL-007	3	met	met	/ˈmɛt/	INT	met	
+nl-NL-007	4	Rusland	rusland	/ˈrʏslɑnt/	en.wiktionary	https://en.wiktionary.org/wiki/Rusland	
+nl-NL-007	5	daalde	daalde	/ˈdaː.lə/	INT	dalen	headword dalen; form adds -de
+nl-NL-007	6	het	het	/ˈət/	INT	het	
+nl-NL-007	7	sterkst	sterkst	/ˈstɛrk/	INT	sterk	headword sterk; form adds -st
+nl-NL-008	1	Doorgaans	doorgaans	/ˈdoːr.ɣaːns/	INT	doorgaans	
+nl-NL-008	2	ligt	ligt	lɪxt	nl.wiktionary	https://nl.wiktionary.org/wiki/ligt	
+nl-NL-008	3	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-008	4	verhouding	verhouding	/vər.ˈhɑu.dɪŋ/	INT	verhouding	
+nl-NL-008	5	tussen	tussen	/ˈtʉ.sə/	INT	tussen	
+nl-NL-008	6	de	de	/ˈdə/	INT	de	
+nl-NL-008	7	104	honderdvier	ˌhɔndərtˈfir	nl.wiktionary	https://nl.wiktionary.org/wiki/honderdvier	
+nl-NL-008	8	en	en	/ˈɛn/	INT	en	
+nl-NL-008	9	105	honderdvijf	ˌhɔndərtˈfɛif	nl.wiktionary	https://nl.wiktionary.org/wiki/honderdvijf	
+nl-NL-009	1	In	in	/ˈɪn/	INT	in	
+nl-NL-009	2	de	de	/ˈdə/	INT	de	
+nl-NL-009	3	totale	totale	/toˈtalə/	nl.wiktionary	https://nl.wiktionary.org/wiki/totale	
+nl-NL-009	4	bevolking	bevolking	/bə.ˈvɔl.kɪŋ/	INT	bevolking	
+nl-NL-009	5	van	van	/ˈvɑn/	INT	van	
+nl-NL-009	6	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-009	7	leeftijd	leeftijd	/ˈleːf.tɛit/	INT	leeftijd	
+nl-NL-009	8	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-009	9	dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-009	10	aandeel	aandeel	/ˈaːn.deːl/	INT	aandeel	
+nl-NL-009	11	19	negentien	/ˈneː.ɣən.tiːn/	INT	negentien	
+nl-NL-009	12	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-010	1	35	vijfendertig	/ˈvɛif.ɛn.dɛr.təx/	INT	vijfendertig	
+nl-NL-010	2	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-010	3	kocht	kocht	/kɔxt/	nl.wiktionary	https://nl.wiktionary.org/wiki/kocht	
+nl-NL-010	4	muziek	muziek	/myː.ˈziːk/	INT	muziek	
+nl-NL-010	5	via	via	/ˈviː.jaː/	INT	via	
+nl-NL-010	6	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-010	7	streamingsdienst	streamingsdienst	ˈstriːmɪŋ + /ˈdiːnst/	parts	https://nl.wiktionary.org/wiki/streaming, dienst	compound; form adds -s- between the parts
+nl-NL-010	8	of	of	/ˈɔf/	INT	of	
+nl-NL-010	9	download	download	'dɔunlot	nl.wiktionary	https://nl.wiktionary.org/wiki/download	
+nl-NL-010	10	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-010	11	abonnement	abonnement	/ɑ.bɔ.nə.ˈmɛnt/	INT	abonnement	
+nl-NL-010	12	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-010	13	internet	internet	ˈɪntərˌnɛt	nl.wiktionary	https://nl.wiktionary.org/wiki/internet	
+nl-NL-010	14	of	of	/ˈɔf/	INT	of	
+nl-NL-010	15	mobiele	mobiele	/moː.ˈbiːl/	INT	mobiel	headword mobiel; form adds -e
+nl-NL-010	16	telefoon	telefoon	/teː.lə.ˈfoːn/	INT	telefoon	
+nl-NL-011	1	Op	op	/ˈɔp/	INT	op	
+nl-NL-011	2	2	twee	/ˈtʋeː/	INT	twee	
+nl-NL-011	3	maart	maart	/ˈmaːrt/	INT	maart	
+nl-NL-011	4	publiceert	publiceert	/pyː.bliː.ˈseː.rə/	INT	publiceren	headword publiceren; form adds -t
+nl-NL-011	5	het	het	/ˈət/	INT	het	
+nl-NL-011	6	CBS	cbs	ˌsebeˈʔɛs	nl.wiktionary	https://nl.wiktionary.org/wiki/CBS	letters
+nl-NL-011	7	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-011	8	nieuwe	nieuwe	ˈniwə | /ˈniʋə/	nl.wiktionary	https://nl.wiktionary.org/wiki/nieuwe	
+nl-NL-011	9	update	update	ˈʏbdet	nl.wiktionary	https://nl.wiktionary.org/wiki/update	
+nl-NL-011	10	van	van	/ˈvɑn/	INT	van	
+nl-NL-011	11	dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-011	12	onderzoek	onderzoek	/ˈɔn.dər.zuːk/	INT	onderzoek	noun here
+nl-NL-012	1	De	de	/ˈdə/	INT	de	
+nl-NL-012	2	gemeente	gemeente	/xə.ˈmeːn.tə/	INT	gemeente	
+nl-NL-012	3	controleert	controleert	/kɔn.troː.ˈleː.rə/	INT	controleren	headword controleren; form adds -t
+nl-NL-012	4	of	of	/ˈɔf/	INT	of	
+nl-NL-012	5	u	u	/ˈyː/	INT	u	
+nl-NL-012	6	aan	aan	/ˈaːn/	INT	aan	
+nl-NL-012	7	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-012	8	eis	eis	/ˈɛis/	INT	eis	homograph: demand, so /ɛis/; the other line is the note E sharp
+nl-NL-012	9	voldoet	voldoet	/vɔl.ˈduːn/	INT	voldoen	headword voldoen; form adds -t
+nl-NL-013	1	Ook	ook	/ˈoːk/	INT	ook	
+nl-NL-013	2	zijn	zijn	/ˈzɛin/	INT	zijn	
+nl-NL-013	3	er	er	/ˈɛr/	INT	er	
+nl-NL-013	4	door	door	/ˈdoːr/	INT	door	
+nl-NL-013	5	internationale	internationale	/ɪn.tər.nɑ.tʃoː.ˈnaː.lə/	INT	Internationale	headword has a capital in the file
+nl-NL-013	6	ontwikkelingen	ontwikkelingen	/ɔnt.ˈʋɪ.kə.lɪŋ/	INT	ontwikkeling	headword ontwikkeling; form adds -en
+nl-NL-013	7	onderdelen	onderdelen	ˈɔndərˌdelə(n)	nl.wiktionary	https://nl.wiktionary.org/wiki/onderdelen	
+nl-NL-013	8	toegevoegd	toegevoegd	/ˈtuː.ɣə.vuːxt/	INT	toegevoegd	
+nl-NL-013	9	aan	aan	/ˈaːn/	INT	aan	
+nl-NL-013	10	het	het	/ˈət/	INT	het	
+nl-NL-013	11	programma	programma	/proː.ˈɣrɑ.maː/	INT	programma	
+nl-NL-013	12	van	van	/ˈvɑn/	INT	van	
+nl-NL-013	13	de	de	/ˈdə/	INT	de	
+nl-NL-013	14	top	top	/ˈtɔp/	INT	top	
+nl-NL-014	1	Sinds	sinds	/ˈsɪnts/	INT	sinds	
+nl-NL-014	2	de	de	/ˈdə/	INT	de	
+nl-NL-014	3	laatste	laatste	ˈlatstə	nl.wiktionary	https://nl.wiktionary.org/wiki/laatste	
+nl-NL-014	4	week	week	/ˈʋeːk/	INT	week	
+nl-NL-014	5	van	van	/ˈvɑn/	INT	van	
+nl-NL-014	6	februari	februari	/feː.bryː.ˈʋaː.riː/	INT	februari	
+nl-NL-014	7	week	week	/ˈʋeːk/	INT	week	
+nl-NL-014	8	8	acht	/ˈɑxt/	INT	acht	
+nl-NL-014	9	lag	lag	lɑx | /lɑχ/ | /lɑx/	nl.wiktionary	https://nl.wiktionary.org/wiki/lag	past tense of liggen; the reading lɑɡ is the English loan noun
+nl-NL-014	10	de	de	/ˈdə/	INT	de	
+nl-NL-014	11	sterfte	sterfte	/ˈstɛrf.tə/	INT	sterfte	
+nl-NL-014	12	in	in	/ˈɪn/	INT	in	
+nl-NL-014	13	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-014	14	groep	groep	/ˈxruːp/	INT	groep	
+nl-NL-014	15	steeds	steeds	/ˈsteːts/	INT	steeds	
+nl-NL-014	16	onder	onder	/ˈɔn.dər/	INT	onder	
+nl-NL-014	17	de	de	/ˈdə/	INT	de	
+nl-NL-014	18	verwachte	verwachte	/vər.ˈʋɑx.tə/	INT	verwachten	headword verwachten; form adds -e
+nl-NL-014	19	sterfte	sterfte	/ˈstɛrf.tə/	INT	sterfte	
+nl-NL-015	1	Dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-015	2	gaat	gaat	xat | /χaːt/ | /ɣaːt/	nl.wiktionary	https://nl.wiktionary.org/wiki/gaat	
+nl-NL-015	3	op	op	/ˈɔp/	INT	op	
+nl-NL-015	4	basis	basis	/ˈbaː.zəs/	INT	basis	
+nl-NL-015	5	van	van	/ˈvɑn/	INT	van	
+nl-NL-015	6	vertrouwen	vertrouwen	/vər.ˈtrɑu.ʋə/	INT	vertrouwen	
+nl-NL-016	1	Algemene	algemene	/ɑl.ɣə.ˈmeːn/	INT	algemeen	headword algemeen; form adds -e
+nl-NL-016	2	bijstand	bijstand	/ˈbɛi.stɑnt/	INT	bijstand	
+nl-NL-016	3	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-016	4	er	er	/ˈɛr/	INT	er	
+nl-NL-016	5	als	als	/ˈɑls/	INT	als	
+nl-NL-016	6	u	u	/ˈyː/	INT	u	
+nl-NL-016	7	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-016	8	genoeg	genoeg	/xə.ˈnuːx/	INT	genoeg	
+nl-NL-016	9	geld	geld	/ˈxɛlt/	INT	geld	
+nl-NL-016	10	inkomen	inkomen	/ˈɪŋ.koː.mə/	INT	inkomen	
+nl-NL-016	11	en	en	/ˈɛn/	INT	en	
+nl-NL-016	12	vermogen	vermogen	/vər.ˈmoː.ɣə/	INT	vermogen	
+nl-NL-016	13	heeft	heeft	/ˈheːft/	INT	heeft	
+nl-NL-016	14	om	om	/ˈɔm/	INT	om	
+nl-NL-016	15	in	in	/ˈɪn/	INT	in	
+nl-NL-016	16	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-016	17	levensonderhoud	levensonderhoud	/ˈleː.vəs.ɔn.dər.hɑut/	INT	levensonderhoud	
+nl-NL-016	18	te	te	/ˈtə/	INT	te	
+nl-NL-016	19	voorzien	voorzien	/voːr.ˈziːn/	INT	voorzien	
+nl-NL-017	1	Dat	dat	/ˈdɑt/	INT	dat	
+nl-NL-017	2	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-017	3	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-017	4	inbreuk	inbreuk	/ˈɪm.brøːk/	INT	inbreuk	
+nl-NL-017	5	op	op	/ˈɔp/	INT	op	
+nl-NL-017	6	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-017	7	intellectuele-eigendomsrecht	intellectuele-eigendomsrecht	/ɪn.tə.lɛk.tyː.ˈʋeːl/ + /ˈɛi.ɣə.dɔms.rɛxt/	parts	intellectueel, eigendomsrecht	compound; form adds -e to the first part
+nl-NL-018	1	Relatief	relatief	/rə.laː.ˈtiːf/	INT	relatief	
+nl-NL-018	2	gezien	gezien	/xə.ˈziːn/	INT	gezien	
+nl-NL-018	3	werden	werden	ˈwɛrdə(n) | [ˈʋɛrdə(n)] | [ˈβ̞ɛrdə(n)] | [ˈwɛrdə(n)]	nl.wiktionary	https://nl.wiktionary.org/wiki/werden	
+nl-NL-018	4	er	er	/ˈɛr/	INT	er	
+nl-NL-018	5	in	in	/ˈɪn/	INT	in	
+nl-NL-018	6	februari	februari	/feː.bryː.ˈʋaː.riː/	INT	februari	
+nl-NL-018	7	de	de	/ˈdə/	INT	de	
+nl-NL-018	8	meeste	meeste	/ˈmeːst/	INT	meest	headword meest; form adds -e
+nl-NL-018	9	faillissementen	faillissementen	/fɑ.jiː.sə.ˈmɛnt/	INT	faillissement	headword faillissement; form adds -en
+nl-NL-018	10	uitgesproken	uitgesproken	/ˈœyt.xə.sproː.kə/	INT	uitgesproken	
+nl-NL-018	11	in	in	/ˈɪn/	INT	in	
+nl-NL-018	12	de	de	/ˈdə/	INT	de	
+nl-NL-018	13	industrie	industrie	/ɪn.dʉs.ˈtriː/	INT	industrie	
+nl-NL-019	1	Bekijk	bekijk	/bə.ˈkɛik/	INT	bekijk	
+nl-NL-019	2	de	de	/ˈdə/	INT	de	
+nl-NL-019	3	actuele	actuele	/ɑk.tyː.ˈʋeːl/	INT	actueel	headword actueel; form adds -e
+nl-NL-019	4	bedragen	bedragen	/bə.ˈdraː.ɣə/	INT	bedragen	
+nl-NL-019	5	van	van	/ˈvɑn/	INT	van	
+nl-NL-019	6	het	het	/ˈət/	INT	het	
+nl-NL-019	7	sociaal	sociaal	/soː.ˈʃaːl/	INT	sociaal	
+nl-NL-019	8	minimum	minimum	/ˈmiː.niː.mʉm/	INT	minimum	
+nl-NL-019	9	op	op	/ˈɔp/	INT	op	
+nl-NL-019	10	de	de	/ˈdə/	INT	de	
+nl-NL-019	11	website	website	ˈwɛpsɑjt	nl.wiktionary	https://nl.wiktionary.org/wiki/website	
+nl-NL-019	12	van	van	/ˈvɑn/	INT	van	
+nl-NL-019	13	UWV	uwv	yweˈve	nl.wiktionary	https://nl.wiktionary.org/wiki/UWV	letters
+nl-NL-020	1	De	de	/ˈdə/	INT	de	
+nl-NL-020	2	school	school	/ˈsxoːl/	INT	school	
+nl-NL-020	3	kan	kan	/ˈkɑn/ | /ˈkaːn/	INT	kan	the dictionary lists both variants for this headword
+nl-NL-020	4	hiervoor	hiervoor	/ˈhiːr.voːr/	INT	hiervoor	
+nl-NL-020	5	contact	contact	/kɔn.ˈtɑkt/	INT	contact	
+nl-NL-020	6	opnemen	opnemen	/ˈɔp.neː.mə/	INT	opnemen	
+nl-NL-020	7	met	met	/ˈmɛt/	INT	met	
+nl-NL-020	8	de	de	/ˈdə/	INT	de	
+nl-NL-020	9	aanbieders	aanbieders	ˈambidərs	nl.wiktionary	https://nl.wiktionary.org/wiki/aanbieders	
+nl-NL-020	10	van	van	/ˈvɑn/	INT	van	
+nl-NL-020	11	de	de	/ˈdə/	INT	de	
+nl-NL-020	12	toetsen	toetsen	/ˈtuːt.sə/	INT	toetsen	
+nl-NL-021	1	Gehandicaptenparkeerplaatsen	gehandicaptenparkeerplaatsen	/xə.ˈhɛn.diː.kɛp.tə/ + /pɑr.ˈkeːr.plaːts/	parts	gehandicapte, parkeerplaats	compound; form adds -n- between the parts and -en
+nl-NL-021	2	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-021	3	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-021	4	maximaal	maximaal	/mɑk.siː.ˈmaːl/	INT	maximaal	
+nl-NL-021	5	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-021	6	uren	uren	/ˈyː.rə(n)/	nl.wiktionary	https://nl.wiktionary.org/wiki/uren	
+nl-NL-021	7	hoeven	hoeven	/ˈhuː.və/	INT	hoeven	
+nl-NL-021	8	geen	geen	/ˈxeːn/	INT	geen	
+nl-NL-021	9	blauwe	blauwe	/ˈblʌʊʋə/	nl.wiktionary	https://nl.wiktionary.org/wiki/blauwe	
+nl-NL-021	10	streep	streep	/ˈstreːp/	INT	streep	
+nl-NL-021	11	te	te	/ˈtə/	INT	te	
+nl-NL-021	12	hebben	hebben	/ˈhɛ.bə/	INT	hebben	
+nl-NL-022	1	De	de	/ˈdə/	INT	de	
+nl-NL-022	2	verschillen	verschillen	/vər.ˈsxɪ.lə/	INT	verschillen	
+nl-NL-022	3	in	in	/ˈɪn/	INT	in	
+nl-NL-022	4	tevredenheid	tevredenheid	/tə.ˈvreː.də.hɛit/	INT	tevredenheid	
+nl-NL-022	5	over	over	/ˈoː.vər/	INT	over	
+nl-NL-022	6	de	de	/ˈdə/	INT	de	
+nl-NL-022	7	financiële	financiële	/fiː.nɑn.ˈʃeːl/	INT	financieel	headword financieel; form adds -e
+nl-NL-022	8	situatie	situatie	/siː.tyː.ˈʋaː.tsiː/	INT	situatie	
+nl-NL-022	9	tussen	tussen	/ˈtʉ.sə/	INT	tussen	
+nl-NL-022	10	huishoudens	huishoudens	ˈhœyshɑudə(n)s	nl.wiktionary	https://nl.wiktionary.org/wiki/huishoudens	
+nl-NL-022	11	hangen	hangen	/ˈhɑ.ŋə/	INT	hangen	
+nl-NL-022	12	samen	samen	/ˈsaː.mə/	INT	samen	
+nl-NL-022	13	met	met	/ˈmɛt/	INT	met	
+nl-NL-022	14	het	het	/ˈət/	INT	het	
+nl-NL-022	15	inkomensniveau	inkomensniveau	/ˈɪŋ.koː.məs.niː.voː/	INT	inkomensniveau	
+nl-NL-023	1	Daarom	daarom	/ˈdaːr.ɔm/	INT	daarom	
+nl-NL-023	2	worden	worden	/ˈʋɔr.də/	INT	worden	
+nl-NL-023	3	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-023	4	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-023	5	gemeenten	gemeenten	/ɣəˈmentən/ | /ɣəˈmentə/	nl.wiktionary	https://nl.wiktionary.org/wiki/gemeenten	
+nl-NL-023	6	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-023	7	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-023	8	detailaspecten	detailaspecten	/deː.ˈtɑj/ + /ɑs.ˈpɛkt/	parts	detail, aspect	compound; form adds -en
+nl-NL-023	9	van	van	/ˈvɑn/	INT	van	
+nl-NL-023	10	brede	brede	/bredə/	nl.wiktionary	https://nl.wiktionary.org/wiki/brede	
+nl-NL-023	11	welvaart	welvaart	/ˈʋɛl.vaːrt/	INT	welvaart	
+nl-NL-023	12	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-023	13	getoond	getoond	ɣəˈtont	nl.wiktionary	https://nl.wiktionary.org/wiki/getoond	
+nl-NL-023	14	in	in	/ˈɪn/	INT	in	
+nl-NL-023	15	de	de	/ˈdə/	INT	de	
+nl-NL-023	16	monitor	monitor	/ˈmoː.niː.tɔr/	INT	monitor	
+nl-NL-024	1	Meldingen	meldingen	/ˈmɛl.dɪŋ/	INT	melding	headword melding; form adds -en
+nl-NL-024	2	over	over	/ˈoː.vər/	INT	over	
+nl-NL-024	3	de	de	/ˈdə/	INT	de	
+nl-NL-024	4	kwaliteit	kwaliteit	/kʋaː.liː.ˈtɛit/	INT	kwaliteit	
+nl-NL-024	5	van	van	/ˈvɑn/	INT	van	
+nl-NL-024	6	de	de	/ˈdə/	INT	de	
+nl-NL-024	7	zorg	zorg	/ˈzɔrx/	INT	zorg	
+nl-NL-024	8	kunt	kunt	kʏnt | /kɵnt/	nl.wiktionary	https://nl.wiktionary.org/wiki/kunt	
+nl-NL-024	9	u	u	/ˈyː/	INT	u	
+nl-NL-024	10	doen	doen	/ˈduːn/	INT	doen	
+nl-NL-024	11	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-024	12	het	het	/ˈət/	INT	het	
+nl-NL-024	13	Landelijk	landelijk	/ˈlɑn.də.lək/	INT	landelijk	
+nl-NL-024	14	Meldpunt	meldpunt	ˈmɛltpʏnt	nl.wiktionary	https://nl.wiktionary.org/wiki/meldpunt	
+nl-NL-024	15	Zorg	zorg	/ˈzɔrx/	INT	zorg	
+nl-NL-024	16	van	van	/ˈvɑn/	INT	van	
+nl-NL-024	17	de	de	/ˈdə/	INT	de	
+nl-NL-024	18	IGJ	igj	/ˈiː/ + /ˈxeː/ + /ˈjeː/	parts	i, g, j	letters
+nl-NL-025	1	De	de	/ˈdə/	INT	de	
+nl-NL-025	2	overheid	overheid	/ˈoː.vər.hɛit/	INT	overheid	
+nl-NL-025	3	past	past	/pɑst/	nl.wiktionary	https://nl.wiktionary.org/wiki/past	
+nl-NL-025	4	zodoende	zodoende	/zoː.ˈduːn.də/	INT	zodoende	
+nl-NL-025	5	de	de	/ˈdə/	INT	de	
+nl-NL-025	6	grondslag	grondslag	/ˈxrɔnt.slɑx/	INT	grondslag	
+nl-NL-025	7	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-025	8	de	de	/ˈdə/	INT	de	
+nl-NL-025	9	premies	premies	ˈpremis	nl.wiktionary	https://nl.wiktionary.org/wiki/premies	
+nl-NL-025	10	en	en	/ˈɛn/	INT	en	
+nl-NL-025	11	het	het	/ˈət/	INT	het	
+nl-NL-025	12	tarief	tarief	/taː.ˈriːf/	INT	tarief	
+nl-NL-025	13	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-025	14	aan	aan	/ˈaːn/	INT	aan	
+nl-NL-025	15	de	de	/ˈdə/	INT	de	
+nl-NL-025	16	groei	groei	/ˈxruːj/	INT	groei	
+nl-NL-025	17	van	van	/ˈvɑn/	INT	van	
+nl-NL-025	18	de	de	/ˈdə/	INT	de	
+nl-NL-025	19	uitgaven	uitgaven	/ˈœyt.xaː.və/	INT	uitgave	headword uitgave; form adds -n
+nl-NL-025	20	aan	aan	/ˈaːn/	INT	aan	
+nl-NL-026	1	Er	er	/ˈɛr/	INT	er	
+nl-NL-026	2	waren	waren	/ˈʋaː.rə/	INT	waren	
+nl-NL-026	3	in	in	/ˈɪn/	INT	in	
+nl-NL-026	4	2024	tweeduizend	/ˈtʋeː.dœy.zənt/	INT	tweeduizend	year read as a number; "twintig ..." is also normal
+nl-NL-026	5	2024	vierentwintig	/ˈviːr.ɛn.tʋɪn.təx/	INT	vierentwintig	year read as a number; "twintig ..." is also normal
+nl-NL-026	6	wel	wel	/ˈʋɛl/	INT	wel	
+nl-NL-026	7	meer	meer	/ˈmeːr/	INT	meer	
+nl-NL-026	8	museumbezoeken	museumbezoeken	myˈzejʏmbəˌzuk	nl.wiktionary	https://nl.wiktionary.org/wiki/museumbezoek	headword museumbezoek; form adds -en
+nl-NL-026	9	met	met	/ˈmɛt/	INT	met	
+nl-NL-026	10	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-026	11	Museumkaart	museumkaart	/myˈzeː.ʏmˌkaːrt/	en.wiktionary	https://en.wiktionary.org/wiki/museumkaart	
+nl-NL-026	12	+2	plus	/ˈplʉs/	INT	plus	the plus sign is spoken
+nl-NL-026	13	+2	twee	/ˈtʋeː/	INT	twee	
+nl-NL-026	14	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-027	1	Uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-027	2	gemeente	gemeente	/xə.ˈmeːn.tə/	INT	gemeente	
+nl-NL-027	3	bepaalt	bepaalt	/bə.ˈpaː.lə/	INT	bepalen	headword bepalen; form adds -t
+nl-NL-027	4	hoe	hoe	/ˈhuː/	INT	hoe	
+nl-NL-027	5	zij	zij	/ˈzɛi/	INT	zij	
+nl-NL-027	6	de	de	/ˈdə/	INT	de	
+nl-NL-027	7	waarde	waarde	/ˈʋaːr.də/	INT	waarde	
+nl-NL-027	8	van	van	/ˈvɑn/	INT	van	
+nl-NL-027	9	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-027	10	woning	woning	/ˈʋoː.nɪŋ/	INT	woning	
+nl-NL-027	11	vaststelt	vaststelt	/ˈvɑst.stɛ.lə/	INT	vaststellen	headword vaststellen; form adds -t
+nl-NL-028	1	De	de	/ˈdə/	INT	de	
+nl-NL-028	2	leeftijdsafbakening	leeftijdsafbakening	/ˈleːf.tɛit/ + /ˈɑv.baː.kə.nɪŋ/	parts	leeftijd, afbakening	compound; form adds -s- between the parts
+nl-NL-028	3	die	die	/ˈdiː/	INT	die	
+nl-NL-028	4	het	het	/ˈət/	INT	het	
+nl-NL-028	5	CBS	cbs	ˌsebeˈʔɛs	nl.wiktionary	https://nl.wiktionary.org/wiki/CBS	letters
+nl-NL-028	6	daarbij	daarbij	/daːr.ˈbɛi/	INT	daarbij	
+nl-NL-028	7	hanteert	hanteert	/hɑn.ˈteː.rə/	INT	hanteren	headword hanteren; form adds -t
+nl-NL-028	8	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-028	9	internationaal	internationaal	/ɪn.tər.nɑ.tʃoː.ˈnaːl/	INT	internationaal	
+nl-NL-028	10	afgestemd	afgestemd	ˈɑfxəstɛmt	nl.wiktionary	https://nl.wiktionary.org/wiki/afgestemd	
+nl-NL-029	1	Dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-029	2	kan	kan	/ˈkɑn/ | /ˈkaːn/	INT	kan	the dictionary lists both variants for this headword
+nl-NL-029	3	als	als	/ˈɑls/	INT	als	
+nl-NL-029	4	de	de	/ˈdə/	INT	de	
+nl-NL-029	5	verhuurder	verhuurder	/vər.ˈhyːr.dər/	INT	verhuurder	
+nl-NL-029	6	de	de	/ˈdə/	INT	de	
+nl-NL-029	7	huur	huur	/ˈhyːr/	INT	huur	
+nl-NL-029	8	meer	meer	/ˈmeːr/	INT	meer	
+nl-NL-029	9	verhoogt	verhoogt	/vər.ˈhoː.ɣə/	INT	verhogen	headword verhogen; form adds -t
+nl-NL-029	10	dan	dan	/ˈdɑn/	INT	dan	
+nl-NL-029	11	maximaal	maximaal	/mɑk.siː.ˈmaːl/	INT	maximaal	
+nl-NL-029	12	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-029	13	toegestaan	toegestaan	/ˈtuɣəˌstan/	nl.wiktionary	https://nl.wiktionary.org/wiki/toegestaan	
+nl-NL-030	1	Huishoudens	huishoudens	ˈhœyshɑudə(n)s	nl.wiktionary	https://nl.wiktionary.org/wiki/huishoudens	
+nl-NL-030	2	kunnen	kunnen	/ˈkʉ.nə/	INT	kunnen	
+nl-NL-030	3	in	in	/ˈɪn/	INT	in	
+nl-NL-030	4	meerdere	meerdere	/ˈmeːr.də.rə/	INT	meerdere	
+nl-NL-030	5	schuldregistraties	schuldregistraties	/ˈsxʉlt/ + ˌreɣiˈstra(t)sis	parts	schuld, https://nl.wiktionary.org/wiki/registraties	compound
+nl-NL-030	6	voorkomen	voorkomen	/ˈvoːr.koː.mə/	INT	voorkomen	homograph: means occur here, so stress on voor; the other reading means prevent
+nl-NL-031	1	Let	let	/ˈlɛt/	INT	let	verb (let op)
+nl-NL-031	2	op	op	/ˈɔp/	INT	op	
+nl-NL-031	3	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-031	4	problemen	problemen	/proː.ˈbleːm/	INT	probleem	headword probleem; form adds -en
+nl-NL-031	5	met	met	/ˈmɛt/	INT	met	
+nl-NL-031	6	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-031	7	product	product	proˈdʏkt	nl.wiktionary	https://nl.wiktionary.org/wiki/product	
+nl-NL-031	8	moet	moet	/ˈmuːt/	INT	moet	
+nl-NL-031	9	de	de	/ˈdə/	INT	de	
+nl-NL-031	10	verkoper	verkoper	/vər.ˈkoː.pər/	INT	verkoper	
+nl-NL-031	11	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-031	12	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-031	13	oplossing	oplossing	/ˈɔp.lɔ.sɪŋ/	INT	oplossing	
+nl-NL-031	14	zorgen	zorgen	/ˈzɔr.ɣə/	INT	zorgen	
+nl-NL-031	15	en	en	/ˈɛn/	INT	en	
+nl-NL-031	16	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-031	17	de	de	/ˈdə/	INT	de	
+nl-NL-031	18	fabrikant	fabrikant	/fɑ.briː.ˈkɑnt/	INT	fabrikant	
+nl-NL-032	1	En	en	/ˈɛn/	INT	en	
+nl-NL-032	2	u	u	/ˈyː/	INT	u	
+nl-NL-032	3	moet	moet	/ˈmuːt/	INT	moet	
+nl-NL-032	4	aan	aan	/ˈaːn/	INT	aan	
+nl-NL-032	5	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-032	6	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-032	7	voorwaarden	voorwaarden	/ˈvoːr.ʋaːr.də/	INT	voorwaarde	headword voorwaarde; form adds -n
+nl-NL-032	8	voldoen	voldoen	/vɔl.ˈduːn/	INT	voldoen	
+nl-NL-033	1	De	de	/ˈdə/	INT	de	
+nl-NL-033	2	banken	banken	/ˈbɑŋ.kə/	INT	banken	
+nl-NL-033	3	hebben	hebben	/ˈhɛ.bə/	INT	hebben	
+nl-NL-033	4	toegezegd	toegezegd	/ˈtoɣəˌzɛxt/	nl.wiktionary	https://nl.wiktionary.org/wiki/toegezegd	
+nl-NL-033	5	dat	dat	/ˈdɑt/	INT	dat	
+nl-NL-033	6	zij	zij	/ˈzɛi/	INT	zij	
+nl-NL-033	7	in	in	/ˈɪn/	INT	in	
+nl-NL-033	8	2021	tweeduizend	/ˈtʋeː.dœy.zənt/	INT	tweeduizend	year read as a number; "twintig ..." is also normal
+nl-NL-033	9	2021	eenentwintig	/ˈeːn.ɛn.tʋɪn.təx/	INT	eenentwintig	year read as a number; "twintig ..." is also normal
+nl-NL-033	10	geen	geen	/ˈxeːn/	INT	geen	
+nl-NL-033	11	rekeningen	rekeningen	/ˈreː.kə.nɪŋ/	INT	rekening	headword rekening; form adds -en
+nl-NL-033	12	beëindigen	beëindigen	bəˈʔɛindəɣə(n)	nl.wiktionary	https://nl.wiktionary.org/wiki/be%C3%ABindigen	
+nl-NL-033	13	bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-033	14	het	het	/ˈət/	INT	het	
+nl-NL-033	15	ontbreken	ontbreken	/ɔnd.ˈbreː.kə/	INT	ontbreken	
+nl-NL-033	16	van	van	/ˈvɑn/	INT	van	
+nl-NL-033	17	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-033	18	SSN/TIN	ssn	/ˈɛs/ + /ˈɛs/ + /ˈɛn/	parts	s, s, n	letters
+nl-NL-033	19	SSN/TIN	tin	/ˈtɪn/	INT	tin	read as a word; letter by letter is also possible; the slash before it is not spoken
+nl-NL-034	1	Het	het	/ˈət/	INT	het	
+nl-NL-034	2	maakt	maakt	makt	nl.wiktionary	https://nl.wiktionary.org/wiki/maakt	
+nl-NL-034	3	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-034	4	deze	deze	/ˈdeː.zə/	INT	deze	
+nl-NL-034	5	vragenlijst	vragenlijst	/ˈvraː.ɣə.lɛist/	INT	vragenlijst	
+nl-NL-034	6	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-034	7	uit	uit	/ˈœyt/	INT	uit	
+nl-NL-034	8	welke	welke	ˈwɛlkə	nl.wiktionary	https://nl.wiktionary.org/wiki/welke	
+nl-NL-034	9	beperking	beperking	/bə.ˈpɛr.kɪŋ/	INT	beperking	
+nl-NL-034	10	u	u	/ˈyː/	INT	u	
+nl-NL-034	11	heeft	heeft	/ˈheːft/	INT	heeft	
+nl-NL-034	12	of	of	/ˈɔf/	INT	of	
+nl-NL-034	13	hoe	hoe	/ˈhuː/	INT	hoe	
+nl-NL-034	14	die	die	/ˈdiː/	INT	die	
+nl-NL-034	15	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-034	16	ontstaan	ontstaan	/ɔnt.ˈstaːn/	INT	ontstaan	
+nl-NL-035	1	Vooral	vooral	/voːr.ˈɑl/	INT	vooral	
+nl-NL-035	2	tijdens	tijdens	/ˈtɛi.dəns/	INT	tijdens	
+nl-NL-035	3	de	de	/ˈdə/	INT	de	
+nl-NL-035	4	eerste	eerste	/ˈeːr.stə/	INT	eerste	
+nl-NL-035	5	golf	golf	/ˈxɔlf/	INT	golf	
+nl-NL-035	6	van	van	/ˈvɑn/	INT	van	
+nl-NL-035	7	de	de	/ˈdə/	INT	de	
+nl-NL-035	8	coronapandemie	coronapandemie	koˈronaˌpɑndeˌmi	nl.wiktionary	https://nl.wiktionary.org/wiki/coronapandemie	
+nl-NL-035	9	daalde	daalde	/ˈdaː.lə/	INT	dalen	headword dalen; form adds -de
+nl-NL-035	10	het	het	/ˈət/	INT	het	
+nl-NL-035	11	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-035	12	huwelijkssluitingen	huwelijkssluitingen	ˈhywələkˌslœytɪŋ	nl.wiktionary	https://nl.wiktionary.org/wiki/huwelijkssluiting	headword huwelijkssluiting; form adds -en
+nl-NL-036	1	Ieder	ieder	/ˈiː.dər/	INT	ieder	
+nl-NL-036	2	kind	kind	/ˈkɪnt/	INT	kind	
+nl-NL-036	3	tussen	tussen	/ˈtʉ.sə/	INT	tussen	
+nl-NL-036	4	5	vijf	/ˈvɛif/	INT	vijf	
+nl-NL-036	5	en	en	/ˈɛn/	INT	en	
+nl-NL-036	6	16	zestien	/ˈzɛs.tiːn/	INT	zestien	
+nl-NL-036	7	jaar	jaar	/ˈjaːr/	INT	jaar	
+nl-NL-036	8	moet	moet	/ˈmuːt/	INT	moet	
+nl-NL-036	9	naar	naar	/ˈnaːr/	INT	naar	
+nl-NL-036	10	school	school	/ˈsxoːl/	INT	school	
+nl-NL-037	1	In	in	/ˈɪn/	INT	in	
+nl-NL-037	2	procedures	procedures	prosəˈdyrəs	nl.wiktionary	https://nl.wiktionary.org/wiki/procedures	
+nl-NL-037	3	die	die	/ˈdiː/	INT	die	
+nl-NL-037	4	zijn	zijn	/ˈzɛin/	INT	zijn	
+nl-NL-037	5	gestart	gestart	/ˈstɑr.tə/	INT	starten	headword starten; form adds ge- and -t (past participle)
+nl-NL-037	6	met	met	/ˈmɛt/	INT	met	
+nl-NL-037	7	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-037	8	verzoekschrift	verzoekschrift	/vər.ˈzuːk.sxrɪft/	INT	verzoekschrift	
+nl-NL-037	9	heet	heet	/ˈheːt/	INT	heet	
+nl-NL-037	10	de	de	/ˈdə/	INT	de	
+nl-NL-037	11	andere	andere	ˈɑndərə	nl.wiktionary	https://nl.wiktionary.org/wiki/andere	
+nl-NL-037	12	partij	partij	/pɑr.ˈtɛi/	INT	partij	
+nl-NL-037	13	de	de	/ˈdə/	INT	de	
+nl-NL-037	14	verweerder	verweerder	/vər.ˈʋeːr.dər/	INT	verweerder	
+nl-NL-038	1	U	u	/ˈyː/	INT	u	
+nl-NL-038	2	moet	moet	/ˈmuːt/	INT	moet	
+nl-NL-038	3	dan	dan	/ˈdɑn/	INT	dan	
+nl-NL-038	4	wel	wel	/ˈʋɛl/	INT	wel	
+nl-NL-038	5	aantonen	aantonen	/ˈaːn.toː.nə/	INT	aantonen	
+nl-NL-038	6	dat	dat	/ˈdɑt/	INT	dat	
+nl-NL-038	7	u	u	/ˈyː/	INT	u	
+nl-NL-038	8	door	door	/ˈdoːr/	INT	door	
+nl-NL-038	9	de	de	/ˈdə/	INT	de	
+nl-NL-038	10	beslissing	beslissing	/bə.ˈslɪ.sɪŋ/	INT	beslissing	
+nl-NL-038	11	schade	schade	/ˈsxaː.də/	INT	schade	
+nl-NL-038	12	lijdt	lijdt	/lɛi̯t/	nl.wiktionary	https://nl.wiktionary.org/wiki/lijdt	
+nl-NL-038	13	en	en	/ˈɛn/	INT	en	
+nl-NL-038	14	hoe	hoe	/ˈhuː/	INT	hoe	
+nl-NL-038	15	groot	groot	/ˈxroːt/	INT	groot	
+nl-NL-038	16	die	die	/ˈdiː/	INT	die	
+nl-NL-038	17	schade	schade	/ˈsxaː.də/	INT	schade	
+nl-NL-038	18	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-039	1	Bij	bij	/ˈbɛi/	INT	bij	
+nl-NL-039	2	twee	twee	/ˈtʋeː/	INT	twee	
+nl-NL-039	3	goederencategorieën	goederencategorieën	ˈɣudərə(n) + /kɑ.tə.ɣoː.ˈriː/	parts	https://nl.wiktionary.org/wiki/goederen, categorie	compound; form adds -ën
+nl-NL-039	4	kleding	kleding	/ˈkleː.dɪŋ/	INT	kleding	
+nl-NL-039	5	en	en	/ˈɛn/	INT	en	
+nl-NL-039	6	brood-	brood	/ˈbroːt/	INT	brood	first part of broodproducten; written with a hyphen before "en"
+nl-NL-039	7	en	en	/ˈɛn/	INT	en	
+nl-NL-039	8	bakkerijproducten	bakkerijproducten	bɑkə'rɛɪprodʏkt	nl.wiktionary	https://nl.wiktionary.org/wiki/bakkerijproduct	headword bakkerijproduct; form adds -en
+nl-NL-039	9	domineert	domineert	/doː.miː.ˈneː.rə/	INT	domineren	headword domineren; form adds -t
+nl-NL-039	10	de	de	/ˈdə/	INT	de	
+nl-NL-039	11	binnenlandse	binnenlandse	/ˈbɪ.nə.lɑnts/	INT	binnenlands	headword binnenlands; form adds -e
+nl-NL-039	12	afzet	afzet	/ˈɑf.sɛt/	INT	afzet	
+nl-NL-040	1	Meer	meer	/ˈmeːr/	INT	meer	
+nl-NL-040	2	informatie	informatie	/ɪn.fɔr.ˈmaː.tsiː/	INT	informatie	
+nl-NL-040	3	hierover	hierover	/ˈhiːr.oː.vər/	INT	hierover	
+nl-NL-040	4	vind	vind	vɪnt | /vɪnt/	nl.wiktionary	https://nl.wiktionary.org/wiki/vind	
+nl-NL-040	5	je	je	/ˈjə/	INT	je	
+nl-NL-040	6	vaak	vaak	/ˈvaːk/	INT	vaak	
+nl-NL-040	7	op	op	/ˈɔp/	INT	op	
+nl-NL-040	8	de	de	/ˈdə/	INT	de	
+nl-NL-040	9	website	website	ˈwɛpsɑjt	nl.wiktionary	https://nl.wiktionary.org/wiki/website	
+nl-NL-040	10	van	van	/ˈvɑn/	INT	van	
+nl-NL-040	11	de	de	/ˈdə/	INT	de	
+nl-NL-040	12	gemeente	gemeente	/xə.ˈmeːn.tə/	INT	gemeente	
+nl-NL-040	13	van	van	/ˈvɑn/	INT	van	
+nl-NL-040	14	jouw	jouw	/ˈjɑuʋ/	INT	jouw	
+nl-NL-040	15	keuze	keuze	/ˈkøː.zə/	INT	keuze	
+nl-NL-041	1	Verandert	verandert	/vər.ˈɑn.də.rə/	INT	veranderen	headword veranderen; form adds -t
+nl-NL-041	2	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-041	3	verhuurder	verhuurder	/vər.ˈhyːr.dər/	INT	verhuurder	
+nl-NL-041	4	de	de	/ˈdə/	INT	de	
+nl-NL-041	5	service	service	/ˈsʉr.vəs/	INT	service	
+nl-NL-041	6	voor	voor	/ˈvoːr/	INT	voor	
+nl-NL-041	7	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-041	8	aantal	aantal	/ˈaːn.tɑl/	INT	aantal	
+nl-NL-041	9	huurders	huurders	ˈhyrdərs	nl.wiktionary	https://nl.wiktionary.org/wiki/huurders	
+nl-NL-041	10	tegelijkertijd	tegelijkertijd	/tə.ɣə.ˈlɛi.kər.tɛit/	INT	tegelijkertijd	
+nl-NL-042	1	De	de	/ˈdə/	INT	de	
+nl-NL-042	2	helft	helft	/ˈhɛlft/	INT	helft	
+nl-NL-042	3	van	van	/ˈvɑn/	INT	van	
+nl-NL-042	4	hen	hen	/ˈhɛn/	INT	hen	
+nl-NL-042	5	ontving	ontving	ɔntˈfɪŋ | /ɔntˈvɪŋ/	nl.wiktionary	https://nl.wiktionary.org/wiki/ontving	
+nl-NL-042	6	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-042	7	uitkering	uitkering	/ˈœyt.keː.rɪŋ/	INT	uitkering	
+nl-NL-042	8	of	of	/ˈɔf/	INT	of	
+nl-NL-042	9	pensioen	pensioen	/pɛn.ˈʃuːn/	INT	pensioen	
+nl-NL-043	1	Dit	dit	/ˈdɪt/	INT	dit	
+nl-NL-043	2	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-043	3	echter	echter	/ˈɛx.tər/	INT	echter	
+nl-NL-043	4	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-043	5	het	het	/ˈət/	INT	het	
+nl-NL-043	6	enige	enige	ˈenəɣə	nl.wiktionary	https://nl.wiktionary.org/wiki/enige	
+nl-NL-043	7	verschil	verschil	/vər.ˈsxɪl/	INT	verschil	
+nl-NL-044	1	In	in	/ˈɪn/	INT	in	
+nl-NL-044	2	Noord-Holland	noord-holland	/ˈnoːrt.hɔ.lɑnt/	INT	Noord-Holland	
+nl-NL-044	3	14	veertien	/ˈveːr.tiːn/	INT	veertien	
+nl-NL-044	4	duizend	duizend	/ˈdœy.zənt/	INT	duizend	
+nl-NL-044	5	en	en	/ˈɛn/	INT	en	
+nl-NL-044	6	Noord-Brabant	noord-brabant	nordˈbrabɑnt | /no̝ːrd.ˈbra.bɑnt/ | /noːrd.ˈbra.bɑnt/ | /ˌnoːrd.bra.bɑnd/	nl.wiktionary	https://nl.wiktionary.org/wiki/Noord-Brabant	
+nl-NL-044	7	12	twaalf	/ˈtʋaːlf/	INT	twaalf	
+nl-NL-044	8	duizend	duizend	/ˈdœy.zənt/	INT	duizend	
+nl-NL-044	9	werden	werden	ˈwɛrdə(n) | [ˈʋɛrdə(n)] | [ˈβ̞ɛrdə(n)] | [ˈwɛrdə(n)]	nl.wiktionary	https://nl.wiktionary.org/wiki/werden	
+nl-NL-044	10	ook	ook	/ˈoːk/	INT	ook	
+nl-NL-044	11	veel	veel	/ˈveːl/	INT	veel	
+nl-NL-044	12	woningen	woningen	ˈwonɪŋə(n)	nl.wiktionary	https://nl.wiktionary.org/wiki/woningen	
+nl-NL-044	13	gebouwd	gebouwd	/xə.ˈbɑuʋt/	INT	gebouwd	
+nl-NL-045	1	Belangrijke	belangrijke	/bə.ˈlɑŋ.rɛik/	INT	belangrijk	headword belangrijk; form adds -e
+nl-NL-045	2	misdrijven	misdrijven	/mɪz.ˈdrɛi.və/	INT	misdrijven	
+nl-NL-045	3	die	die	/ˈdiː/	INT	die	
+nl-NL-045	4	qua	qua	/ˈkʋaː/	INT	qua	
+nl-NL-045	5	aantallen	aantallen	ˈantɑlə(n)	nl.wiktionary	https://nl.wiktionary.org/wiki/aantallen	
+nl-NL-045	6	minder	minder	ˈmɪndər | /ˈmɪndər/	nl.wiktionary	https://nl.wiktionary.org/wiki/minder	
+nl-NL-045	7	voorkomen	voorkomen	/ˈvoːr.koː.mə/	INT	voorkomen	homograph: means occur here, so stress on voor; the other reading means prevent
+nl-NL-045	8	en	en	/ˈɛn/	INT	en	
+nl-NL-045	9	de	de	/ˈdə/	INT	de	
+nl-NL-045	10	burger	burger	/ˈbʉr.ɣər/	INT	burger	
+nl-NL-045	11	doorgaans	doorgaans	/ˈdoːr.ɣaːns/	INT	doorgaans	
+nl-NL-045	12	niet	niet	/ˈniːt/	INT	niet	
+nl-NL-045	13	direct	direct	/diː.ˈrɛkt/	INT	direct	
+nl-NL-045	14	raken	raken	/ˈraː.kə/	INT	raken	
+nl-NL-045	15	blijven	blijven	/ˈblɛi.və/	INT	blijven	
+nl-NL-045	16	hier	hier	/ˈhiːr/	INT	hier	
+nl-NL-045	17	buiten	buiten	/ˈbœy.tə/	INT	buiten	
+nl-NL-045	18	beschouwing	beschouwing	/bə.ˈsxɑu.ʋɪŋ/	INT	beschouwing	
+nl-NL-046	1	Verschilt	verschilt	/vər.ˈsxɪlt/	en.wiktionary	https://en.wiktionary.org/wiki/verschilt	
+nl-NL-046	2	u	u	/ˈyː/	INT	u	
+nl-NL-046	3	van	van	/ˈvɑn/	INT	van	
+nl-NL-046	4	mening	mening	/ˈmeː.nɪŋ/	INT	mening	
+nl-NL-046	5	met	met	/ˈmɛt/	INT	met	
+nl-NL-046	6	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-046	7	werkgever	werkgever	/ˈʋɛrk.xeː.vər/	INT	werkgever	
+nl-NL-046	8	over	over	/ˈoː.vər/	INT	over	
+nl-NL-046	9	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-046	10	ziekte	ziekte	/ˈziːk.tə/	INT	ziekte	
+nl-NL-046	11	of	of	/ˈɔf/	INT	of	
+nl-NL-046	12	over	over	/ˈoː.vər/	INT	over	
+nl-NL-046	13	uw	uw	/ˈyːʋ/	INT	uw	
+nl-NL-046	14	re-integratie	re-integratie	ˌreɪntəˈɣra(t)si	nl.wiktionary	https://nl.wiktionary.org/wiki/re-integratie	
+nl-NL-047	1	Heeft	heeft	/ˈheːft/	INT	heeft	
+nl-NL-047	2	u	u	/ˈyː/	INT	u	
+nl-NL-047	3	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-047	4	kind	kind	/ˈkɪnt/	INT	kind	
+nl-NL-047	5	dat	dat	/ˈdɑt/	INT	dat	
+nl-NL-047	6	naar	naar	/ˈnaːr/	INT	naar	
+nl-NL-047	7	school	school	/ˈsxoːl/	INT	school	
+nl-NL-047	8	gaat	gaat	xat | /χaːt/ | /ɣaːt/	nl.wiktionary	https://nl.wiktionary.org/wiki/gaat	
+nl-NL-048	1	De	de	/ˈdə/	INT	de	
+nl-NL-048	2	onlineomzet	onlineomzet	ɔnˈlɑjn + /ˈɔm.zɛt/	parts	https://nl.wiktionary.org/wiki/online, omzet	compound
+nl-NL-048	3	van	van	/ˈvɑn/	INT	van	
+nl-NL-048	4	winkels	winkels	ˈwɪŋkəls	nl.wiktionary	https://nl.wiktionary.org/wiki/winkels	
+nl-NL-048	5	waarvan	waarvan	/ʋaːr.ˈvɑn/	INT	waarvan	
+nl-NL-048	6	de	de	/ˈdə/	INT	de	
+nl-NL-048	7	verkoop	verkoop	/ˈvɛr.koːp/	INT	verkoop	
+nl-NL-048	8	via	via	/ˈviː.jaː/	INT	via	
+nl-NL-048	9	het	het	/ˈət/	INT	het	
+nl-NL-048	10	internet	internet	ˈɪntərˌnɛt	nl.wiktionary	https://nl.wiktionary.org/wiki/internet	
+nl-NL-048	11	een	een	/ˈən/	INT	een	homograph: article here
+nl-NL-048	12	nevenactiviteit	nevenactiviteit	/ˈneː.və/ + /ɑk.tiː.viː.ˈtɛit/	parts	neven, activiteit	compound
+nl-NL-048	13	is	is	ɪs	nl.wiktionary	https://nl.wiktionary.org/wiki/is	
+nl-NL-048	14	multi-channelers	multi-channelers	UNKNOWN			not in INT, nl.wiktionary or en.wiktionary; tried multi-channelers, multi-channeler, multichanneler; parts multi and channel(er) have no Dutch reading; multichannel is another word
+nl-NL-048	15	was	was	/ˈʋɑs/	INT	was	
+nl-NL-048	16	5,3	vijf	/ˈvɛif/	INT	vijf	
+nl-NL-048	17	5,3	komma	/ˈkɔ.maː/	INT	komma	
+nl-NL-048	18	5,3	drie	/ˈdriː/	INT	drie	
+nl-NL-048	19	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-048	20	lager	lager	/ˈlaː.ɣər/	INT	lager	
+nl-NL-049	1	Op	op	/ˈɔp/	INT	op	
+nl-NL-049	2	Saba	saba	ˈsaba	nl.wiktionary	https://nl.wiktionary.org/wiki/Saba	
+nl-NL-049	3	was	was	/ˈʋɑs/	INT	was	
+nl-NL-049	4	de	de	/ˈdə/	INT	de	
+nl-NL-049	5	inflatie	inflatie	/ɪn.ˈflaː.tsiː/	INT	inflatie	
+nl-NL-049	6	in	in	/ˈɪn/	INT	in	
+nl-NL-049	7	het	het	/ˈət/	INT	het	
+nl-NL-049	8	vierde	vierde	/ˈviːr.də/	INT	vierde	
+nl-NL-049	9	kwartaal	kwartaal	/kʋɑr.ˈtaːl/	INT	kwartaal	
+nl-NL-049	10	1,9	een	/ˈeːn/	INT	een	numeral (1,9 read as een komma negen)
+nl-NL-049	11	1,9	komma	/ˈkɔ.maː/	INT	komma	
+nl-NL-049	12	1,9	negen	/ˈneː.ɣə/	INT	negen	
+nl-NL-049	13	procent	procent	/proː.ˈsɛnt/	INT	procent	
+nl-NL-050	1	Zo	zo	/ˈzoː/	INT	zo	
+nl-NL-050	2	heeft	heeft	/ˈheːft/	INT	heeft	
+nl-NL-050	3	Amsterdam	amsterdam	/ɑmstər'dɑm/	nl.wiktionary	https://nl.wiktionary.org/wiki/Amsterdam	
+nl-NL-050	4	veel	veel	/ˈveːl/	INT	veel	
+nl-NL-050	5	grond	grond	/ˈxrɔnt/	INT	grond	
+nl-NL-050	6	in	in	/ˈɪn/	INT	in	
+nl-NL-050	7	bezit	bezit	/bə.ˈzɪt/	INT	bezit	
+nl-NL-050	8	wat	wat	/ˈʋɑt/	INT	wat	
+nl-NL-050	9	samenhangt	samenhangt	/ˈsaː.mən.hɑ.ŋə/	INT	samenhangen	headword samenhangen; form adds -t
+nl-NL-050	10	met	met	/ˈmɛt/	INT	met	
+nl-NL-050	11	het	het	/ˈət/	INT	het	
+nl-NL-050	12	veelvuldig	veelvuldig	/veːl.ˈvʉl.dəx/	INT	veelvuldig	
+nl-NL-050	13	voorkomen	voorkomen	/ˈvoːr.koː.mə/	INT	voorkomen	homograph: means occur here, so stress on voor; the other reading means prevent
+nl-NL-050	14	van	van	/ˈvɑn/	INT	van	
+nl-NL-050	15	erfpacht	erfpacht	/ˈɛrf.pɑxt/	INT	erfpacht	
+nl-NL-050	16	in	in	/ˈɪn/	INT	in	
+nl-NL-050	17	de	de	/ˈdə/	INT	de	
+nl-NL-050	18	gemeente	gemeente	/xə.ˈmeːn.tə/	INT	gemeente	

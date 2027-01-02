@@ -32,6 +32,41 @@ CC BY and CC BY-SA text needs attribution, so keep the source and licence column
 
 The licence of a UD treebank is the statement of its authors. The text comes from newspapers: Público in Bosque, and Folha de S.Paulo in Porttinari.
 
+## Expected readings
+
+`nl-NL.gold.tsv` holds the reading of each spoken word in the sentences `nl-NL-001` to `nl-NL-050`. The readings come from dictionaries. No phonemizer makes them, so they can measure one.
+
+| Column | Content |
+| :--- | :--- |
+| `sentence_id` | The `id` of the sentence. |
+| `n` | The number of the spoken word in the sentence, from 1. |
+| `written` | The word as the sentence has it, without the punctuation around it. |
+| `spoken` | The lower-case word that a Dutch reader says. |
+| `reading` | The reading in the notation of the dictionary. ` \| ` separates variants. ` + ` separates parts. |
+| `source` | `INT`, `nl.wiktionary`, `en.wiktionary` or `parts`. |
+| `address` | The INT headword, the Wiktionary page, or the headwords of the parts. |
+| `note` | The choice that was made, if there is one. |
+
+| Source | URL | Licence, and where it is stated |
+| :--- | :--- | :--- |
+| `INT`: Dutch pronunciation data of the Instituut voor de Nederlandse Taal, file `data/nl.txt` of ipa-dict | https://github.com/open-dict-data/ipa-dict | CC BY, no version given (README, "Credits"). The README says that the data is an automated conversion with no manual correction of the entire set. |
+| Dutch Wiktionary | https://nl.wiktionary.org/ | CC BY-SA 4.0 (the site's `rightsinfo` API) |
+| English Wiktionary | https://en.wiktionary.org/ | CC BY-SA 4.0 (the site's `rightsinfo` API) |
+
+A row with a Wiktionary reading keeps CC BY-SA 4.0 in a copy.
+
+Rules:
+
+- One row holds one spoken word. A number or a `+` sign gives the words that a newsreader says. These rows repeat `written`.
+- A letter word gives one row with the note `letters`.
+- A reading is a copy. Notation, stress marks and syllable dots stay as the dictionary prints them.
+- The sources have this order: INT, Dutch Wiktionary, English Wiktionary. The first source with a reading wins.
+- A homograph gets the reading that the sentence needs. The note says why.
+- A small word such as `de` or `het` gets its dictionary form. A scorer must accept its weak forms.
+- An inflected form with no reading gets the reading of its headword. The note names the headword and the ending. Such a reading does not include the ending.
+- A compound with no reading gets `parts`: the readings of its parts. It gives no stress for the whole word.
+- A word with no source gets `UNKNOWN`.
+
 ## Selection
 
 1. The sentences of each source are shuffled with a fixed seed and filtered by length, topic and variety. A sentence with the phone number of a person or an office is left out.
