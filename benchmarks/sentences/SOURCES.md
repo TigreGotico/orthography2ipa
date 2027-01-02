@@ -18,7 +18,7 @@ CC BY and CC BY-SA text needs attribution, so keep the source and licence column
 | :--- | :--- | :--- | :--- | :--- |
 | nl-NL | Rijksoverheid.nl FAQ pages | https://www.rijksoverheid.nl/ | CC0 1.0 (https://www.rijksoverheid.nl/copyright) | Publisher is the government of the Netherlands. |
 | nl-NL | CBS news releases, 2015 and later | https://www.cbs.nl/nl-nl/nieuws | CC BY 4.0, cite CBS (https://www.cbs.nl/nl-nl/over-ons/website/copyright) | Publisher is Statistics Netherlands. |
-| pt-PT | UD Portuguese-Bosque, sentence IDs `CP*` only | https://github.com/UniversalDependencies/UD_Portuguese-Bosque | CC BY-SA 4.0 (LICENSE.txt) | The README says that the treebank has a European (CETEMPublico) and a Brazilian (CETENFolha) part. That `CP` means CETEMPublico is read from the ID prefix. |
+| pt-PT | UD Portuguese-Bosque, sentence IDs `CP*` only | https://github.com/UniversalDependencies/UD_Portuguese-Bosque | CC BY-SA 4.0 (LICENSE.txt) | The README says that the treebank has a European (CETEMPublico) and a Brazilian (CETENFolha) part. The `# source =` line of the `CP` sentences names CETEMPúblico. |
 | pt-PT | Portuguese Wikipedia | https://pt.wikipedia.org/ | CC BY-SA 4.0 (the site's `rightsinfo` API) | The page or its talk page carries `Predefinição:Português europeu` and not the Brazilian one. |
 | pt-BR | UD Portuguese-Porttinari (base) | https://github.com/UniversalDependencies/UD_Portuguese-Porttinari | CC BY 4.0 (README, LICENSE.txt) | The README describes a Brazilian Portuguese treebank of news text. |
 | pt-BR | Portuguese Wikipedia | https://pt.wikipedia.org/ | CC BY-SA 4.0 (as above) | `Predefinição:Português brasileiro` and not the European one. |
@@ -34,7 +34,7 @@ The licence of a UD treebank is the statement of its authors. The text comes fro
 
 ## Selection
 
-1. The sentences of each source are shuffled with a fixed seed and filtered by length, topic and variety.
+1. The sentences of each source are shuffled with a fixed seed and filtered by length, topic and variety. A sentence with the phone number of a person or an office is left out.
 2. At most 4 sentences come from one web page, plus 2 with a homograph.
 3. Each source gives an equal share of the 300.
 4. The selection fills a target for each tag first: 36 homographs, 36 loanwords, 26 hyphens, 48 numbers and 48 names.

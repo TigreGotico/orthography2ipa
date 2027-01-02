@@ -4,30 +4,40 @@
     PYTHONPATH=$PWD python scripts/snapshot_readings.py write before.tsv
     PYTHONPATH=$PWD python scripts/snapshot_readings.py compare before.tsv after.tsv
 
-A change that must not alter a reading gives 0 differences. ``compare`` exits 1
-on any difference and on an empty file. The set is ``benchmarks/snapshot/`` and ``benchmarks/sentences/``.
+``compare`` exits 1 on any difference, and refuses two files that do not hold the
+same set. The set is ``benchmarks/snapshot/`` and ``benchmarks/sentences/``.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import os
 import sys
 import time
+from importlib.metadata import version
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Tuple
 
+import orthography2ipa
 from orthography2ipa import G2P, Pipeline, packaged_fragments, packaged_lexicon, packaged_lexicon_sources
+from orthography2ipa.ir.cache import PRECOMPILED
 
-BENCHMARKS = Path(__file__).resolve().parent.parent / "benchmarks"
+ROOT = Path(__file__).resolve().parent.parent
+BENCHMARKS = ROOT / "benchmarks"
+WITH_LEXICON = {"nl-NL", "pt-PT", "pt-BR", "it-IT", "en-GB", "en-US"}
 Key = Tuple[str, str, str]
 
 
-def engine(code: str) -> G2P:
-    """The engine of *code* with its packaged lexicon and fragments, when it has them."""
-    pipeline = Pipeline()
-    if code in packaged_lexicon_sources():
-        pipeline = Pipeline(lexicon=packaged_lexicon(code), fragments=packaged_fragments(code))
-    return G2P(code, on_unmapped="ignore", pipeline=pipeline)
+def check_checkout() -> None:
+    """Refuse to measure another copy of the engine, or without the lexicons."""
+    package = Path(orthography2ipa.__file__).resolve().parent
+    if package != ROOT / "orthography2ipa":
+        raise SystemExit(f"this would measure {package}: set PYTHONPATH={ROOT}")
+    if any(PRECOMPILED.glob("*.xz")):
+        raise SystemExit(f"{PRECOMPILED} holds compiled specs, which hide a compiler change: empty it")
+    missing = WITH_LEXICON - packaged_lexicon_sources().keys()
+    if missing:
+        raise SystemExit(f"no installed lexicon for {', '.join(sorted(missing))}: install o2i-lexicons")
 
 
 def inputs(code: str) -> Tuple[List[str], List[str]]:
@@ -41,7 +51,10 @@ def inputs(code: str) -> Tuple[List[str], List[str]]:
 
 
 def readings(code: str) -> Iterator[Tuple[Key, str]]:
-    g2p = engine(code)
+    pipeline = Pipeline()
+    if code in packaged_lexicon_sources():
+        pipeline = Pipeline(lexicon=packaged_lexicon(code), fragments=packaged_fragments(code))
+    g2p = G2P(code, on_unmapped="ignore", pipeline=pipeline)
     words, sentences = inputs(code)
     for word in words:
         yield (code, "word", word), g2p.transcribe_word(word)
@@ -50,28 +63,49 @@ def readings(code: str) -> Iterator[Tuple[Key, str]]:
 
 
 def write(path: Path, codes: List[str]) -> None:
-    with path.open("w", encoding="utf-8") as file:
+    """Write the readings of *codes*. The file appears only when it is complete."""
+    check_checkout()
+    os.environ["O2I_IR_CACHE"] = "off"  # a cached spec hides a compiler change that its key misses
+    expected = sum(len(words) + len(sentences) for words, sentences in map(inputs, codes))
+    partial = path.with_name(path.name + ".partial")
+    with partial.open("w", encoding="utf-8") as file:
+        file.write(f"#\t{' '.join(codes)}\t{expected}\to2i-lexicons {version('o2i-lexicons')}\n")
         for code in codes:
             start, count = time.perf_counter(), 0
             for count, (key, reading) in enumerate(readings(code), 1):
                 file.write("\t".join((*key, reading)) + "\n")
             print(f"{code}: {count} lines in {time.perf_counter() - start:.1f} s")
+    partial.replace(path)
 
 
-def read(path: Path) -> Dict[Key, str]:
-    rows = (line.split("\t") for line in path.read_text(encoding="utf-8").split("\n") if line)
-    found = {(code, kind, text): reading for code, kind, text, reading in rows}
-    if not found:
-        raise SystemExit(f"{path} holds no readings")
-    return found
+def read(path: Path) -> Tuple[List[str], Dict[Key, str]]:
+    """The header of *path* (codes, line count, lexicon version) and its readings."""
+    first, *lines = path.read_text(encoding="utf-8").split("\n")[:-1] or [""]
+    header = first.split("\t")
+    if header[0] != "#" or len(header) != 4:
+        raise SystemExit(f"{path} is not a file that `write` made")
+    found = {}
+    for number, line in enumerate(lines, 2):
+        fields = line.split("\t")
+        if len(fields) != 4:
+            raise SystemExit(f"{path}:{number}: {len(fields)} fields, not 4")
+        found[fields[0], fields[1], fields[2]] = fields[3]
+    if not len(found) == len(lines) == int(header[2]):
+        raise SystemExit(f"{path} holds {len(found)} readings in {len(lines)} lines, not {header[2]}")
+    return header[1:], found
 
 
 def compare(old: Path, new: Path) -> int:
     """Print each difference and return their number."""
-    before, after = read(old), read(new)
+    (old_codes, _, old_lexicons), before = read(old)
+    (new_codes, _, new_lexicons), after = read(new)
+    if old_codes != new_codes:
+        raise SystemExit(f"the files hold different languages: {old_codes} and {new_codes}")
     different = [key for key in {**before, **after} if before.get(key) != after.get(key)]
     for key in different:
         print("\t".join((*key, before.get(key, "(absent)"), after.get(key, "(absent)"))))
+    print(f"languages: {old_codes}")
+    print(f"lexicons: {old_lexicons} before, {new_lexicons} after")
     print(f"{len(before)} lines in, {len(after)} lines out, {len(different)} different")
     return len(different)
 

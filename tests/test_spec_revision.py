@@ -300,6 +300,15 @@ def test_the_engine_fingerprint_reads_the_package_source(monkeypatch):
     assert revision.engine_fingerprint() != before
 
 
+def test_a_package_source_reads_its_subpackages(tmp_path, monkeypatch):
+    nested = tmp_path / "ir" / "passes"
+    nested.mkdir(parents=True)
+    (tmp_path / "ir" / "compiler.py").write_text("A = 1\n")
+    (nested / "stress.py").write_text("B = 2\n")
+    monkeypatch.setattr(revision, "files", lambda package: tmp_path)
+    assert revision._module_source("ir") == b"A = 1\nB = 2\n"
+
+
 def test_engine_modules_name_real_files():
     package = Path(revision.__file__).parent
     assert len(set(revision.ENGINE_MODULES)) == len(revision.ENGINE_MODULES)
