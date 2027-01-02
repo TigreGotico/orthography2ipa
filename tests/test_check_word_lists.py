@@ -110,3 +110,16 @@ def test_the_specs_are_inside_the_limits():
     limits = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))
     found = guard.counts()
     assert guard.over(found, limits) + guard.slack(found, limits) == []
+
+
+def test_the_words_of_a_closed_class_do_not_take_a_field_over_its_limit():
+    closed = {"nl": [{"class": "numerals", "source": "a grammar", "words": ["zes", "twintig", "en"]}]}
+    spec = {"stress": {"stress_words": {"zesentwintig": 3, "twintig": 2, "twintiger": 3, "tafel": 2}}}
+    assert guard.count(spec) == {"stress.stress_words": 4}
+    assert guard.count(spec, guard.closed_words(closed, "nl-BE")) == {"stress.stress_words": 2}
+    assert guard.count(spec, guard.closed_words(closed, "it-IT")) == {"stress.stress_words": 4}
+
+
+def test_each_closed_class_names_its_source():
+    for classes in json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))["closed"].values():
+        assert all(part["class"] and part["source"] and part["words"] for part in classes)
