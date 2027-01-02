@@ -1,5 +1,13 @@
 # Changelog
 
+## [12.5.1a3](https://github.com/TigreGotico/orthography2ipa/tree/12.5.1a3) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.1a2...12.5.1a3)
+
+**Merged pull requests:**
+
+- test: a fixed word and sentence set, and a tool that compares its readings [\#3540](https://github.com/TigreGotico/orthography2ipa/pull/3540) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.5.1a2](https://github.com/TigreGotico/orthography2ipa/tree/12.5.1a2) (2027-01-01)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.1a1...12.5.1a2)
