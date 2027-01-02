@@ -77,6 +77,8 @@ $ orthography2ipa transcribe en-GB "nation" --lexicon en-GB.tsv
 /ˈneɪʃn̩/
 ```
 
+A row that is faulty gives a warning with its line number on the error output, and the command continues. A file that the command cannot read ends it with exit code 1.
+
 `--json` gives the IPA of the whole text and of each word. The `candidates` list of a word holds the alternatives when the search is `beam`:
 
 ```text

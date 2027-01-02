@@ -133,3 +133,38 @@ def test_transcribe_with_a_lexicon_that_is_not_utf8_fails(tmp_path, capsys):
         main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
     assert exc.value.code == 1
     assert "Cannot read the lexicon" in capsys.readouterr().err
+
+
+def test_transcribe_names_each_faulty_lexicon_row(tmp_path, capsys):
+    from orthography2ipa.cli import main
+
+    path = tmp_path / "bad.tsv"
+    path.write_text("\ufeffcasa\tkˈazɐ\nsol t\nlua\t\nMar\tmˈaɾ\n", encoding="utf-8")
+    main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
+    out, err = capsys.readouterr()
+    assert out.strip() == "/kˈazɐ/"
+    assert err.splitlines() == [
+        f"{path}:2: expected 'word<TAB>ipa', got 1 fields",
+        f"{path}:3: empty word or IPA",
+        f"{path}:4: word not lowercase: 'Mar'",
+    ]
+
+
+def test_transcribe_gives_the_number_of_the_other_faulty_rows(tmp_path, capsys):
+    from orthography2ipa.cli import main
+
+    path = tmp_path / "bad.tsv"
+    path.write_text("sol t\n" * 25, encoding="utf-8")
+    main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
+    err = capsys.readouterr().err.splitlines()
+    assert len(err) == 11
+    assert err[-1] == f"{path}: 15 more faulty rows"
+
+
+def test_transcribe_with_an_empty_lexicon_path_fails(capsys):
+    from orthography2ipa.cli import main
+
+    with pytest.raises(SystemExit) as failure:
+        main(["transcribe", "pt-PT", "casa", "--lexicon", ""])
+    assert failure.value.code == 1
+    assert "Cannot read the lexicon" in capsys.readouterr().err

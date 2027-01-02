@@ -114,7 +114,7 @@ def load_lexicon(source: Union[str, os.PathLike]) -> Dict[str, str]:
         A local source that does not exist.
     """
     path = resolve_lexicon_source(os.fspath(source))
-    return parse_lexicon_text(path.read_text(encoding="utf-8"))
+    return parse_lexicon_text(path.read_text(encoding="utf-8-sig"))
 
 
 def packaged_lexicon(code: str, patches: bool = False) -> Dict[str, str]:
