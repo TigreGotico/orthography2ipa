@@ -295,7 +295,7 @@
    "unsourced": 2
   },
   "crs": {
-   "cited": 0,
+   "cited": 17,
    "inferred": 32,
    "partial": 0,
    "unsourced": 10
@@ -505,7 +505,7 @@
    "unsourced": 0
   },
   "fr-CA": {
-   "cited": 60,
+   "cited": 63,
    "inferred": 0,
    "partial": 7,
    "unsourced": 0
@@ -517,13 +517,13 @@
    "unsourced": 0
   },
   "fr-FR": {
-   "cited": 94,
+   "cited": 153,
    "inferred": 0,
-   "partial": 6,
+   "partial": 7,
    "unsourced": 0
   },
   "fr-FR-x-midi": {
-   "cited": 75,
+   "cited": 90,
    "inferred": 0,
    "partial": 8,
    "unsourced": 0

@@ -104,7 +104,7 @@ def test_quebec_diphthongises_a_long_vowel_in_the_last_syllable(
     ("porte", "pɔʁt"),
     ("fêter", "fɛte"),             # not the last syllable
     ("patte", "pat"),              # /a/ in a closed syllable: short and front
-    ("mai", "me"),                 # word-final close-mid: never diphthongised
+    ("mai", "mɛ"),                 # word-final: never diphthongised (TLFi: [mɛ])
     ("élite", "elɪt"),             # the laxing rule still applies
 ])
 def test_quebec_leaves_short_vowels_alone(text, expected):
@@ -429,15 +429,16 @@ def test_neuf_heures_takes_v_before_the_regional_heures(tag, expected):
     ("joindre", "ʒwɛ̃i̯dʁ"),       # Dumas 1974: 21-22, Table II
     ("moins", "mwẽ"),             # open: short [ẽ]
     ("patience", "pasjɑ̃u̯s"),     # the ending -tience
+    ("évidemment", "evidamã"),    # the ending -emment, open as in enfant [ɑ̃fã]
 ])
 def test_quebec_nasal_units_and_endings(text, expected):
     assert _say(text, "fr-CA") == expected
 
 
 @pytest.mark.parametrize("text, expected", [
-    ("élection", "elɛksjɔŋ"),     # the endings -tion, -stion, -tience
+    ("élection", "elɛksjɔŋ"),     # the endings -tion, -stion, -tience, -emment
     ("question", "kɛstjɔŋ"),      # take the appendix (Eychenne 2006: 115)
-    ("patience", "pasjansə"),
+    ("patience", "pasjansə"), ("évidemment", "evidamaŋ"),
 ])
 def test_midi_nasal_endings_take_the_appendix(text, expected):
     assert _say(text, MIDI) == expected
@@ -549,3 +550,16 @@ def test_midi_sc_opens_a_syllable_only_where_it_reads_sk():
 ])
 def test_vingt_keeps_one_t(code, text, expected):
     assert o2i.transcribe(text, code) == expected
+
+
+# Dow (2019: 1-2) and Hall (2016: 2, ex. (2)): /t d/ are [t͡s d͡z] before the
+# high front vocoids, also after ⟨s⟩ and before ⟨ill⟩, where fr-FR has rules of
+# its own for the ⟨t⟩ and the ⟨i⟩. nation keeps the [s] of fr-FR.
+@pytest.mark.parametrize("text, expected", [
+    ("statistique", "stat͡sist͡sɪk"), ("justice", "ʒyst͡sɪs"), ("mystique", "mist͡sɪk"),
+    ("bestiaux", "bɛst͡sjo"), ("gentille", "ʒɑ̃t͡sij"), ("pastille", "past͡sij"),
+    ("pointillé", "pwẽt͡sije"), ("tilleul", "t͡sijœl"), ("dille", "d͡zij"),
+    ("national", "nasjɔnal"), ("station", "stasjɔ̃"),
+])
+def test_laurentian_affrication_after_s_and_before_ill(text, expected):
+    assert _say(text, "fr-CA") == expected

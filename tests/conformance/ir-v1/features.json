@@ -292,8 +292,8 @@
   1
  ],
  "node.word_has": [
-  "pt-BR-x-pr.jsonl",
-  1
+  "fr-FR.jsonl",
+  53
  ],
  "node.word_in": [
   "da.jsonl",
@@ -349,7 +349,7 @@
  ],
  "sandhi_joined": [
   "fr-FR.jsonl",
-  35
+  34
  ],
  "sandhi_pause": [
   "ar+arbtok.jsonl",
@@ -468,8 +468,8 @@
   0
  ],
  "word_has": [
-  "pt-BR-x-pr.jsonl",
-  1
+  "fr-FR.jsonl",
+  53
  ],
  "words": [
   "pt-PT-joined.jsonl",

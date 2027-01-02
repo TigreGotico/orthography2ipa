@@ -320,6 +320,16 @@
     ],
     "uin": [
       "ɥɛ̃"
+    ],
+    "oeu": [
+      "ø",
+      "œ"
+    ],
+    "oeil": [
+      "œj"
+    ],
+    "oeill": [
+      "œj"
     ]
   },
   "allophones": {
@@ -562,6 +572,28 @@
       "notes": "est at the head of a hyphenated compound is the noun: est-allemand [ɛst aləmɑ̃], est-européen. Martinon (1913: 331): st sounds in est the noun and is mute in the verb e(st). Lexique 3.83 gives est-allemand [Estal°m@]. A verb in front of a hyphen takes a subject clitic or ce (est-ce, est-il, est-elle, est-on), and those keep the verb's [ɛ]; il est allemand has no hyphen."
     },
     {
+      "id": "FR_IENT_MUTE_AFTER_ILS",
+      "name": "verbal -ient after ils and elles",
+      "left_context": "",
+      "right_context": "i?j(?:ɛ̃|ẽ|ẽ|ɑ̃|ã|ã)$",
+      "left_joined_spelling": "^(?:(?:(?:lors|puis|quoi)?qu['’])?(?:ils|elles)|s['’]ils)$",
+      "right_spelling": "ient$",
+      "right_transform": "i",
+      "obligatory": true,
+      "notes": "The same mute -ent after a stem in i: ils lient [il li], elles oublient. The letters ien read [jɛ̃] first, so the rule writes the stem vowel back. Martinon (1913: 161), as FR_ENT_MUTE_AFTER_ILS: the nt of the third-person plural changes nothing."
+    },
+    {
+      "id": "FR_TIONS_VERB_AFTER_NOUS",
+      "name": "verbal -tions after nous",
+      "left_context": "",
+      "right_context": "sj(?=(?:ɔ̃|õ|õ|ɔŋ)$)",
+      "left_joined_spelling": "^nous$",
+      "right_spelling": "^(?!(?:ini|balbu)tions$).*tions$",
+      "right_transform": "tj",
+      "obligatory": true,
+      "notes": "After the subject nous a word in -tions is the verb, and its ⟨t⟩ keeps the stop of the other forms: nous portions [nu pɔʁtjɔ̃], nous inventions [nuz‿ɛ̃vɑ̃tjɔ̃], against les portions [le pɔʁsjɔ̃]. Martinon (1913: 335): tous les imparfaits et subjonctifs présents, où le t ne peut pas changer le son qu'il a dans les autres formes: étions, portions; 187 note 2: the list of the two series, portions, inventions, éditions, notions. initier and balbutier have the hissing ⟨t⟩, and they are the only verbs in -tier that have it (336 note 1: ces deux verbes sont les seuls verbes en -tier qui aient le son sifflant), so nous initions [inisjɔ̃] and nous balbutions [balbysjɔ̃] keep [sj]."
+    },
+    {
       "id": "FR_ENT_MUTE_AFTER_ILS",
       "name": "verbal -ent after ils and elles",
       "left_context": "",
@@ -573,32 +605,9 @@
       "notes": "After the subject clitics ils and elles (also qu'ils, lorsqu'elles, puisqu'ils, quoiqu'ils, s'ils) a word in -ent is the verb, and its -ent is mute: ils parlent [il paʁl], elles mangent [ɛl mɑ̃ʒ], ils couvent [il kuv], ils président [il pʁezid]. Martinon (1913: 161): the nt of the third-person plural changes nothing (ils aime(nt) bien sounds as j'aime bien), and this mute -ent keeps a series of verb forms spelled like the nouns and adjectives in tonic -ent: expédient, affluent, résident et président, négligent, divergent, équivalent, excellent, violent, content et couvent. The spelling alone cannot tell them apart, which is why the ending ent keeps the nasal reading first (the ambiguous ending); the clitic before the word decides. A clitic between (ils les mangent, ils ne parlent) is out of reach of a rule on two words. In Lexique 3.83, 8742 written forms in -ent are third-person plural verbs, and 24 of them are also a noun, an adjective or an adverb (couvent, président, parent, talent, violent, content)."
     },
     {
-      "id": "FR_IENT_MUTE_AFTER_ILS",
-      "name": "verbal -ient after ils and elles",
-      "left_context": "",
-      "right_context": "j(?:ɛ̃|ẽ|ẽ)$",
-      "left_joined_spelling": "^(?:(?:(?:lors|puis|quoi)?qu['’])?(?:ils|elles)|s['’]ils)$",
-      "right_spelling": "ient$",
-      "right_transform": "i",
-      "obligatory": true,
-      "notes": "The same mute -ent after a stem in i: ils lient [il li], elles oublient. The letters ien read [jɛ̃] first, so the rule writes the stem vowel back. Martinon (1913: 161), as FR_ENT_MUTE_AFTER_ILS: the nt of the third-person plural changes nothing."
-    },
-    {
-      "id": "FR_ENT_LIAISON_INVERSION",
-      "name": "verbal -ent before an inverted subject",
-      "left_context": "t?(?:ɑ̃|ã|ã)$",
-      "right_context": "",
-      "left_spelling": "ent$",
-      "right_spelling": "^(?:ils|elles)$",
-      "right_joined_spelling": "-",
-      "transform": "t‿",
-      "obligatory": true,
-      "notes": "A verb in -ent before the inverted subject ils or elles drops its nasal vowel and links with [t]: parlent-ils [paʁlt‿il], viennent-elles, and with one [t] after a stem in t: partent-ils [paʁt‿il], mettent-elles. Martinon (1913: 364): one links, and more necessarily still, when the verb and the subject are inverted (dit-il, que perd-on?); 161: the -ent of the third-person plural is mute. The right joined spelling holds the hyphen."
-    },
-    {
       "id": "FR_IENT_LIAISON_INVERSION",
       "name": "verbal -ient before an inverted subject",
-      "left_context": "j(?:ɛ̃|ẽ|ẽ)$",
+      "left_context": "i?j(?:ɛ̃|ẽ|ẽ|ɑ̃|ã|ã)$",
       "right_context": "",
       "left_spelling": "ient$",
       "right_spelling": "^(?:ils|elles)$",
@@ -608,16 +617,28 @@
       "notes": "A verb in -ient before the inverted subject ils or elles has the mute -ent of the plural and links with [t]: lient-ils [lit‿il], oublient-elles. Martinon (1913: 161): the nt of the third-person plural changes nothing; 364: the inverted subject links. The letters ien read [jɛ̃] first, so the rule writes the stem vowel back, as FR_IENT_MUTE_AFTER_ILS does after the clitic. Only ils and elles count: a singular in -ient before il, elle or on is a form of venir or tenir and keeps its nasal vowel (vient-il [vjɛ̃t‿il])."
     },
     {
+      "id": "FR_ENT_LIAISON_INVERSION",
+      "name": "verbal -ent before an inverted subject",
+      "left_context": "t?(?:ɑ̃|ã|ã)$|t$|(?<![t̃ã])$",
+      "right_context": "",
+      "left_spelling": "ent$",
+      "right_spelling": "^(?:ils|elles)$",
+      "right_joined_spelling": "-",
+      "transform": "t‿",
+      "obligatory": true,
+      "notes": "A verb in -ent before the inverted subject ils or elles drops its nasal vowel and links with [t]: parlent-ils [paʁlt‿il], viennent-elles, and with one [t] after a stem in t: partent-ils [paʁt‿il], mettent-elles. Martinon (1913: 364): one links, and more necessarily still, when the verb and the subject are inverted (dit-il, que perd-on?); 161: the -ent of the third-person plural is mute. The right joined spelling holds the hyphen. A lexicon can already read the verb without its nasal vowel (parlent [paʁl]), and the rule then only adds the [t]."
+    },
+    {
       "id": "FR_LIAISON_T_INVERSION",
       "name": "t before an inverted subject",
       "left_context": "$",
       "right_context": "",
       "left_spelling": "[td]$",
       "right_spelling": "^(?:il|ils|elle|elles|on|en)$",
-      "right_joined_spelling": "-",
+      "right_joined_spelling": "-(?!en$)|(?:^|-)t-en$",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "A verb in t or d before an inverted subject links with [t]: dit-il [dit‿il], est-il, vient-il, que perd-on, and the written -t- of a-t-il and va-t-on. Martinon (1913: 364): on lie également, et plus nécessairement encore, quand il y a inversion du verbe et du sujet: di(t)-il, que per(d)-on?; 363 note 2: the d links with the sound of t. The right joined spelling holds the hyphen, so only a subject joined by a hyphen counts. Before en only the written t of va-t-en links: Martinon (1913: 364 note 3): va-t-en, a-t-il, aime-t-il ne sont pas autre chose qu'une liaison faite, par analogie, là où il n'y a pas de t."
+      "notes": "A verb in t or d before an inverted subject links with [t]: dit-il [dit‿il], est-il, vient-il, que perd-on, and the written -t- of a-t-il and va-t-on. Martinon (1913: 364): on lie également, et plus nécessairement encore, quand il y a inversion du verbe et du sujet: di(t)-il, que per(d)-on?; 363 note 2: the d links with the sound of t. The right joined spelling holds the hyphen, so only a subject joined by a hyphen counts. Before en only the written t of va-t-en links, and the joined spelling asks for it, so a place name does not (Nogent-en-Bassigny): Martinon (1913: 364 note 3): va-t-en, a-t-il, aime-t-il ne sont pas autre chose qu'une liaison faite, par analogie, là où il n'y a pas de t."
     },
     {
       "id": "FR_LIAISON_Z_BEFORE_Y_EN",
@@ -643,6 +664,30 @@
       "notes": "est links with [t] before onze: il est onze heures [il ɛt‿ɔ̃z‿œʁ]. Martinon (1913: 358): no liaison before the numerals un and onze, et, quoiqu'on dise régulièrement il es(t) tonze heures, avec liaison, cas spécial, on dira pourtant ils étai(ent) onze ou ils son(t) onze. Ordered before FR_LINK_BLOCKED_BEFORE_ONZE_OUI."
     },
     {
+      "id": "FR_TOUS_DETERMINER",
+      "name": "tous before a determiner",
+      "left_context": "^tus$",
+      "right_context": "",
+      "left_joined_spelling": "^tous$",
+      "right_joined_spelling": "^(?:les|[mtscd]es|[nv]os|leurs|ceux|deux|trois|quatre)$",
+      "transform": "tu",
+      "obligatory": true,
+      "notes": "tous is [tu] before a determiner, a numeral or ceux, and the pronoun [tus] elsewhere: tous les jours [tu le ʒuʁ], tous mes amis, tous ceux, tous deux; ils sont tous là, tous sont venus, pour tous. Martinon (1913: 304): l's se prononce dans le monosyllabe tous, non suivi de l'article ou d'un substantif devant lequel il est adjectif. The word entry tous is the pronoun [tus], and this rule takes the [s] away. A rule on spelling cannot tell a bare noun, so tous keeps its [s] in de tous côtés."
+    },
+    {
+      "id": "FR_TOUS_EN_TOUS_CAS",
+      "name": "tous in en tous cas",
+      "left_context": "^tus$",
+      "right_context": "",
+      "left_joined_spelling": "^tous$",
+      "right_joined_spelling": "^cas$",
+      "transform": "tu",
+      "obligatory": true,
+      "source_id": "tlfi",
+      "locator": "entry TOUT, adjective, Prononciation et orthographe",
+      "notes": "tous is the adjective [tu] in the set phrase en tous cas [ɑ̃ tu ka]. TLFi, s.v. TOUT, has [tu] for the adjective, and the French Wiktionary, entry en tous cas, revision 39409427, has [ɑ̃ tu ka]. FR_TOUS_DETERMINER says why a rule on spelling cannot tell another bare noun."
+    },
+    {
       "id": "FR_H_ASPIRE_BLOCKS_LINK",
       "name": "no link before an h aspiré",
       "left_context": "^((?:s|d|d͡z)[iɪ])s$|^(ɥ[iɪ])t$|$",
@@ -660,7 +705,7 @@
       "right_spelling": "^(?:onz|uhlan|y(?!eux$)[aeiouéèêëàâîïôû]|w)",
       "transform": "\\1\\2",
       "obligatory": true,
-      "notes": "Before onze and onzième, before uhlan, before a y that the next vowel makes a glide and before a w, the word is treated as consonant-initial: no liaison, no link mark, and six, dix and huit take the form they have before a consonant. les onze [le ɔ̃z], six onzièmes [si ɔ̃zjɛm], des yachts, six yachts [si iaʃ], dix watts [di wat]; but les yeux [lez‿iø]. Martinon (1913: 358): no liaison before un and onze (no(s) onze enfants, aprè(s) onze heures), before uhlan, and before a y grec suivi d'une voyelle, parce que cet y fait alors fonction de semi-voyelle (de(s) yachts, de(s) youyous); 375: les yeux, with the [z] of zyeux; 328, 345: the numerals drop their consonant before a word that begins with a consonant. A w at the start of a word is an English loan (week-end, whisky). The left context is the one of FR_H_ASPIRE_BLOCKS_LINK. est onze heures links by FR_LIAISON_T_EST_ONZE, ordered before this rule."
+      "notes": "Before onze and onzième, before uhlan, before a y that the next vowel makes a glide and before a w, the word is treated as consonant-initial: no liaison, no link mark, and six, dix and huit take the form they have before a consonant. les onze [le ɔ̃z], six onzièmes [si ɔ̃zjɛm], des yachts, six yachts [si jaʃ], dix watts [di wat]; but les yeux [lez‿jø]. Martinon (1913: 358): no liaison before un and onze (no(s) onze enfants, aprè(s) onze heures), before uhlan, and before a y grec suivi d'une voyelle, parce que cet y fait alors fonction de semi-voyelle (de(s) yachts, de(s) youyous); 375: les yeux, with the [z] of zyeux; 328, 345: the numerals drop their consonant before a word that begins with a consonant. A w at the start of a word is an English loan (week-end, whisky). The left context is the one of FR_H_ASPIRE_BLOCKS_LINK. est onze heures links by FR_LIAISON_T_EST_ONZE, ordered before this rule."
     },
     {
       "id": "FR_LINK_BLOCKED_BEFORE_HUIT_OUI",
@@ -694,28 +739,119 @@
       "id": "FR_NUMERAL_Z_BEFORE_VOWEL",
       "name": "z-liaison of six and dix",
       "left_context": "^((?:s|d|d͡z)[iɪ])s$",
-      "right_context": "^(?!(?:avʁil|au|ut|u|ɔktɔbʁ|e|a)$)[aeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]",
+      "right_context": "^(?!(?:avʁil|au|ut|u|ɔktɔbʁ|e|a)$)[jaeiouyøœəɛɔɑãɛ̃ɔ̃œ̃]",
       "transform": "\\1z‿",
       "obligatory": true,
-      "notes": "six and dix take the liaison [z] before a vowel-initial word they multiply: six hommes [siz‿ɔm], six enfants, dix ans [diz‿ɑ̃]. Martinon (1913: 345): six hommes (si-zom) against six avril (si-savril), because the name of the month is not multiplied, so dix and six are [dis] [sis] before avril, août and octobre; si zavril and si zet huit are abuses of liaison. The rule therefore leaves the vowel-initial months and the words et, ou and à alone (le six avril [sis avʁil], six et huit [sis e ɥit]). août is matched both as [u] and as [ut] and as [au], the reading the spec now gives it. The left context also takes the allophones an inheriting variety gives the same word: an affricated /d/ and a lax /i/ (fr-CA dix [d͡zis] or [d͡zɪs]). The vowel class adds [y ø œ ə] to the class of FR_LIAISON_Z, so six euros [siz‿øʁo] and dix usines [diz‿yzin] link too. A function word after the numeral is no noun it multiplies, so the numeral is the pronoun and keeps [s]: six en tout [sis ɑ̃ tu], dix en tout, six avec moi, six entre eux. OQLF (Banque de dépannage linguistique, Prononciation de six et dix, read 2026-11-27): comme pronoms, six et dix se prononcent [sis] et [dis] (il lui en reste six à faire [sisa]), and as determiners before a vowel [siz] [diz] (six hommes [sizɔm], trente-six enfants). en has the IPA [ɑ̃] of ans, so the rule reads the spelling of the right word; six ans and six enfants keep [z].",
+      "notes": "six and dix take the liaison [z] before a vowel-initial word they multiply: six hommes [siz‿ɔm], six enfants, dix ans [diz‿ɑ̃]. Martinon (1913: 345): six hommes (si-zom) against six avril (si-savril), because the name of the month is not multiplied, so dix and six are [dis] [sis] before avril, août and octobre; si zavril and si zet huit are abuses of liaison. The rule therefore leaves the vowel-initial months and the words et, ou and à alone (le six avril [sis avʁil], six et huit [sis e ɥit]). août is matched both as [u] and as [ut] and as [au], the reading the spec now gives it. The left context also takes the allophones an inheriting variety gives the same word: an affricated /d/ and a lax /i/ (fr-CA dix [d͡zis] or [d͡zɪs]). The vowel class adds [y ø œ ə] to the class of FR_LIAISON_Z, so six euros [siz‿øʁo] and dix usines [diz‿yzin] link too. A function word after the numeral is no noun it multiplies, so the numeral is the pronoun and keeps [s]: six en tout [sis ɑ̃ tu], dix en tout, six avec moi, six entre eux. OQLF (Banque de dépannage linguistique, Prononciation de six et dix, read 2026-11-27): comme pronoms, six et dix se prononcent [sis] et [dis] (il lui en reste six à faire [sisa]), and as determiners before a vowel [siz] [diz] (six hommes [sizɔm], trente-six enfants). en has the IPA [ɑ̃] of ans, so the rule reads the spelling of the right word; six ans and six enfants keep [z]. The glide [j] is that of yeux (six yeux [siz‿jø]); FR_LINK_BLOCKED_BEFORE_ONZE_OUI takes the other words in ⟨y⟩ first.",
       "right_spelling": "^(?!(?:en|ou|au|aux|avec|après|entre|envers|y|à|et)$)"
+    },
+    {
+      "id": "FR_LIAISON_Z_PLUS_EN_PLUS",
+      "name": "z in de plus en plus",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^(?:plus|moins|mieux)$",
+      "right_spelling": "^en$",
+      "transform": "z‿",
+      "obligatory": true,
+      "notes": "plus, moins and mieux link with [z] before en: de plus en plus [də plyz‿ɑ̃ ply], de moins en moins, de mieux en mieux. Martinon (1913: 374) prints the three: elle se fait naturellement dans des expressions composées, comme de mieu(x) zen mieux, de plu(s) zen plus, de moin(s) zen moins; OQLF (Contextes de liaisons obligatoires, 2024): de plus en plus. A rule on two words cannot see the third one, and a plus before another en (plus en ville) has an optional liaison (OQLF, Contextes de liaisons facultatives), so the link is never an error. temps is not in the rule: de temps en temps links, but du temps en famille does not (OQLF, Contextes de liaisons interdites: no liaison after a singular noun), and two words do not show which one it is."
+    },
+    {
+      "id": "FR_LIAISON_T_PETIT_A_PETIT",
+      "name": "t in petit à petit",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^petit$",
+      "right_joined_spelling": "^à$",
+      "transform": "t‿",
+      "source_id": "oqlf_liaison",
+      "locator": "article Contextes de liaisons obligatoires, petit à petit",
+      "obligatory": true,
+      "notes": "petit links with [t] before à in petit à petit [pətit‿a pəti]. OQLF (Contextes de liaisons obligatoires, 2024): petit à petit [ptitapti]. A rule on two words cannot see the second petit, so the rarer il est petit à côté links too."
+    },
+    {
+      "id": "FR_LIAISON_T_COMMENT_ALLEZ",
+      "name": "t in comment allez-vous",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^comment$",
+      "right_spelling": "^allez$",
+      "transform": "t‿",
+      "obligatory": true,
+      "notes": "comment links with [t] before allez: comment allez-vous [kɔmɑ̃t‿ale vu]. Martinon (1913: 366): on dit de même encore commen(t) tallez-vous? à cause du lien intime qui unit les mots. Elsewhere comment does not link."
+    },
+    {
+      "id": "FR_LIAISON_N_RIEN_BIEN_A",
+      "name": "n after rien and bien before à and en",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^(?:rien|bien)$",
+      "right_joined_spelling": "^(?:à|en)$",
+      "transform": "n‿",
+      "obligatory": true,
+      "notes": "rien and bien link with [n] before à and en and keep the nasal vowel: rien à dire [ʁjɛ̃n‿a diʁ], bien à vous, bien en vue. Martinon (1913: 390): rien nà dire, bien nà plaindre, c'est bien nà vous."
+    },
+    {
+      "id": "FR_COMPOUND_T",
+      "name": "t before à, au or aux after a hyphen",
+      "left_context": "(?<![pbtdkɡfvszʃʒmnɲŋlʁr])$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "right_joined_spelling": "[td]-(?:à|aux?)$",
+      "transform": "t‿",
+      "obligatory": true,
+      "notes": "The first part of a compound links its mute ⟨t⟩ or ⟨d⟩ with [t] across the hyphen when the second part is the preposition à or one of its contracted forms au and aux: pied-à-terre, prêt-à-porter, pot-au-feu, tout-à-l'égout. Martinon (1913: 368): la liaison reste nécessaire, comme partout, dans les mots ou expressions composés; the page prints the three forms: mot à mot, pied à terre, pot au lait, pot au feu, pont aux ânes. The rule does not read every hyphen, because a hyphen also joins two names, which do not link (Lorient-Amiens). A compound with another second part (peut-être, avant-hier, guet-apens) is one word, and o2i-lexicons reads it. The engine compares the spelling in lower case, so a capital cannot tell a name from a noun, and Pont-à-Mousson links like pied-à-terre. A consonant that sounds before the hyphen (nord-est) takes no link. An adjective in a compound (grand-oncle) is FR_LIAISON_T_GRAND."
+    },
+    {
+      "id": "FR_NO_LIAISON_BEFORE_FUNCTION_WORD",
+      "name": "an adjective or adverb not before its noun",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^(?:grand|petit|saint|second|long|premier|dernier|bon|mon|ton|son|plus|moins|rien|bien|combien)$",
+      "right_joined_spelling": "^(?:et|ou|à|au|aux|en|y|avec|envers|il|elle|on|ils|elles|un|une|est|a|ont|était|avait|étaient|avaient)$",
+      "transform": "",
+      "obligatory": true,
+      "notes": "The adjectives that link with their noun, mon, ton and son, and the adverbs plus, moins, rien, bien and combien do not link before a function word, which is never a noun or an adjective: grand et fort, rien ou peu, le bien et le mal, le son est. Martinon (1913: 365-366): l'adjectif se lie obligatoirement avec le substantif qui le suit; si l'adjectif n'est pas devant son substantif, il ne se lie plus; 391: no liaison in rien ou peu, bien et vite, combien y a-t-il. A rule on two words cannot see the noun, so this rule names words that are not one: conjunctions, prepositions, pronouns, the article un, and third-person forms of être and avoir. It comes before the liaison rules, so they do not repeat the list. après, avant and entre are left out, because bon après-midi and son avant-bras link and the rule sees the first member of the compound only."
+    },
+    {
+      "id": "FR_NO_LIAISON_ADJECTIVE_ADVERB",
+      "name": "an adjective before an adverb",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^(?:grand|petit|saint|second|long|premier|dernier|bon)$",
+      "right_joined_spelling": "^(?:aussi|encore|alors|ici|assez)$",
+      "transform": "",
+      "obligatory": true,
+      "notes": "An adjective that is not before its noun does not link: il est grand aussi, il est petit encore, c'est bon ici. Martinon (1913: 366): si l'adjectif n'est pas devant son substantif, il ne se lie plus. A rule on two words cannot see the noun, so it names the adverbs that often follow a predicative adjective. FR_LIAISON_T_GRAND held the same five adverbs before for grand and petit."
+    },
+    {
+      "id": "FR_NO_LIAISON_NEGATIVE_PLUS",
+      "name": "the negative plus before an infinitive or aucun",
+      "left_context": "$",
+      "right_context": "",
+      "left_joined_spelling": "^plus$",
+      "right_spelling": "(?:er|ir|[nu]dre|ttre|ître|être|[cl]ire|uire|clure|ompre)$|^aucune?$",
+      "transform": "",
+      "obligatory": true,
+      "source_id": "oqlf_liaison",
+      "locator": "article Contextes de liaisons facultatives, plus au centre",
+      "notes": "The liaison of the negative plus is optional and is not written: je ne veux plus attendre [ply atɑ̃dʁ], il n'y a plus aucun train. OQLF (Contextes de liaisons facultatives, 2024) gives both readings for il ne travaille plus au centre. Two words do not show the ne, so the rule reads the right word: an infinitive (attendre, aller, ouvrir, avoir, admettre, apparaître, écrire, conduire, inclure, interrompre) or aucun. The adjective modified by plus keeps its link (FR_LIAISON_Z_QUANTITY), except one that is written like an infinitive (plus étranger). A participle after the negative plus (je n'ai plus aimé) is written like an adjective (plus âgé) and links."
     },
     {
       "id": "FR_LIAISON_Z_DETERMINER",
       "name": "z after a determiner",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
-      "left_joined_spelling": "^(?:les|des|mes|tes|ses|ces|nos|vos|leurs|aux|quelques)$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:les|des|mes|tes|ses|ces|nos|vos|leurs|aux|quelques|quel(?:le)?s)$",
       "right_spelling": "^(?!(?:et|ou|un|une)$)",
       "transform": "z‿",
       "obligatory": true,
-      "notes": "The obligatory [z] liaisons after a determiner: les amis [lez‿ami], des enfants, aux armes, quelques amis, les uns. Martinon (1913: 375): the plural articles les, des, aux, and ces, the possessive or indefinite adjectives mes, tes, ses, nos, vos, leurs, certains, plusieurs, etc. se lient encore sans exception devant un substantif, even with an adjective in between; 376: les is also the object pronoun before a verb (je les attends); quelques stands with certains and plusieurs as an indefinite plural adjective, and is never a pronoun. The joined spelling is anchored at both ends, so a word joined by a hyphen does not link (donne-les à mon père: 376, no link). Not before et or ou, nor before the numeral un or une (Martinon 1913: 358: les numéro(s) un et deux, sur le(s) une heure); the pronoun les uns links. The h aspiré, onze, huit and oui are stopped by FR_H_ASPIRE_BLOCKS_LINK and the two FR_LINK_BLOCKED_BEFORE_* rules, ordered before this rule."
+      "notes": "The obligatory [z] liaisons after a determiner: les amis [lez‿ami], des enfants, aux armes, quelques amis, quels amis, les uns. Martinon (1913: 375): the plural articles les, des, aux, and ces, the possessive or indefinite adjectives mes, tes, ses, nos, vos, leurs, certains, plusieurs, etc. se lient encore sans exception devant un substantif, even with an adjective in between; 376: les is also the object pronoun before a verb (je les attends); quelques stands with certains and plusieurs as an indefinite plural adjective, and is never a pronoun. quels and quelles are the two plural forms of the interrogative determiner (TLFi, s.v. QUEL); OQLF (Contextes de liaisons obligatoires, 2024): quels autres rabais. The joined spelling is anchored at both ends, so a word joined by a hyphen does not link (donne-les à mon père: 376, no link). Not before et or ou, nor before the numeral un or une (Martinon 1913: 358: les numéro(s) un et deux, sur le(s) une heure); the pronoun les uns links. The h aspiré, onze, huit and oui are stopped by FR_H_ASPIRE_BLOCKS_LINK and the two FR_LINK_BLOCKED_BEFORE_* rules, ordered before this rule. The onset class also holds the precomposed nasal vowels that fr-CA writes (les intérêts [lez‿ẽteʁɛ])."
     },
     {
       "id": "FR_LIAISON_Z_PREPOSITION",
       "name": "z after a preposition and très",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_joined_spelling": "^(?:chez|dans|dès|sans|sous|très)$",
       "right_spelling": "^(?!(?:et|ou)$)",
       "transform": "z‿",
@@ -726,7 +862,7 @@
       "id": "FR_LIAISON_Z_INDEFINITE",
       "name": "z after plusieurs and certains before a noun",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_joined_spelling": "^(?:plusieurs|certains|certaines)$",
       "right_spelling": "^(?!(?:et|ou|en|y|ont|avaient|auront|auraient|eurent|aient|sont|étaient|seront|seraient|furent|soient)$)",
       "transform": "z‿",
@@ -734,10 +870,20 @@
       "notes": "plusieurs and certains link with [z] before a noun: plusieurs autres personnes, certains auteurs [sɛʁtɛ̃z‿otœʁ]. Martinon (1913: 375): certain(s) zauteurs, plusieur(s) zautres personnes; 376: si ces mots ne sont pas suivis d'un substantif, la liaison ne se fait plus dans la conversation: plusieur(s) ont prétendu, où plusieurs devient pronom. The pronoun stands before its verb, so the rule leaves out the forms of avoir and être and the clitics en and y; another verb after the pronoun (plusieurs arrivent) is out of reach of a rule on two words."
     },
     {
+      "id": "FR_LIAISON_Z_QUANTITY",
+      "name": "z after plus and moins before an adjective",
+      "left_context": "$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:plus|moins)$",
+      "transform": "z‿",
+      "obligatory": true,
+      "notes": "plus and moins link with [z] before the adjective or adverb that they modify: plus important [plyz‿ɛ̃pɔʁtɑ̃], plus âgé, moins aimable [mwɛ̃z‿ɛmabl]. Martinon (1913: 374): les adverbes de quantité plus, moins, très, assez, portant sur le mot qui suit: plu(s) zaimable; OQLF (Contextes de liaisons obligatoires, 2024): on fait la liaison entre la plupart des adverbes ne comportant qu'une seule syllabe et le mot qui suit: moins aimable. The liaison of the negative plus is optional (OQLF, Contextes de liaisons facultatives: il ne travaille plus au centre). FR_NO_LIAISON_BEFORE_FUNCTION_WORD and FR_NO_LIAISON_NEGATIVE_PLUS stop it before a function word, an infinitive and aucun. Before another word two words do not show the ne, so the rule writes it (il ne voit plus Anne)."
+    },
+    {
       "id": "FR_LIAISON_Z_NUMERAL",
       "name": "z after deux, trois, vingts, cents",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_spelling": "^(?:deux|trois|vingts|cents)$",
       "right_spelling": "^(?!(?:et|ou|avril|août|octobre)$)",
       "transform": "z‿",
@@ -748,7 +894,7 @@
       "id": "FR_LIAISON_Z_PRONOUN",
       "name": "z after a subject or object pronoun",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_joined_spelling": "^(?:nous|vous|(?:(?:lors|puis|quoi)?qu['’])?(?:ils|elles)|s['’]ils)$",
       "right_spelling": "^(?!(?:et|ou|à|aussi|avec|il|elle|on|ils|elles)$)",
       "transform": "z‿",
@@ -759,29 +905,41 @@
       "id": "FR_LIAISON_T_PROCLITIC",
       "name": "t after est, sont, ont, tout, quand, dont",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
-      "left_joined_spelling": "^(?:(?:[cn]['’])?est|sont|ont|tout|quand|quant|dont)$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:(?:[cn]['’])?est|(?:n['’])?ont|sont|tout|quand|quant|dont)$",
       "right_spelling": "^(?!(?:et|ou)$)",
       "transform": "t‿",
       "obligatory": true,
       "notes": "The obligatory [t] liaisons: il est allé [il ɛt‿ale], c'est un, ils sont arrivés, ils ont eu, tout à fait, tout homme, tout est fini, quand il viendra, quant à, dont il est. Martinon (1913: 363): forms like est or sont, avait or ont, without liaison are certainly incorrect, surtout si ce sont des auxiliaires (ils on(t) taimé); 364: il e(st) ta Paris is indispensable; 365: cet and tout se lient toujours, being always before the noun (tou(t) thomme); 366: the adverb tout before an adjective (il est tou(t) tautre, tout à fai(t)), quan(t) ta, the relative dont and the conjunction quand (quan(d) til viendra, don(t) til est); 367: le pronom indéfini sujet se lie toujours: tou(t) test fini. Not before et or ou (367: the noun tout does not link, le tou(t) et la partie). The noun tout before a verb (le tout est de savoir, 367, no link) cannot be told from the pronoun (tout est fini) by two words, and takes the link. grand has a rule of its own, FR_LIAISON_T_GRAND."
     },
     {
-      "id": "FR_LIAISON_T_GRAND",
-      "name": "t after grand and petit before their noun",
+      "id": "FR_LIAISON_T_IMPERFECT",
+      "name": "t after était, avait and serait",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
-      "left_joined_spelling": "^(?:grand|petit)$",
-      "right_spelling": "^(?!(?:et|ou|à|au|aux|en|avec|aussi|il|elle|on|ils|elles|y|encore|alors|ici|après|avant|assez|entre|envers|ou|un|une)$)",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:(?:[cn]['’])?étai(?:en)?t|(?:n['’])?avai(?:en)?t|serai(?:en)?t)$",
+      "right_spelling": "^(?!(?:et|ou)$)",
+      "transform": "t‿",
+      "obligatory": false,
+      "source_id": "oqlf_liaison",
+      "locator": "article Contextes de liaisons facultatives, après plusieurs verbes courants",
+      "notes": "The third-person forms était, étaient, avait, avaient, serait and seraient link with [t]: il était une fois [il etɛt‿yn fwa], elle avait un chat, ce serait une erreur. OQLF (Contextes de liaisons facultatives, 2024) has the liaison after these verbs as optional, so the rule is not obligatory. Martinon (1913: 363) asks for it: forms like est or sont, avait or ont, without liaison are certainly incorrect, surtout si ce sont des auxiliaires. Not before et or ou."
+    },
+    {
+      "id": "FR_LIAISON_T_GRAND",
+      "name": "t after grand, petit, saint and second before their noun",
+      "left_context": "$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:grand|petit|saint|second)$",
       "transform": "t‿",
       "obligatory": true,
-      "notes": "grand and petit link with [t] before their noun: grand homme [ɡʁɑ̃t‿ɔm], grand ami, grand hôtel, grand-oncle, petit ami [pətit‿ami], petit enfant. Martinon (1913: 365): l'adjectif se lie à peu près uniquement, mais obligatoirement, avec le substantif qui le suit (gran(d) thomme); 366: when the adjective is not before its noun it does not link (il est gran(d) et fort). A rule on two words cannot see the noun, so it leaves out a right word that is never a noun: the conjunctions, the prepositions, the adverbs that follow a predicative adjective (il est grand aussi) and the pronouns. Another word after a predicative grand (il est grand ici, il est grand ami de) is out of its reach; the h aspiré block keeps grand héros and petit héros unlinked. The plural petits and grands link with [z]; that rule is not written."
+      "notes": "grand, petit, saint and second link with [t] before their noun: grand homme [ɡʁɑ̃t‿ɔm], grand ami, grand hôtel, grand-oncle, petit ami [pətit‿ami], petit enfant, saint homme, Saint-Étienne [sɛ̃t‿etjɛn], second acte. Martinon (1913: 365): l'adjectif se lie à peu près uniquement, mais obligatoirement, avec le substantif qui le suit (gran(d) thomme, sain(t) thomme, secon(d) tacte). FR_NO_LIAISON_BEFORE_FUNCTION_WORD and FR_NO_LIAISON_ADJECTIVE_ADVERB take the other right words first (366: il est gran(d) et fort; il est grand aussi). Another word after a predicative grand (il est grand ami de) is out of the reach of a rule on two words; the h aspiré block keeps grand héros and petit héros unlinked."
     },
     {
       "id": "FR_LIAISON_T_NUMERAL",
       "name": "t after vingt and cent before a noun",
       "left_context": "t$|(?<!t)$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_spelling": "^(?:vingt|cent)$",
       "left_joined_spelling": "^(?!quatre-vingt$)",
       "right_spelling": "^(?!(?:et|ou|un|une|avril|août|octobre)$)",
@@ -790,21 +948,43 @@
       "notes": "vingt and cent link with [t] before the noun they count: vingt ans [vɛ̃t‿ɑ̃], cent ans [sɑ̃t‿ɑ̃], cent hommes. Martinon (1913: 365): ving(t) thommes ou cen(t) thommes, like the adjectives placed before their noun. cent has the IPA of sans and sang, so the rule reads the spelling of the left word. Not in cent un or cent-un (358 note 1: cent un is cent et un, without the link of cent fois un), nor before cent huit and cent onze (253 note 2, cent-huit sans liaison; FR_LINK_BLOCKED_BEFORE_HUIT_OUI and FR_LINK_BLOCKED_BEFORE_ONZE_OUI), nor before the months (345). The right spelling is the word alone, so the hyphenated forms of 1990 behave as the spaced ones. quatre-vingt is left to the plural quatre-vingts, which links with [z] (FR_LIAISON_Z_NUMERAL)."
     },
     {
-      "id": "FR_LIAISON_N_ARTICLE",
-      "name": "n after un and aucun",
+      "id": "FR_LIAISON_G_LONG",
+      "name": "g after long before its noun",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
-      "left_spelling": "^(?:(?:d['’]|qu['’])?(?:un|aucun))$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^long$",
+      "transform": "ɡ‿",
+      "source_id": "oqlf_liaison",
+      "locator": "article Changements phoniques dans les liaisons, long entretien",
+      "obligatory": true,
+      "notes": "long links with [ɡ] before its noun: long entretien [lɔ̃ɡ‿ɑ̃tʁətjɛ̃]. OQLF (Changements phoniques dans les liaisons, 2024): lɔ̃gãtʁətjẽ in langue courante, lɔ̃kãtʁətjẽ in langue soutenue."
+    },
+    {
+      "id": "FR_LIAISON_N_BON",
+      "name": "denasalising n after bon",
+      "left_context": "(?:ɔ̃|õ|õ)$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^bon$",
+      "transform": "ɔn‿",
+      "obligatory": true,
+      "notes": "bon before its noun links with [n], and its vowel loses the nasality: bon anniversaire [bɔn‿anivɛʁsɛʁ], bon appétit, bon après-midi. OQLF (Changements phoniques dans les liaisons, 2024): cette dénasalisation se produit toujours quand l'adjectif bon précède un nom (un très bon exercice [bɔnɛɡzɛʁsis]). Martinon (1913: 388): bo-nélève, but bon à rien and bon à tirer without liaison, which FR_NO_LIAISON_BEFORE_FUNCTION_WORD keeps."
+    },
+    {
+      "id": "FR_LIAISON_N_ARTICLE",
+      "name": "n after un, aucun, mon, ton and son",
+      "left_context": "$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_spelling": "^(?:(?:d['’]|qu['’])?(?:un|aucun)|mon|ton|son)$",
       "right_spelling": "^(?!(?:et|ou|avril|août|octobre)$)",
       "transform": "n‿",
       "obligatory": true,
-      "notes": "un and aucun link with [n] and keep the nasal vowel: un ami [œ̃n‿ami], d'un ami, aucun homme, vingt-et-un ans. Martinon (1913: 390): l'usage s'est établi de faire la liaison sans décomposer: un nhomme, un nami; aucun fait exactement comme un; but un ou deux and un et un font deux have no link, and vingt et un avril, où avril n'est pas multiplié, has none either. The adjectives in -ain, bon, mon, ton, son link by denasalising (387-388: un vilai-nenfant, mo-nami); that reading is left out (see the fr-FR page)."
+      "notes": "un, aucun, mon, ton and son link with [n] and keep the nasal vowel: un ami [œ̃n‿ami], d'un ami, aucun homme, vingt-et-un ans, mon ami [mɔ̃n‿ami], son oncle. Martinon (1913: 390): l'usage s'est établi de faire la liaison sans décomposer: un nhomme, un nami; aucun fait exactement comme un; but un ou deux and un et un font deux have no link, and vingt et un avril, où avril n'est pas multiplié, has none either. For mon, ton and son OQLF (Changements phoniques dans les liaisons, 2024) gives both readings, mon étui [mɔnetɥi] ou [mɔ̃netɥi], and calls the denasalisation optional; the rule writes the reading that keeps the vowel of the word. Martinon (1913: 388) knew only mo-nami. A rule on two words cannot tell the determiners mon, ton and son from the nouns ton and son: le son aigu links here, although OQLF (Contextes de liaisons interdites, 2024) forbids the liaison after a singular noun."
     },
     {
       "id": "FR_LIAISON_N_PRONOUN",
       "name": "n after en and on",
       "left_context": "$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_joined_spelling": "^(?:(?:[jmtsnl]['’]|qu['’])?(?:en|on))$",
       "right_spelling": "^(?!(?:et|ou)$)",
       "transform": "n‿",
@@ -812,15 +992,39 @@
       "notes": "en and on link with [n] and keep the nasal vowel: en Asie, en effet [ɑ̃n‿efɛ], on a dit, l'on a, qu'on a, il y en a, je n'en ai pas, s'en aller. Martinon (1913: 390): en, on, rien, bien se lient sans se dénasaliser (je n'en nai pas, on na dit, en nAsie, en nargent). After a hyphen there is no link (391: parlez-en à votre père, a-t-on été): the joined spelling is anchored at both ends. rien and bien link only when the tie to the next word is close (391: rien ou peu de chose, bien et vite, nous sommes bien ici), which two words cannot show, so they are left out."
     },
     {
+      "id": "FR_LIAISON_N_ADVERB",
+      "name": "n after rien and bien",
+      "left_context": "$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^(?:rien|bien)$",
+      "transform": "n‿",
+      "obligatory": true,
+      "notes": "rien and bien link with [n] and keep the nasal vowel: bien aimable [bjɛ̃n‿ɛmabl], bien entendu, rien accepté. OQLF (Changements phoniques dans les liaisons, 2024): le son [ɛ̃] reste toutefois nasal dans rien et dans bien: bien entamé [bjɛ̃nɑ̃tame]. Martinon (1913: 390): rien, bien se lient sans se dénasaliser. Not in rien aujourd'hui and bien ici, which he prints without liaison (391); FR_NO_LIAISON_BEFORE_FUNCTION_WORD keeps his other cases (rien ou peu, bien et vite). A rule on two words cannot tell the adverb bien from the noun: le bien immobilier links here, although OQLF (Contextes de liaisons interdites, 2024) forbids the liaison after a singular noun.",
+      "right_spelling": "^(?!(?:ici|aujourd['’]hui)$)"
+    },
+    {
+      "id": "FR_LIAISON_N_COMBIEN",
+      "name": "n after combien",
+      "left_context": "$",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
+      "left_joined_spelling": "^combien$",
+      "right_spelling": "^(?!(?:ici|aujourd['’]hui)$)",
+      "transform": "n‿",
+      "obligatory": false,
+      "source_id": "martinon1913",
+      "locator": "pp. 390-391",
+      "notes": "combien links with [n] and keeps the nasal vowel: combien avez-vous [kɔ̃bjɛ̃n‿ave vu]. Martinon (1913: 390) has combien link moins nécessairement than rien and bien, so the rule is not obligatory; 391: no liaison in combien y a-t-il, which FR_NO_LIAISON_BEFORE_FUNCTION_WORD keeps."
+    },
+    {
       "id": "FR_LIAISON_R_PREMIER",
       "name": "r after premier and dernier before a noun",
       "left_context": "je$",
-      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥ]",
+      "right_context": "^[aeiouyøœəɛɔɑɪʏʊjwɥãẽõ]",
       "left_spelling": "^(?:premier|dernier)$",
-      "right_spelling": "^(?!(?:et|ou|à|en|avril|août|octobre)$)",
       "transform": "jɛʁ‿",
       "obligatory": true,
-      "notes": "premier and dernier before their noun link with [ʁ], and the e opens: premier enfant [pʁəmjɛʁ‿ɑ̃fɑ̃], dernier étage. Martinon (1913: 359): no liaison proper is left for l, m, n, r, except the nasals and three or four adjectives in -ier, surtout premier et dernier, quand ils sont devant un substantif: premie(r) racte, dernie(r) racte; en cas de liaison, l'e s'ouvre à demi. Not before et, ou, à, en, nor before a month (le premier avril, as 345 says of the numerals), where premier is not before its noun. The noun before a verb (le dernier arrive) cannot be told from the adjective by two words."
+      "notes": "premier and dernier before their noun link with [ʁ], and the e opens: premier enfant [pʁəmjɛʁ‿ɑ̃fɑ̃], dernier étage. Martinon (1913: 359): no liaison proper is left for l, m, n, r, except the nasals and three or four adjectives in -ier, surtout premier et dernier, quand ils sont devant un substantif: premie(r) racte, dernie(r) racte; en cas de liaison, l'e s'ouvre à demi. Not before a month (le premier avril, as 345 says of the numerals), where premier is not before its noun; FR_NO_LIAISON_BEFORE_FUNCTION_WORD comes first before et, ou, à and en. The noun before a verb (le dernier arrive) cannot be told from the adjective by two words.",
+      "right_spelling": "^(?!(?:avril|août|octobre)$)"
     },
     {
       "id": "FR_LIAISON_Z",
@@ -877,7 +1081,7 @@
       "notes": "une amie → resyllabification: the final consonant is kept and the link mark follows it (rouge orange → ʁuʒ‿ɔʁɑ̃ʒ). It reads no spelling, so it runs where the caller passes no spellings. Before an h aspiré word, FR_H_ASPIRE_BLOCKS_LINK, ordered before it, takes the left side first (Martinon 1913: 249). The onset class is every French vowel: [y ø œ ə] beside the others (huit unités [ɥit‿ynite], sept euros [sɛt‿øʁo]); a nasal vowel matches by its base letter. The glides [j w ɥ] stay out."
     }
   ],
-  "notes": "Standard Metropolitan French (Parisian). Nasal grapheme sequences (⟨an⟩, ⟨am⟩, ⟨en⟩, ⟨em⟩, ⟨in⟩, ⟨im⟩, ⟨on⟩, ⟨om⟩, ⟨un⟩, ⟨um⟩) denasalise before a following vowel within the word (positional_graphemes before_vowel branch, e.g. amateur [amatœʁ], inutile [inytil], bonasse [bɔnas]); the ⟨n⟩/⟨m⟩-doubling trigger for denasalisation (immense, ennemi) is not separately modelled because the doubled consonant is tokenised as its own bb/dd/ff/gg/ll/mm/nn/pp/rr/tt digraph rather than surfacing as BEFORE_VOWEL/BEFORE_CONSONANT context on the nasal grapheme — a known engine-limit gap. Word-final unstressed ⟨e⟩ (e caduc) defaults to silent (positional_graphemes word_final), matching modern colloquial elision of the mute e; monosyllabic function words whose sole vowel is that final ⟨e⟩ (le, de, que, ce, ne, se, je, me, te) are handled via the word_exceptions whole-word override, since the positional-grapheme priority order always resolves WORD_FINAL before NUCLEUS_STRESSED and cannot express 'sole vowel nucleus of a monosyllable' as a rule — the schwa is grammatically obligatory there to preserve the syllable. FINAL CONSONANTS: t, d, p, s, x, r typically silent word-finally in modern French, resurfacing in liaison. LIAISON: only the liaisons that Martinon (1913: 359-391) calls obligatory are written, and each rule reads the spelling of the left word, because the spec has already silenced its final consonant: [z] after the plural determiners (FR_LIAISON_Z_DETERMINER), plusieurs and certains before a noun (FR_LIAISON_Z_INDEFINITE), deux, trois, quatre-vingts (FR_LIAISON_Z_NUMERAL), the monosyllabic prepositions and très (FR_LIAISON_Z_PREPOSITION), and after nous, vous, ils, elles before the verb (FR_LIAISON_Z_PRONOUN); [t] after est, sont, ont, tout, quand, dont (FR_LIAISON_T_PROCLITIC) and grand before its noun (FR_LIAISON_T_GRAND) and after vingt and cent before a noun (FR_LIAISON_T_NUMERAL); [n] after un and aucun (FR_LIAISON_N_ARTICLE) and after en and on (FR_LIAISON_N_PRONOUN); [ʁ] after premier and dernier (FR_LIAISON_R_PREMIER); and across a hyphen before an inverted subject or y and en. Aspirate-h words (les héros, le hibou) block liaison (Tranel 1995: 1; Martinon 1913: 248); the rules share a list of h aspiré stems from Martinon (1913: 248-254, 358) and the OQLF list, in the note of FR_H_ASPIRE_BLOCKS_LINK. Elision before them needs no rule, because the spelling writes it (le héros). FR_LIAISON_Z, FR_LIAISON_T, FR_LIAISON_N, FR_LIAISON_R, FR_LIAISON_P and FR_ENCHAÎNEMENT mark the enchaînement of a final consonant that is pronounced. ELISION: the orthography writes the elided clitic (le/la/je/me/te/se/ne/de/que/ce + vowel → l'/j'/m'/t'/s'/n'/d'/qu'/c') with an apostrophe and no space, and the clitic is the onset of the vowel-initial host: l'ami is [lami], not [l ami] (Tranel 1995: 1, examples (1b) and 4, (5), the elided vowel is absent before a vowel-initial word). The clitic is therefore NOT a word of its own. word_internal_apostrophe is true so that the clitic and its host are one unit: the word-final silencing of ⟨d⟩, ⟨s⟩, ⟨t⟩ and ⟨e⟩ then does not apply to the clitic's consonant (d'accord [dakɔʁ], s'il [sil], j'ai [ʒe]), the engine reads the letter after the apostrophe as the one that follows ⟨qu⟩ (qu'il [kil], jusqu'à [ʒyska], quelqu'un [kɛlkœ̃]), and a whole-word entry can name a word that spells the apostrophe inside it (aujourd'hui). apostrophe_elision is true, so a host with a whole-word entry and no entry for the elided form keeps its own entry, with the clitic's reading in front: l'hiver [livɛʁ], d'hier [djɛʁ], l'os [lɔs]. After l' and d' the word est is the noun 'east', which Lexique 3.83 reads [ɛst] (est, NOM), so l'est and d'est have entries of their own and do not take the verb's [ɛ]. It is not a text normaliser: U+0027 and U+2019 are both read, and any other mark is left alone. The citation covers the elision pattern only. The reading of the host word (est, et, des) is a separate claim that this spec does not make here. SOFTENING: c→[s] before e/i/y; g→[ʒ] before e/i/y. INTERVOCALIC s: [z] between vowels within a word. Doubled consonants (bb, dd, ff, gg, ll, mm, nn, pp, rr, tt) degeminate to a single consonant, the modern-French default (Fouché 1959; Tranel 1987). Modern Parisian speech increasingly merges /œ̃/ into /ɛ̃/ (brun/brin, un/hein); both realizations are kept as allophones of œ̃ rather than collapsing the phonemic contrast, since conservative Standard French sources (Fougeron & Smith 1993) still treat them as distinct. GLIDE FORMATION: word-internal ⟨i⟩ before another vowel letter glides to [j] (pied [pje], lion [ljɔ̃], fiacre [fjakʁ]) — positional_graphemes before_vowel branch, Tranel (1987) §5-6 on high-vowel gliding; the plain vowel-letter ⟨i⟩ (unlike the ⟨y⟩/⟨ien⟩/⟨oui⟩ digraphs already carrying [j]) previously always surfaced as the full vowel. This is blocked (BEFORE_FINAL_VOWEL, an engine-level position, see orthography2ipa/types.py) when the following vowel is itself the word's last audible slot — word-final unmarked ⟨ie⟩ stays [i], not [j+deleted-e]: vie [vi], envie [ɑ̃vi], folie [fɔli], Algérie [alʒeʁi], and the plural vies [vi] (⟨s⟩ is a transparent, independently-silenced suffix grapheme, Tranel 1987 §3) — without this exclusion the glide rule wrongly produces a vowel-less [vj] for the entire closed class of French nouns ending in unstressed ⟨-ie⟩/⟨-ies⟩. ILL EXCEPTION CLASS: ⟨ill⟩ is [ij] by default (fille, famille, bastille) except in a closed irregular set where it stays [il] — ville, mille, tranquille (and tranquillement) and the place name Lille — handled via word_exceptions per Tranel (1987) §4.3's irregular-ill list, since the digraph mapping cannot express a lexical exception to its own default. Sources: Fouché (1959), Tranel (1987), Ladefoged & Maddieson (1996), Fougeron & Smith (1993), Tranel (1995). word_exceptions also carry Tranel 1987 §7's closed list of common words whose final ⟨s⟩ is exceptionally pronounced (fils [fis], os, ours, mars, maïs, tennis, sens...); regular final ⟨s⟩ stays silent, and ambiguous homographs (tous, plus) are deliberately excluded. DEFINITE ARTICLE les: the plural article is [le] (Tranel 1995: 1, example (1a): les [le], les amis [lezami] against les tamis [letami]). The letter rules read its ⟨es⟩ as the silent plural ending and left a bare [l], so the word is a whole-word entry in word_exceptions, like the other monosyllabic function words whose only vowel is written before a silent ⟨s⟩ or ⟨e⟩. The liaison [z] is not added here. MUTE ⟨-er⟩/⟨-ez⟩ ENDINGS: deliberately NOT modelled as grapheme keys. ENDING \"er\" is [e] — the infinitive, the -er/-ier adjective and the agent noun lose the final consonant of the grammatical ending (parler, manger, boulanger, and boulangers behind the transparent plural) (Fouché 1959, Traité de prononciation française; Tranel 1987 §3 on final-consonant elision in grammatical endings). ENDING \"ez\" is [e] — the 2pl inflection and the frozen nez/chez/assez, the same elision in the same environment (Fouché 1959; Tranel 1987 §3). Word-final ⟨-er⟩/[e] (parler) vs /ɛʁ/ (mer, hiver, super, loanwords) and ⟨-ez⟩/[e] (mangez, nez) are a MORPHOLOGICAL split — the mute reading belongs to the infinitive/2pl/agent-noun endings, not to the letter sequence — and morpheme chunks are forbidden grapheme keys (an ⟨er⟩ digraph makes ⟨s⟩ in pers-/vers- look intervocalic → *[pɛʁzɔn], and out-munches ⟨rr⟩ degemination → *[tɛʁʁ]); needs a morpheme-aware engine context (same follow-up as English suffix palatalization). The general word-final ⟨r⟩ silencing above covers the mute class at the letter level; the words whose final ⟨r⟩ IS pronounced (the mer/fer/hiver monosyllable-and-friends set plus English -er loanwords keeping /œʁ/~/ɛʁ/) are lexical exceptions carried in word_exceptions. FINAL ⟨r⟩ IS PRONOUNCED: the earlier word_final [\"\"] made silence the DEFAULT for every final ⟨r⟩, which is the inverse of the fact — French word-final ⟨r⟩ is [ʁ] (mer, bonjour, sur, par, hiver, amour, chanteur); it is mute only in the ⟨-er⟩ sequence (infinitives parler, -er/-ier nouns and adjectives boulanger, premier), and that case is already owned by the grammatical_endings ⟨er⟩→[e] rewrite, which runs after the beam and also absorbs the transparent plural ⟨-ers⟩ (Fouché 1959; Tranel 1987 §3). word_final is therefore [\"ʁ\", \"\"] — pronounced first, silence kept as the second beam branch for the monosyllabic-lexical residue. VERBAL ⟨-ent⟩ IS AMBIGUOUS AND IS EXPOSED, NOT DECIDED: the 3rd-person-plural inflection ⟨-ent⟩ is silent (ils parlent [paʁl], munissent [mynis]) while the nominal/adjectival ⟨-ent⟩ is [ɑ̃] (vent, dent, cent, argent, accent, talent, absent, serpent, Occident, Vincent). Verb-vs-noun is not decidable from spelling; it needs part-of-speech, which this layer does not have and (owner ruling) does not accept as an input — that decision belongs to a downstream rescorer. A rewriting ⟨ent⟩→[] entry is still NOT shipped: it wins 3844 wikipron/fr types against 254 losses, but the 254 are far commoner in running text than the inflected verb forms it wins, and this library feeds TTS; the counter-set is also open (Laurent, Florent, Clément), so it cannot go in word_exceptions. (NOTE, two different measurements, do not conflate them: 3844/254 is the ENGINE OUTCOME of the rewrite — types whose 1-best would move toward or away from gold if the rewrite shipped, so it depends on what the rest of the spec already gets right; 3873/287 below is a property of the GOLD ALONE — ⟨-ent⟩ types whose reference transcription is mute versus nasal, counted by string operations with no engine run. The two are close because the spec is mostly right on this class, not because they measure the same thing.) What IS shipped is the deferring candidate list \"ent\": [null, \"\"]. ENDING \"ent\" is [ɑ̃] or mute — both readings are attested for the same spelling, the mute one being the 3PL inflection and the nasal one the noun or adjective (Fouché 1959; Tranel 1987 §3; Divay & Vitale 1997, which uses this very ending as the standard worked example of a grapheme-to-phoneme rule that requires part of speech). Element 0 is null, so rank 1 stays exactly what nasal ⟨en⟩ + silent ⟨t⟩ already produced (every 1-best byte-identical, vent [vɑ̃], moment [mɔmɑ̃], comment [kɔmɑ̃] unchanged), and the mute reading is added below rank 1 — measured at rank 4 for parlent, munissent and vent, rank 5 for moment, dorment and argent, i.e. below the ⟨e⟩ and final-⟨t⟩ branches the beam already carried. LATTICE-HOLE EVIDENCE for \"ent\" (the admissibility bar in SCHEMA.md, 0-in-top-k on gold): on a 300-word random sample of the gold-mute ⟨-ent⟩ class from wikipron/fr (fra_latn_broad), the gold mute reading appeared in word_candidates 0 times out of 300 anywhere in the top 10 before this entry, and 192 times out of 300 after it; exact@1 is 0 before and 0 after, because o2i does not decide. [paʁl] was in no beam at any width, so no downstream rescorer could ever recover it — a coverage hole, not a ranking error. ORDERING BASIS for \"ent\": rank 1 defers to the base path, i.e. to [ɑ̃], the majority reading in running text — the nominal/adjectival class (vent, dent, cent, argent) is far commoner in text than the inflected verb forms, even though gold TYPES run 3873 mute against 287 nasal, and this library feeds TTS, where type counts do not price a mispronounced vent. The mute alternative is gold-attested for the 3PL class and cited (Fouché 1959; Tranel 1987 §3; Divay & Vitale 1997). LOI DE POSITION for ⟨eu⟩: [ø] in an open syllable (heureux, peu, jeu), [œ] in a closed one (fleur, chanteur, jeune) — Fougeron & Smith (1993), loi de position; Tranel (1987) ch. 4. Expressed with the OPEN_SYLLABLE/CLOSED_SYLLABLE positions. HOW APERTURE IS DECIDED, and what that costs: the law is about a PRONOUNCED coda, but the engine has only letters, so open/closed is an ORTHOGRAPHIC proxy — strip the graphemes this spec declares silent word-finally, then ask what the syllable ends in. On top of that, a final syllable with no audible nucleus (a mute ⟨e⟩: jeu·ne, eu·re) is folded into the syllable before it, whose coda its consonants really are (positional.merge_nucleusless_final_syllable, generic and spec-driven), and the strip then runs a SECOND time on that merged string — on letters that are no longer word-final in the pronunciation. So meute [møt] and heureuse [øʁøz] come out right for the wrong reason (both strip back to an open meu/reu although /t/ and /z/ are pronounced), and the proxy is outright wrong for a pronounced coda that does not close for the law (obstruent + liquid: neutre [nøtʁ] and feutre [føtʁ] get [œ]) and for a /z/ spelled ⟨z⟩, which cannot be stripped and is instead handled by FR_EU_BEFORE_Z. The same law is NOT declared for ⟨o⟩ or ⟨e⟩, and the proxy is why. ⟨o⟩: generalising close [o] to every open syllable is the SOUTHERN pattern (Walker 2001 ch. 3); standard French keeps [ɔ] in non-final open syllables (homophone [ɔmɔfɔn], obole [ɔbɔl], homme [ɔm]), and the aperture rule measured PER 0.0887 → 0.1177 on wikipron/fr, 16836 types worse against 447 better — so ⟨o⟩ stays on FR_O_FINAL_OPEN plus FR_O_BEFORE_Z. ⟨e⟩: French ⟨e⟩ is [ɛ] in a GRAPHICALLY closed syllable whether or not the coda is pronounced (met [mɛ], mets [mɛ], effets [efɛ]), which is the opposite of what a phonetic-coda proxy answers, so it keeps the orthographic FR_E_CLOSED_CLUSTER / FR_E_CLOSED_FINAL rules; the aperture version measured 0.0887 → 0.0903. 2026-08 LOANWORD -ER SNAPSHOT EXTENSION: the English-loan -er/[œʁ]~[ɛʁ] carve-out above (leader, cracker, container, poker, revolver) is a documented instance of an OPEN class, not a closed one — French keeps borrowing English agent-noun -er coinages on an ongoing basis, and proper nouns (surnames, place names) ending -er with gold /ʁ/ are unboundedly open by definition. A full closed-set fix via word_exceptions is therefore not possible without violating the closed-lexical-class rule (AGENTS.md §2). What IS shipped: 56 additional word_exceptions entries — every wikipron fr gold type ending ⟨-er⟩ with a SINGLE, unambiguous gold /ʁ/-final transcription (disagreement across wikipron entries for the same word, e.g. quaker, hamburger, manager, master, panzer, was treated as evidence of genuine synchronic variation and those words were deliberately left OUT rather than picking a transcription arbitrarily). A further 47 candidate types were audited against gold and dropped for a distinct, more specific reason than plain variation: their gold has BOTH an [e]-final and an [œʁ]/[ɛʁ]-final transcription, and the two readings are not free variation of the same word but a VERB–NOUN HOMOGRAPH split — mute-⟨er⟩ infinitive (and 2pl/agent-noun) morphology already covered by the grammatical_endings ⟨er⟩→[e] rewrite above versus the loanword agentive -er nominal reading this carve-out targets. Some are native French verbs (porter, reporter, poster, cacher, ranger, fier); most are English loan STEMS that French freely verbs with its own -er infinitive morphology the moment they are borrowed — denominal-verb formation from an English -er noun/agent borrowing (dealer/\"to deal drugs\", hacker/\"to hack\", zapper, spammer, streamer, scanner, mixer…) — so the SAME orthographic type is simultaneously a noun keeping /œʁʕ/ɛʁ/ (\"un dealer\") and a verb infinitive taking [e] (\"dealer de la drogue\"). A context-free lexical override in word_exceptions cannot express that split: it would silently mispronounce every verbal use of these types. This is a real ceiling of the whole-word-override layer, not an oversight — verb-vs-noun for this class needs part-of-speech, the same gap already documented above for the VERBAL ⟨-ent⟩ class, and is left to a morphology-aware pass / the ambiguity lattice and downstream rescorers rather than resolved by guessing one reading here. The 47 excluded types (with both gold readings) are: biker, bomber, boxer, cacher, carter, clipper, cruiser, dealer, designer, destroyer, driver, ester, fier, flipper, flyer, follower, gaffer, hacker, hamster, kicker, loader, loser, mixer, outsider, pointer, porter, poster, pranker, putter, quinter, ranger, rapper, recorder, reporter, scanner, skipper, spammer, spoiler, sprinter, starter, streamer, supporter, taler, trader, tuner, tweeter, zipper. Proper nouns (Jupiter, Esther, Jennifer, Khmer, Vancouver, Christopher, Miller, Niger, Roger...) were also deliberately left OUT of this pass — the onomastic class is open by construction and no finite word_exceptions list will ever be complete for it; they remain a documented, not a silently missed, gap. This is an ATTESTED-IN-THIS-GOLD-SNAPSHOT extension of the existing carve-out, not a claim of exhaustive coverage: new unambiguous English -er loans and new proper nouns will keep needing individual word_exceptions additions as they are attested in future gold, and the 47 homograph types remain a known gap for whichever future layer gets part-of-speech.\n\nBARE ⟨-ent⟩ 3PL — DOWNSTREAM-RESCORER CEILING. Bare ⟨-ent⟩ stays list-valued (null or empty) because it spells both the mute 3PL verbal inflection and the nasal ending of a noun, adjective or adverb, and only part of speech separates them (Divay & Vitale 1997). A prior draft of this wave tried to carve out the longer 3PL desinences (⟨-aient -èrent -assent -issent -irent -urent⟩) as single-valued endings on the theory that their extra tense/mood morphology made them verb-only. That was wrong on two counts: Laurent (proper noun, gold [lɔʁɑ̃]) ends in the same letters as ⟨-urent⟩'s tail and is not a verb form, and — more seriously — each ending was a plain-string tail rewrite with no stem condition, so it clobbered the stem vowel of any OTHER verb whose 3PL happens to share the letters (courent misread as cour+ent, meurent, paraissent, croissent, puissent). Both failures are inherent to enumerating paradigm cells as context-free string endings rather than modelling the verbal stem; they are dropped and not reintroduced in any form. What IS shipped for ⟨-aient⟩ and ⟨-oient⟩ is the allophone rule FR_ENT_MUTE_AFTER_AI_OI, which has neither failure: it rewrites only the ⟨e⟩ of a final ⟨ent⟩ whose left neighbour is the grapheme ⟨ai⟩ or ⟨oi⟩, so no stem vowel is touched, and no noun or adjective ends in those letters (Martinon 1913: 161). Reaching them correctly needs the same POS layer bare ⟨-ent⟩ is already waiting on (Divay & Vitale 1997).\n\nNASAL VOWEL BLOCKING. A vowel letter plus ⟨n⟩ or ⟨m⟩ spells a nasal vowel only when the nasal letter closes the syllable — that is, only when it is neither doubled nor followed by a vowel letter. When either of those holds, the nasal consonant is a syllable ONSET, it is pronounced, and the vowel in front of it stays oral: ⟨-aine⟩ [ɛn] (Africaine [afʁikɛn]), ⟨-ienne⟩ [jɛn] (Adrienne [adʁjɛn]), ⟨aim-⟩ before a vowel [ɛm] (aimer [ɛme]), against the nasal readings of ⟨-ain⟩, ⟨-ien⟩ and ⟨-aim⟩ when a consonant or the word edge follows (bien [bjɛ̃], ancien [ɑ̃sjɛ̃]) (Tranel 1987 §3 on nasal vowels and their orthographic conditioning; Walker 2001; Fouché 1959). The spec's ⟨an/am/en/em/in/im/on/om/un/um⟩ sequences already get this from the coda condition on FR_NASAL_*; the multigraph spellings ⟨ain aim ein ien oin⟩ carry their nasal in the grapheme itself and need the same condition stated over them, which is what the FR_NASAL_BLOCK_* rules do.\n\nYOD FROM ⟨il⟩ AFTER A VOWEL LETTER. Latin geminate -LL- palatalised to the \"l mouillé\", which in modern French has merged with the glide [j]. After a VOWEL letter, ⟨il⟩ and ⟨ill⟩ therefore spell [j] alone, not [l] or [ij]: travail [tʁavaj], soleil [sɔlɛj], bouteille [butɛj], feuille [fœj], ailleurs [ajœʁ] (Fouché 1959; Tranel 1987 §5 on the glides; Walker 2001). The doubled spellings ⟨aill eill euill ouill ueill⟩ have this value in every position; the single ⟨ail eil euil ouil ueil⟩ have it only when the syllable is closed by the ⟨l⟩ — before a vowel letter the ⟨l⟩ is an ordinary onset and the preceding digraph keeps its own value (aile [ɛl] against ail [aj]). After a CONSONANT letter ⟨ill⟩ keeps the older [ij] (fille [fij], famille [famij]), which the existing context-free ⟨ill⟩ entry already supplies.\n\nASSIBILATION OF ⟨ti⟩ IN LEARNED WORDS. In the Latinate suffixes borrowed into French, ⟨t⟩ before ⟨i⟩ plus a vowel assibilated to [s]. These are ``grammatical_endings`` (word-final-bound), not ``graphemes`` (context-free), because unlike bare ⟨ti⟩ they are morpheme-final chunks that must not fire word-internally (⟨-tionn-⟩ of national, ⟨-tional⟩ of dictionnaire) — precedent: en-GB.json's own ⟨tion stion tial stial⟩ entries. ENDING \"tion\" is [sjɔ̃] (nation) (Fouché 1959; Tranel 1987 §3). ENDING \"stion\" is [stjɔ̃] (question, gestion, bastion) — the change did not apply after ⟨s⟩, where the cluster kept its stop (Fouché 1959; Tranel 1987 §3). ENDING \"tial\" is [sjal] (initial) (Fouché 1959; Tranel 1987 §3). ENDING \"tiel\" is [sjɛl] (partiel) (Fouché 1959; Tranel 1987 §3). ENDING \"tience\" is [sjɑ̃s] (patience) (Fouché 1959; Tranel 1987 §3). The assibilation is a property of these suffixes, not of ⟨ti⟩ generally — ordinary ⟨ti⟩ before a vowel stays [tj] (pitié [pitje], moitié) — so it is stated as those suffix spellings and no wider.\n\nDOUBLE CONSONANT LETTERS AND ⟨sc⟩/⟨cc⟩. French has no phonetic geminates: a doubled consonant letter spells a single consonant (Fouché 1959; Tranel 1987 §2). The spec already carried ⟨bb dd ff gg ll mm nn pp rr tt ss⟩; ⟨ck⟩, ⟨kk⟩ and ⟨cqu⟩ are the same single [k] in a different spelling (Annick [anik], Becquart [bəkaʁ]). ⟨cc⟩ and ⟨sc⟩ are the two spellings where the second letter is a ⟨c⟩ that still softens: before a front vowel they are [ks] and [s] (accent [aksɑ̃], Ascension [asɑ̃sjɔ̃]), elsewhere the plain [k] and [sk] (accord [akɔʁ], scandale [skɑ̃dal]) (Fouché 1959).\n\nHONEST RESIDUAL — bare verbal ⟨-ent⟩. The 3PL ⟨-ent⟩ of verbs whose stem does not end in one of the desinences listed above (abattent, abdiquent, abandonnent) stays ambiguous here on purpose: separating it from nominal ⟨-ent⟩ needs part of speech, which this engine does not have (Divay & Vitale 1997). It is a real and measurable residual, not a modelling ceiling.\n\nHONEST RESIDUAL — ⟨-tions⟩ and the other POS collisions. The suffix-bound ⟨ti⟩ assibilation above is stated over spellings, and two French forms share a spelling with those suffixes: the 1PL imperfect/subjunctive in ⟨-tions⟩ of a stem ending in ⟨t⟩ (nous aboutions [abutjɔ̃], nous adaptions [adaptjɔ̃]) is spelled exactly like the plural of a ⟨-tion⟩ noun (nations [nasjɔ̃]), and ⟨-tial⟩ appears in bestial [bɛstjal] with the same ⟨st⟩ context the ⟨-stion⟩ entry covers only for ⟨-tion⟩. Measured against the full fr wikipron gold, this wave improves 9436 words and worsens 155, of which 72 are ⟨-tions⟩ verb forms. Separating them needs part of speech, which this engine does not have (Divay & Vitale 1997), so they are left wrong rather than pinned word by word.\n\nFINAL-CONSONANT DELETION SEES THROUGH THE TRANSPARENT PLURAL. The word-final consonant a root loses (⟨petit⟩ [pəti], ⟨mot⟩ [mo], ⟨nid⟩ [ni], ⟨drap⟩ [dʁa]) is still lost when the plural or 2SG ⟨-s⟩/⟨-x⟩ is written behind it, because that suffix is itself silent and leaves the root-final letter as the word's last audible slot: ⟨petits⟩ [pəti], ⟨mots⟩ [mo], ⟨nids⟩ [ni], ⟨draps⟩ [dʁa], ⟨temps⟩ [tɑ̃] (Tranel 1987 §3 on final-consonant elision and on ⟨-s⟩/⟨-x⟩ as a transparent grammatical marker; Fouché 1959). The engine already carried that transparency for a VOWEL in the last audible slot (the ⟨vie⟩/⟨vies⟩ case), but not for a consonant, so ⟨mots⟩ came out *[mɔt] with the ⟨t⟩ audible and the syllable wrongly closed. The promotion reaches exactly one slot, so a letter further back is untouched and keeps whatever it has: ⟨corps⟩ is [kɔʁ], with ⟨p⟩ silent and ⟨r⟩ pronounced, and ⟨toujours⟩ stays [tuʒuʁ]. The promotion is floored at the word's first slot: with nothing audible in front of it there is no root for the suffix to be transparent TO, and silencing it would delete the word's only segment — ⟨DS⟩, ⟨ts⟩, ⟨ps⟩ would transcribe as the empty string. RESIDUAL: 44 wikipron fr types whose final cluster IS pronounced now lose it. They are three different strata, not one: initialisms read letter by letter (⟨BZDs⟩, ⟨IDS⟩, ⟨TPS⟩, ⟨VPS⟩); NATIVE Latinate adjectives and nouns whose learned final cluster is pronounced (⟨abjects⟩, ⟨abrupts⟩, ⟨exacts⟩, ⟨prompts⟩, ⟨incorrects⟩, ⟨relaps⟩, ⟨karsts⟩); and English/Latin loan plurals (⟨chips⟩, ⟨clips⟩, ⟨biceps⟩, ⟨forceps⟩, ⟨schnaps⟩, ⟨yaourts⟩). All three are open classes — new initialisms and new borrowings keep arriving, and the learned-cluster adjectives are not separable from the regular ones by spelling — so they are left wrong rather than pinned word by word, exactly as the ⟨-er⟩ loanword class above.\n\nTHE CIRCUMFLEX AND THE GRAVE DO NOT CHANGE A VOWEL DIGRAPH'S VALUE. The circumflex on a French vowel digraph is etymological — it marks an ⟨s⟩ the word lost (⟨coste⟩ > ⟨coût⟩, ⟨aoust⟩ > ⟨août⟩, ⟨jeusne⟩ > ⟨jeûne⟩, ⟨maistre⟩ > ⟨maître⟩) — and the digraph keeps the value it has unaccented (Fouché 1959; Tranel 1987 ch. 2). ⟨oû⟩ is ⟨ou⟩ [u] (goût, coûte, voûte, soûl, moût, ragoût); ⟨aî⟩ is ⟨ai⟩ [ɛ] (naît, faîtes, aînesse, maître); ⟨eû⟩ is ⟨eu⟩ [ø]~[œ] (jeûne, eût); ⟨oî⟩ is ⟨oi⟩ [wa] (cloître, croître). Without these keys the tokenizer split them into the plain letter plus the accented letter (⟨o⟩+⟨û⟩ → *[ɔy] for goût, ⟨a⟩+⟨î⟩ → *[ai] for naît), which is neither reading French has. ⟨où⟩ is the same digraph ⟨ou⟩ [u]; its grave is not a phonetic mark at all but the graphic device that keeps the relative/interrogative apart from the conjunction ⟨ou⟩ (Fouché 1959). The claim is about the DIGRAPHS: the single accented letters ⟨î ê â ù û⟩ are untouched and keep their existing values.\n\nINTERVOCALIC ⟨y⟩ COUNTS AS TWO ⟨i⟩. Between two vowel letters, ⟨y⟩ does the work of a vowel-⟨i⟩ and a glide-⟨i⟩ at once: the first joins the preceding vowel letter into that letter's own digraph, the second surfaces as [j] — ⟨royal⟩ is ⟨roi⟩+⟨ial⟩ [ʁwajal], ⟨voyer⟩ [vwaje], ⟨croyons⟩ [kʁwajɔ̃], ⟨appuyer⟩ [apɥije], ⟨payer⟩ [pɛje], ⟨rayon⟩ [ʁɛjɔ̃], ⟨asseyez⟩ [asɛje] (Fouché 1959; Tranel 1987 §5 on the glides; Walker 2001). Stated as positional_graphemes on ⟨oy uy ay ey⟩ with a before_vowel branch, since with no following vowel letter there is no second ⟨i⟩ and only the digraph surfaces: ⟨Roy⟩ [ʁwa], ⟨Puy⟩ [pɥi], ⟨Épinay⟩ [epinɛ]. ⟨ay⟩ carries [ɛj] first and [aj] second, and ⟨ai⟩'s own [ɛ]/[e] alternation is inherited: the [aj] reading is real but minority (⟨mayonnaise⟩ [majɔnɛz], ⟨papaye⟩, ⟨cobaye⟩ against ⟨crayon⟩ [kʁɛjɔ̃], ⟨rayon⟩, ⟨ayez⟩ [ɛje]), so it is ranked, not chosen. RESIDUAL: 55 gold types where ⟨y⟩ after a vowel letter is [ɔj]/[aj] rather than the digraph — the IUPAC acyl nomenclature (benzoyle, alcoyle, halloysite), the ⟨ouïr⟩ forms (oyais, oyait), and onomastic/loan material (boy, arroyo, Haydn, Fayçal). Both strata are open classes; they are documented here rather than pinned. The ⟨pays⟩/⟨paysage⟩ family is a fourth, etymological case — its ⟨ay⟩ is [ei], the trace of an older ⟨païs⟩ hiatus — and the class RE-SHUFFLES rather than simply regressing: 42 types move, the inflected ⟨paysage-⟩ forms improve and the short ones do not, for a net gain of 0.27 PER-units. It is left as measured rather than lexicalised.\n\nWORD-FINAL ⟨ai⟩ IS CLOSE-MID. ⟨ai⟩ with nothing after it is [e] — ⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke], ⟨balai⟩, ⟨essai⟩, and the 1SG futures ⟨chanterai⟩ — while ⟨ai⟩ followed by any consonant letter, pronounced or not, is [ɛ]: ⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ], ⟨français⟩ [fʁɑ̃sɛ], ⟨parfait⟩, and the conditionals ⟨chanterais⟩/⟨chanterait⟩ (the loi de position stated for the word's last syllable, Walker 2001; Fouché 1959). Expressed as FR_AI_FINAL_CLOSE_MID, an allophone rule conditioned on followed_by word_boundary — the TRUE word edge, not the WORD_FINAL position, which the transparent ⟨-s⟩/⟨-x⟩ promotion above also reaches. Stated as a word_final positional entry instead, the same claim reads ⟨-ais⟩ as effectively final, turns every conditional into a future and gives ⟨mais⟩ *[me] and ⟨français⟩ *[fʁɑ̃se]; measured on the full wikipron fr gold that variant is 0.0707 against 0.0673 for the rule shipped here. THIS CLAIM IS GOLD-DEPENDENT AND THE TWO GOLD SETS DISAGREE DIAMETRICALLY, so it is recorded as a choice, not as a fact both sources confirm. In wikipron fr (Wiktionary, human-sourced) word-final ⟨ai⟩ is [e] in 1467 types against [ɛ] in 68; in ipadict fr (machine-generated, phonemizer-lineage) it is [ɛ] in 9236 types against [e] in 49. This spec follows wikipron and the reference grammars, on the reasoning that a human-transcribed source outranks a phonemizer's own output for a distinction that is precisely about orthoepic tradition (Walker 2001; Fouché 1959), and that the ipadict PER improves anyway (0.0785 → 0.0768) even though its exact match falls, because the disagreement is one segment deep. The [ɛ] reading is NOT in the beam at any k: FR_AI_FINAL_CLOSE_MID is an allophone rewrite (ɛ→e), which removes the [ɛ] candidate from the lattice rather than demoting it — the same coverage-hole shape documented above for the mute ⟨-ent⟩ reading before its list-valued entry. A downstream consumer targeting the phonemizer convention cannot recover [ɛ] by re-ranking; that would need a spec-level alternative, which is a known lattice hole of this rule. RESIDUAL within wikipron: 67 types whose final ⟨ai⟩ is [ɛ] there too (⟨mai⟩, ⟨lai⟩, ⟨geai⟩, ⟨Tournai⟩) — the 4.4% minority is left wrong rather than lexicalised.\n\nREFUTED IN THIS WAVE — THE UNLIGATED ⟨oe⟩/⟨oeu⟩ SPELLINGS. Adding ⟨oeu⟩ [ø]~[œ] and ⟨oe⟩ [œ] as graphemes, so that the typewriter spellings of ⟨œu⟩/⟨œ⟩ transcribe like the ligature (⟨oeuf⟩, ⟨boeuf⟩, ⟨coeur⟩), measured 0.0674 against 0.0673 — no gain — and broke ⟨coefficient⟩ [kɔefisjɑ̃] → *[kœfisjɛ̃], ⟨moelle⟩ and ⟨Noel⟩, where ⟨oe⟩ is genuinely two vowels. ⟨oe⟩ is a typographic substitution for a character the writer could not type, not a French grapheme, so restoring the ligature is normalisation and belongs upstream of this library (AGENTS.md §7), not in the grapheme table.\n\nEVERY LETTER OF THE ALPHABET HAS A KEY. ⟨à⟩, ⟨æ⟩, ⟨œ⟩ and ⟨ÿ⟩ are letters of the French alphabet, and a letter with no key is dropped from the output (⟨déjà⟩ *[deʒ], ⟨à⟩ empty). ⟨à⟩ is [a], the vowel of ⟨a⟩; the grave only keeps homophones apart (à against a, là against la) — French orthography, Wikipedia, whose letter table gives ⟨a, à⟩ [a] with là and déjà. ⟨æ⟩ is [e] like ⟨é⟩ (cæcum, ex æquo) — the same table, and Prononciation du français, Wikipédia, whose vowel table gives ⟨æ⟩ /e/. ⟨œ⟩ on its own (not in ⟨œu⟩ or ⟨œil⟩) is the Latin rendering of the Greek diphthong ⟨οι⟩ and spells [e] like ⟨é⟩, with a spelling pronunciation [ø] that both sources record as the newer reading (œsophage [ezɔfaʒ] or [øzɔfaʒ], fœtus, cœlacanthe) — French orthography, Wikipedia, on Greek loanwords and on ⟨œ⟩. The [œ] the letter tables list first is the native ⟨œil⟩ family, and that family has keys of its own: ⟨il⟩ and ⟨ill⟩ after ⟨œ⟩ are [j], exactly as after ⟨eu⟩ and ⟨ue⟩ (œil [œj], œillet [œjɛ]) — French orthography, Wikipedia, which names ⟨œ⟩ in its list of the vowels after which ⟨il⟩/⟨ill⟩ is [j]. ⟨ÿ⟩ is [i] and occurs only in proper names (Aÿ [ai], L'Haÿ-les-Roses) — French orthography, Wikipedia. ⟨œ⟩, ⟨œu⟩, ⟨œil⟩, ⟨œill⟩ and ⟨ÿ⟩ are also declared in vowel_graphemes, beside ⟨y⟩: the closed orthographic-vowel inventory does not list ⟨œ⟩ or ⟨ÿ⟩ (⟨œ⟩ does not decompose, and ⟨ÿ⟩ decomposes to ⟨y⟩), so a grapheme that begins with either is not a vowel letter without the declaration. Then an ⟨s⟩ after ⟨œ⟩ is not intervocalic (⟨œsophage⟩ *[esɔfaʒ] for [ezɔfaʒ]), and an ⟨n⟩ before ⟨œu⟩ is read as a coda that nasalises the vowel before it (⟨manœuvre⟩ *[mɑ̃øvʁ] for [manœvʁ], fr.wiktionary). ⟨œu⟩ follows the loi de position exactly as ⟨eu⟩ does, with the same OPEN_SYLLABLE/CLOSED_SYLLABLE entry: [ø] in an open syllable (vœu [vø], nœud [nø]), [œ] in a closed one (cœur [kœʁ], sœur [sœʁ], œuvre [œvʁ], bœuf [bœf]) — French orthography, Wikipedia, which gives ⟨œu⟩ [ø] phonologically finally and [œ] elsewhere; the headword pronunciations are those of fr.wiktionary. RESIDUAL: the plurals œufs and bœufs are [ø] and [bø] with the final ⟨fs⟩ silent; the spec keeps the ⟨f⟩, so they come out [œf] and [bœf]. In a non-final syllable the law is weak for ⟨œu⟩ as for ⟨eu⟩ (écœurer gives [ekøʁe]). Upper-case letters need no keys of their own: the engine folds case before lookup. FUNCTION WORDS (Lexique 3.83, New et al. 2004, column phon): the rules read ⟨et⟩ as ⟨et⟩ as [ɛ], ⟨des mes tes ses ces⟩ as a bare consonant, ⟨cet⟩ as [sɛ] and ⟨sept⟩ as [sɛp]. Lexique gives et [e] (CON, 12909.08), des [de] (ART, 6055.71), ces [se] (1222.51), mes [me] (1102.23), tes [te] (690.24), ses [se] (757.68), cet [sɛt] (499.91) and sept [sɛt] (ADJ, 66.07). Each is a closed-class word with one reading, so each is a whole-word entry in word_exceptions. The ambiguous homographs tous and plus stay out, as before; huit, six and dix keep their final consonant, [ɥit] [sis] [dis], through the rules FR_HUIT_FINAL_T_SOUNDS and FR_NUMERAL_FINAL_X_SOUNDS, and the sandhi rules FR_NUMERAL_MUTE_BEFORE_CONSONANT, FR_HUIT_MUTE_BEFORE_CONSONANT and FR_NUMERAL_Z_BEFORE_VOWEL give their forms before a consonant and before a vowel (Martinon 1913: 328, 345); neuf changes its consonant only before ans and heures, so it stays out. The reading of ⟨les⟩ is above. ELIDED FORMS OF es: Lexique 3.83 lists the elided clitics d', l', n', s' and t' as the bare consonant ([d] [l] [n] [s] [t]) and es as [ɛ] (VER, 1849.07, and AUX, 539.36). The whole-word entries t'es [tɛ] and n'es [nɛ] join the clitic and the host, because the lookup keys on the whole written word and the elided clitic is part of it (word_internal_apostrophe). THE VERB est: the rules read it [ɛs]. Its ⟨st⟩ is mute (Martinon 1913: 331, who names the verb e(st) against the noun est and ouest), and Larousse (s.v. être, Homonymes) lists it with ai, ais, haie and hais, so the entry est is [ɛ]; c'est [sɛ] and n'est [nɛ] read it after the clitic. Lexique 3.83 gives [e] (VER, freqfilms2 19417.69, and AUX, 3318.95); the entry follows Larousse and the [ɛ] of es. The noun est with a pronounced ⟨st⟩ (est-ouest) is not modelled, except for the whole words l'est and d'est. ⟨oê⟩ IS [wa]: poêle [pwal], poêlon, poêler. Martinon (1913, p. 62: ⟨oê⟩ is [wa] in poêle (pwâl) and its derivatives, as ⟨oe⟩ is in moelle). The key passes the first test for a multigraph: [wa] is not ⟨o⟩ plus ⟨ê⟩. The unaccented ⟨oe⟩ of moelle stays out, as the earlier refutation of an ⟨oe⟩ key records (coefficient, Noel). LOANS THAT THE ⟨ch⟩ AND FINAL ⟨g⟩ RULES DO NOT COVER. FR_CH_HARD_BEFORE_SONORANT states Martinon's rule for French words of learned origin (1913: 226); the German loan families chleuh, chlinguer and chnoque keep [ʃ] in every form, which the rule states with word_contains_grapheme_not; Lexique 3.83 (New et al. 2004, column phon: Sl2, Sl5ge, Sl5g, SnOk) gives that reading. Lexique gives kalachnikovs [kalaknikɔv], so that loan takes the rule. FR_G_MUTE_FINAL_AFTER_NASAL states the French final ⟨g⟩ (Martinon 1913: 236); Martinon (1913: 238) gives the pronounced final ⟨g⟩ of foreign words, rotang, ginseng and gong among them. rotang [ʁɔtɑ̃ɡ] follows Martinon, and gong, gongs, ginseng, gang, gangs, bang, bangs, boomerang and slang follow Lexique 3.83 (g§g, Zins@G, g@g, b@g, bum°R@g, sl@g). The class is open: other loans in ⟨-ang⟩ and ⟨-ong⟩, and names such as Washington and Hong Kong, are not entries. ⟨uin⟩ IS [ɥɛ̃]: juin [ʒɥɛ̃], suint [sɥɛ̃], suinter. Martinon (1913: 196) names ui and uin among the groups that are diphthongs in current usage, juin among the examples; Fougeron & Smith (1993: 74) transcribe suint [sɥɛ̃]; Lexique 3.83 juin [ʒɥɛ̃]. It is a grapheme like ⟨ain ein ien oin⟩, which the spec already keys for the same reason: its value is not ⟨ui⟩ [ɥi] plus ⟨n⟩. FR_NASAL_BLOCK_PREVOCALIC_UIN gives it the oral reading before a vowel (ruine [ʁɥin]); no French word writes ⟨uin⟩ before a doubled nasal letter, so the spec states no geminate rule for it. geai is a whole-word entry [ʒɛ] (TLFi; Lexique 3.83 ZE): FR_AI_FINAL_CLOSE_MID would read its final ⟨ai⟩ [e]. IRREGULAR WORDS OF ONE READING: each is a whole-word entry, because the letters cannot state it. femme [fam]: Martinon (1913, p. 64: the word was once pronounced fan-me and the syllable denasalised like that of flamme, «on prononce femme par un a»); TLFi, femme, [fam]. monsieur [məsjø]: Martinon (1913, p. 148: ⟨on⟩ reduced to ⟨o⟩, then «à un e muet (mesieu)»); TLFi, monsieur, [məsjø]. messieurs [mesjø]: TLFi, monsieur, gives the prefix [me-] beside [məsjø], and Martinon (1913, p. 91: «Monsieur, comme messieurs», the final ⟨r⟩ of the ⟨-eur⟩ words no longer sounds) makes the final ⟨r⟩ silent. second [səɡɔ̃]: TLFi, second, [səɡɔ̃], feminine [-ɔ̃:d] and secondement [səɡɔ̃dmɑ̃]. The [ɡ] is the reading of TLFi alone, and TLFi cites older dictionaries that give [k]. TLFi also reports [zɡɔ̃] in le second (Passy 1914, Barbeau-Rodhe 1930) and in mon second (Martinet-Walter 1973); the entry does not take it. secondaire is not an entry: no consulted page gives it. pays [pei]: TLFi, pays, [pei] or [pεi], with Martinon (1913, p. 190: ⟨y⟩ makes a second ⟨i⟩, «pays (pè-i)», and TLFi reports that Martinon holds the form without [j] to be the commoner). Martinon writes è and TLFi gives both [e] and [ɛ]; the entry takes [e] of the open syllable. oeil is the typewriter spelling of the entry œil [œj] (TLFi). The plural yeux [jø] (TLFi, œil, plural [jø]) is not an entry: a glide-initial reading would stop the liaison of six before it (six yeux [siz‿jø]), because the liaison rule of six and dix takes no glide onset. août [u]: TLFi, août, gives [u] or [ut]; it reports [au] and [aut] from Passy (1914) and [au] from Harrap's (1963), which Fouché calls archaic or dialectal. The entry takes [u]. The derivatives aoûter and aoûtat are not entries: TLFi reports uneven use. paon [pɑ̃] and faon [fɑ̃]: TLFi, paon and faon, «exclusivement [pɑ̃], [fɑ̃]»; in the derivatives where the syllable is denasalised TLFi gives paonne [pan], paonneau [pano], faonne [fan], faonner [fane], faonneau [fano]. AN ENTRY FIXES THE LISTED WORD ONLY: an inflected or derived form that no entry lists reads from the letters. PLURALS IN SILENT ⟨s⟩: femmes, seconds, secondes, paons, faons and paonnes equal their singular. No page consulted lists them; each is derived, because the plural ⟨s⟩ is silent in these words. yeux and secondaire are not entries: no page lists secondaire.",
+  "notes": "Standard Metropolitan French (Parisian). Nasal grapheme sequences (⟨an⟩, ⟨am⟩, ⟨en⟩, ⟨em⟩, ⟨in⟩, ⟨im⟩, ⟨on⟩, ⟨om⟩, ⟨un⟩, ⟨um⟩) denasalise before a following vowel within the word (positional_graphemes before_vowel branch, e.g. amateur [amatœʁ], inutile [inytil], bonasse [bɔnas]); the ⟨n⟩/⟨m⟩-doubling trigger for denasalisation (immense, ennemi) is not separately modelled because the doubled consonant is tokenised as its own bb/dd/ff/gg/ll/mm/nn/pp/rr/tt digraph rather than surfacing as BEFORE_VOWEL/BEFORE_CONSONANT context on the nasal grapheme — a known engine-limit gap. Word-final unstressed ⟨e⟩ (e caduc) defaults to silent (positional_graphemes word_final), matching modern colloquial elision of the mute e; monosyllabic function words whose sole vowel is that final ⟨e⟩ (le, de, que, ce, ne, se, je, me, te) are handled via the word_exceptions whole-word override, since the positional-grapheme priority order always resolves WORD_FINAL before NUCLEUS_STRESSED and cannot express 'sole vowel nucleus of a monosyllable' as a rule — the schwa is grammatically obligatory there to preserve the syllable. FINAL CONSONANTS: t, d, p, s, x, r typically silent word-finally in modern French, resurfacing in liaison. LIAISON: the liaisons that Martinon (1913: 359-391) or the OQLF (2024) calls obligatory are written, and two optional ones that Martinon still expects, which carry obligatory false: [t] after était, avait, serait and their plurals (FR_LIAISON_T_IMPERFECT; Martinon 1913: 363; OQLF: facultative after the common verbs) and [n] after combien (FR_LIAISON_N_COMBIEN; Martinon 1913: 390: moins nécessairement). The flag is a label: the engine writes both. Each rule reads the spelling of the left word, because the spec has already silenced its final consonant: [z] after the plural determiners (FR_LIAISON_Z_DETERMINER), plusieurs and certains before a noun (FR_LIAISON_Z_INDEFINITE), deux, trois, quatre-vingts (FR_LIAISON_Z_NUMERAL), the monosyllabic prepositions and très (FR_LIAISON_Z_PREPOSITION), and after nous, vous, ils, elles before the verb (FR_LIAISON_Z_PRONOUN); [t] after est, sont, ont, tout, quand, dont (FR_LIAISON_T_PROCLITIC) and grand, petit, saint and second before their noun (FR_LIAISON_T_GRAND) and after vingt and cent before a noun (FR_LIAISON_T_NUMERAL); [z] after plus and moins before the word they modify (FR_LIAISON_Z_QUANTITY); [n] after un, aucun, mon, ton and son (FR_LIAISON_N_ARTICLE), after rien and bien (FR_LIAISON_N_ADVERB), with an oral vowel after bon (FR_LIAISON_N_BON), and after en and on (FR_LIAISON_N_PRONOUN); [ʁ] after premier and dernier (FR_LIAISON_R_PREMIER); and across a hyphen before an inverted subject or y and en. The plural adjectives (petits, vieux, bons), the adjectives in -ain, -ein and -ien (certain, ancien, plein) and the compounds with an inner liaison (peut-être, États-Unis, guet-apens) are words and not a closed class, so they are entries and rules of o2i-lexicons and are not written here. Aspirate-h words (les héros, le hibou) block liaison (Tranel 1995: 1; Martinon 1913: 248); the rules share a list of h aspiré stems from Martinon (1913: 248-254, 358) and the OQLF list, in the note of FR_H_ASPIRE_BLOCKS_LINK. Elision before them needs no rule, because the spelling writes it (le héros). FR_LIAISON_Z, FR_LIAISON_T, FR_LIAISON_N, FR_LIAISON_R, FR_LIAISON_P and FR_ENCHAÎNEMENT mark the enchaînement of a final consonant that is pronounced. ELISION: the orthography writes the elided clitic (le/la/je/me/te/se/ne/de/que/ce + vowel → l'/j'/m'/t'/s'/n'/d'/qu'/c') with an apostrophe and no space, and the clitic is the onset of the vowel-initial host: l'ami is [lami], not [l ami] (Tranel 1995: 1, examples (1b) and 4, (5), the elided vowel is absent before a vowel-initial word). The clitic is therefore NOT a word of its own. word_internal_apostrophe is true so that the clitic and its host are one unit: the word-final silencing of ⟨d⟩, ⟨s⟩, ⟨t⟩ and ⟨e⟩ then does not apply to the clitic's consonant (d'accord [dakɔʁ], s'il [sil], j'ai [ʒe]), the engine reads the letter after the apostrophe as the one that follows ⟨qu⟩ (qu'il [kil], jusqu'à [ʒyska], quelqu'un [kɛlkœ̃]), and a whole-word entry can name a word that spells the apostrophe inside it (aujourd'hui). apostrophe_elision is true, so a host with a whole-word entry and no entry for the elided form keeps its own entry, with the clitic's reading in front: l'hiver [livɛʁ], d'hier [djɛʁ], l'os [lɔs]. After l' and d' the word est is the noun 'east', which Lexique 3.83 reads [ɛst] (est, NOM), so l'est and d'est have entries of their own and do not take the verb's [ɛ]. It is not a text normaliser: U+0027 and U+2019 are both read, and any other mark is left alone. The citation covers the elision pattern only. The reading of the host word (est, et, des) is a separate claim that this spec does not make here. SOFTENING: c→[s] before e/i/y; g→[ʒ] before e/i/y. INTERVOCALIC s: [z] between vowels within a word. Doubled consonants (bb, dd, ff, gg, ll, mm, nn, pp, rr, tt) degeminate to a single consonant, the modern-French default (Fouché 1959; Tranel 1987). Modern Parisian speech increasingly merges /œ̃/ into /ɛ̃/ (brun/brin, un/hein); both realizations are kept as allophones of œ̃ rather than collapsing the phonemic contrast, since conservative Standard French sources (Fougeron & Smith 1993) still treat them as distinct. GLIDE FORMATION: word-internal ⟨i⟩ before another vowel letter glides to [j] (pied [pje], lion [ljɔ̃], fiacre [fjakʁ]) — positional_graphemes before_vowel branch, Tranel (1987) §5-6 on high-vowel gliding; the plain vowel-letter ⟨i⟩ (unlike the ⟨y⟩/⟨ien⟩/⟨oui⟩ digraphs already carrying [j]) previously always surfaced as the full vowel. This is blocked (BEFORE_FINAL_VOWEL, an engine-level position, see orthography2ipa/types.py) when the following vowel is itself the word's last audible slot — word-final unmarked ⟨ie⟩ stays [i], not [j+deleted-e]: vie [vi], envie [ɑ̃vi], folie [fɔli], Algérie [alʒeʁi], and the plural vies [vi] (⟨s⟩ is a transparent, independently-silenced suffix grapheme, Tranel 1987 §3) — without this exclusion the glide rule wrongly produces a vowel-less [vj] for the entire closed class of French nouns ending in unstressed ⟨-ie⟩/⟨-ies⟩. ILL EXCEPTION CLASS: ⟨ill⟩ is [ij] by default (fille, famille, bastille) except in a closed irregular set where it stays [il] — ville, mille, tranquille (and tranquillement) and the place name Lille — handled via word_exceptions per Tranel (1987) §4.3's irregular-ill list, since the digraph mapping cannot express a lexical exception to its own default. Sources: Fouché (1959), Tranel (1987), Ladefoged & Maddieson (1996), Fougeron & Smith (1993), Tranel (1995). word_exceptions also carry Tranel 1987 §7's closed list of common words whose final ⟨s⟩ is exceptionally pronounced (fils [fis], os, ours, mars, maïs, tennis, sens...); regular final ⟨s⟩ stays silent, and ambiguous homographs (tous, plus) are deliberately excluded. DEFINITE ARTICLE les: the plural article is [le] (Tranel 1995: 1, example (1a): les [le], les amis [lezami] against les tamis [letami]). The letter rules read its ⟨es⟩ as the silent plural ending and left a bare [l], so the word is a whole-word entry in word_exceptions, like the other monosyllabic function words whose only vowel is written before a silent ⟨s⟩ or ⟨e⟩. The liaison [z] is not added here. MUTE ⟨-er⟩/⟨-ez⟩ ENDINGS: deliberately NOT modelled as grapheme keys. ENDING \"er\" is [e] — the infinitive, the -er/-ier adjective and the agent noun lose the final consonant of the grammatical ending (parler, manger, boulanger, and boulangers behind the transparent plural) (Fouché 1959, Traité de prononciation française; Tranel 1987 §3 on final-consonant elision in grammatical endings). ENDING \"ez\" is [e] — the 2pl inflection and the frozen nez/chez/assez, the same elision in the same environment (Fouché 1959; Tranel 1987 §3). Word-final ⟨-er⟩/[e] (parler) vs /ɛʁ/ (mer, hiver, super, loanwords) and ⟨-ez⟩/[e] (mangez, nez) are a MORPHOLOGICAL split — the mute reading belongs to the infinitive/2pl/agent-noun endings, not to the letter sequence — and morpheme chunks are forbidden grapheme keys (an ⟨er⟩ digraph makes ⟨s⟩ in pers-/vers- look intervocalic → *[pɛʁzɔn], and out-munches ⟨rr⟩ degemination → *[tɛʁʁ]); needs a morpheme-aware engine context (same follow-up as English suffix palatalization). The general word-final ⟨r⟩ silencing above covers the mute class at the letter level; the words whose final ⟨r⟩ IS pronounced (the mer/fer/hiver monosyllable-and-friends set plus English -er loanwords keeping /œʁ/~/ɛʁ/) are lexical exceptions carried in word_exceptions. FINAL ⟨r⟩ IS PRONOUNCED: the earlier word_final [\"\"] made silence the DEFAULT for every final ⟨r⟩, which is the inverse of the fact — French word-final ⟨r⟩ is [ʁ] (mer, bonjour, sur, par, hiver, amour, chanteur); it is mute only in the ⟨-er⟩ sequence (infinitives parler, -er/-ier nouns and adjectives boulanger, premier), and that case is already owned by the grammatical_endings ⟨er⟩→[e] rewrite, which runs after the beam and also absorbs the transparent plural ⟨-ers⟩ (Fouché 1959; Tranel 1987 §3). word_final is therefore [\"ʁ\", \"\"] — pronounced first, silence kept as the second beam branch for the monosyllabic-lexical residue. VERBAL ⟨-ent⟩ IS AMBIGUOUS AND IS EXPOSED, NOT DECIDED: the 3rd-person-plural inflection ⟨-ent⟩ is silent (ils parlent [paʁl], munissent [mynis]) while the nominal/adjectival ⟨-ent⟩ is [ɑ̃] (vent, dent, cent, argent, accent, talent, absent, serpent, Occident, Vincent). Verb-vs-noun is not decidable from spelling; it needs part-of-speech, which this layer does not have and (owner ruling) does not accept as an input — that decision belongs to a downstream rescorer. A rewriting ⟨ent⟩→[] entry is still NOT shipped: it wins 3844 wikipron/fr types against 254 losses, but the 254 are far commoner in running text than the inflected verb forms it wins, and this library feeds TTS; the counter-set is also open (Laurent, Florent, Clément), so it cannot go in word_exceptions. (NOTE, two different measurements, do not conflate them: 3844/254 is the ENGINE OUTCOME of the rewrite — types whose 1-best would move toward or away from gold if the rewrite shipped, so it depends on what the rest of the spec already gets right; 3873/287 below is a property of the GOLD ALONE — ⟨-ent⟩ types whose reference transcription is mute versus nasal, counted by string operations with no engine run. The two are close because the spec is mostly right on this class, not because they measure the same thing.) What IS shipped is the deferring candidate list \"ent\": [null, \"\"]. ENDING \"ent\" is [ɑ̃] or mute — both readings are attested for the same spelling, the mute one being the 3PL inflection and the nasal one the noun or adjective (Fouché 1959; Tranel 1987 §3; Divay & Vitale 1997, which uses this very ending as the standard worked example of a grapheme-to-phoneme rule that requires part of speech). Element 0 is null, so rank 1 stays exactly what nasal ⟨en⟩ + silent ⟨t⟩ already produced (every 1-best byte-identical, vent [vɑ̃], moment [mɔmɑ̃], comment [kɔmɑ̃] unchanged), and the mute reading is added below rank 1 — measured at rank 4 for parlent, munissent and vent, rank 5 for moment, dorment and argent, i.e. below the ⟨e⟩ and final-⟨t⟩ branches the beam already carried. LATTICE-HOLE EVIDENCE for \"ent\" (the admissibility bar in SCHEMA.md, 0-in-top-k on gold): on a 300-word random sample of the gold-mute ⟨-ent⟩ class from wikipron/fr (fra_latn_broad), the gold mute reading appeared in word_candidates 0 times out of 300 anywhere in the top 10 before this entry, and 192 times out of 300 after it; exact@1 is 0 before and 0 after, because o2i does not decide. [paʁl] was in no beam at any width, so no downstream rescorer could ever recover it — a coverage hole, not a ranking error. ORDERING BASIS for \"ent\": rank 1 defers to the base path, i.e. to [ɑ̃], the majority reading in running text — the nominal/adjectival class (vent, dent, cent, argent) is far commoner in text than the inflected verb forms, even though gold TYPES run 3873 mute against 287 nasal, and this library feeds TTS, where type counts do not price a mispronounced vent. The mute alternative is gold-attested for the 3PL class and cited (Fouché 1959; Tranel 1987 §3; Divay & Vitale 1997). LOI DE POSITION for ⟨eu⟩: [ø] in an open syllable (heureux, peu, jeu), [œ] in a closed one (fleur, chanteur, jeune) — Fougeron & Smith (1993), loi de position; Tranel (1987) ch. 4. Expressed with the OPEN_SYLLABLE/CLOSED_SYLLABLE positions. HOW APERTURE IS DECIDED, and what that costs: the law is about a PRONOUNCED coda, but the engine has only letters, so open/closed is an ORTHOGRAPHIC proxy — strip the graphemes this spec declares silent word-finally, then ask what the syllable ends in. On top of that, a final syllable with no audible nucleus (a mute ⟨e⟩: jeu·ne, eu·re) is folded into the syllable before it, whose coda its consonants really are (positional.merge_nucleusless_final_syllable, generic and spec-driven), and the strip then runs a SECOND time on that merged string — on letters that are no longer word-final in the pronunciation. So meute [møt] and heureuse [øʁøz] come out right for the wrong reason (both strip back to an open meu/reu although /t/ and /z/ are pronounced), and the proxy is outright wrong for a pronounced coda that does not close for the law (obstruent + liquid: neutre [nøtʁ] and feutre [føtʁ] get [œ]) and for a /z/ spelled ⟨z⟩, which cannot be stripped and is instead handled by FR_EU_BEFORE_Z. The same law is NOT declared for ⟨o⟩ or ⟨e⟩, and the proxy is why. ⟨o⟩: generalising close [o] to every open syllable is the SOUTHERN pattern (Walker 2001 ch. 3); standard French keeps [ɔ] in non-final open syllables (homophone [ɔmɔfɔn], obole [ɔbɔl], homme [ɔm]), and the aperture rule measured PER 0.0887 → 0.1177 on wikipron/fr, 16836 types worse against 447 better — so ⟨o⟩ stays on FR_O_FINAL_OPEN plus FR_O_BEFORE_Z. ⟨e⟩: French ⟨e⟩ is [ɛ] in a GRAPHICALLY closed syllable whether or not the coda is pronounced (met [mɛ], mets [mɛ], effets [efɛ]), which is the opposite of what a phonetic-coda proxy answers, so it keeps the orthographic FR_E_CLOSED_CLUSTER / FR_E_CLOSED_FINAL rules; the aperture version measured 0.0887 → 0.0903. 2026-08 LOANWORD -ER SNAPSHOT EXTENSION: the English-loan -er/[œʁ]~[ɛʁ] carve-out above (leader, cracker, container, poker, revolver) is a documented instance of an OPEN class, not a closed one — French keeps borrowing English agent-noun -er coinages on an ongoing basis, and proper nouns (surnames, place names) ending -er with gold /ʁ/ are unboundedly open by definition. A full closed-set fix via word_exceptions is therefore not possible without violating the closed-lexical-class rule (AGENTS.md §2). What IS shipped: 56 additional word_exceptions entries — every wikipron fr gold type ending ⟨-er⟩ with a SINGLE, unambiguous gold /ʁ/-final transcription (disagreement across wikipron entries for the same word, e.g. quaker, hamburger, manager, master, panzer, was treated as evidence of genuine synchronic variation and those words were deliberately left OUT rather than picking a transcription arbitrarily). A further 47 candidate types were audited against gold and dropped for a distinct, more specific reason than plain variation: their gold has BOTH an [e]-final and an [œʁ]/[ɛʁ]-final transcription, and the two readings are not free variation of the same word but a VERB–NOUN HOMOGRAPH split — mute-⟨er⟩ infinitive (and 2pl/agent-noun) morphology already covered by the grammatical_endings ⟨er⟩→[e] rewrite above versus the loanword agentive -er nominal reading this carve-out targets. Some are native French verbs (porter, reporter, poster, cacher, ranger, fier); most are English loan STEMS that French freely verbs with its own -er infinitive morphology the moment they are borrowed — denominal-verb formation from an English -er noun/agent borrowing (dealer/\"to deal drugs\", hacker/\"to hack\", zapper, spammer, streamer, scanner, mixer…) — so the SAME orthographic type is simultaneously a noun keeping /œʁʕ/ɛʁ/ (\"un dealer\") and a verb infinitive taking [e] (\"dealer de la drogue\"). A context-free lexical override in word_exceptions cannot express that split: it would silently mispronounce every verbal use of these types. This is a real ceiling of the whole-word-override layer, not an oversight — verb-vs-noun for this class needs part-of-speech, the same gap already documented above for the VERBAL ⟨-ent⟩ class, and is left to a morphology-aware pass / the ambiguity lattice and downstream rescorers rather than resolved by guessing one reading here. The 47 excluded types (with both gold readings) are: biker, bomber, boxer, cacher, carter, clipper, cruiser, dealer, designer, destroyer, driver, ester, fier, flipper, flyer, follower, gaffer, hacker, hamster, kicker, loader, loser, mixer, outsider, pointer, porter, poster, pranker, putter, quinter, ranger, rapper, recorder, reporter, scanner, skipper, spammer, spoiler, sprinter, starter, streamer, supporter, taler, trader, tuner, tweeter, zipper. Proper nouns (Jupiter, Esther, Jennifer, Khmer, Vancouver, Christopher, Miller, Niger, Roger...) were also deliberately left OUT of this pass — the onomastic class is open by construction and no finite word_exceptions list will ever be complete for it; they remain a documented, not a silently missed, gap. This is an ATTESTED-IN-THIS-GOLD-SNAPSHOT extension of the existing carve-out, not a claim of exhaustive coverage: new unambiguous English -er loans and new proper nouns will keep needing individual word_exceptions additions as they are attested in future gold, and the 47 homograph types remain a known gap for whichever future layer gets part-of-speech.\n\nBARE ⟨-ent⟩ 3PL — DOWNSTREAM-RESCORER CEILING. Bare ⟨-ent⟩ stays list-valued (null or empty) because it spells both the mute 3PL verbal inflection and the nasal ending of a noun, adjective or adverb, and only part of speech separates them (Divay & Vitale 1997). A prior draft of this wave tried to carve out the longer 3PL desinences (⟨-aient -èrent -assent -issent -irent -urent⟩) as single-valued endings on the theory that their extra tense/mood morphology made them verb-only. That was wrong on two counts: Laurent (proper noun, gold [lɔʁɑ̃]) ends in the same letters as ⟨-urent⟩'s tail and is not a verb form, and — more seriously — each ending was a plain-string tail rewrite with no stem condition, so it clobbered the stem vowel of any OTHER verb whose 3PL happens to share the letters (courent misread as cour+ent, meurent, paraissent, croissent, puissent). Both failures are inherent to enumerating paradigm cells as context-free string endings rather than modelling the verbal stem; they are dropped and not reintroduced in any form. What IS shipped for ⟨-aient⟩ and ⟨-oient⟩ is the allophone rule FR_ENT_MUTE_AFTER_AI_OI, which has neither failure: it rewrites only the ⟨e⟩ of a final ⟨ent⟩ whose left neighbour is the grapheme ⟨ai⟩ or ⟨oi⟩, so no stem vowel is touched, and no noun or adjective ends in those letters (Martinon 1913: 161). Reaching them correctly needs the same POS layer bare ⟨-ent⟩ is already waiting on (Divay & Vitale 1997).\n\nNASAL VOWEL BLOCKING. A vowel letter plus ⟨n⟩ or ⟨m⟩ spells a nasal vowel only when the nasal letter closes the syllable — that is, only when it is neither doubled nor followed by a vowel letter. When either of those holds, the nasal consonant is a syllable ONSET, it is pronounced, and the vowel in front of it stays oral: ⟨-aine⟩ [ɛn] (Africaine [afʁikɛn]), ⟨-ienne⟩ [jɛn] (Adrienne [adʁjɛn]), ⟨aim-⟩ before a vowel [ɛm] (aimer [ɛme]), against the nasal readings of ⟨-ain⟩, ⟨-ien⟩ and ⟨-aim⟩ when a consonant or the word edge follows (bien [bjɛ̃], ancien [ɑ̃sjɛ̃]) (Tranel 1987 §3 on nasal vowels and their orthographic conditioning; Walker 2001; Fouché 1959). The spec's ⟨an/am/en/em/in/im/on/om/un/um⟩ sequences already get this from the coda condition on FR_NASAL_*; the multigraph spellings ⟨ain aim ein ien oin⟩ carry their nasal in the grapheme itself and need the same condition stated over them, which is what the FR_NASAL_BLOCK_* rules do.\n\nYOD FROM ⟨il⟩ AFTER A VOWEL LETTER. Latin geminate -LL- palatalised to the \"l mouillé\", which in modern French has merged with the glide [j]. After a VOWEL letter, ⟨il⟩ and ⟨ill⟩ therefore spell [j] alone, not [l] or [ij]: travail [tʁavaj], soleil [sɔlɛj], bouteille [butɛj], feuille [fœj], ailleurs [ajœʁ] (Fouché 1959; Tranel 1987 §5 on the glides; Walker 2001). The doubled spellings ⟨aill eill euill ouill ueill⟩ have this value in every position; the single ⟨ail eil euil ouil ueil⟩ have it only when the syllable is closed by the ⟨l⟩ — before a vowel letter the ⟨l⟩ is an ordinary onset and the preceding digraph keeps its own value (aile [ɛl] against ail [aj]). After a CONSONANT letter ⟨ill⟩ keeps the older [ij] (fille [fij], famille [famij]), which the existing context-free ⟨ill⟩ entry already supplies.\n\nASSIBILATION OF ⟨ti⟩ IN LEARNED WORDS. In the Latinate suffixes borrowed into French, ⟨t⟩ before ⟨i⟩ plus a vowel assibilated to [s]. These are ``grammatical_endings`` (word-final-bound), not ``graphemes`` (context-free), because unlike bare ⟨ti⟩ they are morpheme-final chunks that must not fire word-internally (⟨-tionn-⟩ of national, ⟨-tional⟩ of dictionnaire) — precedent: en-GB.json's own ⟨tion stion tial stial⟩ entries. ENDING \"tion\" is [sjɔ̃] (nation) (Fouché 1959; Tranel 1987 §3). ENDING \"stion\" is [stjɔ̃] (question, gestion, bastion) — the change did not apply after ⟨s⟩, where the cluster kept its stop (Fouché 1959; Tranel 1987 §3). ENDING \"tial\" is [sjal] (initial) (Fouché 1959; Tranel 1987 §3). ENDING \"tiel\" is [sjɛl] (partiel) (Fouché 1959; Tranel 1987 §3). ENDING \"tience\" is [sjɑ̃s] (patience) (Fouché 1959; Tranel 1987 §3). ENDING \"cratie\" is [kʁasi] (démocratie, aristocratie) (Martinon 1913, p. 334: la prononciation sifflante est la règle générale, and -cratie is none of the exceptions that he lists on pp. 335-338). ENDING \"emment\" is [amɑ̃] — the adverbs in -emment have the vowel of femme (évidemment, récemment, apparemment) (Martinon 1913, p. 74: les adverbes en -emment, comme fréquemment et ardemment). The assibilation is a property of these suffixes, not of ⟨ti⟩ generally — ordinary ⟨ti⟩ before a vowel stays [tj] (pitié [pitje], moitié) — so it is stated as those suffix spellings and no wider.\n\nDOUBLE CONSONANT LETTERS AND ⟨sc⟩/⟨cc⟩. French has no phonetic geminates: a doubled consonant letter spells a single consonant (Fouché 1959; Tranel 1987 §2). The spec already carried ⟨bb dd ff gg ll mm nn pp rr tt ss⟩; ⟨ck⟩, ⟨kk⟩ and ⟨cqu⟩ are the same single [k] in a different spelling (Annick [anik], Becquart [bəkaʁ]). ⟨cc⟩ and ⟨sc⟩ are the two spellings where the second letter is a ⟨c⟩ that still softens: before a front vowel they are [ks] and [s] (accent [aksɑ̃], Ascension [asɑ̃sjɔ̃]), elsewhere the plain [k] and [sk] (accord [akɔʁ], scandale [skɑ̃dal]) (Fouché 1959).\n\nHONEST RESIDUAL — bare verbal ⟨-ent⟩. The 3PL ⟨-ent⟩ of verbs whose stem does not end in one of the desinences listed above (abattent, abdiquent, abandonnent) stays ambiguous here on purpose: separating it from nominal ⟨-ent⟩ needs part of speech, which this engine does not have (Divay & Vitale 1997). It is a real and measurable residual, not a modelling ceiling.\n\nHONEST RESIDUAL — ⟨-tions⟩ and the other POS collisions. The suffix-bound ⟨ti⟩ assibilation above is stated over spellings, and two French forms share a spelling with those suffixes: the 1PL imperfect/subjunctive in ⟨-tions⟩ of a stem ending in ⟨t⟩ (nous aboutions [abutjɔ̃], nous adaptions [adaptjɔ̃]) is spelled exactly like the plural of a ⟨-tion⟩ noun (nations [nasjɔ̃]), and ⟨-tial⟩ appears in bestial [bɛstjal] with the same ⟨st⟩ context the ⟨-stion⟩ entry covers only for ⟨-tion⟩. Measured against the full fr wikipron gold, this wave improves 9436 words and worsens 155, of which 72 are ⟨-tions⟩ verb forms. Separating them needs part of speech, which this engine does not have (Divay & Vitale 1997), so they are left wrong rather than pinned word by word.\n\nFINAL-CONSONANT DELETION SEES THROUGH THE TRANSPARENT PLURAL. The word-final consonant a root loses (⟨petit⟩ [pəti], ⟨mot⟩ [mo], ⟨nid⟩ [ni], ⟨drap⟩ [dʁa]) is still lost when the plural or 2SG ⟨-s⟩/⟨-x⟩ is written behind it, because that suffix is itself silent and leaves the root-final letter as the word's last audible slot: ⟨petits⟩ [pəti], ⟨mots⟩ [mo], ⟨nids⟩ [ni], ⟨draps⟩ [dʁa], ⟨temps⟩ [tɑ̃] (Tranel 1987 §3 on final-consonant elision and on ⟨-s⟩/⟨-x⟩ as a transparent grammatical marker; Fouché 1959). The engine already carried that transparency for a VOWEL in the last audible slot (the ⟨vie⟩/⟨vies⟩ case), but not for a consonant, so ⟨mots⟩ came out *[mɔt] with the ⟨t⟩ audible and the syllable wrongly closed. The promotion reaches exactly one slot, so a letter further back is untouched and keeps whatever it has: ⟨corps⟩ is [kɔʁ], with ⟨p⟩ silent and ⟨r⟩ pronounced, and ⟨toujours⟩ stays [tuʒuʁ]. The promotion is floored at the word's first slot: with nothing audible in front of it there is no root for the suffix to be transparent TO, and silencing it would delete the word's only segment — ⟨DS⟩, ⟨ts⟩, ⟨ps⟩ would transcribe as the empty string. RESIDUAL: 44 wikipron fr types whose final cluster IS pronounced now lose it. They are three different strata, not one: initialisms read letter by letter (⟨BZDs⟩, ⟨IDS⟩, ⟨TPS⟩, ⟨VPS⟩); NATIVE Latinate adjectives and nouns whose learned final cluster is pronounced (⟨abjects⟩, ⟨abrupts⟩, ⟨exacts⟩, ⟨prompts⟩, ⟨incorrects⟩, ⟨relaps⟩, ⟨karsts⟩); and English/Latin loan plurals (⟨chips⟩, ⟨clips⟩, ⟨biceps⟩, ⟨forceps⟩, ⟨schnaps⟩, ⟨yaourts⟩). All three are open classes — new initialisms and new borrowings keep arriving, and the learned-cluster adjectives are not separable from the regular ones by spelling — so they are left wrong rather than pinned word by word, exactly as the ⟨-er⟩ loanword class above.\n\nTHE CIRCUMFLEX AND THE GRAVE DO NOT CHANGE A VOWEL DIGRAPH'S VALUE. The circumflex on a French vowel digraph is etymological — it marks an ⟨s⟩ the word lost (⟨coste⟩ > ⟨coût⟩, ⟨aoust⟩ > ⟨août⟩, ⟨jeusne⟩ > ⟨jeûne⟩, ⟨maistre⟩ > ⟨maître⟩) — and the digraph keeps the value it has unaccented (Fouché 1959; Tranel 1987 ch. 2). ⟨oû⟩ is ⟨ou⟩ [u] (goût, coûte, voûte, soûl, moût, ragoût); ⟨aî⟩ is ⟨ai⟩ [ɛ] (naît, faîtes, aînesse, maître); ⟨eû⟩ is ⟨eu⟩ [ø]~[œ] (jeûne, eût); ⟨oî⟩ is ⟨oi⟩ [wa] (cloître, croître). Without these keys the tokenizer split them into the plain letter plus the accented letter (⟨o⟩+⟨û⟩ → *[ɔy] for goût, ⟨a⟩+⟨î⟩ → *[ai] for naît), which is neither reading French has. ⟨où⟩ is the same digraph ⟨ou⟩ [u]; its grave is not a phonetic mark at all but the graphic device that keeps the relative/interrogative apart from the conjunction ⟨ou⟩ (Fouché 1959). The claim is about the DIGRAPHS: the single accented letters ⟨î ê â ù û⟩ are untouched and keep their existing values.\n\nINTERVOCALIC ⟨y⟩ COUNTS AS TWO ⟨i⟩. Between two vowel letters, ⟨y⟩ does the work of a vowel-⟨i⟩ and a glide-⟨i⟩ at once: the first joins the preceding vowel letter into that letter's own digraph, the second surfaces as [j] — ⟨royal⟩ is ⟨roi⟩+⟨ial⟩ [ʁwajal], ⟨voyer⟩ [vwaje], ⟨croyons⟩ [kʁwajɔ̃], ⟨appuyer⟩ [apɥije], ⟨payer⟩ [pɛje], ⟨rayon⟩ [ʁɛjɔ̃], ⟨asseyez⟩ [asɛje] (Fouché 1959; Tranel 1987 §5 on the glides; Walker 2001). Stated as positional_graphemes on ⟨oy uy ay ey⟩ with a before_vowel branch, since with no following vowel letter there is no second ⟨i⟩ and only the digraph surfaces: ⟨Roy⟩ [ʁwa], ⟨Puy⟩ [pɥi], ⟨Épinay⟩ [epinɛ]. ⟨ay⟩ carries [ɛj] first and [aj] second, and ⟨ai⟩'s own [ɛ]/[e] alternation is inherited: the [aj] reading is real but minority (⟨mayonnaise⟩ [majɔnɛz], ⟨papaye⟩, ⟨cobaye⟩ against ⟨crayon⟩ [kʁɛjɔ̃], ⟨rayon⟩, ⟨ayez⟩ [ɛje]), so it is ranked, not chosen. RESIDUAL: 55 gold types where ⟨y⟩ after a vowel letter is [ɔj]/[aj] rather than the digraph — the IUPAC acyl nomenclature (benzoyle, alcoyle, halloysite), the ⟨ouïr⟩ forms (oyais, oyait), and onomastic/loan material (boy, arroyo, Haydn, Fayçal). Both strata are open classes; they are documented here rather than pinned. The ⟨pays⟩/⟨paysage⟩ family is a fourth, etymological case — its ⟨ay⟩ is [ei], the trace of an older ⟨païs⟩ hiatus — and the class RE-SHUFFLES rather than simply regressing: 42 types move, the inflected ⟨paysage-⟩ forms improve and the short ones do not, for a net gain of 0.27 PER-units. It is left as measured rather than lexicalised.\n\nWORD-FINAL ⟨ai⟩ IS CLOSE-MID. ⟨ai⟩ with nothing after it is [e] — ⟨j'ai⟩ [ʒe], ⟨vrai⟩ [vʁe], ⟨quai⟩ [ke], ⟨balai⟩, ⟨essai⟩, and the 1SG futures ⟨chanterai⟩ — while ⟨ai⟩ followed by any consonant letter, pronounced or not, is [ɛ]: ⟨mais⟩ [mɛ], ⟨lait⟩ [lɛ], ⟨français⟩ [fʁɑ̃sɛ], ⟨parfait⟩, and the conditionals ⟨chanterais⟩/⟨chanterait⟩ (the loi de position stated for the word's last syllable, Walker 2001; Fouché 1959). Expressed as FR_AI_FINAL_CLOSE_MID, an allophone rule conditioned on followed_by word_boundary — the TRUE word edge, not the WORD_FINAL position, which the transparent ⟨-s⟩/⟨-x⟩ promotion above also reaches. Stated as a word_final positional entry instead, the same claim reads ⟨-ais⟩ as effectively final, turns every conditional into a future and gives ⟨mais⟩ *[me] and ⟨français⟩ *[fʁɑ̃se]; measured on the full wikipron fr gold that variant is 0.0707 against 0.0673 for the rule shipped here. THIS CLAIM IS GOLD-DEPENDENT AND THE TWO GOLD SETS DISAGREE DIAMETRICALLY, so it is recorded as a choice, not as a fact both sources confirm. In wikipron fr (Wiktionary, human-sourced) word-final ⟨ai⟩ is [e] in 1467 types against [ɛ] in 68; in ipadict fr (machine-generated, phonemizer-lineage) it is [ɛ] in 9236 types against [e] in 49. This spec follows wikipron and the reference grammars, on the reasoning that a human-transcribed source outranks a phonemizer's own output for a distinction that is precisely about orthoepic tradition (Walker 2001; Fouché 1959), and that the ipadict PER improves anyway (0.0785 → 0.0768) even though its exact match falls, because the disagreement is one segment deep. The [ɛ] reading is NOT in the beam at any k: FR_AI_FINAL_CLOSE_MID is an allophone rewrite (ɛ→e), which removes the [ɛ] candidate from the lattice rather than demoting it — the same coverage-hole shape documented above for the mute ⟨-ent⟩ reading before its list-valued entry. A downstream consumer targeting the phonemizer convention cannot recover [ɛ] by re-ranking; that would need a spec-level alternative, which is a known lattice hole of this rule. RESIDUAL within wikipron: 67 types whose final ⟨ai⟩ is [ɛ] there too (⟨mai⟩, ⟨lai⟩, ⟨geai⟩, ⟨Tournai⟩) — the 4.4% minority is left wrong rather than lexicalised.\n\nREFUTED IN THIS WAVE — THE UNLIGATED ⟨oe⟩/⟨oeu⟩ SPELLINGS. Adding ⟨oeu⟩ [ø]~[œ] and ⟨oe⟩ [œ] as graphemes, so that the typewriter spellings of ⟨œu⟩/⟨œ⟩ transcribe like the ligature (⟨oeuf⟩, ⟨boeuf⟩, ⟨coeur⟩), measured 0.0674 against 0.0673 — no gain — and broke ⟨coefficient⟩ [kɔefisjɑ̃] → *[kœfisjɛ̃], ⟨moelle⟩ and ⟨Noel⟩, where ⟨oe⟩ is genuinely two vowels. ⟨oe⟩ is a typographic substitution for a character the writer could not type, not a French grapheme, so restoring the ligature is normalisation and belongs upstream of this library (AGENTS.md §7), not in the grapheme table.\n\nEVERY LETTER OF THE ALPHABET HAS A KEY. ⟨à⟩, ⟨æ⟩, ⟨œ⟩ and ⟨ÿ⟩ are letters of the French alphabet, and a letter with no key is dropped from the output (⟨déjà⟩ *[deʒ], ⟨à⟩ empty). ⟨à⟩ is [a], the vowel of ⟨a⟩; the grave only keeps homophones apart (à against a, là against la) — French orthography, Wikipedia, whose letter table gives ⟨a, à⟩ [a] with là and déjà. ⟨æ⟩ is [e] like ⟨é⟩ (cæcum, ex æquo) — the same table, and Prononciation du français, Wikipédia, whose vowel table gives ⟨æ⟩ /e/. ⟨œ⟩ on its own (not in ⟨œu⟩ or ⟨œil⟩) is the Latin rendering of the Greek diphthong ⟨οι⟩ and spells [e] like ⟨é⟩, with a spelling pronunciation [ø] that both sources record as the newer reading (œsophage [ezɔfaʒ] or [øzɔfaʒ], fœtus, cœlacanthe) — French orthography, Wikipedia, on Greek loanwords and on ⟨œ⟩. The [œ] the letter tables list first is the native ⟨œil⟩ family, and that family has keys of its own: ⟨il⟩ and ⟨ill⟩ after ⟨œ⟩ are [j], exactly as after ⟨eu⟩ and ⟨ue⟩ (œil [œj], œillet [œjɛ]) — French orthography, Wikipedia, which names ⟨œ⟩ in its list of the vowels after which ⟨il⟩/⟨ill⟩ is [j]. ⟨ÿ⟩ is [i] and occurs only in proper names (Aÿ [ai], L'Haÿ-les-Roses) — French orthography, Wikipedia. ⟨œ⟩, ⟨œu⟩, ⟨œil⟩, ⟨œill⟩ and ⟨ÿ⟩ are also declared in vowel_graphemes, beside ⟨y⟩: the closed orthographic-vowel inventory does not list ⟨œ⟩ or ⟨ÿ⟩ (⟨œ⟩ does not decompose, and ⟨ÿ⟩ decomposes to ⟨y⟩), so a grapheme that begins with either is not a vowel letter without the declaration. Then an ⟨s⟩ after ⟨œ⟩ is not intervocalic (⟨œsophage⟩ *[esɔfaʒ] for [ezɔfaʒ]), and an ⟨n⟩ before ⟨œu⟩ is read as a coda that nasalises the vowel before it (⟨manœuvre⟩ *[mɑ̃øvʁ] for [manœvʁ], fr.wiktionary). ⟨œu⟩ follows the loi de position exactly as ⟨eu⟩ does, with the same OPEN_SYLLABLE/CLOSED_SYLLABLE entry: [ø] in an open syllable (vœu [vø], nœud [nø]), [œ] in a closed one (cœur [kœʁ], sœur [sœʁ], œuvre [œvʁ], bœuf [bœf]) — French orthography, Wikipedia, which gives ⟨œu⟩ [ø] phonologically finally and [œ] elsewhere; the headword pronunciations are those of fr.wiktionary. RESIDUAL: the plurals œufs and bœufs are [ø] and [bø] with the final ⟨fs⟩ silent; the spec keeps the ⟨f⟩, so they come out [œf] and [bœf]. In a non-final syllable the law is weak for ⟨œu⟩ as for ⟨eu⟩ (écœurer gives [ekøʁe]). Upper-case letters need no keys of their own: the engine folds case before lookup. FUNCTION WORDS (Lexique 3.83, New et al. 2004, column phon): the rules read ⟨et⟩ as ⟨et⟩ as [ɛ], ⟨des mes tes ses ces⟩ as a bare consonant, ⟨cet⟩ as [sɛ] and ⟨sept⟩ as [sɛp]. Lexique gives et [e] (CON, 12909.08), des [de] (ART, 6055.71), ces [se] (1222.51), mes [me] (1102.23), tes [te] (690.24), ses [se] (757.68), cet [sɛt] (499.91) and sept [sɛt] (ADJ, 66.07). Each is a closed-class word with one reading, so each is a whole-word entry in word_exceptions. The ambiguous homographs tous and plus stay out, as before; huit, six and dix keep their final consonant, [ɥit] [sis] [dis], through the rules FR_HUIT_FINAL_T_SOUNDS and FR_NUMERAL_FINAL_X_SOUNDS, and the sandhi rules FR_NUMERAL_MUTE_BEFORE_CONSONANT, FR_HUIT_MUTE_BEFORE_CONSONANT and FR_NUMERAL_Z_BEFORE_VOWEL give their forms before a consonant and before a vowel (Martinon 1913: 328, 345); neuf changes its consonant only before ans and heures, so it stays out. The reading of ⟨les⟩ is above. ELIDED FORMS OF es: Lexique 3.83 lists the elided clitics d', l', n', s' and t' as the bare consonant ([d] [l] [n] [s] [t]) and es as [ɛ] (VER, 1849.07, and AUX, 539.36). The whole-word entries t'es [tɛ] and n'es [nɛ] join the clitic and the host, because the lookup keys on the whole written word and the elided clitic is part of it (word_internal_apostrophe). THE VERB est: the rules read it [ɛs]. Its ⟨st⟩ is mute (Martinon 1913: 331, who names the verb e(st) against the noun est and ouest), and Larousse (s.v. être, Homonymes) lists it with ai, ais, haie and hais, so the entry est is [ɛ]; c'est [sɛ] and n'est [nɛ] read it after the clitic. Lexique 3.83 gives [e] (VER, freqfilms2 19417.69, and AUX, 3318.95); the entry follows Larousse and the [ɛ] of es. The noun est with a pronounced ⟨st⟩ (est-ouest) is not modelled, except for the whole words l'est and d'est. ⟨oê⟩ IS [wa]: poêle [pwal], poêlon, poêler. Martinon (1913, p. 62: ⟨oê⟩ is [wa] in poêle (pwâl) and its derivatives, as ⟨oe⟩ is in moelle). The key passes the first test for a multigraph: [wa] is not ⟨o⟩ plus ⟨ê⟩. The unaccented ⟨oe⟩ of moelle stays out, as the earlier refutation of an ⟨oe⟩ key records (coefficient, Noel). LOANS THAT THE ⟨ch⟩ AND FINAL ⟨g⟩ RULES DO NOT COVER. FR_CH_HARD_BEFORE_SONORANT states Martinon's rule for French words of learned origin (1913: 226); the German loan families chleuh, chlinguer and chnoque keep [ʃ] in every form, which the rule states with word_contains_grapheme_not; Lexique 3.83 (New et al. 2004, column phon: Sl2, Sl5ge, Sl5g, SnOk) gives that reading. Lexique gives kalachnikovs [kalaknikɔv], so that loan takes the rule. FR_G_MUTE_FINAL_AFTER_NASAL states the French final ⟨g⟩ (Martinon 1913: 236); Martinon (1913: 238) gives the pronounced final ⟨g⟩ of foreign words, rotang, ginseng and gong among them. rotang [ʁɔtɑ̃ɡ] follows Martinon, and gong, gongs, ginseng, gang, gangs, bang, bangs, boomerang and slang follow Lexique 3.83 (g§g, Zins@G, g@g, b@g, bum°R@g, sl@g). The class is open: other loans in ⟨-ang⟩ and ⟨-ong⟩, and names such as Washington and Hong Kong, are not entries. ⟨uin⟩ IS [ɥɛ̃]: juin [ʒɥɛ̃], suint [sɥɛ̃], suinter. Martinon (1913: 196) names ui and uin among the groups that are diphthongs in current usage, juin among the examples; Fougeron & Smith (1993: 74) transcribe suint [sɥɛ̃]; Lexique 3.83 juin [ʒɥɛ̃]. It is a grapheme like ⟨ain ein ien oin⟩, which the spec already keys for the same reason: its value is not ⟨ui⟩ [ɥi] plus ⟨n⟩. FR_NASAL_BLOCK_PREVOCALIC_UIN gives it the oral reading before a vowel (ruine [ʁɥin]); no French word writes ⟨uin⟩ before a doubled nasal letter, so the spec states no geminate rule for it. geai is a whole-word entry [ʒɛ] (TLFi; Lexique 3.83 ZE): FR_AI_FINAL_CLOSE_MID would read its final ⟨ai⟩ [e]. IRREGULAR WORDS OF ONE READING: each is a whole-word entry, because the letters cannot state it. femme [fam]: Martinon (1913, p. 64: the word was once pronounced fan-me and the syllable denasalised like that of flamme, «on prononce femme par un a»); TLFi, femme, [fam]. monsieur [məsjø]: Martinon (1913, p. 148: ⟨on⟩ reduced to ⟨o⟩, then «à un e muet (mesieu)»); TLFi, monsieur, [məsjø]. messieurs [mesjø]: TLFi, monsieur, gives the prefix [me-] beside [məsjø], and Martinon (1913, p. 91: «Monsieur, comme messieurs», the final ⟨r⟩ of the ⟨-eur⟩ words no longer sounds) makes the final ⟨r⟩ silent. second [səɡɔ̃]: TLFi, second, [səɡɔ̃], feminine [-ɔ̃:d] and secondement [səɡɔ̃dmɑ̃]. The [ɡ] is the reading of TLFi alone, and TLFi cites older dictionaries that give [k]. TLFi also reports [zɡɔ̃] in le second (Passy 1914, Barbeau-Rodhe 1930) and in mon second (Martinet-Walter 1973); the entry does not take it. secondaire is not an entry: no consulted page gives it. pays [pei]: TLFi, pays, [pei] or [pεi], with Martinon (1913, p. 190: ⟨y⟩ makes a second ⟨i⟩, «pays (pè-i)», and TLFi reports that Martinon holds the form without [j] to be the commoner). Martinon writes è and TLFi gives both [e] and [ɛ]; the entry takes [e] of the open syllable. oeil is the typewriter spelling of the entry œil [œj] (TLFi). The plural yeux [jø] (TLFi, œil, plural [jø]) is not an entry: a glide-initial reading would stop the liaison of six before it (six yeux [siz‿jø]), because the liaison rule of six and dix takes no glide onset. août [u]: TLFi, août, gives [u] or [ut]; it reports [au] and [aut] from Passy (1914) and [au] from Harrap's (1963), which Fouché calls archaic or dialectal. The entry takes [u]. The derivatives aoûter and aoûtat are not entries: TLFi reports uneven use. paon [pɑ̃] and faon [fɑ̃]: TLFi, paon and faon, «exclusivement [pɑ̃], [fɑ̃]»; in the derivatives where the syllable is denasalised TLFi gives paonne [pan], paonneau [pano], faonne [fan], faonner [fane], faonneau [fano]. AN ENTRY FIXES THE LISTED WORD ONLY: an inflected or derived form that no entry lists reads from the letters. PLURALS IN SILENT ⟨s⟩: femmes, seconds, secondes, paons, faons and paonnes equal their singular. No page consulted lists them; each is derived, because the plural ⟨s⟩ is silent in these words. yeux and secondaire are not entries: no page lists secondaire.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -978,7 +1182,7 @@
       "title": "Comment on prononce le français : traité complet de prononciation pratique avec les noms propres et les mots étrangers",
       "publisher": "Larousse, Paris",
       "url": "https://archive.org/details/commentonprononc00martuoft",
-      "pages": "53, 59, 62, 64, 79, 80, 91, 93, 123, 127, 128, 129, 130, 131, 145, 148, 151, 156, 161, 164, 171, 190, 196, 213, 214, 222, 226, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 284, 285, 328, 329, 330, 331, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
+      "pages": "53, 59, 62, 64, 72, 74, 79, 80, 86, 91, 93, 94, 95, 123, 127, 128, 129, 130, 131, 132, 137, 138, 139, 140, 145, 148, 151, 156, 161, 164, 171, 187, 188, 190, 196, 210, 213, 214, 215, 222, 226, 232, 234, 235, 236, 238, 239, 240, 241, 248, 249, 250, 251, 252, 253, 254, 269, 270, 275, 284, 285, 294, 304, 319, 328, 329, 330, 331, 333, 334, 335, 336, 337, 345, 346, 347, 348, 349, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391",
       "notes": "READ (archive.org full scan of the University of Toronto copy; each cited page read in the scan's text). The Paris orthoepic norm of 1913; the allophone rules that cite it give the page and the passage."
     },
     {
@@ -995,11 +1199,11 @@
       "id": "tlfi",
       "author": "ATILF (CNRS and Université de Lorraine)",
       "year": 2026,
-      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai and geai, section Prononciation et orthographe",
+      "title": "Trésor de la langue française informatisé (TLFi), entries femme, monsieur, second, pays, œil, août, paon, faon, quai, vrai, geai, mai, obtenir, observer, absurde, moine, bonheur, instinct, distinct, succinct, amict, tout, subsister and peut-être, section Prononciation et orthographe",
       "publisher": "CNRTL, online edition",
       "url": "https://www.cnrtl.fr/definition/",
       "pages": null,
-      "notes": "READ (saved entry pages). Gives femme [fam], monsieur [məsjø], second [səɡɔ̃] with feminine [-ɔ̃:d], pays [pei] or [pεi], œil [œj] with plural [jø], août [u] or [ut], paon [pɑ̃] with feminine [pan], and faon [fɑ̃] with the derivatives faonne, faonner, paonneau and faonneau. READ (saved entry pages) quai, vrai and geai: quai [ke], [kε] with a quotation of Straka (1981: 210) on the closed [e] of final -ai in geai, quai and gai, while the entries give vrai [vʀε] and geai [ʒε]."
+      "notes": "READ (saved entry pages). Gives femme [fam], monsieur [məsjø], second [səɡɔ̃] with feminine [-ɔ̃:d], pays [pei] or [pεi], œil [œj] with plural [jø], août [u] or [ut], paon [pɑ̃] with feminine [pan], and faon [fɑ̃] with the derivatives faonne, faonner, paonneau and faonneau. READ (saved entry pages) quai, vrai and geai: quai [ke], [kε] with a quotation of Straka (1981: 210) on the closed [e] of final -ai in geai, quai and gai, while the entries give vrai [vʀε] and geai [ʒε]. READ (online): distinct [distɛ̃] or [distɛ̃:kt], amict [ami], tout with the adjective [tu], subsister [sybziste]."
     },
     {
       "id": "oqlf_h_aspire",
@@ -1020,6 +1224,16 @@
       "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23137/la-prononciation/prononciation-des-nombres/prononciation-de-six-et-dix",
       "pages": null,
       "notes": "READ (online). Pronouns six and dix are [sis] [dis] (il lui en reste six à faire); determiners are [siz] [diz] before a vowel or a mute h and [si] [di] before a consonant or an aspirate h (six haricots [siaʁiko]); the nouns are [sis] [dis]. Used for FR_NUMERAL_Z_BEFORE_VOWEL and FR_H_ASPIRE_BLOCKS_LINK."
+    },
+    {
+      "id": "oqlf_liaison",
+      "author": "Office québécois de la langue française",
+      "year": 2024,
+      "title": "Banque de dépannage linguistique : Contextes de liaisons obligatoires; Contextes de liaisons facultatives; Contextes de liaisons interdites; Changements phoniques dans les liaisons",
+      "publisher": "Vitrine linguistique, Office québécois de la langue française",
+      "url": "https://vitrinelinguistique.oqlf.gouv.qc.ca/23545/la-prononciation/liaisons/changements-phoniques-dans-les-liaisons",
+      "pages": null,
+      "notes": "READ (web, 2026-12-29; each page is dated 2024). The four articles state which liaisons are obligatory, optional and excluded, and which nasal vowels lose their nasality in liaison. The other pages: /23549 (obligatoires), /23550 (facultatives), /23552 (interdites). The office writes for Quebec; the rules used here are the ones that it states for French in general, and Martinon (1913) agrees except where a note says so."
     }
   ],
   "wikipedia": [
@@ -1264,6 +1478,20 @@
       "default": [
         "ɛ"
       ]
+    },
+    "oeu": {
+      "open_syllable": [
+        "ø",
+        "œ"
+      ],
+      "closed_syllable": [
+        "œ",
+        "ø"
+      ],
+      "default": [
+        "ø",
+        "œ"
+      ]
     }
   },
   "grammatical_endings": {
@@ -1277,7 +1505,9 @@
     "stion": "stjɔ̃",
     "tial": "sjal",
     "tiel": "sjɛl",
-    "tience": "sjɑ̃s"
+    "tience": "sjɑ̃s",
+    "emment": "amɑ̃",
+    "cratie": "kʁasi"
   },
   "word_exceptions": {
     "mers": "mɛʁ",
@@ -1443,7 +1673,6 @@
     "seconde": "səɡɔ̃d",
     "secondement": "səɡɔ̃dmɑ̃",
     "pays": "pei",
-    "oeil": "œj",
     "août": "u",
     "paon": "pɑ̃",
     "faon": "fɑ̃",
@@ -1458,7 +1687,23 @@
     "paons": "pɑ̃",
     "faons": "fɑ̃",
     "paonnes": "pan",
-    "messieurs": "mesjø"
+    "messieurs": "mesjø",
+    "eu": "y",
+    "eue": "y",
+    "eus": "y",
+    "eues": "y",
+    "eut": "y",
+    "eût": "y",
+    "eûmes": "ym",
+    "eûtes": "yt",
+    "eurent": "yʁ",
+    "eusse": "ys",
+    "eusses": "ys",
+    "eussions": "ysjɔ̃",
+    "eussiez": "ysje",
+    "eussent": "ys",
+    "étions": "etjɔ̃",
+    "tous": "tus"
   },
   "timespan": {
     "start_year": 1300,
@@ -1485,6 +1730,830 @@
       ],
       "followed_by": "vowel",
       "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959)."
+    },
+    {
+      "id": "FR_AI_SCHWA_FAIRE",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "ai"
+      ],
+      "preceded_by_grapheme": [
+        "f"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "vowel",
+      "notes": "The ⟨ai⟩ of the forms and derivatives of faire is [ə] before a single ⟨s⟩ and a vowel: faisons [fəzɔ̃], faisait [fəzɛ], faisant, bienfaisant, satisfaisant, faisable. Martinon (1913, p. 86: ai se réduit à un simple e muet dans les formes de faire et les mots dérivés où ai atone est suivi d'un s: nous faisons, je faisais, nous faisions, faisant, bienfaisant, malfaisant, faisable, faiseur; also faisan, faisane, where he says that [ɛ] gains ground). In French ⟨fais⟩ before a vowel spells only these two families: faisceau and faisselle have another consonant letter after the ⟨s⟩ sound."
+    },
+    {
+      "id": "FR_AI_FINAL_VELAR",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "ai"
+      ],
+      "followed_by": "word_boundary",
+      "preceded_by_phoneme": [
+        "k",
+        "ɡ"
+      ],
+      "source_id": "tlfi",
+      "locator": "entry QUAI, Prononciation et orthographe; Martinon 1913, p. 79",
+      "citation_status": "partial",
+      "notes": "Ordered before FR_AI_FINAL_OPEN: after [k] and [ɡ] the final ⟨ai⟩ of a word of one syllable stays closed: quai [ke], gai [ɡe]. Martinon (1913, p. 79: à Paris, on continue à fermer la finale)."
+    },
+    {
+      "id": "FR_AI_FINAL_OPEN",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "ai"
+      ],
+      "followed_by": "word_boundary",
+      "preceded_by": "consonant",
+      "requires_other_nucleus": false,
+      "word_contains_grapheme_not": [
+        "'ai",
+        "’ai"
+      ],
+      "notes": "Identity rule ordered before FR_AI_FINAL_CLOSE_MID: the final ⟨ai⟩ of a word of one syllable is open: vrai [vʁɛ], mai [mɛ]. Martinon (1913, p. 79: Ai final, sans consonne, était jadis fermé comme é. Il ne l'est plus guère aujourd'hui que dans j'ai; p. 80: mai prononcé mé est tout à fait suranné, et aussi incorrect que vrai prononcé vré). TLFi: VRAI [vʁɛ], MAI [mɛ]. The closed [e] stays for ai and j'ai, for gai and quai (FR_AI_FINAL_VELAR), and for a longer word, where the final ⟨ai⟩ is nearly always a verb ending (je parlai, je ferai)."
+    },
+    {
+      "id": "FR_EMM_INITIAL_NASAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɑ̃",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by": "word_boundary",
+      "followed_by_grapheme": [
+        "mm"
+      ],
+      "notes": "Word-initial ⟨e⟩ before ⟨mm⟩ is the prefix en-, which keeps its nasal vowel before the doubled letter: emmener [ɑ̃məne], emménager, emmêler. Martinon (1913, p. 132: le son nasal s'est maintenu dans les mots de la famille d'en-nui et dans les composés de la préposition en: en-noblir, em-mener, em-ménager). A name such as Emma does not begin with that preposition, and o2i-lexicons reads it."
+    },
+    {
+      "id": "FR_ENN_INITIAL_NASAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɑ̃",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by": "word_boundary",
+      "followed_by_grapheme": [
+        "nn"
+      ],
+      "word_contains_grapheme_not": [
+        "ennem",
+        "enné"
+      ],
+      "notes": "FR_EMM_INITIAL_NASAL before ⟨nn⟩: ennui [ɑ̃nɥi], ennuyer, ennoblir, enneiger. Martinon (1913, p. 132), quoted there. Two beginnings have another vowel: ennemi (p. 74: passé de en-nemi nasal à a-nemi, est devenu depuis e-nemi) and the Greek numeral ennéa-."
+    },
+    {
+      "id": "FR_E_BEFORE_NN_MM",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "nn",
+        "mm"
+      ],
+      "notes": "⟨e⟩ before ⟨nn⟩ or ⟨mm⟩ is [ɛ]: ennemi [ɛnmi], hennir, moyenne [mwajɛn], citoyenne, prenne, gemme. The nasal vowel split into an oral vowel and the consonant. Martinon (1913, p. 74: ennemi, passé de en-nemi nasal à a-nemi, est devenu depuis e-nemi; the same for nenni and hennir). In the last syllable the vowel is open because a pronounced consonant closes it (Féry 2001, pp. 7-8)."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ̃",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "y",
+        "oy",
+        "ay",
+        "ey",
+        "uy",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "Word-final ⟨en⟩ after ⟨y⟩ or ⟨é⟩ is [ɛ̃]: moyen [mwajɛ̃], citoyen, doyen, européen [øʁɔpeɛ̃], lycéen. Martinon (1913, p. 137: tous les mots en -éen et -ien ou -yen se prononcent é-in et i-in ou plutôt yin). The ⟨ien⟩ words have the grapheme ⟨ien⟩."
+    },
+    {
+      "id": "FR_EN_FINAL_AFTER_Y_E_PLURAL",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ̃",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "y",
+        "oy",
+        "ay",
+        "ey",
+        "uy",
+        "é"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_phoneme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "FR_EN_FINAL_AFTER_Y_E behind the silent plural ⟨-s⟩: moyens, citoyens, européens. Martinon (1913, p. 139 note 1: les pluriels en -éens et en -iens ont toujours le son in)."
+    },
+    {
+      "id": "FR_I_AFTER_CLUSTER",
+      "phonemes": [
+        "j"
+      ],
+      "surface": "ij",
+      "grapheme": [
+        "i"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "notes": "After an obstruent and a liquid, ⟨i⟩ before a vowel stays a vowel, and a yod develops behind it: oublier [ublije], ouvrier [uvʁije], février, prière, quatrième, triomphe, voudrions [vudʁijɔ̃]. Martinon (1913, p. 188: la synérèse est impossible quand l'i est précédé de l'un des groupes à liquide finale, bl, br, cl, cr: tri-omphe, oubli-er, pri-ère, meurtri-er, devri-ons, quatri-ème; p. 189: il se développe spontanément un yod, qui s'ajoute à l'i: bri-yoche, meurtri-yer)."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "ijɑ̃",
+      "grapheme": [
+        "ien"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "notes": "FR_IEN_BEFORE_T_C after an obstruent and a liquid: client [klijɑ̃], clientèle. Martinon (1913, p. 188), as FR_I_AFTER_CLUSTER."
+    },
+    {
+      "id": "FR_IEN_AFTER_CLUSTER",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "ijɛ̃",
+      "grapheme": [
+        "ien"
+      ],
+      "preceded_by_phoneme": [
+        "l",
+        "ʁ"
+      ],
+      "preceded_by_phoneme_2": [
+        "p",
+        "b",
+        "t",
+        "d",
+        "k",
+        "ɡ",
+        "f",
+        "v"
+      ],
+      "followed_by": "word_boundary",
+      "notes": "⟨ien⟩ after an obstruent and a liquid: Adrien [adʁijɛ̃], Hadrien. Martinon (1913, p. 188: Adri-en), as FR_I_AFTER_CLUSTER."
+    },
+    {
+      "id": "FR_IEN_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jɑ̃",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "word_contains_grapheme_not": [
+        "tien",
+        "vien",
+        "bien"
+      ],
+      "notes": "⟨ien⟩ before ⟨t⟩ or ⟨c⟩ is [jɑ̃]: science [sjɑ̃s], conscience, expérience, audience, orient, inconvénient, scientifique, client. Martinon (1913, p. 138: la finale -ent a partout le son an, et même les mots en -ient, même ingrédient; il faut excepter toutefois tient et vient et leurs composés; note 3: comédien (yin) et ingrédient (yan), historien (yin) et Orient (yan); p. 140: les finales -ente, -ence have [ɑ̃]). The excepted stems are those of tenir and venir, and bientôt and chrétienté, which are written with bien and chrétien."
+    },
+    {
+      "id": "FR_TIEN_BEFORE_T_C",
+      "phonemes": [
+        "jɛ̃"
+      ],
+      "surface": "jɑ̃",
+      "grapheme": [
+        "ien"
+      ],
+      "followed_by_grapheme": [
+        "t",
+        "c"
+      ],
+      "word_contains_grapheme": [
+        "atien",
+        "otien",
+        "itien"
+      ],
+      "notes": "FR_IEN_BEFORE_T_C for ⟨-tient⟩ and ⟨-tience⟩ behind ⟨a⟩, ⟨o⟩ or ⟨i⟩: patient [pasjɑ̃], patience, impatienter, quotient. The forms of tenir have another letter there (contient, détient, obtient, appartient, soutient). Martinon (1913, p. 138, as above; p. 333: patient and patience have the hissing t)."
+    },
+    {
+      "id": "FR_TI_T_AFTER_S",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "t",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "s",
+        "x"
+      ],
+      "followed_by_grapheme": [
+        "i",
+        "ien"
+      ],
+      "notes": "Identity rule ordered before FR_T_SIBILANT_LEARNED and FR_TION_SIBILANT: after ⟨s⟩ the ⟨t⟩ keeps its stop, questionner [kɛstjɔne], gestionnaire, bastionner, bestiaux. Martinon (1913, p. 335: tous les mots dans lesquels le t est déjà précédé d'une sifflante, bastion, question, immixtion)."
+    },
+    {
+      "id": "FR_T_SIBILANT_LEARNED",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_2": "vowel",
+      "word_contains_grapheme": [
+        "tiel",
+        "tieu",
+        "tial",
+        "tiau",
+        "tiaire",
+        "tiemm"
+      ],
+      "word_contains_grapheme_not": [
+        "antial"
+      ],
+      "notes": "⟨t⟩ is [s] in the learned endings ⟨-tiel⟩, ⟨-tieux⟩, ⟨-tial⟩, ⟨-tiaire⟩ and their derivatives: essentiel, essentiellement, partiel, initial, spatial, ambitieux [ɑ̃bisjø], tertiaire. Martinon (1913, p. 333: à presque tous les mots en -tiaire, -tiel, -tieux, -tion, avec tous leurs dérivés: tertiaire, torrentiel, ambitieux, nuptial, patient, patience; p. 334: la prononciation sifflante est la règle générale). ⟨-tiemment⟩ is the adverb of an adjective in ⟨-tient⟩ (patiemment). Behind ⟨s⟩ the stop stays (FR_TI_T_AFTER_S), and the verb endings (portiez), -tié, -tier, -tière and -tième keep [t] (335-336). So does the prefix anti- before ⟨al⟩ (antialcoolique)."
+    },
+    {
+      "id": "FR_T_SIBILANT_TIEN",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "a",
+        "o",
+        "i",
+        "ï",
+        "p"
+      ],
+      "followed_by_grapheme": [
+        "ien"
+      ],
+      "notes": "⟨t⟩ is [s] before ⟨ien⟩ when ⟨a⟩, ⟨o⟩, ⟨i⟩, ⟨ï⟩ or ⟨p⟩ stands before it: patient [pasjɑ̃], quotient, vénitien [venisjɛ̃], haïtien, égyptien. Martinon (1913, p. 333: les mots en -tien; patient, patience; p. 337: le t est sifflant dans tous les autres mots en -tien, after chrétien, antienne and the words of tenir). The forms of tenir have ⟨n⟩, ⟨é⟩, ⟨e⟩, ⟨b⟩, ⟨r⟩ or ⟨u⟩ there (contient, détient, retient, obtient, appartient, soutien)."
+    },
+    {
+      "id": "FR_TION_SIBILANT",
+      "phonemes": [
+        "t"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "t"
+      ],
+      "followed_by_grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme_2": [
+        "o"
+      ],
+      "followed_by_phoneme_3": [
+        "n"
+      ],
+      "notes": "⟨t⟩ is [s] in ⟨tion⟩ inside a word, as in the ending: national [nasjɔnal], international, fonctionne [fɔ̃ksjɔn], révolutionnaire, traditionnel. Martinon (1913, p. 333: -tion, avec tous leurs dérivés: nation, national; p. 334: la prononciation sifflante est la règle générale). A final -tion or -tions is the ending \"tion\"; the verb form after nous is FR_TIONS_VERB_AFTER_NOUS."
+    },
+    {
+      "id": "FR_B_DEVOICED_BEFORE_S_T",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "p",
+      "grapheme": [
+        "b"
+      ],
+      "followed_by_phoneme": [
+        "s",
+        "t",
+        "sk"
+      ],
+      "word_contains_grapheme_not": [
+        "subsi"
+      ],
+      "source_id": "tlfi",
+      "locator": "entries OBTENIR, OBSERVER and ABSURDE, Prononciation et orthographe",
+      "notes": "⟨b⟩ is [p] before a voiceless ⟨s⟩ or ⟨t⟩: absolument [apsɔlymɑ̃], absence, obscur, observer, obtenir [ɔptəniʁ], subtil. TLFi: OBTENIR [ɔptəniːʁ], OBSERVER [ɔpsɛʁve], ABSURDE /apsyʁd/. ⟨b⟩ stays [b] in ⟨subsi⟩, where the ⟨s⟩ is voiced: TLFi SUBSISTER [sybziste], SUBSIDE [sybzid], SUBSIDIAIRE [sybzidjɛːʁ], but SUBSÉQUENT [sypsekɑ̃]. The [z] is not written here; o2i-lexicons has these words."
+    },
+    {
+      "id": "FR_B_MUTE_FINAL_MB",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "",
+      "grapheme": [
+        "b"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme": [
+        "omb"
+      ],
+      "followed_by": "word_boundary",
+      "followed_by_grapheme_not": [
+        "e",
+        "es"
+      ],
+      "notes": "⟨b⟩ is mute in a final ⟨-omb⟩: plomb [plɔ̃], aplomb, surplomb. In jambe and tombe a mute ⟨e⟩ follows, and the ⟨b⟩ sounds. Martinon (1913, p. 210: à la fin des mots, le b, très rare dans les mots proprement français, ne s'y prononce pas: plomb, aplomb, surplomb)."
+    },
+    {
+      "id": "FR_B_MUTE_FINAL_MB_PLURAL",
+      "phonemes": [
+        "b"
+      ],
+      "surface": "",
+      "grapheme": [
+        "b"
+      ],
+      "preceded_by_grapheme": [
+        "m"
+      ],
+      "word_contains_grapheme": [
+        "omb"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "FR_B_MUTE_FINAL_MB behind the silent plural ⟨-s⟩: plombs, aplombs. Martinon (1913, p. 210)."
+    },
+    {
+      "id": "FR_ILL_INITIAL",
+      "phonemes": [
+        "ij"
+      ],
+      "surface": "il",
+      "grapheme": [
+        "ill"
+      ],
+      "preceded_by": "word_boundary",
+      "notes": "Word-initial ⟨ill⟩ is [il], never the yod: illusion [ilyzjɔ̃], illégal, illustre, illuminer. Martinon (1913, p. 270: en tête des mots, le préfixe il- reste distinct devant un l; en tout cas, on ne mouille jamais)."
+    },
+    {
+      "id": "FR_MN_ORAL_A",
+      "phonemes": [
+        "a"
+      ],
+      "surface": "a",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_phoneme_2": [
+        "n"
+      ],
+      "notes": "Ordered before the FR_NASAL rules: the vowel before ⟨mn⟩ is oral, amnistie [amnisti], damner [dane]. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+    },
+    {
+      "id": "FR_MN_ORAL_E",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_phoneme_2": [
+        "n"
+      ],
+      "notes": "Ordered before the FR_NASAL rules: the vowel before ⟨mn⟩ is oral, indemne [ɛ̃dɛmn]. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+    },
+    {
+      "id": "FR_MN_ORAL_I",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "i",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_phoneme_2": [
+        "n"
+      ],
+      "notes": "Ordered before the FR_NASAL rules: the vowel before ⟨mn⟩ is oral, hymne [imn], gymnase [ʒimnaz]. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+    },
+    {
+      "id": "FR_MN_ORAL_O",
+      "phonemes": [
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_phoneme_2": [
+        "n"
+      ],
+      "notes": "Ordered before the FR_NASAL rules: the vowel before ⟨mn⟩ is oral, calomnie [kalɔmni], omnibus, automne [otɔn]. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+    },
+    {
+      "id": "FR_MN_ORAL_U",
+      "phonemes": [
+        "y"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "u"
+      ],
+      "followed_by_grapheme": [
+        "m"
+      ],
+      "followed_by_phoneme_2": [
+        "n"
+      ],
+      "notes": "Ordered before the FR_NASAL rules: the ⟨um⟩ of circumnavigation is [ɔm]. Martinon (1913, p. 122: à l'intérieur de certains mots composés, d'origine latine, comme triumvirat ou circumnavigation)."
+    },
+    {
+      "id": "FR_M_MUTE_OMNE",
+      "phonemes": [
+        "m"
+      ],
+      "surface": "",
+      "grapheme": [
+        "m"
+      ],
+      "preceded_by_grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "omne"
+      ],
+      "notes": "The ⟨m⟩ of a final ⟨-omne⟩ is mute: automne [otɔn], against automnal [otɔmnal]. Martinon (1913, p. 275: l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne). The stem of damner is in the French fragment of o2i-lexicons."
+    },
+    {
+      "id": "FR_M_KEPT_IN_MN",
+      "phonemes": [
+        "m"
+      ],
+      "surface": "m",
+      "grapheme": [
+        "m"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "notes": "Identity rule ordered before FR_NASAL_ABSORB: the ⟨m⟩ of ⟨mn⟩ is pronounced, calomnie [kalɔmni], automnal [otɔmnal]. Martinon (1913, p. 275: on prononce aujourd'hui l'm et l'n dans indemne, indemniser, ainsi que dans automnal, aussi bien que dans calomnie, amnistie, omnibus et tous les mots récents; l'm s'est amuï dans damner et ses dérivés, ainsi que dans automne)."
+    },
+    {
+      "id": "FR_NH_ORAL_I",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "i"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "h"
+      ],
+      "followed_by_3": "vowel",
+      "notes": "Ordered before the FR_NASAL rules: before a mute ⟨h⟩ and a vowel the ⟨n⟩ opens the next syllable, so ⟨inh-⟩ has the oral vowel: inhabituel [inabityɛl], inhumain, inhérent. Martinon (1913, p. 249 note 1: l'h, évidemment inutile dans malheur ou inhabile; enhardir keeps the nasal, its h is aspirated)."
+    },
+    {
+      "id": "FR_NH_ORAL_O",
+      "phonemes": [
+        "ɔ"
+      ],
+      "surface": "ɔ",
+      "grapheme": [
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme_2": [
+        "h"
+      ],
+      "followed_by_3": "vowel",
+      "notes": "FR_NH_ORAL_I for ⟨onh⟩: bonheur [bɔnœʁ], bonhomme [bɔnɔm]. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I; TLFi BONHEUR [bɔnœːʁ]."
+    },
+    {
+      "id": "FR_NH_KEPT",
+      "phonemes": [
+        "n"
+      ],
+      "surface": "n",
+      "grapheme": [
+        "n"
+      ],
+      "preceded_by_grapheme": [
+        "i",
+        "o"
+      ],
+      "followed_by_grapheme": [
+        "h"
+      ],
+      "followed_by_2": "vowel",
+      "notes": "Identity rule ordered before FR_NASAL_ABSORB: the ⟨n⟩ of ⟨inh⟩ and ⟨onh⟩ is pronounced, inhabile, bonheur. Martinon (1913, p. 249 note 1), as FR_NH_ORAL_I."
+    },
+    {
+      "id": "FR_S_HARD_AFTER_NASAL",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "ain",
+        "aim",
+        "ein",
+        "ien",
+        "oin"
+      ],
+      "notes": "⟨s⟩ between a nasal vowel and another vowel stays [s]: ainsi [ɛ̃si], bienséance. The rule covers the nasal multigraphs, after which the ⟨s⟩ looks intervocalic. Martinon (1913, p. 319: entre une voyelle nasale et une autre voyelle, l's reste dur)."
+    },
+    {
+      "id": "FR_S_VOICED_TRANS",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "z",
+      "grapheme": [
+        "s"
+      ],
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "word_contains_grapheme": [
+        "transa",
+        "transo",
+        "transu",
+        "transh",
+        "transig",
+        "transit"
+      ],
+      "notes": "⟨s⟩ of the prefix trans- before a vowel is [z]: transition [tʁɑ̃zisjɔ̃], transaction, transatlantique, transiger, transit, transhumant. Martinon (1913, p. 319: avec le préfixe trans-, c'est un z qu'on entend, sans exception; transe, transi, transir and transept have [s]). The letters after the prefix are the vowels; only ⟨i⟩ needs one letter more, to leave transi and transir out."
+    },
+    {
+      "id": "FR_AY_BEFORE_S",
+      "phonemes": [
+        "ɛ"
+      ],
+      "surface": "ei",
+      "grapheme": [
+        "ay"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "vowel",
+      "notes": "⟨ay⟩ before ⟨s⟩ and a vowel is two syllables: paysan [peizɑ̃], paysage [peizaʒ], dépayser. Martinon (1913, p. 190: pays (pè-i), et par suite payse, paysan, paysage, dépayser, malgré la consonne articulée qui suit). French has this spelling only in the family of pays."
+    },
+    {
+      "id": "FR_OEUFS_CLOSED",
+      "phonemes": [
+        "œ"
+      ],
+      "surface": "ø",
+      "grapheme": [
+        "œu",
+        "oeu"
+      ],
+      "followed_by_grapheme": [
+        "f"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "notes": "The vowel of ⟨œuf⟩ closes in the plural, where the ⟨f⟩ is mute: œufs [ø], bœufs [bø], against œuf [œf]. Martinon (1913, p. 232: œu(fs) et bœu(fs) sont presque aujourd'hui les seuls mots qui se prononcent encore au pluriel autrement qu'au singulier)."
+    },
+    {
+      "id": "FR_F_MUTE_OEUFS",
+      "phonemes": [
+        "f"
+      ],
+      "surface": "",
+      "grapheme": [
+        "f"
+      ],
+      "preceded_by_grapheme": [
+        "œu",
+        "oeu"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "followed_by_2": "word_boundary",
+      "notes": "The ⟨f⟩ of œufs and bœufs is mute before the plural ⟨-s⟩. Martinon (1913, p. 232), as FR_OEUFS_CLOSED."
+    },
+    {
+      "id": "FR_Y_INITIAL_GLIDE",
+      "phonemes": [
+        "i"
+      ],
+      "surface": "j",
+      "grapheme": [
+        "y"
+      ],
+      "word_initial": true,
+      "followed_by": "vowel",
+      "notes": "Word-initial ⟨y⟩ before a vowel is the glide [j]: yeux [jø], yaourt [jauʁt], yoga, yacht. Martinon (1913, p. 358: devant un y grec suivi d'une voyelle, cet y fait fonction de semi-voyelle; p. 375: les yeux, with the [z] of zyeux)."
+    },
+    {
+      "id": "FR_E_CLOSED_LESQUELS",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "e",
+      "grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "lesquel",
+        "desquel",
+        "mesdam",
+        "mesdemois"
+      ],
+      "notes": "The article in lesquels, lesquelles, desquels and mesdames keeps its close [e]: lesquels [lekɛl], mesdames [medam]. Martinon (1913, p. 72: l'e généralement fermé de mes, les, des reste fermé aussi dans les composés, mesdames, lesquels, desquels)."
+    },
+    {
+      "id": "FR_S_MUTE_LESQUELS",
+      "phonemes": [
+        "s"
+      ],
+      "surface": "",
+      "grapheme": [
+        "s"
+      ],
+      "followed_by_grapheme": [
+        "qu",
+        "d"
+      ],
+      "word_contains_grapheme": [
+        "lesquel",
+        "desquel",
+        "mesdam",
+        "mesdemois"
+      ],
+      "notes": "The ⟨s⟩ of the article in lesquels, desquels and mesdames is mute, as in les, des and mes. Martinon (1913, p. 72), as FR_E_CLOSED_LESQUELS."
+    },
+    {
+      "id": "FR_X_MUTE_AUXQUELS",
+      "phonemes": [
+        "ks"
+      ],
+      "surface": "",
+      "grapheme": [
+        "x"
+      ],
+      "followed_by_grapheme": [
+        "qu"
+      ],
+      "word_contains_grapheme": [
+        "auxquel"
+      ],
+      "notes": "The ⟨x⟩ of the article in auxquels and auxquelles is mute, as in aux: auxquels [okɛl]. The same composition as lesquels and desquels: Martinon (1913, p. 72)."
+    },
+    {
+      "id": "FR_C_MUTE_SPECT",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_2": "word_boundary",
+      "word_contains_grapheme": [
+        "spect",
+        "inct",
+        "amict"
+      ],
+      "notes": "The ⟨c⟩ of a final ⟨-spect⟩ or ⟨-inct⟩ and of amict is mute, as the ⟨t⟩ is: respect [ʁɛspɛ], aspect, suspect, instinct [ɛ̃stɛ̃], distinct [distɛ̃], amict [ami]. Martinon (1913, p. 215: aspect, respect, suspect, circonspect; p. 330: il ne faut plus excepter que les mots en -spect, amict et instinct). For distinct and succinct he has the sounded [kt]. The later TLFi has the mute reading first: INSTINCT [ɛ̃stɛ̃], DISTINCT [distɛ̃] ou [distɛ̃ːkt], and it says that many dictionaries admit both readings for distinct, indistinct and succinct. AMICT [ami]."
+    },
+    {
+      "id": "FR_C_MUTE_SPECT_PLURAL",
+      "phonemes": [
+        "k"
+      ],
+      "surface": "",
+      "grapheme": [
+        "c"
+      ],
+      "followed_by_grapheme": [
+        "t"
+      ],
+      "followed_by_phoneme_2": [
+        "s"
+      ],
+      "followed_by_3": "word_boundary",
+      "word_contains_grapheme": [
+        "spects",
+        "incts",
+        "amicts"
+      ],
+      "notes": "FR_C_MUTE_SPECT behind the silent plural ⟨-s⟩: aspects, suspects, instincts. Martinon (1913, p. 330)."
+    },
+    {
+      "id": "FR_CT_FINAL_SOUNDS",
+      "phonemes": [
+        ""
+      ],
+      "surface": "t",
+      "grapheme": [
+        "t"
+      ],
+      "preceded_by_grapheme": [
+        "c"
+      ],
+      "word_final": true,
+      "word_contains_grapheme_not": [
+        "spect",
+        "inct",
+        "amict"
+      ],
+      "notes": "A final ⟨-ct⟩ is [kt]: contact [kɔ̃takt], direct, exact, correct, intact, verdict, strict, district. Martinon (1913, p. 330: le t sonne après et avec les consonnes c, l, p, s; il ne faut plus excepter que les mots en -spect, amict et instinct, mais non exact, object, verdict, district, succinct et distinct, ni aucun autre). ⟨-spect⟩, ⟨-inct⟩ and amict are FR_C_MUTE_SPECT."
     },
     {
       "id": "FR_NASAL_BLOCK_GEMINATE_AIN",
@@ -1595,12 +2664,12 @@
       "phonemes": [
         "wɛ̃"
       ],
-      "surface": "wɛn",
+      "surface": "wan",
       "grapheme": [
         "oin"
       ],
       "followed_by": "vowel",
-      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959)."
+      "notes": "A vowel letter plus ⟨n⟩/⟨m⟩ spells a nasal vowel only when that nasal letter is neither doubled nor followed by a vowel letter; otherwise the nasal consonant is an onset and the vowel stays oral (Tranel 1987 §3; Walker 2001; Fouché 1959). The oral vowel that comes back is the one of ⟨oi⟩: moine [mwan], avoine, chanoine, patrimoine (TLFi MOINE [mwan])."
     },
     {
       "id": "FR_NASAL_BLOCK_GEMINATE_OIN",
@@ -2087,9 +3156,10 @@
         "c"
       ],
       "followed_by_grapheme": [
-        "œu"
+        "œu",
+        "oeu"
       ],
-      "notes": "⟨c⟩ before ⟨œu⟩ is hard [k] (cœur [kœʁ], écœurer), although ⟨œ⟩ is a front vowel letter: ⟨œu⟩ is the native ⟨eu⟩ vowel written with an ⟨o⟩ that imitates the Latin spelling, and a ⟨c⟩ before it stays [k]. Before a bare ⟨œ⟩, which is Greek ⟨οι⟩, ⟨c⟩ softens as before ⟨é⟩ (cœlacanthe [selakɑ̃t]). French orthography, Wikipedia: after ⟨c⟩, ⟨œ⟩ gives [k] in some words (cœur) and [s] in others (cœlacanthe), and the [s] reading is the one before ⟨æ⟩ and ⟨œ⟩ in scientific terms of Latin and Greek origin. ⟨ch⟩ before ⟨œu⟩ in chœur [kœʁ] is FR_CH_HARD_BEFORE_OEU (Martinon 1913: 222). Stated as a rule on ⟨c⟩, not as a ⟨cœu⟩ key: a ⟨cœu⟩ key would pass none of the three key tests, because its value [kœ] is the concatenation of a hard ⟨c⟩ and ⟨œu⟩. Source: TLFi chœur, Prononc. [kœ:ʀ], 'Homon. cœur', so cœur is [kœ:ʀ] too (cnrtl.fr/definition/chœur; saved in Papers/Languages/Romance/French/cnrtl_choeur.html)."
+      "notes": "⟨c⟩ before ⟨œu⟩ is hard [k] (cœur [kœʁ], écœurer), although ⟨œ⟩ is a front vowel letter: ⟨œu⟩ is the native ⟨eu⟩ vowel written with an ⟨o⟩ that imitates the Latin spelling, and a ⟨c⟩ before it stays [k]. Before a bare ⟨œ⟩, which is Greek ⟨οι⟩, ⟨c⟩ softens as before ⟨é⟩ (cœlacanthe [selakɑ̃t]). French orthography, Wikipedia: after ⟨c⟩, ⟨œ⟩ gives [k] in some words (cœur) and [s] in others (cœlacanthe), and the [s] reading is the one before ⟨æ⟩ and ⟨œ⟩ in scientific terms of Latin and Greek origin. ⟨ch⟩ before ⟨œu⟩ in chœur [kœʁ] is FR_CH_HARD_BEFORE_OEU (Martinon 1913: 222). Stated as a rule on ⟨c⟩, not as a ⟨cœu⟩ key: a ⟨cœu⟩ key would pass none of the three key tests, because its value [kœ] is the concatenation of a hard ⟨c⟩ and ⟨œu⟩. Source: TLFi chœur, Prononc. [kœ:ʀ], 'Homon. cœur', so cœur is [kœ:ʀ] too (cnrtl.fr/definition/chœur; saved in Papers/Languages/Romance/French/cnrtl_choeur.html). ⟨oeu⟩ is ⟨œu⟩ typed without the ligature (coeur, choeur)."
     },
     {
       "id": "FR_AI_FINAL_CLOSE_MID",
@@ -2255,9 +3325,10 @@
         "ch"
       ],
       "followed_by_grapheme": [
-        "œu"
+        "œu",
+        "oeu"
       ],
-      "notes": "⟨ch⟩ before ⟨œu⟩ is [k]: chœur [kœʁ], chœurs. Martinon (1913, p. 222: co is said in all the words that begin with chol- and chor-, choléra, chorus, choral, 'avec c(h)œur, et leurs dérivés'). The ⟨œu⟩ is the native vowel written with the ⟨o⟩ of the Latin chorus, as in cœur, whose ⟨c⟩ FR_C_HARD_BEFORE_OEU keeps hard. The words in chol- and chor- are not stated: Cholet keeps [ʃ]."
+      "notes": "⟨ch⟩ before ⟨œu⟩ is [k]: chœur [kœʁ], chœurs. Martinon (1913, p. 222: co is said in all the words that begin with chol- and chor-, choléra, chorus, choral, 'avec c(h)œur, et leurs dérivés'). The ⟨œu⟩ is the native vowel written with the ⟨o⟩ of the Latin chorus, as in cœur, whose ⟨c⟩ FR_C_HARD_BEFORE_OEU keeps hard. The words in chol- and chor- are not stated: Cholet keeps [ʃ]. ⟨oeu⟩ is ⟨œu⟩ typed without the ligature (coeur, choeur)."
     },
     {
       "id": "FR_P_MUTE_FINAL_MPT",

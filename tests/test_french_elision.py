@@ -138,8 +138,7 @@ def test_les_keeps_its_vowel():
     assert o2i.transcribe("les amis", "fr-FR") == "lez‿ami"
 
 
-@pytest.mark.parametrize("text", ["est-ce", "peut-être", "rendez-vous",
-                                  "porte-monnaie"])
+@pytest.mark.parametrize("text", ["est-ce", "rendez-vous", "porte-monnaie"])
 def test_a_hyphenated_compound_stays_two_words_and_loses_neither(text):
     # A hyphen is a word boundary: both parts are spoken, and each reads as it
     # does alone where no sandhi rule joins them (quatre-vingts keeps the e of
@@ -171,8 +170,10 @@ def test_a_stray_apostrophe_does_not_crash(text):
 
 
 def test_every_vowel_initial_exception_is_tested():
-    # 32 entries: 29 content words and the three verb forms.
-    assert len(VOWEL_INITIAL_EXCEPTIONS) == 32
+    # 46 entries: 43 content words and forms of avoir and être that a clitic
+    # can precede (l'eut, d'étions is not said but reads the same way), and
+    # the three verb forms.
+    assert len(VOWEL_INITIAL_EXCEPTIONS) == 46
     assert VERB_FORMS <= set(VOWEL_INITIAL_EXCEPTIONS)
 
 

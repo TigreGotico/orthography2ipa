@@ -30,8 +30,9 @@ def test_ent_after_ai_and_oi_is_mute(text, expected):
 @pytest.mark.parametrize("text, expected", [
     # Bare ⟨-ent⟩ keeps its deferred nasal reading (ENDING "ent").
     ("vent", "vɑ̃"), ("moment", "mɔmɑ̃"), ("le couvent", "lə kuvɑ̃"),
-    # ⟨-ient⟩ is not ⟨ai⟩ or ⟨oi⟩: client keeps its nasal vowel.
-    ("client", "kljɛ̃"),
+    # ⟨-ient⟩ is not ⟨ai⟩ or ⟨oi⟩: client keeps a nasal vowel, [ɑ̃] with the
+    # diaeresis of ⟨cli-⟩ (Martinon 1913: 137, 187).
+    ("client", "klijɑ̃"),
 ])
 def test_other_ent_endings_are_untouched(text, expected):
     assert _t(text) == expected
@@ -383,7 +384,7 @@ def test_numeral_sandhi_counter_cases(text, expected):
     ("dix-sept", "dis sɛt"), ("dix-huit", "diz ɥit"), ("dix-neuf", "diz nœf"),
     ("soixante-dix-sept", "swasɑ̃t dis sɛt"),
     ("dix-huit", "diz ɥit"),
-    ("le huit mai", "lə ɥit me"), ("le six mai", "lə sis me"),
+    ("le huit mai", "lə ɥit mɛ"), ("le six mai", "lə sis mɛ"),
     ("le dix janvier", "lə dis ʒɑ̃vje"),
     ("neuf heures", "nœv‿œʁ"), ("dix-neuf heures", "diz nœv‿œʁ"),
     # neuf ans reads the spelling of ans (tests/test_french_sandhi_spelling.py).

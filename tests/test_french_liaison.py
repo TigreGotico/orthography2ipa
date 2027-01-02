@@ -1,17 +1,20 @@
 """French obligatory liaison (issue #1836).
 
 A final consonant that is silent elsewhere sounds before a vowel-initial word
-when the two words are closely tied. Only the liaisons that the source calls
-obligatory are written. Each case is cited by page from Martinon, *Comment on
+when the two words are closely tied. The liaisons that the source calls
+obligatory are written, and two optional ones, whose rules say so. Each case is cited by page from Martinon, *Comment on
 prononce le français* (Larousse, 1913), read in the archive.org scan
 (https://archive.org/details/commentonprononc00martuoft); the h aspiré words
 also from the OQLF list (Banque de dépannage linguistique, La prononciation du
 h aspiré, read 2026-11-26) and Tranel (1995: 1). The expected IPA is written
 here, never read back from the engine, and each rule has counter-cases.
 """
+import re
+
 import pytest
 
 import orthography2ipa as o2i
+from orthography2ipa.registry import get
 
 
 def _t(text, code="fr-FR"):
@@ -28,7 +31,7 @@ def _t(text, code="fr-FR"):
     ("trois hommes", "tʁwaz‿ɔm"), ("quatre-vingts ans", "katʁə vɛ̃z‿ɑ̃"),
     ("deux cents ans", "dø sɑ̃z‿ɑ̃"), ("chez elle", "ʃez‿ɛl"),
     ("sans amour", "sɑ̃z‿amuʁ"), ("très utile", "tʁɛz‿ytil"),
-    ("dès à présent", "dɛz‿a pʁezɑ̃"), ("les yeux", "lez‿iø"),
+    ("dès à présent", "dɛz‿a pʁezɑ̃"), ("les yeux", "lez‿jø"),
     ("les oiseaux", "lez‿wazo"), ("les héroïnes", "lez‿eʁɔin"),
     ("les hôtels", "lez‿otɛl"), ("les uns", "lez‿œ̃"),
 ])
@@ -86,7 +89,7 @@ def test_a_mute_h_after_the_humer_stem_still_links(text, expected):
     assert _t(text) == expected
 
 
-# Martinon (1913: 363-366): est, sont, ont, tout, quand, quant, dont, grand
+# Martinon (1913: 363-366): est, était, sont, ont, avait, tout, quand, quant, dont, grand
 # link with [t]; not before et or ou (366: il est grand et fort; 367: le tout
 # et la partie).
 @pytest.mark.parametrize("text, expected", [
@@ -94,6 +97,10 @@ def test_a_mute_h_after_the_humer_stem_still_links(text, expected):
     ("ils sont arrivés", "il sɔ̃t‿aʁive"), ("tout à fait", "tut‿a fɛ"),
     ("quand il viendra", "kɑ̃t‿il vjɛ̃dʁa"), ("dont il est", "dɔ̃t‿il ɛ"),
     ("quant à", "kɑ̃t‿a"), ("tout est fini", "tut‿ɛ fini"),
+    # 363: "avait" and "était" without the link are incorrect. The noun "fois" links to nothing.
+    ("il était une fois une reine", "il etɛt‿yn fwa yn ʁɛn"), ("il y avait une fois un roi", "il i avɛt‿yn fwa œ̃ ʁwa"),
+    ("elle avait un chat", "ɛl avɛt‿œ̃ ʃa"), ("ils étaient à Paris", "ilz‿etɛt‿a paʁi"), ("c'était un roi", "setɛt‿œ̃ ʁwa"),
+    ("ce serait une erreur", "sə səʁɛt‿yn‿eʁœʁ"), ("il était et reste", "il etɛ e ʁɛst"),
     ("grand et fort", "ɡʁɑ̃ e fɔʁ"), ("le tout et la partie", "lə tu e la paʁti"),
     # Martinon (1913: 365-366) links grand only before its noun; two words
     # cannot show the noun, so grand does not link (il est grand aussi).
@@ -231,7 +238,7 @@ def test_the_h_aspire_stems_are_written_once():
 # six, dix and huit take the form they have before a consonant (345).
 @pytest.mark.parametrize("text, expected", [
     ("dix watts", "di wat"), ("huit whiskies", "ɥi wiski"),
-    ("six onzièmes", "si ɔ̃zjɛm"), ("huit onzièmes", "ɥi ɔ̃zjɛm"), ("six yeux", "siz‿iø"),
+    ("six onzièmes", "si ɔ̃zjɛm"), ("huit onzièmes", "ɥi ɔ̃zjɛm"), ("six yeux", "siz‿jø"),
     # Martinon (1913: 346): six-huit, the musical measure, keeps a hard s.
     ("six-huit", "sis ɥit"),
 ])
@@ -303,4 +310,150 @@ def test_six_drops_its_consonant_before_a_y_glide():
     ("trente-six enfants", "tʁɑ̃t siz‿ɑ̃fɑ̃"),
 ])
 def test_six_and_dix_keep_their_s_before_a_function_word(text, expected):
+    assert _t(text) == expected
+
+
+# OQLF, Banque de dépannage linguistique, "Changements phoniques dans les
+# liaisons" (2024) and Martinon (1913: 386-388): bon links with [n] and loses
+# the nasality of its vowel. The adjectives in ⟨-ain -ein -ien -yen⟩ do so too;
+# they are words, so o2i-lexicons holds them.
+@pytest.mark.parametrize("text, expected", [
+    ("bon anniversaire", "bɔn‿anivɛʁsɛʁ"), ("bon appétit", "bɔn‿apeti"),
+    # Before a consonant, an aspirate h or a function word nothing links.
+    ("bon hôtel", "bɔn‿otɛl"), ("bon héros", "bɔ̃ eʁo"),
+    ("bon vin", "bɔ̃ vɛ̃"), ("bon et beau", "bɔ̃ e bo"),
+    ("certain et sûr", "sɛʁtɛ̃ e syʁ"), ("le pain est bon", "lə pɛ̃ ɛ bɔ̃"),
+])
+def test_bon_links_with_an_oral_vowel(text, expected):
+    assert _t(text) == expected
+
+
+# The same OQLF page and Martinon (1913: 388-391): the determiners mon, ton,
+# son and the adverbs rien, bien, combien keep the nasal vowel. No link joins
+# an adverb to ici or aujourd'hui, which it does not modify.
+@pytest.mark.parametrize("text, expected", [
+    ("mon ami", "mɔ̃n‿ami"), ("ton école", "tɔ̃n‿ekɔl"),
+    ("son enfant", "sɔ̃n‿ɑ̃fɑ̃"), ("mon héros", "mɔ̃ eʁo"),
+    ("mon chat", "mɔ̃ ʃa"), ("rien à dire", "ʁjɛ̃n‿a diʁ"),
+    ("bien aimable", "bjɛ̃n‿ɛmabl"), ("bien et vite", "bjɛ̃ e vit"),
+    ("bien ici", "bjɛ̃ isi"), ("rien aujourd'hui", "ʁjɛ̃ oʒuʁdɥi"),
+    ("rien aujourd’hui", "ʁjɛ̃ oʒuʁdɥi"),
+])
+def test_mon_rien_and_bien_link_with_a_nasal_vowel(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 374): plus and moins before the word they modify. OQLF,
+# "Contextes de liaisons obligatoires" (2024): quels autres, quelles adorables
+# with [z]. A singular that ends in a sounded consonant (seconde, sainte) takes
+# no [z]; its consonant links.
+@pytest.mark.parametrize("text, expected", [
+    ("quels amis", "kɛlz‿ami"), ("quelles adorables enfants", "kɛlz‿adɔʁabl ɑ̃fɑ̃"),
+    ("seconde édition", "səɡɔ̃d‿edisjɔ̃"), ("sainte Anne", "sɛ̃t‿an"),
+    ("petite amie", "pətit‿ami"), ("grande école", "ɡʁɑ̃d‿ekɔl"),
+    ("nouvelle année", "nuvɛl ane"), ("première étape", "pʁəmjɛʁ‿etap"),
+    ("plus important", "plyz‿ɛ̃pɔʁtɑ̃"), ("moins aimable", "mwɛ̃z‿ɛmabl"),
+    ("petits et grands", "pəti e ɡʁɑ̃"), ("plus ou moins", "ply u mwɛ̃"),
+    ("les petits onze", "le pəti ɔ̃z"),
+])
+def test_quels_plus_and_moins(text, expected):
+    assert _t(text) == expected
+
+
+# OQLF, "Contextes de liaisons interdites" and "Contextes de liaisons
+# facultatives" (2024): none after a singular noun (du temps en famille);
+# optional after the negative plus (plus au centre [plyzo] or [plyo]) and, in
+# formal speech only, between a plural subject and its verb.
+@pytest.mark.parametrize("text, expected", [
+    ("du temps en famille", "dy tɑ̃ ɑ̃ famij"),
+    ("je ne veux plus attendre", "ʒə nə vø ply atɑ̃dʁ"),
+    ("elle ne travaille plus au centre", "ɛl nə tʁavaj ply o sɑ̃tʁ"),
+    ("plus aucun ami", "ply okœ̃n‿ami"),
+    ("les autres arrivent", "lez‿otʁ‿aʁivɑ̃"),
+    ("c'est bon aussi", "sɛ bɔ̃ osi"), ("il est petit ici", "il ɛ pəti isi"),
+])
+def test_no_liaison_where_the_oqlf_forbids_or_leaves_it(text, expected):
+    assert _t(text) == expected
+
+
+# OQLF, "Contextes de liaisons facultatives" (2024): après plusieurs verbes
+# courants; Martinon (1913: 390): combien, moins nécessairement.
+@pytest.mark.parametrize("rule_id, obligatory", [
+    ("FR_LIAISON_T_IMPERFECT", False), ("FR_LIAISON_N_COMBIEN", False),
+    ("FR_LIAISON_T_PROCLITIC", True), ("FR_LIAISON_N_ADVERB", True),
+])
+def test_an_optional_liaison_says_so(rule_id, obligatory):
+    rule = next(r for r in get("fr-FR").sandhi_rules if r.id == rule_id)
+    assert rule.obligatory is obligatory
+
+
+# Word data is in o2i-lexicons: no sandhi rule of the spec lists adjectives
+# that are an open class, names or the words of a compound.
+@pytest.mark.parametrize("word", [
+    "petits", "vieux", "certain", "ancien", "léger", "guet", "états", "champs", "moyen",
+])
+def test_the_spec_lists_no_open_class_word_as_a_left_word(word):
+    named = [
+        rule.id for rule in get("fr-FR").sandhi_rules
+        for spelling in (rule.left_spelling, rule.left_joined_spelling)
+        if spelling and re.search(rf"(?<![\w]){word}(?![\w])", spelling)
+    ]
+    assert named == []
+
+
+# TLFi, s.v. tout: the adjective is [tu]; the pronoun tous is [tus].
+@pytest.mark.parametrize("text, expected", [
+    ("en tous cas", "ɑ̃ tu ka"), ("dans tous les cas", "dɑ̃ tu le ka"), ("tous", "tus"),
+])
+def test_tous_before_cas(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 366-367, 374, 377) and OQLF, "Contextes de liaisons
+# obligatoires" (2024): set phrases and compounds.
+@pytest.mark.parametrize("text, expected", [
+    ("comment allez-vous", "kɔmɑ̃t‿ale vu"),
+    ("comment aller là", "kɔmɑ̃ ale la"),
+    ("de plus en plus", "də plyz‿ɑ̃ ply"),
+    ("de moins en moins", "də mwɛ̃z‿ɑ̃ mwɛ̃"),
+    ("petit à petit", "pətit‿a pəti"),
+    ("pot-au-feu", "pot‿o fø"),
+    ("prêt-à-porter", "pʁɛt‿a pɔʁte"), ("pied-à-terre", "pjet‿a tɛʁ"),
+    ("mot-à-mot", "mot‿a mo"),
+    ("tout-en-bas", "tut‿ɑ̃ ba"), ("va-t-en", "va t‿ɑ̃"),
+    # The adjective rules link inside a compound too.
+    ("grand-oncle", "ɡʁɑ̃t‿ɔ̃kl"),
+    # A sounded consonant and vingt do not link so.
+    ("nord-est", "nɔʁ‿ɛst"), ("quatre-vingt-un", "katʁə vɛ̃ œ̃"),
+])
+def test_set_phrases_and_compounds(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 373): "tous les noms propres sont dans ce cas" (no liaison).
+# 379: the inner ⟨s⟩ of a compound that has a singular is mute.
+@pytest.mark.parametrize("text, expected", [
+    ("Paris-Amiens", "paʁi amjɛ̃"), ("Lorient-Amiens", "lɔʁjɑ̃ amjɛ̃"),
+    ("Nogent-en-Bassigny", "nɔʒɑ̃ ɑ̃ basiɲi"), ("Clermont-en-Beauce", "klɛʁmɔ̃ ɑ̃ bos"),
+    ("Louis-Antoine", "lwi ɑ̃twan"), ("orangs-outangs", "ɔʁɑ̃ utɑ̃"),
+])
+def test_joined_names_do_not_link(text, expected):
+    assert _t(text) == expected
+
+
+# OQLF, "Changements phoniques dans les liaisons" (2024): long with [ɡ].
+@pytest.mark.parametrize("text, expected", [
+    ("un long entretien", "œ̃ lɔ̃ɡ‿ɑ̃tʁətjɛ̃"), ("un long voyage", "œ̃ lɔ̃ vwajaʒ"),
+])
+def test_long_links_with_g(text, expected):
+    assert _t(text) == expected
+
+
+# Martinon (1913: 334): the verb in ⟨-tions⟩ after nous keeps [t].
+@pytest.mark.parametrize("text, expected", [
+    ("nous portions", "nu pɔʁtjɔ̃"), ("les portions", "le pɔʁsjɔ̃"),
+    # 336 note 1: initier and balbutier are the only verbs in ⟨-tier⟩ with [s].
+    ("nous initions", "nuz‿inisjɔ̃"), ("nous balbutions", "nu balbysjɔ̃"),
+])
+def test_tions_after_nous(text, expected):
     assert _t(text) == expected

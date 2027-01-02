@@ -48,12 +48,10 @@ def test_irregular_word_reading(text, expected):
 
 # Forms that no word exception covers. secondaire follows from second (TLFi,
 # second, feminine [-ɔ̃:d]) with the suffix ⟨-aire⟩ [ɛʁ]; no page lists it, so
-# that row is a derivation and not a citation. yeux is TLFi, œil, plural [jø];
-# it is no entry, because the numeral liaison rules would lose six yeux
-# [siz‿jø]. Both are tracked in TigreGotico/orthography2ipa#3000.
+# that row is a derivation and not a citation. It is tracked in
+# TigreGotico/orthography2ipa#3000.
 @pytest.mark.xfail(strict=True, reason="TigreGotico/orthography2ipa#3000: no entry")
 @pytest.mark.parametrize("text, expected", [
-    ("yeux", "jø"),
     ("secondaire", "səɡɔ̃dɛʁ"),
 ])
 def test_forms_of_listed_words_are_not_covered(text, expected):

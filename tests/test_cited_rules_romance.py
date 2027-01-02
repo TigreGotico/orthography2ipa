@@ -14,6 +14,7 @@ import unicodedata
 import pytest
 
 from orthography2ipa.g2p import G2P
+from orthography2ipa.registry import get
 
 
 def _t(code, word):
@@ -781,7 +782,7 @@ def test_fr_ti_assibilation_is_suffix_bound():
     assert _t("fr-FR", "pitié") == "pitje"
 
 
-def test_fr_ti_assibilation_is_word_final_not_grapheme():
+def test_fr_ti_assibilation_before_tionn_is_a_rule_not_a_grapheme():
     """⟨tion stion tial tiel tience⟩ live in ``grammatical_endings``
     (word-final-bound), not ``graphemes`` (context-free) — precedent:
     en-GB.json's own ⟨tion stion tial stial⟩ entries.
@@ -789,17 +790,20 @@ def test_fr_ti_assibilation_is_word_final_not_grapheme():
     fr-FR notes, ASSIBILATION OF ⟨ti⟩ IN LEARNED WORDS. Sources: Fouché
     (1959), Tranel (1987) §3.
 
-    Adversarial: as ``graphemes`` keys these fired word-*internally* and
-    broke every word with ⟨-tionn-⟩ or ⟨-tional⟩ material after the suffix
-    (national, dictionnaire, fonctionnaire, traditionnel, révolutionnaire).
-    Pinned here at their correct outputs so a regression to grapheme keys
-    fails immediately.
+    The derivatives of the ⟨-tion⟩ nouns keep the [sj] of the noun, by a
+    positional rule. Source: Martinon (1913), p. 333.
+
+    Adversarial: a ``graphemes`` key for ⟨tion⟩ gives these words the nasal
+    vowel of the ending ([nasjɔ̃al]), and also reads ⟨st⟩ + ⟨ion⟩ as [sj].
     """
-    assert _t("fr-FR", "national") == "natjɔnal"
-    assert _t("fr-FR", "dictionnaire") == "diktjɔnɛʁ"
-    assert _t("fr-FR", "fonctionnaire") == "fɔ̃ktjɔnɛʁ"
-    assert _t("fr-FR", "traditionnel") == "tʁaditjɔnɛl"
-    assert _t("fr-FR", "révolutionnaire") == "ʁevɔlytjɔnɛʁ"
+    for key in ("tion", "tial", "tiel", "tience"):
+        assert key not in get("fr-FR").graphemes
+    assert _t("fr-FR", "national") == "nasjɔnal"
+    assert _t("fr-FR", "dictionnaire") == "diksjɔnɛʁ"
+    assert _t("fr-FR", "fonctionnaire") == "fɔ̃ksjɔnɛʁ"
+    assert _t("fr-FR", "traditionnel") == "tʁadisjɔnɛl"
+    assert _t("fr-FR", "révolutionnaire") == "ʁevɔlysjɔnɛʁ"
+    assert _t("fr-FR", "questionner") == "kɛstjɔne"
 
 
 def test_fr_doubled_letters_and_sc_cc():
