@@ -43,8 +43,18 @@ _NO_STRESS = -1
 #: The most words of a hyphen run that are looked up as one spelling (3.11).
 #: A bound keeps the cost of a long run linear.
 _MAX_JOINED_PARTS = 8
+#: The most results that one cache keeps. A full cache starts again, so the memory of a long process has a bound.
+_CACHE_SIZE = 8192
 
 WORD, WS, PUNCT, DIGIT, UNKNOWN = "grapheme", "whitespace", "punctuation", "digit", "unknown"
+
+
+def remember(cache: dict, key, value):
+    """Store *value* in *cache*, which holds ``_CACHE_SIZE`` results at most, and return it."""
+    if len(cache) >= _CACHE_SIZE:
+        cache.clear()
+    cache[key] = value
+    return value
 
 
 class IRVersionError(ValueError):
@@ -362,9 +372,7 @@ class Interpreter:
         if hit is not None and hit[0] is atoms:
             return list(hit[1])
         segments = self._segment(ipa, atoms)
-        if len(self._segments) >= 65536:
-            self._segments.clear()
-        self._segments[key] = (atoms, tuple(segments))
+        remember(self._segments, key, (atoms, tuple(segments)))
         return segments
 
     def _segment(self, ipa: str, atoms: Sequence[str]) -> List[str]:
@@ -408,9 +416,7 @@ class Interpreter:
     def tokenize(self, text: str) -> List[Token]:
         hit = self._tokens.get(text)
         if hit is None:
-            if len(self._tokens) >= 65536:
-                self._tokens.clear()
-            hit = self._tokens[text] = tuple(self._tokenize(text))
+            hit = remember(self._tokens, text, tuple(self._tokenize(text)))
         return list(hit)
 
     def _tokenize(self, text: str) -> List[Token]:
@@ -654,7 +660,7 @@ class Interpreter:
         word = text[start:end]
         hiatus = self._hiatus_cache.get(word)
         if hiatus is None:
-            hiatus = self._hiatus_cache[word] = self.hiatus_positions(word)
+            hiatus = remember(self._hiatus_cache, word, self.hiatus_positions(word))
         for cut in range(1, len(gkey)):
             if pos - start + cut in hiatus and gkey[:cut] in self._trie_keys:
                 return gkey[:cut]
@@ -935,13 +941,11 @@ class Interpreter:
             return frozenset()
         hit = self._bounds_cache.get(text)
         if hit is None:
-            if len(self._bounds_cache) >= 65536:
-                self._bounds_cache.clear()
             word = "".join(m if len(m := self._lower.get(c, c)) == 1 else c for c in text)
             found, at = [], 0
             while (at := self._composition_step(word, at)) is not None:
                 found.append(at)
-            hit = self._bounds_cache[text] = frozenset(found)
+            hit = remember(self._bounds_cache, text, frozenset(found))
         return hit
 
     def _composition_step(self, word: str, at: int) -> Optional[int]:
@@ -1507,7 +1511,7 @@ class Interpreter:
             if not sylls:
                 written = self._known_only(word)
                 sylls = self._bundled(written, self.hiatus_positions(written))
-            self._syll_cache[word] = sylls
+            remember(self._syll_cache, word, sylls)
         return list(sylls)
 
     def _nucleus_mask(self, word: str, semivowels: Mapping[str, str],
@@ -2992,9 +2996,7 @@ class Interpreter:
         if lexicon is None and forced is None and key is None:
             hit = self._words.get((word, width))
             if hit is None:
-                if len(self._words) >= 65536:
-                    self._words.clear()
-                hit = self._words[(word, width)] = self._transcribe_word(word, width, None, None)
+                hit = remember(self._words, (word, width), self._transcribe_word(word, width, None, None))
             return hit
         return self._transcribe_word(word, width, lexicon, forced, key)
 
