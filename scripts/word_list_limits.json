@@ -3,6 +3,49 @@
   "*": 100,
   "word_exceptions": 200
  },
+ "closed": {
+  "nl": [
+   {
+    "class": "cardinals to 999,999, with eerste and derde, and the joint en",
+    "source": "Unicode CLDR, common/rbnf/nl.xml, the rulesets spellout-cardinal, number-en and spellout-ordinal",
+    "words": [
+     "een",
+     "twee",
+     "drie",
+     "vier",
+     "vijf",
+     "zes",
+     "zeven",
+     "acht",
+     "negen",
+     "tien",
+     "elf",
+     "twaalf",
+     "dertien",
+     "veertien",
+     "vijftien",
+     "zestien",
+     "zeventien",
+     "achttien",
+     "negentien",
+     "twintig",
+     "dertig",
+     "veertig",
+     "vijftig",
+     "zestig",
+     "zeventig",
+     "tachtig",
+     "negentig",
+     "honderd",
+     "duizend",
+     "eerste",
+     "derde",
+     "en",
+     "\u00ebn"
+    ]
+   }
+  ]
+ },
  "limits": {
   "ar": {
    "allophone_rules.word_contains_grapheme_not": 120
@@ -102,7 +145,7 @@
    "grammatical_endings": 12,
    "graphemes.long": 3,
    "positional_graphemes.long": 7,
-   "word_exceptions": 31
+   "word_exceptions": 30
   },
   "nl-BE-x-antwerp": {
    "positional_graphemes.long": 2,
@@ -110,23 +153,23 @@
   },
   "nl-NL": {
    "allophone_rules.word": 138,
-   "allophone_rules.word_contains_grapheme": 86,
+   "allophone_rules.word_contains_grapheme": 85,
    "allophone_rules.word_contains_grapheme_not": 226,
    "grammatical_endings": 12,
    "graphemes.long": 11,
    "positional_graphemes.long": 9,
    "stress.antepenult_stress_endings": 107,
-   "stress.cliticless_words": 26,
+   "stress.cliticless_words": 25,
    "stress.final_stress_endings": 277,
-   "stress.neutral_endings": 1199,
+   "stress.neutral_endings": 1191,
    "stress.penult_stress_endings": 473,
-   "stress.schwa_rimes": 10,
+   "stress.schwa_rimes": 9,
    "stress.stress_words": 100,
    "stress.syllable_tables.prefix_boundaries.entries": 369,
    "stress.syllable_tables.prefix_boundaries.entries.onset": 627,
-   "stress.syllable_tables.prefix_boundaries.entries.stems": 868,
+   "stress.syllable_tables.prefix_boundaries.entries.stems": 864,
    "stress.unstressed_prefixes": 80,
-   "word_exceptions": 43
+   "word_exceptions": 42
   },
   "nl-NL-x-groninge": {
    "word_exceptions": 2

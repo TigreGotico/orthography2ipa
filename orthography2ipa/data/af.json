@@ -1930,7 +1930,49 @@
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."
     },
     {
-      "id": "NL_FULL_E_IN_ENTWINTIG",
+      "id": "NL_NUMERAL_EN_SCHWA",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_ZES",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_DERTIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_DERDE",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_ELF",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_ZESTIG",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_HONDERD",
+      "phonemes": [],
+      "surface": "",
+      "notes": "Dutch rule, not inherited: its evidence is Dutch only."
+    },
+    {
+      "id": "NL_NUMERAL_EN_HONDERD",
       "phonemes": [],
       "surface": "",
       "notes": "Dutch rule, not inherited: its evidence is Dutch only."

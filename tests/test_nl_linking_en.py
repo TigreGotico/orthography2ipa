@@ -24,7 +24,7 @@ def test_the_n_of_a_linking_en_is_silent(word, part):
     ("lopende", "loupəndə"),
     ("levens", "leivəns"),
     ("binnenste", "bɪnənstə"),
-    ("vijfentwintig", "ɛntʋɪntəχ"),
+    ("vijfentwintig", "əntʋɪntəχ"),
     ("geschenken", "sχɛŋkən"),
     ("heengaan", "ɦeiŋχaːn"),
     ("mengras", "mɛŋχrɑs"),
