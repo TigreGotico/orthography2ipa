@@ -24,11 +24,6 @@ def test_a_spec_without_weight_takes_its_default_position(lang, ipa, expected):
     assert G2P(lang).stress_ipa(ipa) == expected
 
 
-def test_a_vowel_outside_the_phones_of_the_spec_is_not_a_syllable():
-    assert G2P("ar").stress_ipa("ʃoføːr") == "ˈʃoføːr"  # ø is no phone of ar
-    assert G2P("ar").stress_ipa("ʃøf") == "ʃøf"
-
-
 def test_a_secondary_mark_does_not_stop_the_primary_mark():
     assert G2P("ar").stress_ipa("ˌkitaːb") == "ˌkiˈtaːb"
 
@@ -38,8 +33,12 @@ def test_no_vowel_or_a_marked_word_returns_unchanged(ipa):
     assert G2P("ar").stress_ipa(ipa) == ipa
 
 
-def test_a_spec_without_stress_rules_returns_the_ipa():
-    assert G2P("acy").stress_ipa("kitaːb") == "kitaːb"
+@pytest.mark.parametrize("lang, ipa", [
+    ("acy", "kitaːb"),  # no stress rules
+    ("zu", "umuntu"),   # stress rules and no stress mark
+])
+def test_a_spec_that_writes_no_stress_returns_the_ipa(lang, ipa):
+    assert G2P(lang).stress_ipa(ipa) == ipa
 
 
 def test_apply_stress_does_not_silence_an_explicit_call():

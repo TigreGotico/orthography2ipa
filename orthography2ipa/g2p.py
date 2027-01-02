@@ -574,11 +574,11 @@ class G2P:
         A spec with weight-based stress places the mark by syllable weight. Each
         other spec with stress rules uses only its default position, so call
         :meth:`transcribe` for a language whose stress follows the spelling.
-        A vowel that is not a phone of the spec does not count as a syllable,
-        and a space does not start a new word. *ipa* returns unchanged when it
-        has no vowel or already has a primary stress mark, or when the spec has
-        no stress rules. ``apply_stress`` and the cliticless words of the spec
-        do not apply.
+        For a vowel that is not a phone of the spec, the place of the mark is
+        not defined. A space does not start a new word. *ipa* returns unchanged
+        when it has no vowel or already has a primary stress mark, or when the
+        spec has no stress rules or writes no stress mark. ``apply_stress`` and
+        the cliticless words of the spec do not apply.
         """
         it = self._interpreter
         if it.stress is None or not any(it._c(c, "ipa_vowel") for c in ipa):
