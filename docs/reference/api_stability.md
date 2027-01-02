@@ -119,6 +119,16 @@ At the next major release, `segment_distance` and the distance functions built o
 
 The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa` or the scoreboard, whether a caller reads them or not.
 
+### Stress of an IPA word
+
+`G2P.stress_ipa(ipa) -> str` puts the stress mark of the spec on the IPA of one word. A downstream engine that assembles words, with its own cross-word rules, calls it after the assembly. The stability commitment covers this method.
+
+The input holds the phones of the spec. For a vowel that is not one of these phones, the place of the mark is not defined. A space does not start a new word, so pass one word in each call.
+
+A spec with weight-based stress, such as `ar`, places the mark by syllable weight. Each other spec with stress rules uses only its default position. It reads no written ending, accent, word or prefix. For a language whose stress follows the spelling, call `transcribe`.
+
+The method returns the input unchanged when it has no vowel or already has a primary stress mark. It does the same for a spec that has no stress rules or writes no stress mark, such as `zu`. The `apply_stress` option and the cliticless words of the spec do not apply, so the caller decides which words get no mark.
+
 ### Unmapped characters
 
 A word can hold characters that the grapheme table of the spec does not cover, such as Hanzi sent to the Pinyin spec. Without a signal, such a word gives an empty `ipa`, which looks like real silence. These fields make the difference visible:

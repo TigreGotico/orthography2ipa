@@ -568,6 +568,28 @@ class G2P:
         return [SegmentSlot(grapheme=s.grapheme, span=s.span, candidates=s.candidates[:keep])
                 for s in slots if s.candidates[:keep]]
 
+    def stress_ipa(self, ipa: str) -> str:
+        """*ipa*, the IPA of one word in the phones of the spec, with its stress mark.
+
+        A spec with weight-based stress places the mark by syllable weight. Each
+        other spec with stress rules uses only its default position, so call
+        :meth:`transcribe` for a language whose stress follows the spelling.
+        For a vowel that is not a phone of the spec, the place of the mark is
+        not defined. A space does not start a new word. *ipa* returns unchanged
+        when it has no vowel or already has a primary stress mark, or when the
+        spec has no stress rules or writes no stress mark. ``apply_stress`` and
+        the cliticless words of the spec do not apply.
+        """
+        it = self._interpreter
+        if it.stress is None or not any(it._c(c, "ipa_vowel") for c in ipa):
+            return ipa
+        if it.stress.get("weight"):
+            sylls = it.syllabify_by_weight(ipa)
+            return it.apply_stress_mark(ipa, it.stress_by_weight(sylls), None, sylls)
+        # apply_stress_mark counts a syllable from 0, and from the end below 0
+        position = it.stress["default"]
+        return it.apply_stress_mark(ipa, position - 1 if position > 0 else position, None, None)
+
     def word_confidence(self, word: str, *, beam_width: int = 8) -> float:
         """Per-word confidence for *word*, in ``[0.0, 1.0]``.
 
