@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.0a3](https://github.com/TigreGotico/orthography2ipa/tree/13.0.0a3) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.0a2...13.0.0a3)
+
+**Merged pull requests:**
+
+- test\(benchmarks\): score the readings of Dutch sentences [\#3546](https://github.com/TigreGotico/orthography2ipa/pull/3546) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [13.0.0a2](https://github.com/TigreGotico/orthography2ipa/tree/13.0.0a2) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.0a1...13.0.0a2)
