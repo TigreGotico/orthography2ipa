@@ -11,7 +11,7 @@ consonants and only spell tone in the rhyme-final slot the engine's
 ``positional_graphemes: after_vowel`` matches.
 
 These expectations are read directly off the WikiPron gold
-(``.benchmark_cache/mww_latn_broad.tsv``), which is itself checked
+(``mww_latn_broad.tsv`` in the gold cache), which is itself checked
 against the RPA tone letter table in the spec's own ``tone_inventory``.
 """
 import pytest

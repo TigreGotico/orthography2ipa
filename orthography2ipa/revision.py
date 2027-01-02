@@ -25,10 +25,9 @@ from typing import Iterable, List, Optional, Tuple
 from orthography2ipa.exceptions import EngineSourceUnavailable
 from orthography2ipa.json_loader import _BASE_MERGE_FIELDS, _index
 from orthography2ipa.lexicon import (
-    ENTRY_POINT_GROUP,
-    PATCH_ENTRY_POINT_GROUP,
+    FRAGMENT_ENTRY_POINT_GROUP,
     _packaged_path,
-    _packaged_providers,
+    packaged_files,
 )
 from orthography2ipa.registry import resolve
 
@@ -47,21 +46,20 @@ ENGINE_MODULES: Tuple[str, ...] = (
     "features",
     "g2p",
     "inventory",
+    "ir",
     "json_loader",
     "lexicon",
-    "lm",
     "markup",
+    "phonemes",
     "phonetok",
     "pipeline",
     "plugins",
     "positional",
     "registry",
     "rescorer",
-    "rescorer_plugin",
     "sandhi",
     "sentence",
     "stress",
-    "stress_plugin",
     "syllabifier_plugin",
     "syllabifiers",
     "tone",
@@ -134,9 +132,20 @@ def _fingerprint(sources: Iterable[Tuple[str, bytes]]) -> str:
     return digest.hexdigest()
 
 
+def _package_source(package) -> bytes:
+    """The source of every module under the directory *package*, in name order."""
+    return b"".join(_package_source(entry) if entry.is_dir() else entry.read_bytes()
+                    for entry in sorted(package.iterdir(), key=lambda entry: entry.name)
+                    if entry.is_dir() or entry.name.endswith(".py"))
+
+
 def _module_source(name: str) -> bytes:
+    """The source of module *name*, or of every module of package *name* in name order."""
+    root = files("orthography2ipa")
     try:
-        return (files("orthography2ipa") / f"{name}.py").read_bytes()
+        if (root / name).is_dir():
+            return _package_source(root / name)
+        return (root / f"{name}.py").read_bytes()
     except OSError as e:
         raise EngineSourceUnavailable(
             f"cannot read the source of orthography2ipa.{name}: {e}") from e
@@ -146,22 +155,13 @@ def _module_source(name: str) -> bytes:
 def engine_fingerprint() -> str:
     """sha256 over the Unicode database version and the :data:`ENGINE_MODULES` source.
 
-    The engine normalises and classifies text with :mod:`unicodedata`, so a
-    Python with another ``unicodedata.unidata_version`` can give other output
-    from the same spec. The source counts as the tokens of each module file.
-    Comments, blank lines and the width of an indent do not count. Statement
-    ends, block edges and docstrings do. The package version does not count,
-    because an alpha release changes it with no change to the engine.
-
-    The files are read at the first call in a process, and the value is kept.
-    A process whose package files change on disk before that first call
-    reports the files on disk, not the code it runs.
-
-    Raises
-    ------
-    EngineSourceUnavailable
-        The source of an engine module cannot be read, as in an install that
-        ships only byte code.
+    A Python with another ``unicodedata.unidata_version`` can give other output from the
+    same spec. The source counts as the tokens of each module file: comments, blank lines
+    and the width of an indent do not count, and statement ends, block edges and
+    docstrings do. The package version does not count. The files are read at the first
+    call in a process and the value is kept, so a process whose files change before that
+    call reports the files on disk. Raises ``EngineSourceUnavailable`` when the source
+    cannot be read, as in an install that ships only byte code.
     """
     digest = hashlib.sha256(f"unicodedata:{unicodedata.unidata_version}\n".encode())
     digest.update(_fingerprint((f"orthography2ipa/{name}.py", _module_source(name))
@@ -179,14 +179,14 @@ def _canonical_spec(code: str) -> bytes:
 
 
 def _data_parent(raw: dict) -> Optional[str]:
-    """The ``parent`` that the loader walks through when it resolves a child.
+    """The ``inherits`` spec that the loader walks through when it resolves a child.
 
-    The loader drops a ``parent`` that names a code with no spec file. A clade
-    with no ``parent``, or with a dropped one, then takes its first
+    The loader drops an ``inherits`` that names a code with no spec file. A clade
+    with no ``inherits``, or with a dropped one, then takes its first
     ``parent``-role ancestor, as :class:`~orthography2ipa.types.LanguageSpec`
     sets it, and the loader walks through a clade to the nearest spec with data.
     """
-    parent = raw.get("parent")
+    parent = raw.get("inherits")
     if parent in _index or not raw.get("clade"):
         return parent
     return next((a.get("code") for a in raw.get("ancestors") or ()
@@ -196,7 +196,7 @@ def _data_parent(raw: dict) -> Optional[str]:
 def _spec_dependencies(code: str) -> List[str]:
     """*code*, then every spec the loader merges into it, sorted.
 
-    The loader merges data along ``parent`` (inherited rules and stress) and
+    The loader merges data along ``inherits`` (inherited rules and stress) and
     each ``<field>_base`` key, and so does this walk, to the end of each chain.
     Other ``ancestors`` codes are left out: the loader reads those specs but
     merges none of their data. A code with no spec file is skipped, as the
@@ -215,81 +215,62 @@ def _spec_dependencies(code: str) -> List[str]:
     return [code, *sorted(seen - {code})]
 
 
-@lru_cache(maxsize=None)
-def _spec_revision(code: str) -> str:
-    digest = hashlib.sha256()
-    digest.update(f"spec-format:{SPEC_FORMAT_VERSION}\n".encode())
-    for dep in _spec_dependencies(code):
-        digest.update(f"spec:{dep}\n".encode() + _canonical_spec(dep) + b"\n")
-    digest.update(f"engine:{engine_fingerprint()}\n".encode())
-    return "sha256:" + digest.hexdigest()
-
-
 def spec_revision(code: str) -> str:
-    """sha256 over the canonical spec JSON, its parent chain and engine rule version.
+    """sha256 over the IR that ``G2P(code)`` runs.
 
-    *code* resolves as :class:`~orthography2ipa.g2p.G2P` resolves it, so an
-    alias and its canonical code give one revision. The hash input is, in this
-    order: :data:`SPEC_FORMAT_VERSION`; the spec of *code*; every other spec
-    the loader merges into it (``parent``, or the first ``parent``-role
-    ancestor of a clade whose ``parent`` is empty or has no spec file, and the
-    ``<field>_base`` keys, followed to the end of each chain, sorted by code);
-    and :func:`engine_fingerprint`, which covers the engine source and the
-    ``unicodedata.unidata_version`` of the running Python. Each spec counts as
-    its parsed JSON with sorted keys and no whitespace, tagged with its code,
-    so a whitespace-only edit leaves the revision equal.
+    It is the ``spec_revision`` of section 8.1 of docs/ir/o2i-ir-v1.md. *code* resolves as
+    :class:`~orthography2ipa.g2p.G2P` resolves it, so an alias and its canonical code give
+    one revision, and an engine change that leaves the IR equal leaves the revision equal.
+    The IR is read from the precompiled documents or the user cache
+    (:mod:`orthography2ipa.ir.cache`), and compiled once if absent. Returns ``"sha256:"``
+    and the hex digest.
 
-    The revision covers the spec and the engine. It does not cover a step that
-    a caller passes in a :class:`~orthography2ipa.pipeline.Pipeline`. It does
-    not cover a third-party plugin that a spec names through the deprecated
-    ``plugins`` field or ``stress.source = "plugin"``: ``G2P`` raises a
-    :class:`DeprecationWarning` for both, and no shipped spec sets either. An
-    installed plugin that no spec names never runs. ``G2P`` does not call
-    :func:`~orthography2ipa.registry.get_rescorers`, and the stress plugin runs
-    only for ``stress.source = "plugin"``.
-
-    Returns ``"sha256:"`` and the hex digest. The value is computed at the
-    first call for a code in a process and kept, as the loader reads each spec
-    once per process.
-
-    Raises
-    ------
-    KeyError
-        *code* resolves to no registered spec.
-    EngineSourceUnavailable
-        The source of an engine module cannot be read.
+    Raises ``KeyError`` when *code* resolves to no spec. Raises ``EngineSourceUnavailable``
+    when the engine source cannot be read, because the cached documents are keyed on it.
     """
     resolved = resolve(code)
     if resolved not in _index:
         raise KeyError(f"unsupported language: {code!r} resolves to no spec")
-    return _spec_revision(resolved)
+    from orthography2ipa.ir import cache
+    return cache.revision(resolved)
 
 
 def lexicon_revision(code: str, patches: bool = False) -> str:
     """sha256 over the packaged lexicon files that ``packaged_lexicon(code, patches)`` reads.
 
-    The hash input is the *patches* flag, the bytes of the exceptions file and,
-    with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
+    The hash input is the *patches* flag and, for each spec that
+    :func:`~orthography2ipa.lexicon.packaged_lexicon` reads, the bytes of the exceptions
+    file and, with *patches* ``True``, the bytes of the patch file. Returns ``"sha256:"``
     and the hex digest. The files are read on each call, as
     :func:`~orthography2ipa.lexicon.packaged_lexicon` reads them.
 
     Raises
     ------
     LookupError
-        No installed package supplies a lexicon file for *code*, or *patches*
-        is ``True`` and no installed package supplies a patch file for it.
+        In each case where :func:`~orthography2ipa.lexicon.packaged_lexicon` raises it.
     """
-    resolved = resolve(code)
-    groups = [("lexicon", ENTRY_POINT_GROUP)]
-    if patches:
-        groups.append(("patch", PATCH_ENTRY_POINT_GROUP))
     digest = hashlib.sha256(f"patches:{int(patches)}\n".encode())
-    for kind, group in groups:
-        path = _packaged_path(resolved, group)
-        if path is None:
-            raise LookupError(
-                f"no installed package supplies a {kind} file for {resolved!r}; "
-                f"installed: {sorted(_packaged_providers(group)) or 'nothing'}")
+    for _, kind, path in packaged_files(code, patches):
         data = path.read_bytes()
         digest.update(f"{kind}:{len(data)}\n".encode() + data)
     return "sha256:" + digest.hexdigest()
+
+
+def transcription_revision(code: str, patches: bool = False) -> str:
+    """sha256 over the revisions of the default path: the spec, the packaged lexicon and
+    the packaged fragment.
+
+    The hash input is :func:`spec_revision`, a newline, and
+    :func:`lexicon_revision` with *patches*, or ``"none"`` when no installed
+    package supplies the files. When an installed package supplies a fragment for *code*,
+    a newline and the sha256 of its file follow. Returns ``"sha256:"`` and the hex digest.
+    """
+    try:
+        lexicon = lexicon_revision(code, patches=patches)
+    except LookupError:
+        lexicon = "none"
+    text = spec_revision(code) + "\n" + lexicon
+    fragment = _packaged_path(resolve(code), FRAGMENT_ENTRY_POINT_GROUP)
+    if fragment is not None:
+        text += "\nsha256:" + hashlib.sha256(fragment.read_bytes()).hexdigest()
+    return "sha256:" + hashlib.sha256(text.encode()).hexdigest()

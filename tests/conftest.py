@@ -13,7 +13,7 @@ from orthography2ipa.syllabifiers import SilabificadorSyllabifier
 @pytest.fixture(scope="session")
 def all_codes():
     """All registered language codes (session-scoped for performance)."""
-    return orthography2ipa.available_codes()
+    return orthography2ipa.available_codes(include_stubs=True)
 
 
 @pytest.fixture(scope="session")

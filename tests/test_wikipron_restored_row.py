@@ -15,7 +15,7 @@ import benchmark  # noqa: E402
 
 def test_registered_for_the_affected_languages():
     loader, langs = benchmark.DATASETS["wikipron_restored"]
-    assert loader is benchmark.load_wikipron_restored
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("wikipron_restored",))
     assert langs == ["ee", "gmh", "he", "yo"]
 
 

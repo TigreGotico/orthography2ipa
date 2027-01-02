@@ -24,18 +24,17 @@ import orthography2ipa as o2i
 from orthography2ipa import G2P, Pipeline
 
 @pytest.mark.parametrize("text, expected", [
-    ("l'amico", "laˈmiko"),
-    ("un'amica", "unaˈmika"),
+    ("l'aratro", "laˈratro"),
+    ("un'arma", "uˈnarma"),
     ("nell'aria", "neˈlːarja"),
     ("un'altra", "uˈnaltra"),
     ("senz'altro", "senˈtsaltro"),     # Romito 2010: [senˈʦaltro]
-    ("l’amico", "laˈmiko"),            # U+2019
+    ("l’aratro", "laˈratro"),          # U+2019
 ])
 def test_an_italian_elision_is_one_word_with_one_stress(text, expected):
     assert o2i.transcribe(text, "it-IT") == expected
 
 
-@pytest.mark.xfail(strict=True, reason="the rules read the stressed ⟨o⟩ of uomo as close [o]")
 def test_dell_uomo_has_the_open_o():
     # Treccani, Vocabolario, "uomo": the headword is uòmo, and the grave
     # accent marks the open [ɔ].
@@ -139,3 +138,58 @@ def test_many_elisions_before_a_non_clitic_host_take_linear_time(lang):
     o2i.transcribe(word, lang)
     G2P(lang).transcribe_word(word)
     assert time.perf_counter() - start < 20
+
+
+@pytest.mark.parametrize("word, expected", [
+    ("arma", "ˈlarma"),
+    ("italiano", "litaˈljano"),
+    ("autosalone", "lawtosaˈlone"),  # auto + salone: the ⟨s⟩ starts the second element
+])
+def test_an_elided_article_leaves_the_reading_of_its_noun_unchanged(word, expected):
+    assert G2P("it-IT").transcribe_word("l'" + word) == expected
+
+
+@pytest.mark.parametrize("tag, clitic, words", [
+    ("it-IT", "l'", "ultima anima isola opera albero aerosol antisemita azienda uomini"),
+    ("fr-FR", "l'", "hiver eau homme arbre idée"),
+    ("ca", "l'", "home aigua illa arbre"),
+])
+def test_a_host_reads_as_it_does_alone(tag, clitic, words):
+    g2p = G2P(tag)
+    for word in words.split():
+        elided, alone = g2p.transcribe_word(clitic + word), g2p.transcribe_word(word)
+        assert elided.replace("ˈ", "") == "l" + alone.replace("ˈ", ""), word
+
+
+def test_the_stress_mark_stands_before_a_long_affricate_of_the_clitic():
+    assert G2P("it-IT").transcribe_word("mezz'ora") == "meˈdːzora"  # Collins, "mezzora": [medˈdzora]
+
+
+@pytest.mark.parametrize("tag, word, expected", [
+    # Barbosa & Albano 2004: 228: dental plosives are affricates before [i].
+    ("pt-BR", "d'estrada", "d͡ʒisˈtɾadɐ"),
+    ("pt-BR", "t'espera", "t͡ʃisˈpɛɾɐ"),
+    ("pt-BR", "d'infância", "d͡ʒĩˈfɐ̃siɐ"),
+    ("pt-BR", "d'água", "ˈdaɡwɐ"),
+    ("pt-BR", "d'hipólito", "d͡ʒiˈpɔlitu"),
+])
+def test_the_clitic_consonant_has_the_value_before_the_first_sound_of_the_host(tag, word, expected):
+    assert G2P(tag).transcribe_word(word) == expected
+
+
+@pytest.mark.parametrize("tag, clitic, host", [("it-IT", "l'", "accento"), ("fr-FR", "l'", "homme")])
+def test_an_elided_word_has_the_candidate_readings_of_its_host(tag, clitic, host):
+    g2p = G2P(tag)
+    hosts = [r.replace("ˈ", "") for r in g2p.word_candidates(host, k=5)]
+    assert len(hosts) > 1
+    assert [r.replace("ˈ", "") for r in g2p.word_candidates(clitic + host, k=5)] == ["l" + r for r in hosts]
+    detailed = g2p.transcribe_detailed(clitic + host, search="beam")
+    assert len(detailed.words[0].candidates) == len(g2p.transcribe_detailed(host, search="beam").words[0].candidates)
+
+
+@pytest.mark.parametrize("code, word, clitic", [
+    ("fr-FR", "l'h", "l"), ("fr-FR", "l'e", "l"), ("it-IT", "l'h", "l"), ("pt-BR", "d'h", "d")])
+def test_a_silent_host_leaves_the_clitic_as_a_candidate(code, word, clitic):
+    g2p = G2P(code)
+    assert g2p.transcribe_word(word).strip("ˈ") == clitic
+    assert g2p.word_candidates(word)[0] == g2p.transcribe_word(word)

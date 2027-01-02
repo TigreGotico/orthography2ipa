@@ -438,7 +438,7 @@
     "access": "open",
     "pagination": "`page` is the printed OBP folio (chapter runs 173-198). The pdftotext page index is the printed page minus 170 (printed 177 = PDF page 7); verified on the running heads.",
     "notation": "arabicist-transliteration",
-    "describes": "Central Faifi Arabic (Faifa Mountains, SW Saudi border); quotes Asiri (2008) for Rijāl Almaʿ relative-pronoun examples (pp.177-178)"
+    "describes": "Central Faifi Arabic (Faifa Mountains, SW Saudi border); prints Rijāl Almaʿ relative-pronoun examples from Asiri (2008:72-73), exx. 1-7 on pp.177-178; Faifi forms on p.180 (exx. 8, 11, 12). The chapter states no qāf rule"
   },
   "davisetal2024": {
     "authors": "Davis, S., Alshammari, W., Alahmari, M. & Alhuwaykim, M.",
@@ -449,7 +449,7 @@
     "access": "open",
     "pagination": "`page` is the printed OBP folio (chapter runs 137-171). The pdftotext page index is the printed page minus 134 (printed 138 = PDF page 4); verified on the running heads.",
     "notation": "arabicist-transliteration",
-    "describes": "Several Saudi varieties; §3 a Southwestern Saudi (Northern Tihāmah) variety after Alahmari (2018) — voiced qāf, retained long uː, imāla eː<*ay"
+    "describes": "Several Saudi varieties; §3 one variety, the Southwestern Saudi Arabian (SSA) variety of Northern Tihama (Alahmari 2018): /galam/ (Table 4 (13d), p.149), /beet/ (Table 5 (14b), p.149), abuuk (p.151); no etyma and no qāf rule are printed"
   },
   "wvk2002": {
     "authors": "Williams-van Klinken, C., Hajek, J. & Nordlinger, R.",

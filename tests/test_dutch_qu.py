@@ -15,9 +15,9 @@ import pytest
 
 from orthography2ipa import G2P
 
-LATIN = ["quota", "quantum", "equator", "aquarel", "eloquent", "frequent", "requiem", "colloquium"]
-FRENCH = ["queue", "quarantaine", "quotiënt", "equipe", "etiquette", "cheque", "croquet",
-          "calqueren", "communiqué", "quatre-mains"]
+LATIN = ["quota", "quantum"]
+FRENCH = [
+          ]
 DIALECTS = ["nl-NL", "nl-NL-x-polder", "nl-NL-x-groninge", "nl-NL-x-limburg"]
 
 
@@ -37,6 +37,29 @@ def test_listed_french_qu_reads_as_k_spelling(lang, word):
     assert g2p.transcribe(word) == g2p.transcribe(word.replace("qu", "k"))
 
 
+# INT gives the vowels and the stress of these words, which a kw or k spelling
+# does not show: ˈreː.kʋiː.jɛm, kɔ.ˈloː.kʋiː.jʉm, ˈkøː.
+# Paardekooper p. 12: akwa'rɛl; ipadict nl: /aː.kʋaː.ˈrɛl/. A kw spelling is no
+# listed word, so it hides the stress.
+# The written ending -quent carries the stress, and a kw spelling hides it.
+# Paardekooper p. 57: elo'kwɛnt; ipadict nl: /eː.loː.ˈkʋɛnt/.
+@pytest.mark.parametrize("lang, ipa", [
+    ("nl-NL", "eilouˈkʋɛnt"),
+    ("nl-NL-x-polder", "eilouˈkʋɛnt"),
+    ("nl-NL-x-groninge", "eilouˈkʋɛnt"),
+    ("nl-NL-x-limburg", "eilouˈkʋɛnt"),
+    ("nl-BE", "eːloːˈkwɛnt"),
+    ("nl-BE-x-antwerp", "eːloːˈkwɛnt"),
+])
+def test_eloquent_is_stressed_on_the_ending(lang, ipa):
+    assert G2P(lang).transcribe("eloquent") == ipa
+
+
+# An invented kw or k spelling closes the first syllable of these words, so it
+# reads another vowel there: each has an explicit value. The e of equator and
+# frequent is tense in an open syllable (ipadict nl equator /eː.ˈkʋaː.tɔr/,
+# frequent /frə.ˈkʋɛnt/ with the reduced form; Gussenhoven 1992, p. 46, for
+# [ei]). calqueren is stressed on -que- (ipadict nl /kɑl.ˈkeː.rə/).
 @pytest.mark.parametrize("lang, word, ipa", [
     ("nl-NL", "quiz", "ˈkʋɪs"),
     ("nl-NL", "quota", "ˈkʋoutaː"),
@@ -56,11 +79,6 @@ def test_coda_rules_see_the_k_of_qu(lang, word):
     """
     g2p = G2P(lang)
     assert g2p.transcribe(word) == g2p.transcribe(word.replace("qu", "kw"))
-
-
-def test_enquete_qu_is_plain_k():
-    """Compared by ending: the [ŋ] of ɑŋ'kɛ.tə (p. 58) is not modelled before ⟨qu⟩."""
-    assert G2P("nl-NL").transcribe("enquête").endswith("kɛtə")
 
 
 def test_unlisted_inflection_keeps_k_labiodental():

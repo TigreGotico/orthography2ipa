@@ -26,7 +26,7 @@ if __name__ == "__main__":
     ds = sys.argv[3] if len(sys.argv) > 3 else "wikipron"
     pairs = sample(lang, limit, ds)
     n, covered, pers, per, wer, orc = evaluate_words_oracle(
-        pairs, lang, strip_stress=True, broad=True)
+        pairs, lang, strip_stress=True, broad=True, dataset=ds)
     print(f"{lang} {ds} n={n} covered={covered} "
           f"PER={per:.4f} WER={wer:.4f} "
           f"oracle@5={orc.oracle_per[5]:.4f} "

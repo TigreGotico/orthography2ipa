@@ -12,6 +12,7 @@ import pytest
 
 from orthography2ipa import get
 from orthography2ipa.schema import StressRulesModel
+from orthography2ipa.json_loader import build_stress_rules
 from orthography2ipa.stress import apply_stress_mark, detect_stress, syllabify
 from orthography2ipa.types import StressRules
 
@@ -353,14 +354,13 @@ class TestMirandeseStress:
         )
 
     def test_mwl_cedilla_is_voiceless_dorsal(self):
-        """Mirandese keeps the apical vs dorso-dental sibilant contrast:
-        ⟨ç⟩ is the voiceless dorso-dental fricative — written plain /s/
-        (only the apical ⟨s⟩ series carries the ̺ diacritic, matching the
-        expert gold) — not the Asturian affricate t͡s, and not the voiced
-        /z/, which is the value of ⟨z⟩."""
+        """Mirandese keeps the apical vs predorsal sibilant contrast:
+        ⟨ç⟩ is the voiceless predorsal fricative /s̻/ (Convenção 1999, PDF
+        p. 16; the ç of Porto, Vasconcellos 1900 I §13 p. 189), not the
+        Asturian affricate t͡s, and not the voiced /z̻/ of ⟨z⟩."""
         spec = get("mwl")
-        assert spec.graphemes["ç"] == ["s"], (
-            f"mwl ç should be plain s; got {spec.graphemes['ç']}"
+        assert spec.graphemes["ç"] == ["s̻"], (
+            f"mwl ç should be laminal s̻; got {spec.graphemes['ç']}"
         )
 
     @pytest.mark.parametrize("word,expected", [
@@ -904,3 +904,12 @@ class TestCliticlessWords:
         # monosyllable is stressed exactly as before.
         from orthography2ipa import G2P
         assert G2P("pt-PT").transcribe_word("mais").startswith("ˈ")
+
+
+def test_falar_is_stressed_on_its_last_syllable():
+    assert detect_stress("falar", get("pt-PT").stress, lang="pt-PT") == 1
+
+
+def test_a_stress_block_with_an_unknown_key_is_refused():
+    with pytest.raises(ValueError, match="unknown stress key 'source'"):
+        build_stress_rules({"source": "rules"})

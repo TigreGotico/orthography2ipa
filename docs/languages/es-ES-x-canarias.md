@@ -1,7 +1,15 @@
 # Canarian Spanish (`es-ES-x-canarias`)
 
+<!-- agent-hint
+covers: what the `es-ES-x-canarias` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/es-ES-x-canarias.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/es-ES.md`, `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Canarian Spanish is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-canarias` spec is at the research tier. It cites 6 sources and has 1 scored dataset.
+Canarian Spanish is an Ibero-Romance variety, written in the Latin script. Its code names Spain. The `es-ES-x-canarias` spec is at the research tier. It cites 7 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -29,7 +37,7 @@ The notes of the spec file open with these words:
 
 > Canarian Spanish (Islas Canarias). Systematic seseo (no /θ/), yeísmo, coda /s/ aspiration (less extreme than Andalusian), partial /x/ aspiration. Strong historical connections to Andalusian and Caribbean Spanish. Conservative affricate [tʃ] preservation. -d deletion in participial -ado.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 6 works, from 1918 to 2011. [Sources](#sources) lists them. The spec file writes 4 of the 61 spellings of its letter table and takes the other 57 from [Castilian Spanish](es-ES.md) `es-ES`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 7 works, from 1918 to 2011. [Sources](#sources) lists them. The spec file writes 4 of the 61 spellings of its letter table and takes the other 57 from [Castilian Spanish](es-ES.md) `es-ES`.
 
 The [spec file](../../orthography2ipa/data/es-ES-x-canarias.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -43,14 +51,15 @@ No spec names `es-ES-x-canarias` as its parent.
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 6 works. 2 of them have a DOI or a URL. The spec file holds a note on what 3 of them support.
+The spec cites 7 works. 2 of them have a DOI or a URL. The spec file holds a note on what 4 of them support.
 
 1. <a id="src-hualde2005"></a>Hualde, J.I. (2005). *The Sounds of Spanish*. Cambridge University Press.
 2. <a id="src-penny2002"></a>Penny, R. (2002). *A History of the Spanish Language*. Cambridge University Press.
 3. <a id="src-zamora_vicente1960"></a>Zamora Vicente, A. (1960). *Dialectología española*. Gredos.
 4. <a id="src-lipski_overview"></a>Lipski, John M. (2011). *Geographical and Social Varieties of Spanish: An Overview*. In J.I. Hualde, A. Olarrea & E. O'Rourke (eds.), The Handbook of Hispanic Linguistics, Wiley-Blackwell. Cited: pp. 1-26. [johnlipski.github.io](https://johnlipski.github.io/geo.pdf)
 5. <a id="src-lipski1986"></a>Lipski, John M. (1986). *Reduction of Spanish Word-Final /s/ and /n/*. Canadian Journal of Linguistics / Revue canadienne de linguistique 31(2). Cited: p. 140, pp. 146-147.
-6. <a id="src-navarro1918"></a>Navarro Tomás, Tomás (1918). *Manual de pronunciación española*. Centro de Estudios Históricos, Madrid. Cited: § 87 p. 66. [archive.org](https://archive.org/details/manualdepronunci00navauoft)
+6. <a id="src-navarro1918"></a>Navarro Tomás, Tomás (1918). *Manual de pronunciación española*. Centro de Estudios Históricos, Madrid. Cited: § 87 p. 66, § 133 pp. 111-112. [archive.org](https://archive.org/details/manualdepronunci00navauoft)
+7. <a id="src-diaz_alayon1990"></a>Díaz Alayón, Carmen (1990). *Los estudios del español de Canarias*. Thesaurus 45(1). Cited: p. 57.
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
@@ -66,7 +75,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 65 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 36 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar | Uvular | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -81,12 +90,12 @@ The spec can emit 65 segments. They come from the letter table, the positional r
 
 | Vowels | Front | Back |
 |:--|:-:|:-:|
-| Close | i | u |
+| Close | i i̯ | u u̯ |
 | Close-mid | e | o |
 | Open-mid | ɛ | ɔ |
 | Open | a |  |
 
-Sequences that the spec writes as one unit: [ai̯] [aj] [au̯] [aw] [ei̯] [ej] [eu̯] [ew] [ia] [ie] [io] [ja] [je] [jo] [ju] [ks] [oi̯] [oj] [ua] [ue] [uo] [w] [wa] [we] [wi] [wo] [ɟʝ] [ɡw] [ɡwe] [ɡwi] [ʝa] [ʝe] [ʝo].
+Sequences that the spec writes as one unit: [w] [ɟʝ].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -174,7 +183,7 @@ The spec applies 7 allophone rules after the letters are read. The change column
 | `ES_SPIRANT_B` | /b/ → [β], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
 | `ES_SPIRANT_D` | /d/ → [ð], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 26 more | - | [Navarro 1918](#src-navarro1918) |
 | `ES_SPIRANT_G` | /ɡ/ → [ɣ], after [a] [e] [i] [o] [u] [ɛ] [ɔ] [æ] and 28 more | - | [Navarro 1918](#src-navarro1918) |
-| `CANARIAS_X_TO_H` | /x/ → [h] | ⟨cojo⟩ [ˈkoho] | [Hualde 2005](#src-hualde2005), [Zamora 1960](#src-zamora_vicente1960) |
+| `CANARIAS_X_TO_H` | /x/ → [h] | ⟨cojo⟩ [ˈkoho] | [Hualde 2005](#src-hualde2005), [Zamora 1960](#src-zamora_vicente1960), [Díaz 1990](#src-diaz_alayon1990) |
 
 The spec applies 6 rules across a word boundary. The contexts are regular expressions on the IPA of the two words.
 
@@ -186,6 +195,8 @@ The spec applies 6 rules across a word boundary. The contexts are regular expres
 | `ES_EXT_FINAL_N_LABIAL` | `ŋ$` | `^[ˈˌ]?[pbβm]` | left [m] | ⟨un buen baile⟩ [um bwem baile] | [Lipski 1986](#src-lipski1986), [Navarro 1918](#src-navarro1918), Zamora and Guitart 1982 |
 | `ES_EXT_FINAL_N_CORONAL` | `ŋ$` | `^[ˈˌ]?[tdðθszlɾrnɲʎʝʃʒf]` | left [n] | - | [Lipski 1986](#src-lipski1986), [Navarro 1918](#src-navarro1918), Zamora and Guitart 1982 |
 | `ES_EXT_FINAL_N_VELAR` | `[nŋ]$` | `^[ˈˌ]?[kɡɣxw]` | left [ŋ] | ⟨en casa⟩ [eŋ kása] | [Lipski 2011](#src-lipski_overview), [Lipski 1986](#src-lipski1986), [Navarro 1918](#src-navarro1918) |
+
+The spec switches off 1 inherited rules: `ES_S_VOICING`.
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

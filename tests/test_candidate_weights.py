@@ -121,10 +121,9 @@ class TestPlainBranchesUnchanged:
             grapheme_weights={"z": [0.1, 0.9]},
         )
         tok = PhonetokTokenizer(spec)
-        paths = tok.ipa_beam("z", beam_width=4)
+        candidates = tok.ipa_lattice("z", beam_width=4)[0].candidates
         # Higher-weight candidate 'y' wins despite being declared second.
-        assert paths[0].ipa == "y"
-        assert paths[1].ipa == "x"
+        assert [c.ipa for c in candidates] == ["y", "x"]
 
     def test_plain_beam_order_is_declaration_order(self):
         spec = LanguageSpec(
@@ -132,8 +131,8 @@ class TestPlainBranchesUnchanged:
             graphemes={"z": ["x", "y"]}, allophones={},
         )
         tok = PhonetokTokenizer(spec)
-        paths = tok.ipa_beam("z", beam_width=4)
-        assert paths[0].ipa == "x"
+        candidates = tok.ipa_lattice("z", beam_width=4)[0].candidates
+        assert [c.ipa for c in candidates] == ["x", "y"]
 
     def test_weights_for_returns_none_when_absent(self):
         spec = LanguageSpec(
@@ -182,7 +181,7 @@ class TestInheritance:
         )
         tok = PhonetokTokenizer(child)
         assert tok.weights_for("z") is None
-        assert tok.ipa_beam("z", beam_width=2)[0].ipa == "x"
+        assert tok.ipa_lattice("z", beam_width=2)[0].top.ipa == "x"
 
 
 # ── pydantic schema accepts weighted form, rejects malformed ───────────

@@ -1,5 +1,13 @@
 # Mingrelian (`xmf`)
 
+<!-- agent-hint
+covers: what the `xmf` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/xmf.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Mingrelian is a Kartvelian language, written in the Georgian (Mkhedruli) script. Glottolog places it in Georgia. The `xmf` spec is at the research tier. It cites 5 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -16,7 +24,7 @@ Mingrelian is a Kartvelian language, written in the Georgian (Mkhedruli) script.
 | Region | [Eurasia](by-region.md#eurasia) > [Georgia](by-region.md#georgia) |
 | Script | [Georgian (Mkhedruli)](by-script.md#georgian-mkhedruli) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Kartvelian](https://tigregotico.github.io/orthography2ipa/#x-clade-kart1248) `x-clade-kart1248` |
+| Parent | [Proto-Kartvelian (family node)](https://tigregotico.github.io/orthography2ipa/#ccs) `ccs` |
 | Explorer | [`xmf` in the data explorer](https://tigregotico.github.io/orthography2ipa/#xmf) |
 | Spec file | [`xmf.json`](../../orthography2ipa/data/xmf.json) |
 <!-- atlas:header end -->

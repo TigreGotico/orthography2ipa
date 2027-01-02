@@ -1,0 +1,37 @@
+{
+ "lang": "eu",
+ "dataset": "hitz_basque_ipa",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:b110735401cfc1df8a675291325a57d3b12170e5e502fedcee0fb4c55dc4da26",
+ "provenance": "machine-generated",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "ad5b79ec731dd11878c99feb24d5758ac3356ad2e18bf915f53e8e5894760947",
+ "full": {
+  "n": 3113,
+  "per": 0.0984,
+  "per_ci_low": 0.0944,
+  "per_ci_high": 0.1022,
+  "stress_acc": 0.8677,
+  "n_stress": 3017,
+  "exact_match": 0.46,
+  "oracle_per_top3": 0.0981,
+  "oracle_exact_top3": 0.4616,
+  "oracle_per_top5": 0.0981,
+  "oracle_exact_top5": 0.4616,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 3113
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.0973,
+  "per_ci_low": 0.0898,
+  "per_ci_high": 0.1047,
+  "stress_acc": 0.8724,
+  "n_stress": 972,
+  "exact_match": 0.473
+ }
+}

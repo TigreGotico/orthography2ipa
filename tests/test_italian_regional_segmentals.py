@@ -20,9 +20,11 @@ stress, length, the open/close mid vowels, and the tie bar.
 """
 from __future__ import annotations
 
+import re
+
 import pytest
 
-from orthography2ipa import G2P
+from orthography2ipa import G2P, get
 
 CENTRAL = ["it-IT-x-marche", "it-IT-x-roma", "it-IT-x-toscana",
            "it-IT-x-umbria"]

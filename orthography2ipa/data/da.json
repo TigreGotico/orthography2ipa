@@ -346,7 +346,7 @@
       "œ"
     ]
   },
-  "parent": "non",
+  "inherits": "non",
   "ancestors": [
     {
       "code": "non",
@@ -361,7 +361,7 @@
       "notes": "Low German / Hanseatic adstrate: even stronger than Swedish due to geographic proximity and political union"
     }
   ],
-  "notes": "Standard Danish (rigsdansk). QUANTITY: a stressed vowel is long in an open syllable / before a single consonant and short before a consonant cluster or a doubled consonant letter; Danish itself has NO long consonants, so doubled letters are read as a single consonant (they only signal the preceding short vowel). This is encoded with data only: doubled letters are grapheme keys mapping to a length-marked consonant (⟨bb⟩→/bː/), consonant clusters are grapheme keys mapping to the concatenated phonemes (⟨st⟩→/sd/), the vowel-shortening allophone rules fire on `followed_by_phoneme` = those cluster/geminate phonemes, and a second set of rules degeminates /Cː/→/C/. SCHWA: unstressed ⟨e⟩ is [ə], the single most frequent segment in the language. SCHWA + R: an unstressed schwa next to /r/ is not two segments but the single vowel [ɐ] (Puggaard-Rode 2023:39). The schwa raises in both orders, but the /r/ is absorbed into it only where /r/ is itself weak — post-vocalic, the semivowel [ɐ̯] of his Table 2.3 of weak allophones. After a consonant the rhotic is strong and survives. This spec therefore writes hedder [ˈhɛðɐ], sanger [ˈsaŋɐ], store [ˈsdoːɐ] and dyre [ˈdyːɐ] without the rhotic, and klatre [ˈklatʁɐ], andre [ˈanʁɐ] and sikre [ˈsikʁɐ] with it. ⟨y⟩ is declared a vowel letter so that this and every other vowel-conditioned rule reads it correctly; the closed Latin letter set calls ⟨y⟩ a consonant, which also blocked the soft-d rule after it (bryde was [ˈbʁyːdə], now [ˈbʁyːðə]). Schwa next to a NON-rhotic sonorant also assimilates in speech (falde [ˈfall̩]), but that is variable and neither gold this spec is scored against writes a syllabic sonorant at all, so it is deliberately not encoded. HIGH-VOWEL LOWERING: /i y u/ → [e ø o] before a coda [ŋ] or a coda nasal + consonant (Puggaard-Rode 2023:46, rule (7)): ting [teŋ], synge [ˈsøŋə], tung [toŋ], vinder [ˈvenɐ], bunde [ˈbonə]. The rule is checked against the WikiPron gold and holds in 79/81 ⟨i⟩ words, 10/11 ⟨y⟩ words and 33/38 ⟨u⟩ words before a nasal+⟨d⟩ cluster, and in 137/144, 15/22 and 40/40 before other nasal clusters. Its one systematic miss is the ⟨hund⟩ family (hund, hunde, hundrede), where the ⟨d⟩ is silent so there is no coda cluster; the rule engine reads pre-pass slot state and cannot see that the /d/ is about to be deleted. SOFT D: /d/ after a vowel is the approximant [ð] (mad [mað], gade [ɡæːðə]); phonetically it is a very open semivowel, transcribed [ɤ̯] or [ð̞] elsewhere (Puggaard-Rode 2023:39-40). SILENT D: ⟨nd⟩→[n], ⟨ld⟩→[l], ⟨rd⟩→[ʁ]. NO ASPIRATION AFTER /s/: ⟨sp st sk⟩ → [sb sd sɡ]. This is the Danish lexicographic convention for the unaspirated stops; recent phonetic work writes the same sounds [sp st sk] (Puggaard-Rode 2023:39, following Schachtenhaufen 2022), and the espeak-derived gold uses that second convention, which costs this spec about 144 aligned segments on that row without any disagreement about the sound. R: onset ⟨r⟩ is the uvular [ʁ]; coda r-vocalisation ([ɐ̯]) is NOT encoded. V: written [v]. Basbøll (2005) uses [v] and Puggaard-Rode (2023:39) uses [ʋ], noting that both he and Grønnum (1998) treat the sound as frictionless; the literature is split on the symbol, not on the sound, and the two golds split the same way (WikiPron writes ⟨v⟩ in 764 entries and ⟨ʋ⟩ in 9; the espeak-derived gold writes ⟨ʋ⟩), so the symbol is left alone. A-QUALITY: /a/ retracts to [ɑ] next to /r/. H: /h/ is syllable-initial only, so ⟨h⟩ is silent in a coda and in ⟨hv hj⟩ (hvor [voːʁ], hjem [jɛm]). G-ELISION: single intervocalic ⟨g⟩ after a long vowel drops (tage [tæːə]). IG: the ⟨ig⟩ digraph is the adjectivizing suffix and is short [-i] word-finally (Puggaard-Rode 2023:64), and is not a digraph at all when a second ⟨g⟩ follows — ligge, kigge, tigge are ⟨li-gg-e⟩ and now surface as [ˈliɡə] rather than [ˈliːə]. ET: the ⟨-et⟩ suffix is left as [-ət]. It varies stylistically and regionally between [-ɤ] and [-ət] (Puggaard-Rode 2023:58 n.27, citing Petersen et al. 2021); the espeak-derived gold writes the first variant in 81 aligned segments, but both are attested and the spec is not moved onto one gold's choice. STØD is suprasegmental and is not encoded. It cannot be: stødbasis (a bimoraic rhyme — long vowel, diphthong, or short vowel + sonorant; obstruents are never moraic) is necessary but not sufficient, and nothing in the orthography marks it. Both golds write it and both write it differently: WikiPron uses ⟨ˀ⟩, the espeak-derived gold uses ⟨ˤ⟩. WHAT THE espeak-derived ROW MEASURES: it is an AGREEMENT row against espeak-ng's Danish voice, not an accuracy row against Danish, and its stød marking is not usable as evidence. 1302 of its 2233 tokens carry a stød mark (1676 marks in all); 328 tokens carry TWO OR MORE, which Danish does not permit — stød is at most one per stress group; and 224 place it on a short vowel followed by a voiceless stop, a rhyme that has no stødbasis at all. espeak-ng's own output shows why: it emits ⟨ʔ⟩ both for stød and as an epenthetic glottal onset (de [dˈʔi], flere [flˈʔeʔʌ], ikke [ˈʔekə]), and the corpus postprocessor rewrites every one of them as a stød mark. Folding the mark out of both sides moves that row from PER 0.4485 to 0.4146 and exact match from 4.4% to 9.5%; folding ⟨ʁ⟩/⟨r⟩ as well gives 0.3964, and also folding ⟨sb sd sɡ⟩/⟨sp st sk⟩ gives 0.3776. Roughly seven of the remaining PER points on that row are transcription convention. Neither gold writes [ɑ] consistently — WikiPron spells it ⟨a⟩ in the large majority of tokens — so the retraction rules cost PER against notation, not against pronunciation. KNOWN GAP: the short-vowel lowering class beyond the nasal environment (ikke [ˈeɡə], fisk [fesɡ], til [ˈtel]) is lexicalised — bunde [ˈbonə] and hunde [ˈhunə] are a minimal pair with opposite outcomes — so it is not derivable from the spelling and is pinned only as a seed word list (o2i task #80). WIKIPRON ROW: against the wikipron/dan_latn_broad gold (n=4331, PER 0.3455), stod is marked in 20.8% of scored words (901/4331) and, as elsewhere, the orthography gives no basis to place it; folding the mark out of both sides (the engine never emits one) moves PER only to 0.3288 -- stod is not the dominant contributor on this gold, contrary to the a-priori suspicion. The two larger movers are this gold's own symbol choices, not spec defects: it transcribes the onset/coda rhotic with plain <r> where this spec writes the phonetically explicit uvular [ʁ] (Grønnum and Puggaard-Rode use [ʁ]; Basbøll's phonemic /r/ is the same cover symbol wikipron follows), a fold that alone would move PER to 0.2919; and it writes post-s stop clusters voiceless (sk st sp) where this spec writes the lexicographic unaspirated-stop convention (sɡ sd sb) used throughout the rest of this file, moving PER to 0.3232. Both are notation, not accuracy, and are documented rather than folded into a ceiling: folding a gold's own symbol convention into valid_ceiling would credit the spec's own correctness as an input limitation. Folding all three at once (stod + r/ʁ + s-cluster) reaches 0.2509 as a diagnostic upper bound, still short of a defensible ceiling and mixing a legitimate fold with two illegitimate ones, so no valid_ceiling is recorded for this row. The residual g-elision mismatch (wikipron retains a weak fricative/glide reflex of intervocalic ⟨g⟩ in 98/4331 words, e.g. bage [ˈbaːɣə]/[ˈbaːjə], where this spec elides it) is the same documented, variable, unencoded process as the falde/[ˈfall̩] case above, and vowel-only narrow diacritics in this gold total under 100 occurrences across all 4331 words, too rare to be a driver.",
+  "notes": "Standard Danish (rigsdansk). QUANTITY: a stressed vowel is long in an open syllable / before a single consonant and short before a consonant cluster or a doubled consonant letter; Danish itself has NO long consonants, so doubled letters are read as a single consonant (they only signal the preceding short vowel). This is encoded with data only: doubled letters are grapheme keys mapping to a length-marked consonant (⟨bb⟩→/bː/), consonant clusters are grapheme keys mapping to the concatenated phonemes (⟨st⟩→/sd/), the vowel-shortening allophone rules fire on `followed_by_phoneme` = those cluster/geminate phonemes, and a second set of rules degeminates /Cː/→/C/. SCHWA: unstressed ⟨e⟩ is [ə], the single most frequent segment in the language. SCHWA + R: an unstressed schwa next to /r/ is not two segments but the single vowel [ɐ] (Puggaard-Rode 2023:39). The schwa raises in both orders, but the /r/ is absorbed into it only where /r/ is itself weak — post-vocalic, the semivowel [ɐ̯] of his Table 2.3 of weak allophones. After a consonant the rhotic is strong and survives. This spec therefore writes hedder [ˈhɛðɐ], sanger [ˈsaŋɐ], store [ˈsdoːɐ] and dyre [ˈdyːɐ] without the rhotic, and klatre [ˈklatʁɐ], andre [ˈanʁɐ] and sikre [ˈsikʁɐ] with it. ⟨y⟩ is declared a vowel letter so that this and every other vowel-conditioned rule reads it correctly; the closed Latin letter set calls ⟨y⟩ a consonant, which also blocked the soft-d rule after it (bryde was [ˈbʁyːdə], now [ˈbʁyːðə]). Schwa next to a NON-rhotic sonorant also assimilates in speech (falde [ˈfall̩]), but that is variable and neither gold this spec is scored against writes a syllabic sonorant at all, so it is deliberately not encoded. HIGH-VOWEL LOWERING: /i y u/ → [e ø o] before a coda [ŋ] or a coda nasal + consonant (Puggaard-Rode 2023:46, rule (7)): ting [teŋ], synge [ˈsøŋə], tung [toŋ], vinder [ˈvenɐ], bunde [ˈbonə]. The rule is checked against the WikiPron gold and holds in 79/81 ⟨i⟩ words, 10/11 ⟨y⟩ words and 33/38 ⟨u⟩ words before a nasal+⟨d⟩ cluster, and in 137/144, 15/22 and 40/40 before other nasal clusters. Its one systematic miss is the ⟨hund⟩ family (hund, hunde, hundrede), where the ⟨d⟩ is silent so there is no coda cluster; the rule engine reads pre-pass slot state and cannot see that the /d/ is about to be deleted. SOFT D: /d/ after a vowel is the approximant [ð] (mad [mað], gade [ɡæːðə]); phonetically it is a very open semivowel, transcribed [ɤ̯] or [ð̞] elsewhere (Puggaard-Rode 2023:39-40). SILENT D: ⟨nd⟩→[n], ⟨ld⟩→[l], ⟨rd⟩→[ʁ]. NO ASPIRATION AFTER /s/: ⟨sp st sk⟩ → [sb sd sɡ]. This is the Danish lexicographic convention for the unaspirated stops; recent phonetic work writes the same sounds with [p t k]: Puggaard-Rode (2023:38) says \"I follow the proposal of Schachtenhaufen (2022) in abandoning this convention and representing them with [p t k] instead\", and on p.42 he says the laryngeal contrast \"is neutralized after /s/\" and prints [skʋæt], [stʋ-] and [skl-] (the string [sp-] itself is not printed). The espeak-derived gold uses that second convention, which costs this spec about 144 aligned segments on that row without any disagreement about the sound. R: onset ⟨r⟩ is the uvular [ʁ]; coda r-vocalisation ([ɐ̯]) is NOT encoded. V: written [v]. Basbøll (2005) uses [v] and Puggaard-Rode (2023:39, Table 2.3) uses [ʋ], listed as an approximant, and notes Basbøll's [v] (p.39, n.13); both sources treat the sound as frictionless: Puggaard-Rode (2023:38) says \"[ʋ] is often transcribed with the [v] symbol in other sources. However, both Grønnum (1998) and Basbøll (2005) explicitly note that both sounds lack friction\", so the literature differs in the symbol, not the sound. The two golds split the same way (WikiPron writes ⟨v⟩ in 764 entries and ⟨ʋ⟩ in 9; the espeak-derived gold writes ⟨ʋ⟩), so the symbol is left alone. A-QUALITY: /a/ retracts to [ɑ] next to /r/. H: /h/ is syllable-initial only, so ⟨h⟩ is silent in a coda and in ⟨hv hj⟩ (hvor [voːʁ], hjem [jɛm]). G-ELISION: single intervocalic ⟨g⟩ after a long vowel drops (tage [tæːə]). IG: the ⟨ig⟩ digraph is the adjectivizing suffix and is short [-i] word-finally (Puggaard-Rode 2023:59, ex.(19)), and is not a digraph at all when a second ⟨g⟩ follows — ligge, kigge, tigge are ⟨li-gg-e⟩ and now surface as [ˈliɡə] rather than [ˈliːə]. ET: the ⟨-et⟩ suffix is left as [-ət]. It varies stylistically and regionally between [-ɤ] and [-ət] (Puggaard-Rode 2023:58 n.27, citing Petersen et al. 2021); the espeak-derived gold writes the first variant in 81 aligned segments, but both are attested and the spec is not moved onto one gold's choice. STØD is suprasegmental and is not encoded. It cannot be: stødbasis (a bimoraic rhyme — long vowel, diphthong, or short vowel + sonorant; obstruents are never moraic) is necessary but not sufficient, and nothing in the orthography marks it. Both golds write it and both write it differently: WikiPron uses ⟨ˀ⟩, the espeak-derived gold uses ⟨ˤ⟩. WHAT THE espeak-derived ROW MEASURES: it is an AGREEMENT row against espeak-ng's Danish voice, not an accuracy row against Danish, and its stød marking is not usable as evidence. 1302 of its 2233 tokens carry a stød mark (1676 marks in all); 328 tokens carry TWO OR MORE, which Danish does not permit — stød is at most one per stress group; and 224 place it on a short vowel followed by a voiceless stop, a rhyme that has no stødbasis at all. espeak-ng's own output shows why: it emits ⟨ʔ⟩ both for stød and as an epenthetic glottal onset (de [dˈʔi], flere [flˈʔeʔʌ], ikke [ˈʔekə]), and the corpus postprocessor rewrites every one of them as a stød mark. Folding the mark out of both sides moves that row from PER 0.4485 to 0.4146 and exact match from 4.4% to 9.5%; folding ⟨ʁ⟩/⟨r⟩ as well gives 0.3964, and also folding ⟨sb sd sɡ⟩/⟨sp st sk⟩ gives 0.3776. Roughly seven of the remaining PER points on that row are transcription convention. Neither gold writes [ɑ] consistently — WikiPron spells it ⟨a⟩ in the large majority of tokens — so the retraction rules cost PER against notation, not against pronunciation. KNOWN GAP: the short-vowel lowering class beyond the nasal environment (ikke [ˈeɡə], fisk [fesɡ], til [ˈtel]) is lexicalised — bunde [ˈbonə] and hunde [ˈhunə] are a minimal pair with opposite outcomes — so it is not derivable from the spelling and is pinned only as a seed word list (o2i task #80). WIKIPRON ROW: against the wikipron/dan_latn_broad gold (n=4331, PER 0.3455), stod is marked in 20.8% of scored words (901/4331) and, as elsewhere, the orthography gives no basis to place it; folding the mark out of both sides (the engine never emits one) moves PER only to 0.3288 -- stod is not the dominant contributor on this gold, contrary to the a-priori suspicion. The two larger movers are this gold's own symbol choices, not spec defects: it transcribes the onset/coda rhotic with plain <r> where this spec writes the phonetically explicit uvular [ʁ] (Grønnum and Puggaard-Rode use [ʁ]; Basbøll's phonemic /r/ is the same cover symbol wikipron follows), a fold that alone would move PER to 0.2919; and it writes post-s stop clusters voiceless (sk st sp) where this spec writes the lexicographic unaspirated-stop convention (sɡ sd sb) used throughout the rest of this file, moving PER to 0.3232. Both are notation, not accuracy, and are documented rather than folded into a ceiling: folding a gold's own symbol convention into valid_ceiling would credit the spec's own correctness as an input limitation. Folding all three at once (stod + r/ʁ + s-cluster) reaches 0.2509 as a diagnostic upper bound, still short of a defensible ceiling and mixing a legitimate fold with two illegitimate ones, so no valid_ceiling is recorded for this row. The residual g-elision mismatch (wikipron retains a weak fricative/glide reflex of intervocalic ⟨g⟩ in 98/4331 words, e.g. bage [ˈbaːɣə]/[ˈbaːjə], where this spec elides it) is the same documented, variable, unencoded process as the falde/[ˈfall̩] case above, and vowel-only narrow diacritics in this gold total under 100 occurrences across all 4331 words, too rare to be a driver.",
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
@@ -383,7 +383,7 @@
       "publisher": "Journal of the International Phonetic Association 28(1-2): 99-105",
       "url": "https://doi.org/10.1017/S0025100300006290",
       "pages": "99-105",
-      "notes": "The IPA Illustration for Danish. Bibliographic record retrieved and verified; the article text is behind a paywall and was not read, so no claim here rests on it alone."
+      "notes": "The IPA Illustration for Danish. The saved PDF was read: p.99 for the remark on vowel and consonant length, p.100 from a 200 dpi render."
     },
     {
       "id": "gronnum2005",
@@ -402,8 +402,57 @@
       "title": "Stop! Hey, what's that sound? The representation and realization of Danish stops",
       "publisher": "LOT dissertation series, LOT, Amsterdam (Leiden University)",
       "url": "https://hdl.handle.net/1887/3505668",
-      "pages": "39-41, 45, 46, 58, 64, 111",
-      "notes": "Open-access dissertation whose second chapter is a full survey of Danish segmental phonology, and the source actually READ for the rules added here: the consonant tables and their transcription conventions and the table of weak allophones (p.39), schwa-r fusion /rə/ → [ɐ] for the weak (semivowel) allophones (p.39) with the post-consonantal rhotic retained in klatre [ˈkʰlætʁɐ] (p.40) against the imperative klatr! [ˈkʰlætɐ] (p.41), the ⟨-er⟩ order of the same fusion (p.111 n.18, after Basbøll 2005), high-vowel lowering before a coda nasal cluster or [ŋ] (p.46, rule (7)), the [-ɤ ~ -ət] variation in the ⟨-et⟩ suffix (p.58 n.27), stødbasis as a bimoraic rhyme (p.45), and the adjectivizing suffix ⟨-ig⟩ = [-i] (p.64, ex.(19))."
+      "pages": "38-42, 45, 46, 58, 59, 111",
+      "notes": "Open-access dissertation whose second chapter is a full survey of Danish segmental phonology, and the source actually READ for the rules added here: the consonant tables and their transcription conventions and the table of weak allophones (p.39), schwa-r fusion /rə/ → [ɐ] for the weak (semivowel) allophones (p.39) with the post-consonantal rhotic retained in klatre [ˈkʰlætʁɐ] (p.40) against the imperative klatr! [kʰlætʁ̥] (p.40, very conservative Danish) and the syllabic [ˈkʰlætɐ] (p.41), the ⟨-er⟩ order of the same fusion (p.111 n.18, after Basbøll 2005), high-vowel lowering before a coda nasal cluster or [ŋ] (p.46, rule (7)), the [-ɤ ~ -ət] variation in the ⟨-et⟩ suffix (p.58 n.27), stødbasis as a bimoraic rhyme (p.45), and the adjectivizing suffix ⟨-ig⟩ = [-i] (p.59, ex.(19))."
+    },
+    {
+      "id": "horslund2022",
+      "author": "Horslund, C. S.; Puggaard-Rode, R.; Jørgensen, H.",
+      "year": 2022,
+      "title": "A phonetically-based phoneme analysis of the Danish consonant system",
+      "publisher": "Acta Linguistica Hafniensia 54(1): 73-105",
+      "url": "https://doi.org/10.1080/03740463.2021.2022866",
+      "pages": "73-105",
+      "notes": "Phoneme analysis of the Danish consonants; open copy at https://hdl.handle.net/1887/3281884 (Leiden repository). Read from the saved offprint."
+    },
+    {
+      "id": "olander2019",
+      "author": "Olander, T.",
+      "year": 2019,
+      "title": "Overview of the Danish sound system",
+      "publisher": "sproghistorie.dk, version 0.6",
+      "url": "https://www.sproghistorie.dk/lydsystem/",
+      "pages": null,
+      "notes": "Web overview of the Danish sound system. It states that it is based on Grønnum 2005 and Basbøll 2005, so it is a secondary source."
+    },
+    {
+      "id": "gronnum2024",
+      "author": "Grønnum, N.",
+      "year": 2024,
+      "title": "Stød in Danish proper names – in standard Danish pronunciation",
+      "publisher": "Scientia Danica, Series H, Humanistica 8, vol. 24, Royal Danish Academy of Sciences and Letters",
+      "url": "http://publ.royalacademy.dk/backend/web/uploads/2025-09-03/SDH8_24_00_00_2024_6581.pdf",
+      "pages": "76",
+      "notes": "Monograph on stød in Danish proper names, with the quantity and spelling conventions of standard Danish pronunciation. Read from the saved PDF."
+    },
+    {
+      "id": "nst_da_lexicon",
+      "author": "Nasjonalbiblioteket (NST)",
+      "year": 2003,
+      "title": "NST Danish pronunciation lexicon (dan030224NST.pron)",
+      "publisher": "Nasjonalbiblioteket",
+      "url": "https://www.nb.no/sbfil/leksikalske_databaser/leksikon/da_leksikon.tar.gz",
+      "notes": "237,873 manually transcribed entries in SAMPA, CC0. The year comes from the file name. Read from the saved rows."
+    },
+    {
+      "id": "nst_da_conventions",
+      "author": "Nielsen, K. B.",
+      "year": 2001,
+      "title": "Transskriptionskonventioner (DA_SAMPA_transkonv)",
+      "publisher": "Nasjonalbiblioteket (NST)",
+      "url": "https://www.nb.no/sbfil/leksikalske_databaser/trans_konv/da_transkonv.tar.gz",
+      "pages": "§§ 3.3, 3.5, 4.1, 4.6",
+      "notes": "Transcription conventions of the NST Danish lexicon. Read from the saved text."
     }
   ],
   "wikipedia": [
@@ -416,9 +465,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "dani1285",
   "iso639_3": "dan",
-  "wikidata_qid": "Q9035",
   "phoible_id": "dani1285",
   "wals_code": "dsh",
   "location": {
@@ -549,7 +596,9 @@
       "preceded_by_phoneme": [
         "ə"
       ],
-      "notes": "The /r/ half of the ⟨-er⟩ fusion — see DA_SCHWA_TO_A_BEFORE_R. Both rules read pre-pass slot state, so they fire on the same ⟨e⟩⟨r⟩ pair regardless of slot order."
+      "notes": "The /r/ half of the ⟨-er⟩ fusion — see DA_SCHWA_TO_A_BEFORE_R. Both rules read pre-pass slot state, so they fire on the same ⟨e⟩⟨r⟩ pair regardless of slot order. Grønnum (2024) transcribes final ⟨-er⟩ as [ɐ]: «Gunner [ˈɡ̊ɔnˀɐ], and only eight (= 12%) do not, like Anker [ˈɑŋɡ̊ɐ].» This shows /ər/ = [ɐ] by implication. Grønnum (2024), p. 15, fn 2, prints hopper [ˈhʌb̥ɐ], with a final [ɐ] and no [ʁ]. NST conventions, § 3.3: «[R]-symbolet må kun forekomme i stavelsesonset».",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 15 (PDF p. 17), fn 2; sec 5.1.2.b, printed p. 54"
     },
     {
       "id": "DA_SCHWA_TO_A_AFTER_R",
@@ -572,7 +621,7 @@
         "ə"
       ],
       "preceded_by": "vowel",
-      "notes": "The /r/ half of the ⟨-re⟩ fusion, restricted to WEAK (post-vocalic) /r/. Puggaard-Rode (2023:39) states the assimilation /rə/ → [ɐ] for the semivowels of Table 2.3, the weak allophones, where /r/ is [ɐ̯]; the approximant [ʁ] is listed there as only marginal in weak position, and he adds (p.40) that weak [ʁ] survives only in a small set of imperatives. A post-consonantal /r/ is therefore not in weak position and is not absorbed: he transcribes the infinitive klatre as [ˈkʰlætʁɐ] (p.40), and the rhotic-less [ˈkʰlætɐ] (p.41) is his transcription of the imperative klatr!, where the schwa is gone. So this spec writes andre [ˈanʁɐ] and sikre [ˈsikʁɐ] with the rhotic, and store [ˈsdoːɐ] and dyre [ˈdyːɐ] without it; none of those four are his transcriptions."
+      "notes": "The /r/ half of the ⟨-re⟩ fusion, restricted to WEAK (post-vocalic) /r/. Puggaard-Rode (2023:39) states the assimilation /rə/ → [ɐ] for the semivowels of Table 2.3, the weak allophones, where /r/ is [ɐ̯]; the approximant [ʁ] is listed there as only marginal in weak position, and he adds (p.40) that weak [ʁ] survives only in a small set of imperatives. A post-consonantal /r/ is therefore not in weak position and is not absorbed: he transcribes the infinitive klatre as [ˈkʰlætʁɐ] (p.40). His transcription of the imperative klatr! in very conservative Danish is [kʰlætʁ̥] (p.40), and the rhotic-less [ˈkʰlætɐ] (p.41) is his example of the syllabic weak allophone that most speakers use instead. So this spec writes andre [ˈanʁɐ] and sikre [ˈsikʁɐ] with the rhotic, and store [ˈsdoːɐ] and dyre [ˈdyːɐ] without it; none of those four are his transcriptions."
     },
     {
       "id": "DA_LOWER_I_BEFORE_NG",
@@ -596,7 +645,9 @@
       "followed_by_phoneme": [
         "ŋ"
       ],
-      "notes": "/y/ member of the lowering rule — synge [ˈsøŋə], gynge [ˈɡøŋə]. See DA_LOWER_I_BEFORE_NG."
+      "notes": "/y/ member of the lowering rule — synge [ˈsøŋə], gynge [ˈɡøŋə]. See DA_LOWER_I_BEFORE_NG. Puggaard-Rode (2023), rule (7): «/i y u/ →[e ø o] / _ C[+nasal] C )σ, or _ [ŋ] )σ»; «vowels are lowered before any nasal + consonant cluster and before [ŋ], causing neutralization between high and mid-high vowels».",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p.46 (PDF p.61), rule (7)"
     },
     {
       "id": "DA_LOWER_U_BEFORE_NG",
@@ -608,7 +659,9 @@
       "followed_by_phoneme": [
         "ŋ"
       ],
-      "notes": "/u/ member of the lowering rule — tung [toŋ], unge [ˈoŋə]. See DA_LOWER_I_BEFORE_NG. The espeak-derived gold writes [ɒ] here rather than [o]; [o] is the value the description gives."
+      "notes": "/u/ member of the lowering rule — tung [toŋ], unge [ˈoŋə]. See DA_LOWER_I_BEFORE_NG. The espeak-derived gold writes [ɒ] here rather than [o]; [o] is the value the description gives. Puggaard-Rode (2023), rule (7): «/i y u/ →[e ø o] / _ C[+nasal] C )σ, or _ [ŋ] )σ»; «vowels are lowered before any nasal + consonant cluster and before [ŋ], causing neutralization between high and mid-high vowels».",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p.46 (PDF p.61), rule (7)"
     },
     {
       "id": "DA_LOWER_I_BEFORE_NASAL_CLUSTER",
@@ -636,7 +689,9 @@
         "m"
       ],
       "followed_by_2": "consonant",
-      "notes": "/y/ member — pynt [pønt]. See DA_LOWER_I_BEFORE_NASAL_CLUSTER."
+      "notes": "/y/ member — pynt [pønt]. See DA_LOWER_I_BEFORE_NASAL_CLUSTER. Puggaard-Rode (2023), rule (7): «/i y u/ →[e ø o] / _ C[+nasal] C )σ, or _ [ŋ] )σ»; «vowels are lowered before any nasal + consonant cluster and before [ŋ], causing neutralization between high and mid-high vowels».",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p.46 (PDF p.61), rule (7)"
     },
     {
       "id": "DA_LOWER_U_BEFORE_NASAL_CLUSTER",
@@ -650,7 +705,9 @@
         "m"
       ],
       "followed_by_2": "consonant",
-      "notes": "/u/ member — bunde [ˈbonə], bump [bomp], gunst [ɡonsd]. See DA_LOWER_I_BEFORE_NASAL_CLUSTER. Over-fires on the ⟨hund⟩ family, where the ⟨d⟩ is silent so there is no coda cluster to trigger the rule: hund, hunde, hundrede keep [u]. The rule engine reads pre-pass slot state, so it cannot see that DA_SILENT_D is about to remove the /d/, and the exception is left standing rather than pinned as a word list."
+      "notes": "/u/ member — bunde [ˈbonə], bump [bomp], gunst [ɡonsd]. See DA_LOWER_I_BEFORE_NASAL_CLUSTER. Over-fires on the ⟨hund⟩ family, where the ⟨d⟩ is silent so there is no coda cluster to trigger the rule: hund, hunde, hundrede keep [u]. The rule engine reads pre-pass slot state, so it cannot see that DA_SILENT_D is about to remove the /d/, and the exception is left standing rather than pinned as a word list. Puggaard-Rode (2023), rule (7): «/i y u/ →[e ø o] / _ C[+nasal] C )σ, or _ [ŋ] )σ»; «vowels are lowered before any nasal + consonant cluster and before [ŋ], causing neutralization between high and mid-high vowels».",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p.46 (PDF p.61), rule (7)"
     },
     {
       "id": "DA_IG_FINAL_SHORT",
@@ -662,7 +719,7 @@
         "ig"
       ],
       "word_final": true,
-      "notes": "The adjectivizing suffix ⟨-ig⟩ is short unstressed [-i], not long [-iː]: syndig [ˈsønti] (Puggaard-Rode 2023:64, ex.(19), after Rischel 1970a)."
+      "notes": "The adjectivizing suffix ⟨-ig⟩ is short unstressed [-i], not long [-iː]: syndig [ˈsønti] (Puggaard-Rode 2023:59, ex.(19), after Rischel 1970a)."
     },
     {
       "id": "DA_IG_BEFORE_G_NOT_A_DIGRAPH",
@@ -676,7 +733,10 @@
       "followed_by_grapheme": [
         "g"
       ],
-      "notes": "⟨ligge, kigge, tigge⟩ are ⟨li-gg-e⟩, not ⟨lig-g-e⟩: the longest-match tokenizer reads the first two letters as the ⟨ig⟩ digraph and lengthens the vowel, which is wrong wherever a second ⟨g⟩ follows. Restoring the short vowel and its /ɡ/ here gives ligge [ˈliɡə] instead of [ˈliːə]; DA_G_AFTER_IG_DELETE removes the second ⟨g⟩, which spells the same single consonant (Danish has no geminates)."
+      "notes": "⟨ligge, kigge, tigge⟩ are ⟨li-gg-e⟩, not ⟨lig-g-e⟩: the longest-match tokenizer reads the first two letters as the ⟨ig⟩ digraph and lengthens the vowel, which is wrong wherever a second ⟨g⟩ follows. Restoring the short vowel and its /ɡ/ here gives ligge [ˈliɡə] instead of [ˈliːə]; DA_G_AFTER_IG_DELETE removes the second ⟨g⟩, which spells the same single consonant (Danish has no geminates). Puggaard-Rode (2023) transcribes ligge with one short vowel and one stop: «Modern Standard Danish [ˈlekə] ligge ‘lie’». Puggaard-Rode (printed p.18, sec 2.2.1) gives the mid vowel [e] in [ˈlekə] ligge where this rule outputs [i]; the stop [k] against [ɡ] is notation only. The vowel contradicts the source. The tokenizer artefact is not stated. The NST lexicon gives ligge \"le$g@ and tigge \"te$ge with [e], and kigge \"ki$g@ with [i]. The rule gives [i] for all three.",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p. 18 (PDF p. 33) sec 2.2.1; NST Danish lexicon, entries ligge, tigge, kigge",
+      "citation_status": "partial"
     },
     {
       "id": "DA_G_AFTER_IG_DELETE",
@@ -690,7 +750,9 @@
       "preceded_by_grapheme": [
         "ig"
       ],
-      "notes": "The second ⟨g⟩ of ⟨ligge, kigge, tigge⟩ — see DA_IG_BEFORE_G_NOT_A_DIGRAPH."
+      "notes": "The second ⟨g⟩ of ⟨ligge, kigge, tigge⟩ — see DA_IG_BEFORE_G_NOT_A_DIGRAPH. Puggaard-Rode (2023) transcribes ligge with one stop for the two letters: «Modern Standard Danish [ˈlekə] ligge ‘lie’». NST conventions, § 3.5: words with two identical orthographic consonants are transcribed with one consonant phone. The NST lexicon gives ligge \"le$g@. The tokenizer step is not stated.",
+      "source_id": "nst_da_conventions",
+      "locator": "NST conventions § 3.5"
     },
     {
       "id": "DA_SHORTEN_A",
@@ -698,8 +760,10 @@
         "aː"
       ],
       "surface": "a",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_SHORTEN_E",
@@ -707,8 +771,10 @@
         "eː"
       ],
       "surface": "ɛ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_SHORTEN_I",
@@ -716,8 +782,10 @@
         "iː"
       ],
       "surface": "i",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is printed by the NST conventions, § 4.6: kilde \"ki$l@.",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5; NST conventions § 4.6"
     },
     {
       "id": "DA_SHORTEN_O",
@@ -725,8 +793,10 @@
         "oː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_SHORTEN_U",
@@ -734,8 +804,10 @@
         "uː"
       ],
       "surface": "u",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_SHORTEN_Y",
@@ -743,8 +815,11 @@
         "yː"
       ],
       "surface": "y",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is not printed for this vowel: Grønnum's examples have no short [y], and the NST conventions print [ø] for ⟨y⟩ before two consonants (dykke \"d2$g@, nyttig \"n2$di in the list of § 3.1; § 4.3 says that words written with ⟨ø⟩ or ⟨y⟩ often take [2]). The quantity is cited; the quality [y] is not.",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5",
+      "citation_status": "partial"
     },
     {
       "id": "DA_SHORTEN_Æ",
@@ -752,8 +827,10 @@
         "ɛː"
       ],
       "surface": "ɛ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_SHORTEN_Ø",
@@ -761,8 +838,10 @@
         "øː"
       ],
       "surface": "ø",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster». The short quality is printed by the NST conventions, § 4.3: øst \"2sd, ønske \"2n$sg@.",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5; NST conventions § 4.3"
     },
     {
       "id": "DA_SHORTEN_Å",
@@ -770,8 +849,10 @@
         "ɔː"
       ],
       "surface": "ɔ",
-      "notes": "short vowel before a consonant cluster or geminate (complementary quantity)",
-      "followed_by": "consonant_cluster"
+      "notes": "short vowel before a consonant cluster or geminate (complementary quantity). Grønnum (2024), sec 2.5: «They are short before two or more consonants, as in [ˈhusɡ̊ə] huske ‘remember’». Puggaard-Rode (2023): «the vowel length contrast is neutralized before final consonant clusters and [ŋ], where only short vowels are found.» Grønnum states the length rule as general ('generally', 'the norm') with about twenty exceptions (påske, æble); the short vowel quality is shown only by examples (elske, fælde, hest); Puggaard-Rode states it for final clusters only. NST transcription conventions, § 4.6: «En generel regel er at en vokal før to ortografiske konsonanter er kort» and «Ikke alle ord følger dog dette mønster».",
+      "followed_by": "consonant_cluster",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 17 (PDF p. 19), sec 2.5"
     },
     {
       "id": "DA_A_RETRACT_AFTER_R_SHORT",
@@ -782,7 +863,9 @@
       "preceded_by_phoneme": [
         "ʁ"
       ],
-      "notes": "/a/ is retracted to [ɑ] adjacent to /r/ (fra [fʁɑ], rar [ʁɑː]); [a] and [ɑ] are in near-complementary distribution conditioned by a neighbouring /r/ (Grønnum 2005; Basbøll 2005)."
+      "notes": "/a/ is retracted to [ɑ] after /r/ (fra [fʁɑ], rar [ʁɑː]). Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
     {
       "id": "DA_A_RETRACT_AFTER_R_LONG",
@@ -793,7 +876,9 @@
       "preceded_by_phoneme": [
         "ʁ"
       ],
-      "notes": "Long counterpart of DA_A_RETRACT_AFTER_R_SHORT (Grønnum 2005; Basbøll 2005)."
+      "notes": "Long counterpart of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
     {
       "id": "DA_A_RETRACT_BEFORE_R_SHORT",
@@ -804,7 +889,9 @@
       "followed_by_phoneme": [
         "ʁ"
       ],
-      "notes": "/a/ is retracted to [ɑ] before /r/ (har [hɑː], par [pɑː]) — the mirror environment of DA_A_RETRACT_AFTER_R_SHORT (Grønnum 2005; Basbøll 2005)."
+      "notes": "/a/ is retracted to [ɑ] before /r/ (har [hɑː], par [pɑː]), the mirror environment of DA_A_RETRACT_AFTER_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
     {
       "id": "DA_A_RETRACT_BEFORE_R_LONG",
@@ -815,7 +902,9 @@
       "followed_by_phoneme": [
         "ʁ"
       ],
-      "notes": "Long counterpart of DA_A_RETRACT_BEFORE_R_SHORT (Grønnum 2005; Basbøll 2005)."
+      "notes": "Long counterpart of DA_A_RETRACT_BEFORE_R_SHORT. Grønnum (2024), p. 23: ramme [ˈʁɑmə] and brat [b̥ʁɑd̥]. NST conventions, § 4.1: «der altid [A] før [R] og før [w]». [ɑ] also occurs without /r/ (NST: bakke \"bA$g@, takken \"tA$g@n), so [ɑ] is not limited to the /r/ context. For /a/ next to /r/ Grønnum prints only [ɑ]; the [a] of remme [ˈʁamə] and bræt [b̥ʁad̥] on the same page is the older reading of /ɛ/ after /r/, which younger speech merges with [ɑ].",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST conventions § 4.1"
     },
     {
       "id": "DA_H_CODA_DELETE",
@@ -824,8 +913,11 @@
       ],
       "surface": "",
       "syllable_position": "coda",
-      "notes": "/h/ occurs syllable-initially only (Basbøll 2005), so a coda ⟨h⟩ is silent: øh [øː], åh [ɔː]. The onset ⟨h⟩ of uhyre and uhyggelig is untouched now that ⟨y⟩ is declared a vowel letter and the syllabifier reads ⟨u.hy.re⟩ correctly.",
-      "word_initial": false
+      "notes": "/h/ occurs syllable-initially only (Basbøll 2005), so a coda ⟨h⟩ is silent: øh [øː], åh [ɔː]. The onset ⟨h⟩ of uhyre and uhyggelig is untouched now that ⟨y⟩ is declared a vowel letter and the syllabifier reads ⟨u.hy.re⟩ correctly. Horslund et al. (2022): «There is furthermore agreement that onset [h] is the only realization of the phoneme /h/.» Grønnum (1998), p.100: [h] does not occur in postvocalic position in the syllable. The silent coda spelling and the examples øh and åh are not stated. The NST lexicon gives øh \"9:, with [œː], where the rule gives [øː], and åh \"O:.",
+      "word_initial": false,
+      "source_id": "horslund2022",
+      "locator": "Horslund, Puggaard-Rode & Jorgensen 2022, Acta Ling. Hafn. 54(1), offprint p.4 (PDF p.6); Gronnum 1998 JIPA 28(1-2), printed p.100 (PDF p.2), read from page render at 200 dpi; NST Danish lexicon, entries øh, åh",
+      "citation_status": "partial"
     },
     {
       "id": "DA_G_ELIDE",
@@ -835,7 +927,7 @@
       "surface": "",
       "followed_by": "vowel",
       "word_initial": false,
-      "notes": "Single intervocalic ⟨g⟩ after a long vowel is elided: tage [tæːə], sige [siːə]. After a short vowel it is retained (bygge [byɡə]), so the rule is restricted to the long-vowel context and to the single-letter grapheme. Claim is standard (e.g. Grønnum 2005); edition not consulted.",
+      "notes": "Single intervocalic ⟨g⟩ after a long vowel is elided: tage [tæːə], sige [siːə]. After a short vowel it is retained (bygge [byɡə]), so the rule is restricted to the long-vowel context and to the single-letter grapheme. Puggaard-Rode (2023): «[ɣ] was either lost or replaced entirely by [j w] following the distribution in (1).» This is a historical statement. Olander (2019) gives piger [ˈpʰiːɐ] with no g sound. Grønnum (2024), p. 23: «[ˈkʰlæːjə] > [ˈkʰlæːæ] klage»; [j] and [w] are deleted after long vowels. The NST lexicon gives sige \"si:$@, piger \"pi:$6 and klage \"kla:$@, with [aː] where Grønnum has [æː], so the vowel varies by source.",
       "preceded_by_phoneme": [
         "iː",
         "eː",
@@ -850,7 +942,9 @@
       ],
       "grapheme": [
         "g"
-      ]
+      ],
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 23 (PDF p. 25); NST Danish lexicon, entries sige, piger, klage"
     },
     {
       "id": "DA_SOFT_D_GEMINATE",
@@ -860,7 +954,10 @@
       "surface": "ð",
       "preceded_by": "vowel",
       "word_initial": false,
-      "notes": "⟨dd⟩ is the soft d as well: sidde [siðə]. Same lenition as DA_SOFT_D — doubled ⟨d⟩ only signals the short vowel, it does not block the approximant (Grønnum 2005; Basbøll 2005)."
+      "notes": "⟨dd⟩ is the soft d as well: sidde [siðə]. Same lenition as DA_SOFT_D — doubled ⟨d⟩ only signals the short vowel, it does not block the approximant (Grønnum 2005; Basbøll 2005). Grønnum (2024): «consonant letter is doubled after short vowels, as in bussen [ˈb̥usən] ‘the bus’». The doubled letter marks a short vowel; ⟨dd⟩ as soft d is not stated. Grønnum (2024), p. 15: leddet [ˈleðˀəð] has [ð] for ⟨dd⟩ after a short vowel. The NST lexicon gives sidde \"seD$@ with [e], where the rule gives [i].",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 15 (PDF p. 17)",
+      "citation_status": "partial"
     },
     {
       "id": "DA_DEGEM_B",
@@ -868,7 +965,9 @@
         "bː"
       ],
       "surface": "b",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_D",
@@ -876,7 +975,9 @@
         "dː"
       ],
       "surface": "d",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_F",
@@ -884,7 +985,9 @@
         "fː"
       ],
       "surface": "f",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_G",
@@ -892,7 +995,9 @@
         "ɡː"
       ],
       "surface": "ɡ",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_K",
@@ -900,7 +1005,9 @@
         "kː"
       ],
       "surface": "k",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_L",
@@ -908,7 +1015,9 @@
         "lː"
       ],
       "surface": "l",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_M",
@@ -916,7 +1025,9 @@
         "mː"
       ],
       "surface": "m",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_N",
@@ -924,7 +1035,9 @@
         "nː"
       ],
       "surface": "n",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_P",
@@ -932,7 +1045,9 @@
         "pː"
       ],
       "surface": "p",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_R",
@@ -940,7 +1055,9 @@
         "ʁː"
       ],
       "surface": "ʁ",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_S",
@@ -948,7 +1065,9 @@
         "sː"
       ],
       "surface": "s",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_T",
@@ -956,7 +1075,9 @@
         "tː"
       ],
       "surface": "t",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_V",
@@ -964,7 +1085,9 @@
         "vː"
       ],
       "surface": "v",
-      "notes": "Danish has no geminate consonants"
+      "notes": "Danish has no geminate consonants. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg).",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)"
     },
     {
       "id": "DA_DEGEM_CK",
@@ -972,7 +1095,10 @@
         "kː"
       ],
       "surface": "k",
-      "notes": "ck"
+      "notes": "ck. Grønnum (1998), p.99, primary remark: «the complementary distribution of vowel and consonant length in stressed syllables in Swedish and Norwegian is lost in Danish, to the exclusion of long consonants.» Olander (2019), secondary, states the rule: «Consonants are always short except in compounds of the type [ˈhussalˀ] hussalg». The rule also degeminates at a compound junction, where Olander gives a long consonant (hussalg). Neither source states the ⟨ck⟩ spelling. The NST lexicon gives back \"bag and backen \"ba$g@n. NST conventions, § 3.5, name the rule for two identical letters, not ⟨ck⟩.",
+      "source_id": "olander2019",
+      "locator": "Olander 2019 (secondary; based on Gronnum 2005 and Basboll 2005), section Consonants ;; Gronnum 1998 JIPA 28(1-2), printed p.99 (PDF p.1) ;; Gronnum 2024, printed p.18 (PDF p.20)",
+      "citation_status": "partial"
     },
     {
       "id": "DA_SOFT_D",
@@ -982,7 +1108,10 @@
       "surface": "ð",
       "preceded_by": "vowel",
       "word_initial": false,
-      "notes": "soft d"
+      "notes": "soft d. Puggaard-Rode (2023): «which is usually considered an allophone of /d/». Horslund et al. (2022): «The so-called soft d is a centralized alveolar-velar semivowel». Sources state that [ð] is an allophone of /d/, that the soft d occurs only in the coda (Horslund Table 1; Grønnum 1998 p.100), and that it is a semivowel; none states the rule's post-vowel, non-initial context as a rule about /d/, and [ð] is the traditional symbol for Horslund's [ɤ̯̈].",
+      "source_id": "puggaardrode2023",
+      "locator": "Puggaard-Rode 2023, printed p.20 (PDF p.35) sec 2.2.2 ;; Horslund et al. 2022, offprint p.4 (PDF p.6) fn 3 ;; Gronnum 1998 JIPA, printed p.100 (PDF p.2), read from page render at 200 dpi",
+      "citation_status": "partial"
     },
     {
       "id": "DA_SILENT_D",
@@ -995,7 +1124,9 @@
         "l",
         "ʁ"
       ],
-      "notes": "⟨d⟩ is silent after ⟨n l r⟩ (mand, guld, gård); the cluster still shortens the preceding vowel"
+      "notes": "⟨d⟩ is silent after ⟨n l r⟩ (mand, guld, gård). Grønnum (2024), p. 30: «ld = [l], nd = [n] (the d is silent)». The NST lexicon gives mand \"man?, guld \"gul and gård \"gQ:? with no [d]. The vowel of gård is long, so the cluster ⟨rd⟩ does not shorten the preceding vowel.",
+      "source_id": "gronnum2024",
+      "locator": "Gronnum 2024, printed p. 30 (PDF p. 32)"
     },
     {
       "id": "DA_LEXICAL_LOWER_TIL",
@@ -1008,7 +1139,9 @@
       "word": [
         "til"
       ],
-      "notes": "Danish short stressed high/mid vowels lower in a large, partly-conditioned class that keeps the spelling of the historical higher vowel: against the WikiPron gold, stressed ⟨i⟩→[e] in 111 words, ⟨y⟩→[ø] in 61, ⟨u⟩→[o] in 64, and ⟨ø⟩→[œ] in 68 (near-categorical before ⟨r⟩). til [ˈtel] is one instance (Grønnum 2005; Basbøll 2005). This entry is a SEED LIST pinning a frequent member of the class, not the full generalisation; the conditioned environment for the rest of the class is tracked as follow-up (o2i task #80)."
+      "notes": "Danish short stressed high/mid vowels lower in a large, partly-conditioned class that keeps the spelling of the historical higher vowel: against the WikiPron gold, stressed ⟨i⟩→[e] in 111 words, ⟨y⟩→[ø] in 61, ⟨u⟩→[o] in 64, and ⟨ø⟩→[œ] in 68 (near-categorical before ⟨r⟩). til [ˈtel] is one instance (Grønnum 2005; Basbøll 2005). This entry is a SEED LIST pinning a frequent member of the class, not the full generalisation; the conditioned environment for the rest of the class is tracked as follow-up (o2i task #80). Puggaard-Rode (2023), rule (7): «/i y u/ →[e ø o] / _ C[+nasal] C )σ, or _ [ŋ] )σ». It covers lowering before nasal plus consonant and before [ŋ]. ligge is «Modern Standard Danish [ˈlekə] ligge ‘lie’», which shows lowering of /i/ outside that context. The NST lexicon gives til as \"tel, with the mid vowel [e].",
+      "source_id": "nst_da_lexicon",
+      "locator": "NST Danish lexicon, entry til"
     },
     {
       "id": "DA_LEXICAL_LOWER_NUL",
@@ -1021,7 +1154,10 @@
       "word": [
         "nul"
       ],
-      "notes": "nul [ˈnol] lowers its historical /u/ to [o] while keeping the ⟨u⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 64 stressed ⟨u⟩→[o] words in the WikiPron gold; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class)."
+      "notes": "nul [ˈnol] lowers its historical /u/ to [o] while keeping the ⟨u⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 64 stressed ⟨u⟩→[o] words in the WikiPron gold; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class). Grønnum 2005 and Basbøll 2005 are named with no locator and were not read. The NST lexicon gives nul as \"nOl, with the lowered open-mid vowel [ɔ̞], where the rule gives [o].",
+      "citation_status": "partial",
+      "source_id": "nst_da_lexicon",
+      "locator": "NST Danish lexicon, entry nul"
     },
     {
       "id": "DA_LEXICAL_LOWER_KYS",
@@ -1034,7 +1170,9 @@
       "word": [
         "kys"
       ],
-      "notes": "kys [ˈkøs] lowers its historical /y/ to [ø] while keeping the ⟨y⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 61 stressed ⟨y⟩→[ø] words in the WikiPron gold; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class)."
+      "notes": "kys [ˈkøs] lowers its historical /y/ to [ø] while keeping the ⟨y⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 61 stressed ⟨y⟩→[ø] words in the WikiPron gold; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class). Grønnum 2005 and Basbøll 2005 are named with no locator and were not read. The NST lexicon gives kys as \"k2s, with the vowel [ø].",
+      "source_id": "nst_da_lexicon",
+      "locator": "NST Danish lexicon, entry kys"
     },
     {
       "id": "DA_LEXICAL_LOWER_SOEN",
@@ -1047,7 +1185,9 @@
       "word": [
         "søn"
       ],
-      "notes": "søn [ˈsœn] lowers its historical /ø/ to [œ] while keeping the ⟨ø⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 68 stressed ⟨ø⟩→[œ] words in the WikiPron gold, near-categorical before ⟨r⟩; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class)."
+      "notes": "søn [ˈsœn] lowers its historical /ø/ to [œ] while keeping the ⟨ø⟩ spelling (Grønnum 2005; Basbøll 2005) — one of 68 stressed ⟨ø⟩→[œ] words in the WikiPron gold, near-categorical before ⟨r⟩; SEED LIST member, see DA_LEXICAL_LOWER_TIL (o2i task #80 tracks the full class). Grønnum 2005 and Basbøll 2005 are named with no locator and were not read. The NST lexicon gives søn as \"s9n, with the vowel [œ].",
+      "source_id": "nst_da_lexicon",
+      "locator": "NST Danish lexicon, entry søn"
     }
   ],
   "vowel_graphemes": [

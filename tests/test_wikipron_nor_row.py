@@ -16,7 +16,7 @@ import benchmark  # noqa: E402
 
 def test_macro_file_is_registered_against_nynorsk():
     loader, langs = benchmark.DATASETS["wikipron_nor"]
-    assert loader is benchmark.load_wikipron_nor
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("wikipron_nor",))
     assert langs == ["nn"]
     assert benchmark._WIKIPRON_FILES_MACRO["nn"] == "nor_latn_broad.tsv"
 

@@ -1,5 +1,13 @@
 # Laz (`lzz`)
 
+<!-- agent-hint
+covers: what the `lzz` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/lzz.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Laz is a Kartvelian language, written in the Georgian script. Glottolog places it in the Eurasia macroarea. The `lzz` spec is at the research tier. It cites 2 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -14,7 +22,7 @@ Laz is a Kartvelian language, written in the Georgian script. Glottolog places i
 | Region | [Eurasia](by-region.md#eurasia) |
 | Script | [Georgian](by-script.md#georgian) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Kartvelian](https://tigregotico.github.io/orthography2ipa/#x-clade-kart1248) `x-clade-kart1248` |
+| Parent | [Proto-Kartvelian (family node)](https://tigregotico.github.io/orthography2ipa/#ccs) `ccs` |
 | Explorer | [`lzz` in the data explorer](https://tigregotico.github.io/orthography2ipa/#lzz) |
 | Spec file | [`lzz.json`](../../orthography2ipa/data/lzz.json) |
 <!-- atlas:header end -->

@@ -3,6 +3,22 @@
   "name": "Tuscan",
   "script": "Latin",
   "graphemes_base": "it-IT",
+  "word_exceptions_base": "it-IT",
+  "word_exceptions": {
+    "desideri": "desiˈdɛri",
+    "erta": "ˈerta",
+    "esercito": "eˈsɛrtʃito",
+    "esili": "ˈɛsili",
+    "estasi": "ˈɛstasi",
+    "ipotesi": "iˈpɔtesi",
+    "pose": "ˈpɔse",
+    "prostesi": "ˈprɔstesi",
+    "rose": "ˈrɔse",
+    "rosoli": "ˈrɔsoli",
+    "sbronza": "ˈzbrontsa",
+    "sbronze": "ˈzbrontse",
+    "sclerosi": "skleˈrɔsi"
+  },
   "positional_graphemes": {
     "s": {
       "default": [
@@ -170,7 +186,7 @@
       "dːz"
     ]
   },
-  "parent": "it-IT",
+  "inherits": "it-IT",
   "ancestors": [
     {
       "code": "it-IT",
@@ -183,6 +199,16 @@
   "quality": "research",
   "script_type": "alphabet",
   "sources": [
+    {
+      "id": "canepari2026",
+      "author": "Canepari, L.",
+      "year": 2026,
+      "title": "Dizionario di pronuncia italiana neutra (DìPIn)",
+      "publisher": "Canipa",
+      "url": null,
+      "pages": "94-103",
+      "notes": "READ (saved extract and rendered pages). §3.10.1 p. 94 defines /-'-/ as stress on the syllable before the suffix. The suffix lists of pp. 96-103 give -abile, -evole, -ibile, -ico, -logo, -grafo, -metro, -fero, -fono and -issimo as proparoxytone, and p. 99 lists the stressed -ìa endings. The headwords of the word_exceptions rows are cited by page in the stress notes."
+    },
     {
       "id": "maiden_parry1997",
       "author": "Maiden, M. & Parry, M. (eds.)",
@@ -232,13 +258,19 @@
     "start_year": 1300,
     "end_year": null
   },
-  "glottolog_code": null,
   "iso639_3": "ita",
-  "wikidata_qid": "Q1990745",
   "location": {
     "latitude": 43.45,
     "longitude": 11.2,
     "source": "wikidata",
     "notes": "Tuscany — the region whose dialect is the basis of standard Italian. [Wikidata Q1273 P625]"
-  }
+  },
+  "allophone_rules": [
+    {
+      "id": "IT_S_VOICED_AFTER_CI",
+      "phonemes": [],
+      "surface": "z",
+      "notes": "DISABLED for this lect. The single ⟨s⟩ between vowels is voiceless here, after ⟨ci gi sci gli⟩ also (deciso)."
+    }
+  ]
 }

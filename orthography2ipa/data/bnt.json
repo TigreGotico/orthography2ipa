@@ -1,18 +1,15 @@
 {
   "code": "bnt",
-  "name": "Proto-Bantu (family node)",
+  "name": "Bantu languages (family node)",
   "script": "IPA-reconstruction",
   "graphemes": {},
   "allophones": {},
-  "notes": "STRUCTURAL ANCESTRY NODE (not a modelled G2P target). Proto-Bantu is the reconstructed ancestor of the Bantu branch of Niger-Congo (Swahili, Zulu and c. 500 other languages). It exists so that the ancestry and phylogenetic-distance metrics of the modern varieties that reference it have a node to resolve to. It carries no grapheme table: the ancestry metrics use only its classification and its ancestor links. A grapheme table needs a cited reconstruction that states its notation and the sound value of each symbol.",
+  "notes": "STRUCTURAL ANCESTRY NODE (not a modelled G2P target). bnt is the ISO 639-5 group Bantu languages. It covers the modern Bantu languages of Glottolog narr1281 (Narrow Bantu), such as Swahili and Zulu, and about 500 others. It is a group of living languages, not a reconstruction. It has no grapheme table. It exists so that the ancestry and phylogenetic-distance metrics of the member varieties resolve to a node. The ancestry metrics use only its classification and its ancestor links.",
   "quality": "stub",
   "script_type": "reconstruction",
   "iso639_3": null,
-  "glottolog_code": "narr1281",
-  "wikipedia": [
-    "https://en.wikipedia.org/wiki/Proto-Bantu_language"
-  ],
   "urls": [
+    "https://www.loc.gov/standards/iso639-5/",
     "https://glottolog.org/resource/languoid/id/narr1281"
   ],
   "sources": [
@@ -24,11 +21,10 @@
       "publisher": "Routledge",
       "url": null,
       "pages": null,
-      "notes": "Reference for Bantu reconstruction (structural node only).",
-      "wikipedia_url": "https://en.wikipedia.org/wiki/Proto-Bantu_language"
+      "notes": "Reference for the Bantu languages (structural node only)."
     }
   ],
-  "parent": "x-clade-narr1281",
+  "inherits": "x-clade-narr1281",
   "ancestors": [
     {
       "code": "nic",

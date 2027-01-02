@@ -9,7 +9,7 @@
       "ŋ"
     ]
   },
-  "parent": "afb",
+  "inherits": "afb",
   "ancestors": [
     {
       "code": "afb",
@@ -22,6 +22,16 @@
   "quality": "research",
   "script_type": "abjad",
   "sources": [
+    {
+      "id": "yassin1975",
+      "author": "Yassin, M. Aziz F.",
+      "year": 1975,
+      "title": "A Linguistic Study of Forms of Address in Kuwaiti Colloquial Arabic",
+      "publisher": "PhD thesis, University of Leeds",
+      "url": null,
+      "pages": "31",
+      "notes": "Read §1.4.6.2 (p. 31) from a 150 dpi render; the typescript writes ʔ as @. The definite article is ʔil. Its i is elided before a consonant cluster (lišyara, likweet) and after a vowel-final word (fii+ʔil+beet > filbeet, ha+ʔil+beet > halbeet), and stays elsewhere (ʔilʕayuuz, ʔilcibiir, ʔilmuṭar). The forms stand alone; the page has no sentence that starts with such a noun."
+    },
     {
       "id": "alshammari2026",
       "author": "Alshammari, K. K.",
@@ -51,9 +61,7 @@
     "start_year": 1900,
     "end_year": null
   },
-  "glottolog_code": "gulf1241",
   "iso639_3": "afb",
-  "wikidata_qid": "Q6448936",
   "wals_code": "arj",
   "location": {
     "latitude": 29.375,
@@ -88,5 +96,101 @@
       "مِن",
       "يَا"
     ]
-  }
+  },
+  "positional_graphemes": {
+    "ال": {
+      "word_initial": [
+        "il",
+        "al"
+      ],
+      "default": [
+        "al",
+        "a"
+      ]
+    }
+  },
+  "allophone_rules": [
+    {
+      "id": "AR_SUN_ARTICLE",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ت",
+        "ث",
+        "د",
+        "ذ",
+        "ر",
+        "ز",
+        "س",
+        "ش",
+        "ن"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The bare word-initial article il assimilates to a following sun letter and keeps its i; AR_SUN_GEMINATE_* doubles the letter. Kuwaiti keeps the article vowel i where afb reads a. Yassin 1975 §1.4.6.2 p. 31 gives the article as ʔil, with ʔilcibiir 'the old man' and ʔilmuṭar 'the rain' as forms that stand alone. The page gives no sentence that starts with such a noun, so the reading for an article with no word before it is partial. Feghali 2008 §2.7.3 p. 64, which describes Kuwait, Bahrain, Qatar, UAE and Oman as a group, gives //ʔal-//; this spec follows the Kuwaiti source.",
+      "source_id": "yassin1975",
+      "locator": "§1.4.6.2, p. 31",
+      "citation_status": "partial"
+    },
+    {
+      "id": "AR_SUN_ARTICLE_EMPHATIC",
+      "phonemes": [
+        "il"
+      ],
+      "surface": "i",
+      "grapheme": [
+        "ال"
+      ],
+      "word_initial": true,
+      "followed_by_grapheme": [
+        "ص",
+        "ض",
+        "ط",
+        "ظ"
+      ],
+      "word_contains_grapheme_not": [
+        "ً",
+        "ٌ",
+        "ٍ",
+        "َ",
+        "ُ",
+        "ِ",
+        "ّ",
+        "ْ"
+      ],
+      "notes": "The bare word-initial article il assimilates to a following sun letter and keeps its i; AR_SUN_GEMINATE_* doubles the letter. The emphatic sun letters ص ض ط ظ. Kuwaiti keeps the article vowel i where afb reads a. Yassin 1975 §1.4.6.2 p. 31 gives the article as ʔil, with ʔilcibiir 'the old man' and ʔilmuṭar 'the rain' as forms that stand alone. The page gives no sentence that starts with such a noun, so the reading for an article with no word before it is partial. Feghali 2008 §2.7.3 p. 64, which describes Kuwait, Bahrain, Qatar, UAE and Oman as a group, gives //ʔal-//; this spec follows the Kuwaiti source.",
+      "source_id": "yassin1975",
+      "locator": "§1.4.6.2, p. 31",
+      "citation_status": "partial"
+    }
+  ],
+  "sandhi_rules": [
+    {
+      "id": "AR_GULF_WASL_IL_ARTICLE",
+      "name": "hamzat-al-wasl (il- article) elision",
+      "left_context": "[aiueoɑæə]ː?$",
+      "right_context": "^i(?=l)",
+      "transform": null,
+      "right_transform": "",
+      "obligatory": true,
+      "notes": "The i of the article il elides after a word that ends in a vowel: فِي البيت → fiː lbeːt. The i is deleted only before the article's l, so i-initial words such as ism stay. The rule does not act when the stress mark is on the article syllable (في البحر keeps ˈilbħr): issue #3202. Yassin 1975 §1.4.6.2 p. 31: the i element of the definite article ʔil is elided «when preceded by words ending in a vowel», fii+ʔil+beet > filbeet, ha+ʔil+beet > halbeet.",
+      "source_id": "yassin1975",
+      "locator": "§1.4.6.2, p. 31",
+      "citation_status": "cited"
+    }
+  ]
 }

@@ -30,7 +30,8 @@ FINAL_UI = ["pauis"]
 
 #: A vowel, the stress mark, then the full vowel and the offglide of the
 #: diphthong, matched on the decomposed transcription.
-_IU = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈiw")
+#: pt-PT has the glide [w] for the ⟨u⟩ of possuiu (WikiPron "puswiw").
+_IU = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈiw|ˈswiw")
 _UI = re.compile("[aɐeɛəɨioɔuʊɪ]̃?ˈuj")
 
 LANGS = ["pt-PT", "pt-BR", "pt-PT-x-lisbon", "pt-BR-x-sp", "pt-AO", "pt-UY"]
@@ -66,7 +67,7 @@ def test_plugin_and_bundled_paths_agree(lang, word, plugin_engine):
 @pytest.mark.parametrize("word", FINAL_IU + FINAL_UI)
 def test_bundled_syllabifier_keeps_the_final_diphthong_whole(lang, word):
     # dis-tra-iu, pa-uis: the last syllable starts at the diphthong.
-    sylls = G2P(lang)._syllables_cached(word)
+    sylls = G2P(lang)._interpreter.syllables(word)
     tail = "uis" if word.endswith("uis") else "iu"
     assert sylls[-1] == tail, sylls
 
@@ -139,6 +140,15 @@ def test_pt_specs_declare_the_rule():
 
 
 def test_specs_outside_portuguese_do_not_declare_the_rule():
-    for code in ("gl-ES", "ext-PT-x-barranco", "mwl", "pt-PT-x-medieval"):
+    for code in ("gl-ES", "ext-PT-x-barranco", "pt-PT-x-medieval"):
         stress = get(code).stress
         assert stress is None or stress.final_diphthongs is None, code
+
+
+def test_mirandese_declares_the_rule_from_its_own_source():
+    # Convenção Ortográfica (1999), rule 2.1.1: the oxytones with no accent mark
+    # "terminam em i, u (incluindo os ditongos decrescentes ai, ei, iu, ui)
+    # seguidas ou não de -s (... riu, rius, niu, nius ...)"
+    rule = get("mwl").stress.final_diphthongs
+    assert rule.diphthongs == ("iu", "ui")
+    assert rule.finals == ("s",)

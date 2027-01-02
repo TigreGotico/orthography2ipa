@@ -1,7 +1,15 @@
 # Ewe (`ee`)
 
+<!-- agent-hint
+covers: what the `ee` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ee.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Ghana and Togo. The `ee` spec is at the research tier. It cites 2 sources and has 1 scored dataset.
+Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places it in Ghana and Togo. The `ee` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -17,7 +25,7 @@ Ewe is an Atlantic-Congo language, written in the Latin script. Glottolog places
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1857, living |
-| Parent | [Atlantic-Congo](https://tigregotico.github.io/orthography2ipa/#x-clade-atla1278) `x-clade-atla1278` |
+| Parent | [Niger-Congo (family node)](https://tigregotico.github.io/orthography2ipa/#nic) `nic` |
 | Explorer | [`ee` in the data explorer](https://tigregotico.github.io/orthography2ipa/#ee) |
 | Spec file | [`ee.json`](../../orthography2ipa/data/ee.json) |
 <!-- atlas:header end -->
@@ -57,6 +65,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 | Dataset | Row tag | Class | Provenance | Licence | Words | PER | Gates |
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ee` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 247 | 0.4445 | yes |
+| `wikipron_restored` | `ee` | gold | crowd-scraped | CC BY-SA 4.0 | 217 | 0.0007 | yes |
 <!-- atlas:datasets end -->
 
 <!-- atlas:inventory begin -->

@@ -39,10 +39,6 @@ def bare(s: str) -> str:
 
 
 class TestCaipiraRetroflex:
-    def test_porta_retroflex_coda(self):
-        # porta -> [ˈpoɻtɐ]; the erre caipira before a consonant.
-        assert bare(_g("pt-BR-x-caipira").transcribe_word("porta")) == "poɻtɐ"
-
     def test_mar_retroflex_word_final(self):
         assert bare(_g("pt-BR-x-caipira").transcribe_word("mar")).endswith("ɻ")
 

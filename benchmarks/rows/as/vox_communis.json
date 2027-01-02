@@ -1,0 +1,37 @@
+{
+ "lang": "as",
+ "dataset": "vox_communis",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:d56399334d30aea4227787083f03d9bbeec1e1372c17cee262ffe33896a5b359",
+ "provenance": "epitran-derived",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "25140a17219ee2bc9e5519d920e6dd0291c70f2aa49267823c0622c7341ee4c4",
+ "full": {
+  "n": 5328,
+  "per": 0.2451,
+  "per_ci_low": 0.2383,
+  "per_ci_high": 0.2515,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2988,
+  "oracle_per_top3": 0.2447,
+  "oracle_exact_top3": 0.2992,
+  "oracle_per_top5": 0.2447,
+  "oracle_exact_top5": 0.2992,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 5328
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.2523,
+  "per_ci_low": 0.2365,
+  "per_ci_high": 0.2678,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.298
+ }
+}

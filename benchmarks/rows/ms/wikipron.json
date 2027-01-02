@@ -1,0 +1,37 @@
+{
+ "lang": "ms",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:c1ae343a56cedc97e3fe294887fe9c051b028d2ab816c640946a0ce2d890e506",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "b7424ad6b5f40c0230f6f4dccdcf06fde19ad3f04af931e76dc59290f035280b",
+ "full": {
+  "n": 4887,
+  "per": 0.0967,
+  "per_ci_low": 0.093,
+  "per_ci_high": 0.1005,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.5267,
+  "oracle_per_top3": 0.0378,
+  "oracle_exact_top3": 0.8207,
+  "oracle_per_top5": 0.0303,
+  "oracle_exact_top5": 0.8709,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 4887
+ },
+ "ci_sample": {
+  "n": 1000,
+  "per": 0.0925,
+  "per_ci_low": 0.0848,
+  "per_ci_high": 0.1004,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.548
+ }
+}

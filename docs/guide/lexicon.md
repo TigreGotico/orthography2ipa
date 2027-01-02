@@ -1,23 +1,33 @@
 # Lexicons and forced pronunciations
 
+<!-- agent-hint
+covers: how to force the pronunciation of a word with a caller lexicon, a packaged lexicon or inline markup
+source: `orthography2ipa/lexicon.py`, `orthography2ipa/markup.py`, `orthography2ipa/pipeline.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_lexicon.py tests/test_lexicon_overlay.py`
+see: `docs/engine/lattice.md`, `docs/reference/api_stability.md`
+-->
+
 Some words cannot be transcribed from their spelling, and no rule can change that. Brand names, proper nouns, acronyms and loanwords are the usual cases. For these words the caller already knows the answer and needs a way to give it. The engine has three tiers that override the rules: inline markup, the exceptions of the spec, and a lexicon that the caller supplies. This page describes each one.
 
 ## The precedence ladder
 
 ```
-<phoneme ph="…">  >  spec word_exceptions  >  the engine's lexicon  >  the rules
+<phoneme ph="…">  >  the engine's lexicon  >  spec word_exceptions  >  the rules
 ```
 
 | Tier | Scope | Who supplies it |
 | :--- | :--- | :--- |
 | `<phoneme>` markup | One occurrence of a word in the input text | The caller, in the text |
-| `word_exceptions` | A small, closed set of irregular words | The spec author, in the JSON |
 | Lexicon | Thousands of words in a `word<TAB>ipa` file, for one engine | The caller, in `Pipeline(lexicon=...)`, from a file, a URL, a dataset or an installed package such as `o2i-lexicons` |
+| `word_exceptions` | Irregular words of the language | The spec author, in the JSON |
 | Rules | Every other word | The spec: graphemes, positional overrides, allophone and stress rules |
+
+A word of `cliticless_words` is the one exception: its `word_exceptions` row beats the lexicon. A lexicon usually holds the citation form of such a word (*the* [ðiː]), and the row holds the form in running speech ([ðə]). To force another reading, use the markup.
 
 Each tier answers the same question: what is the IPA of this word? The stages after it do not depend on which tier answered. Cross-word sandhi still applies, and the word reports `confidence == 1.0`. An entry from `word_exceptions` or from a lexicon also gets the stress mark of the spec. A forced `<phoneme>` reading does not, as the next section explains.
 
-`G2P._override_for` looks up `word_exceptions` and the lexicon with the same key. The key is the word in lowercase, with the casing rules of the language (Turkish dotted and dotless i, for example). If the raw word misses, the lookup tries again without the punctuation at its edges, so ⟨I,⟩ finds the entry for ⟨I⟩. For a spec that sets `word_internal_apostrophe`, a typographic apostrophe (U+2019) also matches an entry written with U+0027. When the whole word still misses and the spec also sets `apostrophe_elision`, the lookup splits an elided clitic from its host: a consonant before the apostrophe, a vowel or ⟨h⟩ after it. If the host has an entry, the word reads as the clitic's rule reading followed by that entry, so French ⟨l'autobus⟩ gives `lotobys` from the entry ⟨autobus⟩ `otobys`.
+`Interpreter._override_for` looks up `word_exceptions` and the lexicon with the same key. The key is the word in lowercase, with the casing rules of the language (Turkish dotted and dotless i, for example). If the raw word misses, the lookup tries again without the punctuation at its edges, so ⟨I,⟩ finds the entry for ⟨I⟩. For a spec that sets `word_internal_apostrophe`, a typographic apostrophe (U+2019) also matches an entry written with U+0027. When the whole word still misses and the spec also sets `apostrophe_elision`, the lookup splits an elided clitic from its host: a consonant before the apostrophe, a vowel or ⟨h⟩ after it. If the host has an entry, the word reads as the clitic's rule reading followed by that entry, so French ⟨l'autobus⟩ gives `lotobys` from the entry ⟨autobus⟩ `otobys`.
 
 ## Forcing one occurrence: `<phoneme>`
 
@@ -43,11 +53,27 @@ The text of the element is the spelling, and it is not decoration. Cross-word ru
 
 ### Markup comes before normalization
 
-The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. A deprecated normalize plugin gets the same plain runs. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
+The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
+
+### Another form of a function word
+
+Some function words have a weak form and a strong form. The spec writes the weak form, and a lexicon entry does not change it, because these words are in `cliticless_words`. Dutch ⟨het⟩ is an example: the ANS gives a strong form [hɛt] and a weak form [ət] ([ANS §1.2.5.1](https://e-ans.ivdnt.org/topics/pid/topic-15923931507886422)). To use another form in a full text, put the markup around each occurrence before the engine reads the text:
+
+```python
+>>> import re
+>>> def force_het(text, ph):
+...     return re.sub(r"\bhet\b", rf'<phoneme ph="{ph}">\g<0></phoneme>', text, flags=re.I)
+>>> G2P("nl-NL").transcribe("Ik zie het huis.")
+'ˈɪk ˈzi ət ˈɦœys'
+>>> G2P("nl-NL").transcribe(force_het("Ik zie het huis.", "ɦɛt"))
+'ˈɪk ˈzi ɦɛt ˈɦœys'
+```
+
+The form [ɦət] keeps the weak vowel and adds the [ɦ]: `force_het(text, "ɦət")`. Apply the function one time, to text with no markup, because a tag inside a tag raises `MarkupError`. For a voice, use the same form in the training text and in the text that the voice speaks.
 
 ### The inventory check
 
-The engine checks `ph` against the phoneme inventory of the spec. That inventory is `phoneme_inventory(spec, lexicon)`: each segment the spec and the lexicon of the engine can emit. A symbol outside it raises `MarkupError`. The check makes the feature safe. A TTS frontend builds its embedding table from the inventory before it trains. A symbol that appears only at inference has no vector, so each word that carries it is mispronounced, permanently and without a sign.
+The engine checks `ph` against the phoneme inventory of the spec. That inventory is `phoneme_inventory(spec, lexicon)`: each segment the spec and the lexicon of the engine can emit. A slot can emit a palatalization mark ʲ or a labialization mark ʷ before its first base letter, or a bare length mark ː. Each of these marks belongs to the segment before the slot. The inventory joins ʲ and ʷ to each stop, fricative, nasal and liquid of the spec that carries neither mark, and it joins ː to each segment. A join never adds a second mark. A token with both marks, such as `dʷʲ`, is in the inventory only when the spec data writes it, and only in the order the data writes. A spec that declares the shadda ⟨ّ⟩ gets no ː joins, because its engine doubles the letter before a shadda. The script label of the spec does not matter. So the inventory holds tokens such as `pʲ` and `aː` and never a lone `ʲ`, `ʷ` or `ː`. The joins follow the sound class and not the spelling, so the inventory can hold a token that no word produces. A symbol outside it raises `MarkupError`. The check makes the feature safe. A TTS frontend builds its embedding table from the inventory before it trains. A symbol that appears only at inference has no vector, so each word that carries it is mispronounced, permanently and without a sign.
 
 A loanword is the case that matters. In Arabic, English *meeting* is nativised and does not keep its English sounds. Modern Standard Arabic has /q/ and /dʒ/ and no /ɡ/. The `ar` spec takes that inventory from Watson (2002), *The Phonology and Morphology of Arabic*, and checks it against the JIPA illustration of Arabic by Thelwall and Sa'Adeddin (1990, [doi:10.1017/S0025100300004266](https://doi.org/10.1017/S0025100300004266)). So the `ar` spec refuses a reading with [ɡ]:
 
@@ -81,13 +107,13 @@ That choice is explicit, and anyone who reads the call site can see it. A lastin
 
 ## Whole-word overrides in the spec: `word_exceptions`
 
-`word_exceptions` maps a word to its IPA in the JSON of the spec. It suits a small, closed set of irregular words, such as English `{"one": "wʌn"}`. An inline exception beats a lexicon and the rules. The field is `BASE_MERGE`, so a dialect inherits the exceptions of its base through the `word_exceptions_base` key. The own entries of the dialect win word by word ([data_model.md](../specs/data_model.md#inheritance-between-specs)).
+`word_exceptions` maps a word to its IPA in the JSON of the spec. It suits a small, closed set of irregular words, such as English `{"one": "wʌn"}`. A row beats the rules, and a lexicon entry beats a row, unless the word is in `cliticless_words`. The field is `BASE_MERGE`, so a dialect inherits the exceptions of its base through the `word_exceptions_base` key. The own entries of the dialect win word by word ([data_model.md](../specs/data_model.md#inheritance-between-specs)).
 
-The field does not scale to thousands of entries. Deep orthographies such as English, Danish and Irish cannot reach production accuracy from grapheme rules alone, because too many words are irregular. A lexicon covers that case.
+The field is not a lexicon, and CI limits its size ([spec_authoring.md](../contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one)). Deep orthographies such as English, Danish and Irish cannot reach production accuracy from grapheme rules alone, because too many words are irregular. A lexicon covers that case.
 
 ## Supplying a lexicon
 
-The package ships no lexicon. A lexicon is a word list, not a description of a language, so it is not part of the payload. The wheel holds only `data/*.json` and `data/SCHEMA.md` as data files. The caller reads a lexicon into a mapping and gives it to one engine through a `Pipeline`:
+The package ships no lexicon. A lexicon is a word list, not a description of a language, so it is not part of the payload. The wheel holds `data/*.json`, `data/SCHEMA.md` and the gold sets under `data/gold/` as data files. The caller reads a lexicon into a mapping and gives it to one engine through a `Pipeline`:
 
 ```python
 from orthography2ipa import G2P, Pipeline, load_lexicon
@@ -104,7 +130,7 @@ The lexicon belongs to that engine. `load_lexicon` sets no state, so another eng
 engine = G2P("en-GB", pipeline=Pipeline(lexicon={"colonel": "ˈkɜːnəl"}))
 ```
 
-`Pipeline(lexicon={})` is a lexicon with no entries, so that engine takes the rules. With `Pipeline()` or with no pipeline, the engine reads the [process-wide lexicon](#the-process-wide-api), which is deprecated.
+`Pipeline(lexicon={})` is a lexicon with no entries, so that engine takes the rules. With `Pipeline()` or with no pipeline, the engine has no lexicon and takes the rules.
 
 A Hugging Face id has the form `hf://<owner>/<repo>/<path>`, with an optional `@<revision>`. The library fetches it from a dataset repository on the [Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/index) with `huggingface_hub.hf_hub_download`, which keeps the file in the Hub's own cache. A plain URL downloads once into `$XDG_CACHE_HOME/orthography2ipa/lexicons`, which is `~/.cache/orthography2ipa/lexicons` when `XDG_CACHE_HOME` is not set ([XDG Base Directory specification](https://specifications.freedesktop.org/basedir-spec/latest/)).
 
@@ -125,7 +151,7 @@ packaged_lexicon_sources()       # {'en-GB': PosixPath('…/wikipron.tsv'), 'pt-
 engine = G2P("en-GB", pipeline=Pipeline(lexicon=packaged_lexicon("en-GB")))
 ```
 
-`packaged_lexicon()` raises `LookupError` when no installed package supplies a file for the code. A request for an absent lexicon is an error, not a quiet fall back to the rules. The same error comes from a provider that raises or that returns a path that is not a file, and the library logs the reason as a warning.
+`packaged_lexicon()` raises `LookupError` when no installed package supplies a file for the code or for a spec that it [inherits](#inheritance) from. A request for an absent lexicon is an error, not a quiet fall back to the rules. The same error comes from a provider of one of these specs that raises or that returns a path that is not a file, and the library logs the reason as a warning.
 
 A provider declares one [entry point](https://packaging.python.org/en/latest/specifications/entry-points/) per language code in the group `orthography2ipa.lexicons`. The entry point loads a callable. The library calls it with the name of the entry point, and the callable returns the path of a local `word<TAB>ipa` file:
 
@@ -133,6 +159,18 @@ A provider declares one [entry point](https://packaging.python.org/en/latest/spe
 [project.entry-points."orthography2ipa.lexicons"]
 "en-GB" = "o2i_lexicons:tsv_path"
 ```
+
+#### Inheritance
+
+A regional spec inherits the packaged lexicon of its `graphemes_base`, as it inherits the graphemes, when both are the same language. The own rows of the regional spec win over the inherited rows, and so does a `word_exceptions` entry that differs from that of the parent:
+
+```python
+packaged_lexicon("nl-NL-x-groninge")   # the rows of nl-NL, under the rows of nl-NL-x-groninge
+```
+
+A lexicon row holds the finished reading of a word, and no rule of the engine changes it. So an inherited row gives the sounds of the parent. A spec whose sounds differ too much sets `"lexicon_base": false` and inherits no row. A modern spec on the graphemes of an older stage of its language, such as `pt-PT`, also sets `false`. A spec can also name another code in `lexicon_base`.
+
+`packaged_lexicon_sources()` lists the files by the code that the provider names. It does not list the inherited files.
 
 #### Exceptions and patches
 
@@ -144,7 +182,7 @@ A package can supply two kinds of lexicon for one code. The exceptions are the w
 engine = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
 ```
 
-The mapping then holds the exceptions and the patches. An exception wins over a patch for the same word. When no installed package supplies a patch file for the code, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files. The deprecated `use_packaged_lexicons()` never enables the patches.
+The mapping then holds the exceptions and the patches. An exception wins over a patch of the same spec for the same word, and each own row wins over each inherited row. When no installed package supplies a patch file for the code or for a spec that it inherits from, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files.
 
 A provider declares its patches in a second group, `orthography2ipa.lexicon_patches`. The callable has the same signature:
 
@@ -153,9 +191,34 @@ A provider declares its patches in a second group, `orthography2ipa.lexicon_patc
 "pt-PT" = "o2i_lexicons:patch_tsv_path"
 ```
 
-Only `packaged_lexicon()`, `packaged_lexicon_sources()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
+#### Fragments
 
-The benchmark never enables a packaged lexicon, so the board stays rules-only whatever is installed.
+A lexicon gives the reading of a whole word, so it does not help with a compound or an inflected form that it does not list. A fragment gives the engine word data that the rules use: the stressed syllable of a word, which its inflected forms keep, and the parts of a compound. With the Dutch part `hoogte`, the engine can read a compound that ends in `hoogte` and that no word list holds.
+
+`packaged_fragments(code)` returns the fragments of an installed package, for the `fragments` field of `Pipeline`:
+
+```python
+from orthography2ipa import packaged_fragments
+
+engine = G2P("nl-NL", pipeline=Pipeline(lexicon=packaged_lexicon("nl-NL", patches=True),
+                                        fragments=packaged_fragments("nl-NL")))
+```
+
+The call raises `LookupError` when no installed package supplies a fragment for the code. A fragment can serve a language and its regional specs, which have no lexicon of their own. [Section 3.5.2 of the IR document](../ir/o2i-ir-v1.md#352-stress) describes the stress data of a fragment.
+
+A provider declares the fragment in the group `orthography2ipa.fragments`, with one entry point per code. The callable returns the path of a JSON file:
+
+```toml
+[project.entry-points."orthography2ipa.fragments"]
+"nl-NL" = "o2i_lexicons:fragment_path"
+"nl-BE" = "o2i_lexicons:fragment_path"
+```
+
+#### When the entry points are read
+
+Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `lexicon_revision()` and `transcription_revision()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
+
+The benchmark never reads a packaged lexicon, so the board stays rules-only whatever is installed.
 
 #### Recording which lexicon an engine read
 
@@ -164,7 +227,7 @@ The benchmark never enables a packaged lexicon, so the board stays rules-only wh
 ```python
 from orthography2ipa import lexicon_revision, spec_revision
 
-spec_revision("pt-PT")                    # 'sha256:…': the spec, its chains, the engine and the Unicode version
+spec_revision("pt-PT")                    # 'sha256:…': the IR that G2P("pt-PT") runs
 lexicon_revision("pt-PT", patches=True)   # 'sha256:…': the exceptions and the patches
 ```
 
@@ -192,7 +255,7 @@ o2i.validate_lexicon_text("Cat\tkæt\nnoipa\ncat\tk at\n")
 #  (3, "IPA not NFC / not IPA-only: 'k at'")]
 ```
 
-The function checks that each line has one TAB and that neither column is empty. It checks that the word is NFC and lowercase, and that the IPA holds IPA characters only. It also flags a word that repeats an earlier line. `is_ipa_string` holds the IPA rule: phonetic letters, combining diacritics, and the length, stress, tie and tone marks. It rejects whitespace, digits and ASCII punctuation, except the prosodic boundaries `.`, `|` and `‖`.
+The function checks that each line has one TAB and that neither column is empty. It checks that the word is NFC and lowercase with no space beside it, and that the IPA holds IPA characters only. It also flags a word that repeats an earlier line. `is_ipa_string` holds the IPA rule: phonetic letters, combining diacritics, and the length, stress, tie and tone marks. It rejects whitespace, digits and ASCII punctuation, except the prosodic boundaries `.`, `|` and `‖`.
 
 Write the lexicon in the same broad IPA that the `graphemes` of the spec use. Then the output of the lexicon and the output of the rules are comparable.
 
@@ -204,13 +267,12 @@ Write the lexicon in the same broad IPA that the `graphemes` of the spec use. Th
 | `load_lexicon(source)` | yes | The `{word: ipa}` map at a file, a URL or a dataset id |
 | `packaged_lexicon(code, patches=False)` | yes | The `{word: ipa}` map of exceptions an installed package supplies for a code. With `patches=True`, the patches too |
 | `packaged_lexicon_sources(patches=False)` | yes | The installed packaged lexicons, as `{code: path}`. With `patches=True`, the patch files. Reads no entry |
+| `packaged_fragments(code)` | yes | The IR fragments an installed package supplies for a code, for `Pipeline(fragments=...)` |
 | `lexicon_revision(code, patches=False)` | yes | The `"sha256:"` hash of the files that `packaged_lexicon(code, patches)` reads |
-| `available_lexicon_codes()` | yes | The registered codes, the file stems in the directory, and the enabled packaged codes |
 | `resolve_lexicon_source(source)` | yes | The local file for a source, fetched if remote |
 | `validate_lexicon_text(text)` | yes | The list of problems in a lexicon body |
 | `is_ipa_string(ipa)` | yes | True for an NFC string of IPA characters |
-| `lexicon_path(code)` | `orthography2ipa.lexicon` only | The local file behind the lexicon of a code, or `None` |
-| `parse_lexicon_text(text)` | `orthography2ipa.lexicon` only | Parse a TSV body, first entry winning |
+| `parse_lexicon_text(text)` | yes | Parse a TSV body, first entry winning |
 
 `examples/08_lexicon_overlay.py` gives an engine a two-word lexicon and shows the overlay win over the rules:
 
@@ -220,30 +282,15 @@ colonel -> 'ˈkɜːnəl'   confidence=1.0     # with the lexicon
 choir   -> 'ˈkwaɪə'    confidence=1.0
 ```
 
-### The process-wide API
-
-These names act on the whole process: each engine with no lexicon in its pipeline reads them. A call made for one engine therefore changes the output of every other engine in the process. They are deprecated. They keep working for one stable cycle, and each one raises a `DeprecationWarning` that names the release that removes it.
-
-| Deprecated name | Purpose | Use in its place |
-| :--- | :--- | :--- |
-| `register_lexicon(code, source)` | Use `source` as the lexicon for `code` | `Pipeline(lexicon=load_lexicon(source))` |
-| `set_lexicon_dir(path)` | Use a directory of `{code}.tsv` files, or `None` to unset it | `Pipeline(lexicon=load_lexicon(path))` with the file of the language |
-| `$ORTHOGRAPHY2IPA_LEXICON_DIR` | The same directory, from the environment. `set_lexicon_dir()` overrides it | `Pipeline(lexicon=load_lexicon(path))` with the file of the language |
-| `use_packaged_lexicons(codes=None)` | Enable the installed packaged lexicons, for every code or for `codes` | `Pipeline(lexicon=packaged_lexicon(code))` |
-| `clear_lexicons()` | Forget every registration and the directory, and disable the packaged lexicons | Nothing: the lexicon of an engine ends with the engine |
-| `get_lexicon(code)` | The `{word: ipa}` map for a resolved code, or `{}` | `Pipeline.lexicon` |
-
-Their precedence is `register_lexicon()`, then the directory, then an enabled packaged lexicon, and the sources do not merge. `register_lexicon()` resolves `code` to the spec that `get()` returns for it, so two tags that resolve to the same spec share one slot. A file in the directory belongs to the spec that its name resolves to, and a file named for the exact resolved code wins over the others. The engine reads a process-wide lexicon on the first transcription for that language, and caches it for the life of the process.
-
 ## Building an English lexicon from CMUdict
 
 `scripts/build_en_lexicon.py` builds an English lexicon that you can load. Run it from a checkout:
 
 ```bash
-O2I_LEXICON_OUT=/data/en-GB.tsv python scripts/build_en_lexicon.py
+O2I_LEXICON_OUT=/data/en-GB.tsv python scripts/build_en_lexicon.py --write
 ```
 
-The script downloads its two sources, keeps the 5,000 most frequent words that CMUdict covers, and writes a sorted NFC file. With no `O2I_LEXICON_OUT`, it writes `en-GB.tsv` at the root of the checkout, outside the package. The same sources give the same file on each run.
+The script downloads its two sources, keeps the 5,000 most frequent words that CMUdict covers, and writes a sorted NFC file. Use `--check` in place of `--write` to compare the file with a new build. It writes nothing and exits 1 when the file differs. With no `O2I_LEXICON_OUT`, it writes `en-GB.tsv` at the root of the checkout, outside the package. The same sources give the same file on each run.
 
 | Source | Licence | Use |
 | :--- | :--- | :--- |
@@ -265,4 +312,4 @@ The report has two sets of columns. The full columns score every gold word, so e
 [spec_authoring.md](../contributing/spec_authoring.md#supply-a-lexicon-never-bundle-one) gives the rule for contributors: supply a lexicon, never bundle one.
 
 ---
-[← Getting Started](getting_started.md) · [Home](../index.md) · [Distance Metrics →](distance.md)
+[← Use the command line](command_line.md) · [Home](../index.md) · [Export a phonemizer to loom →](loom_export.md)

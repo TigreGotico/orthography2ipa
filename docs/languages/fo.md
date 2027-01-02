@@ -1,7 +1,15 @@
 # Faroese (`fo`)
 
+<!-- agent-hint
+covers: what the `fo` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/fo.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
-Faroese is a North Germanic language, written in the Latin script. Glottolog places it in Denmark and Faroe Islands. The `fo` spec is at the production tier. It cites 3 sources and has 1 scored dataset.
+Faroese is a North Germanic language, written in the Latin script. Glottolog places it in Denmark and Faroe Islands. The `fo` spec is at the research tier. It cites 3 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -15,7 +23,7 @@ Faroese is a North Germanic language, written in the Latin script. Glottolog pla
 | Family | [Indo-European](by-family.md#indo-european) > [Germanic > Northwest Germanic > North Germanic](by-family.md#indo-european--germanic--northwest-germanic--north-germanic) |
 | Region | [Eurasia](by-region.md#eurasia) > [Denmark](by-region.md#denmark), [Faroe Islands](by-region.md#faroe-islands) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
-| Tier | [production](../specs/quality_tiers.md#production) |
+| Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1400, living |
 | Ancestor | [Old Norse](https://tigregotico.github.io/orthography2ipa/#non) `non` |
 | Explorer | [`fo` in the data explorer](https://tigregotico.github.io/orthography2ipa/#fo) |
@@ -159,26 +167,26 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 71 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 40 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Alveolar | Postalveolar | Palatal | Velar | Glottal |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| Plosive | p pʰ |  | t tʰ |  |  | k kʰ |  |
+| Plosive | p pʰ ʰp |  | t tʰ ʰt |  |  | k kʰ ʰk |  |
 | Affricate |  |  |  | tʃ tʃʰ |  |  |  |
 | Nasal | m |  | n |  | ɲ | ŋ |  |
 | Fricative |  | f v | s | ʃ |  |  | h |
 | Approximant |  |  | ɹ |  | j |  |  |
 | Lateral approximant |  |  | l |  |  |  |  |
 
-| Vowels | Front | Back |
-|:--|:-:|:-:|
-| Close | iː | uː |
-| Near-close | ɪ ʏ | ʊ |
-| Close-mid | eː øː | oː |
-| Open-mid | œ ɛ | ɔ |
-| Open | a aː |  |
+| Vowels | Front | Central | Back |
+|:--|:-:|:-:|:-:|
+| Close | i iː | ʉ | u uː |
+| Near-close | ɪ ʏ |  | ʊ |
+| Close-mid | eː øː |  | oː |
+| Open-mid | œ ɛ |  | ɔ |
+| Open | a aː |  |  |
 
-Sequences that the spec writes as one unit: [ai] [aiː] [au] [av] [kaiː] [kɔiː] [kʊiː] [kʰaiː] [kʰɔiː] [kʰʊiː] [ll] [nj] [nn] [sk] [skaiː] [skɔiː] [skʊiː] [tl] [tn] [w] [ŋk] [ɔaː] [ɔi] [ɔiː] [ɔuː] [ɛaː] [ɛi] [ɛiː] [ɛkv] [ɛu] [ɛuː] [ɪkv] [ʉuː] [ʊiː] [ʊj] [ʰkk] [ʰpp] [ʰtt].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -261,21 +269,21 @@ The spec applies 15 allophone rules after the letters are read. The change colum
 
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
-| `FO_SHORTEN_00` | /ɛaː/ → [a], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_01` | /aː/ → [a], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_02` | /ɔaː/ → [ɔ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_03` | /eː/ → [ɛ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_04` | /iː/ → [ɪ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_05` | /ʊiː/ → [ʊj], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_06` | /oː/ → [ɔ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_07` | /ɔuː/ → [œ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_08` | /uː/ → [ʊ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_09` | /ʉuː/ → [ʏ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_10` | /øː/ → [œ], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_11` | /aiː/ → [ai], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_12` | /ɛiː/ → [ɛi], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_13` | /ɔiː/ → [ɔi], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
-| `FO_SHORTEN_14` | /ɛuː/ → [ɛu], before a consonant cluster | - | Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_00` | /ɛaː/ → [a], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_01` | /aː/ → [a], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_02` | /ɔaː/ → [ɔ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_03` | /eː/ → [ɛ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_04` | /iː/ → [ɪ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_05` | /ʊiː/ → [ʊj], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_06` | /oː/ → [ɔ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_07` | /ɔuː/ → [œ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_08` | /uː/ → [ʊ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_09` | /ʉuː/ → [ʏ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_10` | /øː/ → [œ], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_11` | /aiː/ → [ai], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_12` | /ɛiː/ → [ɛi], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_13` | /ɔiː/ → [ɔi], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
+| `FO_SHORTEN_14` | /ɛuː/ → [ɛu], before a consonant cluster | - | Thrainsson, Petersen, Jacobsen & Hansen 2004, Arnason 2011 |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin words="Føroyar|orðabók|maður|dagur|hugur|eyga|ráða|degi|eg|felag|hvat|tjørn|nevnd|hjól|hjálpa|eystur|langur|vakrir|fáa|seinni|horn|geykur|keisari|kirkja|nógv|kúgv|studentur" -->

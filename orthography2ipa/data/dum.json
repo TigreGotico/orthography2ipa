@@ -117,7 +117,7 @@
       "z"
     ]
   },
-  "parent": "x-clade-west2793",
+  "inherits": "x-clade-west2793",
   "ancestors": [
     {
       "code": "x-clade-west2793",
@@ -128,7 +128,6 @@
   ],
   "notes": "Research. West Germanic (Low Franconian) medieval stage written in the Latin alphabet. Grapheme map covers the monophthong letters, the digraph long vowels (ae/ee/oo/oe/ie/uu) and diphthongs (ij/ou/au/ei), the fricative digraphs sch and ch, and the plain consonants including g [ɣ] and w [w]. Middle Dutch spelling varied widely by scribe and region; vowel length was written inconsistently and reduced/schwa realisations of e are not recoverable, so these are left unencoded and a real PER floor is expected. DISCREPANCY FOUND AND FIXED while citing: `w` was mapped to [ʋ] (the labiodental approximant of the MODERN Dutch consonant system); Van Loey's Klankleer (Middelnederlandse Spraakkunst, part II) describes the medieval `w` as a bilabial semivowel [w], distinct from `v`, with the shift toward a labiodental realisation a later, early-modern development. Fixed to [w].",
   "iso639_3": "dum",
-  "glottolog_code": null,
   "sources": [
     {
       "id": "dum_glottolog",
@@ -171,7 +170,6 @@
     "default_position": 1,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Middle Dutch keeps the inherited Common Germanic fixed root-initial stress (Van Loey 1976, Middelnederlandse Spraakkunst II). `default_position=1` (first syllable) models this; stress-neutral prefixes (e.g. ge-, be-, ver-) and French loanwords are not separately handled for lack of a documented closed list in the sources consulted."
   }
 }

@@ -10,11 +10,14 @@ It rewrites graphemes, positional_graphemes, allophone_rules, allophones,
 vowel_graphemes and phonemes in place and leaves the rest of the file alone.
 
 Usage:
-  python scripts/gen_tibetan.py
+  python scripts/gen_tibetan.py --write | --check
 """
+import argparse
 import collections
 import json
 import os
+import pathlib
+import sys
 
 SPEC_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)),
@@ -515,32 +518,48 @@ Segments are phonemic, not narrow: the backed and laxed vowels of a closed sylla
 KNOWN CEILING. A Tibetan syllable whose first letter is one of the five prefixes is structurally ambiguous: ⟨གང⟩ gang is root + suffix while ⟨དགོན⟩ dgon is prefix + root. Telling them apart needs a syllable parser that reads the whole syllable before choosing, which a left-to-right positional resolution cannot do, so the prefix reading is taken uniformly and the root + suffix spellings are read wrong. The residual error is that, gold rows transcribed narrowly, and — in the WikiPron gold specifically — the rows that give a Classical rather than a Lhasa reading."""
 
 # ── write the spec ────────────────────────────────────────────────────────
-spec = json.load(open(SPEC_PATH, encoding="utf-8"))
-spec["graphemes"] = graphemes
-spec["positional_graphemes"] = positional
-spec["allophone_rules"] = rules
-spec["vowel_graphemes"] = [s for s in VOWEL_SIGNS.values() if s] + \
-    ["ཱ", "ཻ", "ཽ"]
-spec["coda_no_inherent_vowel"] = True
-spec["quality"] = "research"
-spec["notes"] = NOTES
-spec["sources"] = SOURCES
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Regenerate the Tibetan syllable model of data/bo.json.")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec file")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the spec file differs, write nothing")
+    args = ap.parse_args(argv)
 
-inventory = sorted({ipa for ipa in onset_ipa.values() if ipa} |
-                   {"ʔ", "p", "m", "ŋ"})
-vowels = sorted({n for _s, _c, nuc, _t, _p in RHYMES for n in nuc.values()} |
-                set("aiueo"))
-spec["phonemes"] = inventory + vowels
-spec["allophones"] = {
-    **{p: [p] for p in inventory + vowels},
-    # In the low register the unaspirated stops and affricates are voiced
-    # and the aspirates lose much of their aspiration (Zhang 2024).
-    "ʐ": ["ʐ", "ɹ", "r"],
-}
+    spec = json.load(open(SPEC_PATH, encoding="utf-8"))
+    spec["graphemes"] = graphemes
+    spec["positional_graphemes"] = positional
+    spec["allophone_rules"] = rules
+    spec["vowel_graphemes"] = [s for s in VOWEL_SIGNS.values() if s] + \
+        ["ཱ", "ཻ", "ཽ"]
+    spec["coda_no_inherent_vowel"] = True
+    spec["quality"] = "research"
+    spec["notes"] = NOTES
+    spec["sources"] = SOURCES
 
-with open(SPEC_PATH, "w", encoding="utf-8") as fh:
-    json.dump(spec, fh, ensure_ascii=False, indent=2)
-    fh.write("\n")
+    inventory = sorted({ipa for ipa in onset_ipa.values() if ipa} |
+                       {"ʔ", "p", "m", "ŋ"})
+    vowels = sorted({n for _s, _c, nuc, _t, _p in RHYMES for n in nuc.values()} |
+                    set("aiueo"))
+    spec["phonemes"] = inventory + vowels
+    spec["allophones"] = {
+        **{p: [p] for p in inventory + vowels},
+        # In the low register the unaspirated stops and affricates are voiced
+        # and the aspirates lose much of their aspiration (Zhang 2024).
+        "ʐ": ["ʐ", "ɹ", "r"],
+    }
 
-print(f"onsets={len(onset_ipa)} graphemes={len(graphemes)} "
-      f"positional={len(positional)} rules={len(rules)}")
+    target = pathlib.Path(SPEC_PATH)
+    text = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+    if args.check:
+        if target.read_text(encoding="utf-8") != text:
+            print(f"stale: {target}")
+            return 1
+        return 0
+    target.write_text(text, encoding="utf-8")
+    print(f"onsets={len(onset_ipa)} graphemes={len(graphemes)} positional={len(positional)} rules={len(rules)}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

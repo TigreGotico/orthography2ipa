@@ -1,0 +1,37 @@
+{
+ "lang": "pt-PT-x-acores",
+ "dataset": "ep_dialects",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "11.12.0a1",
+ "spec_revision": "sha256:7d6b0f488a69058a9724d2870470f8f132ea80c62cee944cc3dd3e56e22d58fd",
+ "provenance": "expert-human",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "5d055132c873a56ade3543833f26cdd7bd8b13066869423260cb0dd9523d1a24",
+ "full": {
+  "n": 29,
+  "per": 0.1036,
+  "per_ci_low": 0.0776,
+  "per_ci_high": 0.1281,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.1379,
+  "oracle_per_top3": 0.1036,
+  "oracle_exact_top3": 0.1379,
+  "oracle_per_top5": 0.1036,
+  "oracle_exact_top5": 0.1379,
+  "oracle_fallback_words": 29,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 29,
+  "per": 0.1036,
+  "per_ci_low": 0.0776,
+  "per_ci_high": 0.1281,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.1379
+ }
+}

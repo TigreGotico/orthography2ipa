@@ -53,11 +53,15 @@ Hanoi values and match the convention of the ipa-dict ``vi_N`` gold, so the
 benchmark measures the tone CATEGORY the spec derives rather than a notation
 gap. The categories are what the orthography decides, and they are decided
 losslessly: all six tones are written.
+
+    python scripts/gen_vietnamese.py --write | --check
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
+import sys
 import unicodedata
 
 DATA = os.path.join(os.path.dirname(__file__), "..", "orthography2ipa",
@@ -283,18 +287,31 @@ ALLOPHONES = {
 }
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the spec file")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the spec file differs, write nothing")
+    args = ap.parse_args(argv)
     with open(DATA, encoding="utf-8") as fh:
-        spec = json.load(fh)
+        committed = fh.read()
+    spec = json.loads(committed)
     graphemes = build_graphemes()
     spec["graphemes"] = {k: graphemes[k] for k in sorted(graphemes)}
     spec["allophones"] = dict(ALLOPHONES)
+    text = json.dumps(spec, ensure_ascii=False, indent=2) + "\n"
+    if args.check:
+        if text != committed:
+            print(f"stale: {os.path.normpath(DATA)}")
+            return 1
+        return 0
     with open(DATA, "w", encoding="utf-8") as fh:
-        json.dump(spec, fh, ensure_ascii=False, indent=2)
-        fh.write("\n")
+        fh.write(text)
     print(f"{len(graphemes)} grapheme keys, {len(spec['allophones'])} "
           f"allophone keys")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,0 +1,37 @@
+{
+ "lang": "fax",
+ "dataset": "wikipron",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:685c24a8599a7d863fc3e5c4aee4ef3269ae16fcae89920944c7c1d72f77e877",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "a37800a4543494f774953434587bfc814f4b0f3611c9ae46d2875bb659ef4296",
+ "full": {
+  "n": 655,
+  "per": 0.0932,
+  "per_ci_low": 0.0835,
+  "per_ci_high": 0.1027,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.5435,
+  "oracle_per_top3": 0.0573,
+  "oracle_exact_top3": 0.7023,
+  "oracle_per_top5": 0.0565,
+  "oracle_exact_top5": 0.7053,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 655
+ },
+ "ci_sample": {
+  "n": 655,
+  "per": 0.0932,
+  "per_ci_low": 0.0835,
+  "per_ci_high": 0.1027,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.5435
+ }
+}

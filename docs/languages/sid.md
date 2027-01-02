@@ -1,5 +1,13 @@
 # Sidamo (`sid`)
 
+<!-- agent-hint
+covers: what the `sid` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/sid.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Sidamo is a Cushitic language, written in the Latin script. Glottolog places it in the Africa macroarea. The `sid` spec is at the research tier. It cites 2 sources and has 1 scored dataset.
 <!-- atlas:summary end -->
@@ -14,7 +22,7 @@ Sidamo is a Cushitic language, written in the Latin script. Glottolog places it 
 | Region | [Africa](by-region.md#africa) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Cushitic](https://tigregotico.github.io/orthography2ipa/#x-clade-cush1243) `x-clade-cush1243` |
+| Parent | [Proto-Cushitic (family node)](https://tigregotico.github.io/orthography2ipa/#cus) `cus` |
 | Explorer | [`sid` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sid) |
 | Spec file | [`sid.json`](../../orthography2ipa/data/sid.json) |
 <!-- atlas:header end -->

@@ -1,0 +1,37 @@
+{
+ "lang": "sel",
+ "dataset": "northeuralex",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:47c8e4b6e1a1d50a2991c5cb6d9b7bf742357086a2bf982cebc91087aab00cba",
+ "provenance": "lexicon-derived",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "25219e72179f255f2f9eca5ef88be7ce82537fe99a25dc2ec5cdcb127d0ad3cf",
+ "full": {
+  "n": 886,
+  "per": 0.0342,
+  "per_ci_low": 0.0294,
+  "per_ci_high": 0.0394,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.7935,
+  "oracle_per_top3": 0.0292,
+  "oracle_exact_top3": 0.8149,
+  "oracle_per_top5": 0.0291,
+  "oracle_exact_top5": 0.816,
+  "oracle_fallback_words": 94,
+  "oracle_scored_words": 792
+ },
+ "ci_sample": {
+  "n": 886,
+  "per": 0.0342,
+  "per_ci_low": 0.0294,
+  "per_ci_high": 0.0394,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.7935
+ }
+}

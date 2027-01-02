@@ -1,7 +1,6 @@
 {
   "code": "ccs",
   "name": "Proto-Kartvelian (family node)",
-  "parent": "x-clade-kart1248",
   "script": "IPA-reconstruction",
   "graphemes": {},
   "allophones": {},
@@ -9,7 +8,6 @@
   "quality": "stub",
   "script_type": "reconstruction",
   "iso639_3": null,
-  "glottolog_code": "kart1248",
   "wikipedia": [
     "https://en.wikipedia.org/wiki/Proto-Kartvelian_language"
   ],

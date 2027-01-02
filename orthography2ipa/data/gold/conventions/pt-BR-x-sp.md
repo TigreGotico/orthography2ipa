@@ -4,7 +4,7 @@ Every pass of `scripts/correct_silver_ipa.py` reads this sheet. Correct it befor
 
 ## Stress
 
-Primary stress is lexical and is marked with ˈ before the onset of the stressed syllable. It is written on every stressed word, monosyllables included: pé [ˈpɛ], dá [ˈda], é [ˈɛ]. It is left off unstressed function words (see function_words). Placement follows the spelling. (1) A written acute or circumflex marks the stressed vowel: café [kaˈfɛ], você [voˈse], lâmpada [ˈlɐ̃pɐdɐ], número [ˈnumeɾʊ]. (2) Without an accent mark, words ending in -a, -e, -o, -as, -es, -os, -am, -em, -ens are stressed on the penult: casa [ˈkazɐ], grandes [ˈɡɾɐ̃d͡ʒɪs], falam [ˈfalɐ̃w̃], homem [ˈɔmẽj̃]. (3) Without an accent mark, words ending in -i, -u, -is, -us, -l, -r, -z, -x, -im, -um, -ns other than -ens, or a nasal diphthong written with til are stressed on the final syllable: aqui [aˈki], Brasil [bɾaˈziw], amor [aˈmoɾ], falar [faˈla], feliz [feˈlis], então [ĩˈtɐ̃w̃]. Secondary stress is never marked. Portuguese has no phonemic vowel length, no geminates and no case endings, so nothing is lengthened or doubled. Double spellings are single sounds: carro [ˈkaxʊ], osso [ˈosʊ].
+Primary stress is lexical and is marked with ˈ before the onset of the stressed syllable. It is written on every stressed word, monosyllables included: pé [ˈpɛ], dá [ˈda], é [ˈɛ]. It is left off unstressed function words (see function_words). Placement follows the spelling. (1) A written acute or circumflex marks the stressed vowel: café [kaˈfɛ], você [voˈse], lâmpada [ˈlɐ̃pɐdɐ], número [ˈnumeɾʊ]. (2) Without an accent mark, words ending in -a, -e, -o, -as, -es, -os, -am, -em, -ens are stressed on the penult: casa [ˈkazɐ], grandes [ˈɡɾɐ̃d͡ʒɪs], falam [ˈfalɐ̃w̃], homem [ˈɔmẽj̃]. (3) Without an accent mark, words ending in -i, -u, -is, -us, -l, -r, -z, -x, -im, -um, -ns other than -ens, or a nasal diphthong written with til are stressed on the final syllable: aqui [aˈki], Brasil [bɾaˈziw], amor [aˈmoɾ], falar [faˈlaɾ], feliz [feˈlis], então [ĩˈtɐ̃w̃]. Secondary stress is never marked. Portuguese has no phonemic vowel length, no geminates and no case endings, so nothing is lengthened or doubled. Double spellings are single sounds: carro [ˈkaxʊ], osso [ˈosʊ].
 
 Source: Mateus & d'Andrade 2000, ch. 6 (word stress); Barbosa & Albano 2004, pp. 227-232 (stress marking in the illustrative transcription).
 
@@ -22,7 +22,7 @@ Source: Barbosa & Albano 2004; Mateus & d'Andrade 2000 (no pausal morphology).
 
 ## Connected speech
 
-Only one cross-word process is written: the voicing of word-final /S/, which stays alveolar. It is written [s] before a voiceless consonant or a pause: os pratos [ʊs ˈpɾatʊs]. It is written [z] before a voiced consonant: as mesas [ɐz ˈmezɐs]. It is also [z] before a vowel-initial word, where it resyllabifies but stays written on its own word: os amigos [ʊz aˈmiɡʊs], mas ele [maz ˈelɪ]. Everything else keeps its citation form across boundaries. Vowel sandhi (elision or coalescence, as in de outro, casa amarela) is not written: de outro [d͡ʒɪ ˈowtɾʊ]? No: ou is written [o], so [d͡ʒɪ ˈotɾʊ]. Coda /l/ stays [w] before vowels: mal-estar [ˈmaw isˈta]. Non-infinitive final /R/ stays a tap [ɾ] before vowels: amor eterno [aˈmoɾ eˈtɛɾnʊ]. Infinitive final /R/ stays dropped: falar inglês [faˈla ĩˈɡles]. Same-consonant sequences are not degeminated: as salas [ɐs ˈsalɐs]. No word is ever merged with its neighbour.
+Only one cross-word process is written: the voicing of word-final /S/, which stays alveolar. It is written [s] before a voiceless consonant or a pause: os pratos [ʊs ˈpɾatʊs]. It is written [z] before a voiced consonant: as mesas [ɐz ˈmezɐs]. It is also [z] before a vowel-initial word, where it resyllabifies but stays written on its own word: os amigos [ʊz aˈmiɡʊs], mas ele [maz ˈelɪ]. Everything else keeps its citation form across boundaries. Vowel sandhi (elision or coalescence, as in de outro, casa amarela) is not written: de outro [d͡ʒɪ ˈowtɾʊ]? No: ou is written [o], so [d͡ʒɪ ˈotɾʊ]. Coda /l/ stays [w] before vowels: mal-estar [ˈmaw isˈtaɾ]. Final /R/ stays a tap [ɾ] before vowels, in an infinitive too: amor eterno [aˈmoɾ eˈtɛɾnʊ], falar inglês [faˈlaɾ ĩˈɡles]. Same-consonant sequences are not degeminated: as salas [ɐs ˈsalɐs]. No word is ever merged with its neighbour.
 
 Source: Barbosa & Albano 2004 (alveolar coda sibilant with voicing assimilation in São Paulo); Silva 2002 (sibilant sandhi and resyllabification); Mateus & d'Andrade 2000, ch. 4.
 
@@ -36,13 +36,13 @@ Source: Barbosa & Albano 2004 (glide notation, nasal diphthongs); Silva 2002 (ou
 
 ### Rhotics
 
-Strong /r/ is written [x] word-initially, after n, l, s and for spelled rr: rato [ˈxatʊ], carro [ˈkaxʊ], honra [ˈõxɐ]. The note allows [ʁ~x~h]. Coda /R/ is always a tap [ɾ], never retroflex [ɻ] and never a fricative: porta [ˈpɔɾtɐ], mar [ˈmaɾ]. Exception: infinitive-final r is not written: fazer [faˈze].
+Strong /r/ is written [x] word-initially, after n, l, s and for spelled rr: rato [ˈxatʊ], carro [ˈkaxʊ], honra [ˈõxɐ]. The note allows [ʁ~x~h]. Coda /R/ is always a tap [ɾ], never retroflex [ɻ] and never a fricative: porta [ˈpɔɾtɐ], mar [ˈmaɾ]. The final r of an infinitive is the tap too: fazer [faˈzeɾ].
 
 Source: Barbosa & Albano 2004 (São Paulo speaker). Contrast Amaral 1920 §6b, where retroflex r is caipira, not capital.
 
 ### Unstressed vowels
 
-Final unstressed vowels, with or without -s, are [ɪ ʊ ɐ]: leite [ˈlejt͡ʃɪ], livros [ˈlivɾʊs]. Pretonic e and o keep [e o], with no harmony raising: menino [meˈninʊ], coruja [koˈɾuʒɐ]. Non-final post-tonic vowels keep their quality: número [ˈnumeɾʊ]. Word-initial unstressed es- or ex- before a consonant is [is]: estado [isˈtadʊ]. Initial en- or em- is [ĩ]: entender [ĩtẽˈde].
+Final unstressed vowels, with or without -s, are [ɪ ʊ ɐ]: leite [ˈlejt͡ʃɪ], livros [ˈlivɾʊs]. Pretonic e and o keep [e o], with no harmony raising: menino [meˈninʊ], coruja [koˈɾuʒɐ]. Non-final post-tonic vowels keep their quality: número [ˈnumeɾʊ]. Word-initial unstressed es- or ex- before a consonant is [is]: estado [isˈtadʊ]. Initial en- or em- is [ĩ]: entender [ĩtẽˈdeɾ].
 
 Source: Silva 2002 (pretonic mid vowels in São Paulo); Barbosa & Albano 2004; spec note on initial eN.
 

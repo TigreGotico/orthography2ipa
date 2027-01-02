@@ -3,6 +3,9 @@ on:
   pull_request_target:
     types: [ opened, edited ]
 name: conventional-release-labels
+# No concurrency group: a replaced or cancelled run leaves a cancelled check
+# on the head, and the merge tool refuses such a head. The job is idempotent.
+
 jobs:
   label:
     runs-on: ubuntu-latest

@@ -8,7 +8,7 @@ from orthography2ipa.registry import available_codes, get
 from orthography2ipa.types import QualityTier, ScriptType
 
 
-@pytest.fixture(params=available_codes())
+@pytest.fixture(params=available_codes(include_stubs=True))
 def lang_code(request):
     return request.param
 

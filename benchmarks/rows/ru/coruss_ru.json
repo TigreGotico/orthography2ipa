@@ -1,0 +1,37 @@
+{
+ "lang": "ru",
+ "dataset": "coruss_ru",
+ "dataset_repo": "https://russpeech.spbu.ru/SLOVARI/slovari.rar",
+ "dataset_revision": "sha256:34b9b45a828bad5f33cf4559f4e25f0f8f8af09bba9262496f7ea9dc0ed37dd4",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:23505ab31a0a14672d256082b3e8a37314bb4c72789b5746517e9d86eca7a840",
+ "provenance": "expert-human",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "68919aa38de3bfcdee155b9c54bf511a964b051742a5123c0472ce625c827b7e",
+ "full": {
+  "n": 9527,
+  "per": 0.3575,
+  "per_ci_low": 0.3532,
+  "per_ci_high": 0.3616,
+  "stress_acc": 0.5183,
+  "n_stress": 6872,
+  "exact_match": 0.0638,
+  "oracle_per_top3": 0.2797,
+  "oracle_exact_top3": 0.1477,
+  "oracle_per_top5": 0.2653,
+  "oracle_exact_top5": 0.1684,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 9527
+ },
+ "ci_sample": {
+  "n": 999,
+  "per": 0.3454,
+  "per_ci_low": 0.3339,
+  "per_ci_high": 0.3564,
+  "stress_acc": 0.5034,
+  "n_stress": 743,
+  "exact_match": 0.0641
+ }
+}

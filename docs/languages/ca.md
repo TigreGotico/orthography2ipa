@@ -1,5 +1,13 @@
 # Catalan (`ca`)
 
+<!-- agent-hint
+covers: what the `ca` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/ca.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Catalan is a Romance language, written in the Latin script. Glottolog places it in Andorra, France, Italy and Spain. The `ca` spec is at the research tier. It cites 14 sources and has 5 scored datasets.
 <!-- atlas:summary end -->
@@ -31,7 +39,7 @@ The notes of the spec file open with these words:
 
 > CENTRAL CATALAN (the Barcelona standard codified by the Institut d'Estudis Catalans). ⟨ca⟩ is the standard language and remains the code for 'Catalan', what it is NOT is the parent of the other varieties, they inherit from ca-x-medieval (Old Catalan), so nothing declared here can leak into them.
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 14 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 4 of the 50 spellings of its letter table and takes the other 46 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 14 works, from 1962 to 2026. 2 of them are Wikipedia articles. [Sources](#sources) lists them. The spec file writes 5 of the 51 spellings of its letter table and takes the other 46 from [Old Catalan](https://tigregotico.github.io/orthography2ipa/#ca-x-medieval) `ca-x-medieval`.
 
 The [spec file](../../orthography2ipa/data/ca.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -74,7 +82,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 |:--|:--|:--|:--|:--|--:|--:|:--|
 | `4catac` ([projecte-aina/4catac](https://huggingface.co/datasets/projecte-aina/4catac)) | `ca` | gold | expert-human | CC BY 4.0 | 160 | 0.0641 | yes |
 | `wikipron` ([CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron)) | `ca` | gold | crowd-scraped | Wiktionary terms: CC BY-SA and GFDL | 106 | 0.2565 | yes |
-| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `ca` | generated | espeak-derived | CC BY 4.0 | 3813 | 0.2562 | no |
+| `ipa_childes` ([fdemelo/ipa-childes-split](https://huggingface.co/datasets/fdemelo/ipa-childes-split)) | `ca` | generated | espeak-derived | CC BY 4.0 | 3813 | 0.2557 | no |
 | `vox_communis` ([fdemelo/vox-communis-parallel-g2p](https://huggingface.co/datasets/fdemelo/vox-communis-parallel-g2p)) | `ca` | generated | epitran-derived | CC0 1.0 | 141623 | 0.1317 | no |
 | `spain_romance_tts` | `ca` | silver | llm-corrected | Apache-2.0 (this repository) | 20 | 0.0562 | no |
 <!-- atlas:datasets end -->
@@ -82,7 +90,7 @@ Every row of the board that scores this spec. PER is the phoneme error rate agai
 <!-- atlas:inventory begin -->
 ## Inventory
 
-The spec can emit 50 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
+The spec can emit 41 segments. They come from the letter table, the positional readings, the allophones and the rules, so the charts show what the spec can write, not a phonemic analysis. A segment with a diacritic sits in the cell of its base symbol.
 
 | Consonants | Bilabial | Labiodental | Dental | Alveolar | Postalveolar | Palatal | Velar |
 |:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -103,7 +111,7 @@ The spec can emit 50 segments. They come from the letter table, the positional r
 | Open-mid | ɛ |  | ɔ |
 | Open | a |  |  |
 
-Sequences that the spec writes as one unit: [ks] [ku] [kw] [rs] [w] [ɡu] [ɡw] [ɡz] [ɣu] [ɣw].
+Sequences that the spec writes as one unit: [w].
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->
@@ -151,6 +159,7 @@ Each letter or letter group of the spec with its readings. The first reading is 
 | ⟨v⟩ | [b] |  |
 | ⟨w⟩ | [w] |  |
 | ⟨x⟩ | [ʃ] [ks] | before consonant [ks] · default [ʃ] · intervocalic [ks] |
+| ⟨y⟩ | [j] | after vowel [j] · before vowel [j] · default ∅ |
 | ⟨z⟩ | [z] |  |
 | ⟨à⟩ | [a] |  |
 | ⟨ç⟩ | [s] |  |

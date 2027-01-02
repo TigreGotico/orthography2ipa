@@ -6,7 +6,7 @@ share one positional-resolution helper
 (:mod:`orthography2ipa.positional`). These tests assert:
 
 * **Parity** — for specs that declare ``positional_graphemes``,
-  ``ipa_best`` equals ``transcribe_word`` per word (modulo the
+  the lattice top equals ``transcribe_word`` per word (modulo the
   engine-only stress marks/sandhi/allophony), so the standalone beam is as accurate
   as the full engine.
 * **Regression** — for specs *without* positional overrides the beam is
@@ -28,6 +28,7 @@ from orthography2ipa.positional import (
 )
 from orthography2ipa.registry import get
 from orthography2ipa.types import GraphemePosition
+from tests.tok_best import best_ipa
 
 
 _STRESS_RE = re.compile(r"[ˈˌ.]")
@@ -74,7 +75,7 @@ def test_beam_matches_engine_for_positional_specs(lang):
     tok = PhonetokTokenizer(spec)
     for word in _PARITY_CASES[lang]:
         engine_ipa = _strip_stress(engine.transcribe_word(word))
-        beam_ipa = _strip_stress(tok.ipa_best(word))
+        beam_ipa = _strip_stress(best_ipa(tok, word))
         assert beam_ipa == engine_ipa, (
             f"{lang} {word!r}: beam {beam_ipa!r} != engine {engine_ipa!r}")
 
@@ -87,10 +88,10 @@ def test_beam_now_applies_positions():
     voice intervocalic ⟨s⟩ → /z/ — exactly what the engine does.
     """
     tok = PhonetokTokenizer(get("es-ES"))
-    assert tok.ipa_best("cena").startswith("θ")
-    assert tok.ipa_best("hago") == "aɣo"
+    assert best_ipa(tok, "cena").startswith("θ")
+    assert best_ipa(tok, "hago") == "aɣo"
     tok_br = PhonetokTokenizer(get("pt-BR"))
-    assert "z" in tok_br.ipa_best("casa")
+    assert "z" in best_ipa(tok_br, "casa")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -115,7 +116,7 @@ def test_non_positional_spec_beam_unchanged(lang):
     singles = [g for g in spec.graphemes if len(g) == 1 and g.isalpha()]
     words = ["".join(singles[i:i + 4]) for i in range(0, min(len(singles), 20), 4)]
     for word in words:
-        assert tok.ipa_best(word) == _flat_best(tok, word)
+        assert best_ipa(tok, word) == _flat_best(tok, word)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

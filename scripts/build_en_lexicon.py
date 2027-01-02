@@ -27,7 +27,7 @@ Provenance (see ``docs/guide/lexicon.md``):
 
 Run from a checkout::
 
-    python scripts/build_en_lexicon.py
+    python scripts/build_en_lexicon.py --write | --check
 
 It writes a UTF-8, NFC, sorted, first-entry-wins TSV. Re-running is
 deterministic. The produced file is validated by ``tests/test_lexicon_overlay.py``
@@ -35,6 +35,7 @@ deterministic. The produced file is validated by ``tests/test_lexicon_overlay.py
 """
 from __future__ import annotations
 
+import argparse
 import os
 import sys
 import unicodedata
@@ -151,15 +152,28 @@ def build() -> List[str]:
     return lines
 
 
-def main() -> None:
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description="Build the English lexicon TSV from CMUdict.")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--write", action="store_true", help="write the TSV file")
+    mode.add_argument("--check", action="store_true",
+                      help="exit 1 when the TSV file is missing or differs, write nothing")
+    args = ap.parse_args(argv)
     lines = build()
+    if args.check:
+        wanted = "\n".join(lines) + "\n"
+        if not os.path.exists(OUT_PATH) or open(OUT_PATH, encoding="utf-8", newline="").read() != wanted:
+            print(f"stale: {OUT_PATH}")
+            return 1
+        return 0
     os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
     with open(OUT_PATH, "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines))
         fh.write("\n")
     print(f"wrote {len(lines)} entries to "
           f"{os.path.relpath(OUT_PATH, REPO_ROOT)}", file=sys.stderr)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -27,13 +27,20 @@ def _pt_pt_children():
 
 class TestWordExceptionsInheritance:
 
-    def test_all_pt_pt_children_declare_the_base(self):
-        # every dialect child that pulls graphemes from pt-PT must pull its
-        # word exceptions too — a new child can't silently opt out
-        for f in DATA.glob("pt-PT-x-*.json"):
-            d = json.loads(f.read_text())
-            if d.get("graphemes_base") == "pt-PT":
-                assert d.get("word_exceptions_base") == "pt-PT", d["code"]
+    def test_only_the_lects_with_the_standard_vowels_declare_the_base(self):
+        # the pt-PT rows hold the Lisbon vowels of Infopédia, which the other
+        # regional lects do not have
+        assert _pt_pt_children() == ["pt-PT-x-coimbra", "pt-PT-x-lisbon"]
+
+    def test_a_pt_pt_child_without_the_base_states_the_shared_rows(self):
+        # a child that pulls graphemes from pt-PT can't silently opt out: it
+        # declares the base or has its own row for the conjunction "e"
+        children = [json.loads(f.read_text()) for f in DATA.glob("pt-PT-x-*.json")]
+        opted_out = [d for d in children if d.get("graphemes_base") == "pt-PT"
+                     and d.get("word_exceptions_base") != "pt-PT"]
+        assert opted_out
+        assert [d["code"] for d in opted_out
+                if d.get("word_exceptions", {}).get("e") != "i"] == []
 
     @pytest.mark.parametrize("code", _pt_pt_children())
     def test_child_sees_parent_exceptions(self, code):
@@ -57,7 +64,7 @@ class TestWordExceptionsInheritance:
                 "graphemes": {"a": ["a"]},
                 "word_exceptions": {"foo": "fu", "bar": "ba"}}
         child = {"code": "zz-BASE-x-kid", "name": "Kid", "script": "Latn",
-                 "parent": "zz-BASE",
+                 "inherits": "zz-BASE",
                  "graphemes_base": "zz-BASE",
                  "word_exceptions_base": "zz-BASE",
                  "graphemes": {},
@@ -80,7 +87,7 @@ class TestWordExceptionsInheritance:
                 "graphemes": {"a": ["a"]},
                 "word_exceptions": {"foo": "fu"}}
         child = {"code": "zy-BASE-x-kid", "name": "Kid", "script": "Latn",
-                 "parent": "zy-BASE",
+                 "inherits": "zy-BASE",
                  "graphemes_base": "zy-BASE",
                  "graphemes": {}}
         for d in (base, child):

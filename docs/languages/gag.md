@@ -1,5 +1,13 @@
 # Gagauz (`gag`)
 
+<!-- agent-hint
+covers: what the `gag` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/gag.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Gagauz is a Turkic language, written in the Latin script. Glottolog places it in 6 countries. The `gag` spec is at the research tier. It cites 2 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -17,7 +25,7 @@ Gagauz is a Turkic language, written in the Latin script. Glottolog places it in
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1957, living |
-| Parent | [Turkic](https://tigregotico.github.io/orthography2ipa/#x-clade-turk1311) `x-clade-turk1311` |
+| Parent | [Proto-Turkic (family node)](https://tigregotico.github.io/orthography2ipa/#trk) `trk` |
 | Explorer | [`gag` in the data explorer](https://tigregotico.github.io/orthography2ipa/#gag) |
 | Spec file | [`gag.json`](../../orthography2ipa/data/gag.json) |
 <!-- atlas:header end -->

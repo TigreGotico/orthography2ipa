@@ -1,12 +1,20 @@
 # The pinned WikiPron mirror
 
+<!-- agent-hint
+covers: what the pinned WikiPron mirror holds and why the harness reads it
+source: `scripts/restore_wikipron_orthography.py`, `scripts/benchmark.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_wikipron_mirror.py`
+see: `docs/evaluation/datasets.md`, `docs/evaluation/benchmarks.md`
+-->
+
 [TigreGotico/wikipron-restored-orthography](https://huggingface.co/datasets/TigreGotico/wikipron-restored-orthography) is a snapshot of every pronunciation scrape in [CUNY-CL/wikipron](https://github.com/CUNY-CL/wikipron) at one commit. A second orthography column holds the headword that English Wiktionary displays. The `wikipron_restored` benchmark row reads it (see [its section in the dataset catalogue](datasets.md#wikipron-with-the-display-headword-restored-wikipron_restored)). This page is the maintainer procedure that refreshes it.
 
 The mirror is published under CC BY-SA 4.0. Its rows come from Wiktionary, so they also keep the [Wiktionary licence terms](https://en.wiktionary.org/wiki/Wiktionary:Copyrights).
 
 The mirror exists for two reasons.
 
-The first is reproducibility. WikiPron publishes its scrapes on a branch that it keeps editing. A benchmark that reads that branch scores against other data from one week to the next, with no code change. An upstream edit then looks the same as an engine regression. The mirror pins one commit and records the upstream SHA-256 of each file, so a refresh gives a diff and not a mystery. The plain `wikipron` row still reads the upstream branch, so only the restored row has this protection.
+The first is reproducibility. WikiPron publishes its scrapes on a branch that it keeps editing. A benchmark that reads that branch scores against other data from one week to the next, with no code change. An upstream edit then looks the same as an engine regression. The mirror pins one commit and records the upstream SHA-256 of each file, so a refresh gives a diff and not a mystery. The plain `wikipron` row has the same protection, because its words come from a pinned dataset.
 
 The second reason is the lossy orthography. WikiPron pairs a pronunciation with the MediaWiki page title. Several language style policies keep diacritics out of titles and put them back only on the headword line. The dataset catalogue says what that loss does to a score and what the restored row measures.
 

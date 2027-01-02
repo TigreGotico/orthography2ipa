@@ -11,15 +11,12 @@ plus the relevant indigenous ADSTRATE(s). The indigenous contact languages
 phonology), so the phylogenetic / distance metrics resolve without any
 missing-spec KeyError.
 """
+import linguatag
 import pytest
 
 import orthography2ipa
 from orthography2ipa import get, phonological_distance
 from orthography2ipa.types import QualityTier, AncestorRole
-from orthography2ipa.distance import (
-    ancestry_similarity,
-    _get_ancestry_weights_by_code,
-)
 
 ADSTRATE_STUBS = ["gn", "qu", "ay", "nah", "arn", "yua", "quc"]
 
@@ -138,15 +135,13 @@ class TestRegionalAncestry:
 
     @pytest.mark.parametrize("code", REGIONAL_NODES + NEW_NATIONALS)
     def test_es419_in_chain(self, code):
-        weights = _get_ancestry_weights_by_code(code)
-        assert "es-419" in weights
+        assert linguatag.ancestry_similarity(code, "es-419") > 0.0
 
     @pytest.mark.parametrize("code", REGIONAL_NODES + NEW_NATIONALS)
     def test_chain_reaches_medieval_castilian(self, code):
         """The full es-ES-x-medieval -> es-ES chain resolves transitively."""
-        weights = _get_ancestry_weights_by_code(code)
-        assert "es-ES" in weights
-        assert "es-ES-x-medieval" in weights
+        assert linguatag.ancestry_similarity(code, "es-ES") > 0.0
+        assert linguatag.ancestry_similarity(code, "es-ES-x-medieval") > 0.0
 
     @pytest.mark.parametrize("code,expected", sorted(REGION_ADSTRATE.items()))
     def test_indigenous_adstrate_present(self, code, expected):
@@ -166,8 +161,8 @@ class TestRegionalAncestry:
 class TestNationalAugmentation:
     def test_es_mx_parent_field_preserved(self):
         # test_iberian_extended asserts es-MX/es-CL/es-VE/es-419 parent == es-ES
-        assert get("es-MX").parent == "es-ES"
-        assert get("es-CL").parent == "es-ES"
+        assert get("es-MX").inherits == "es-ES"
+        assert get("es-CL").inherits == "es-ES"
 
     @pytest.mark.parametrize("code,expected", [
         ("es-MX", {"nah", "yua"}),
@@ -203,11 +198,11 @@ class TestDistanceMetrics:
 
     def test_region_shares_adstrate_ancestry(self):
         """es-AR-x-litoral is ancestrally connected to Guaraní via adstrate."""
-        assert ancestry_similarity(get("es-AR-x-litoral"), get("gn")) > 0.0
+        assert linguatag.ancestry_similarity("es-AR-x-litoral", "gn") > 0.0
 
     def test_andean_regions_closer_than_to_unrelated(self):
         """Two Andean stubs (shared es-419 + Quechua/Aymara) are closer to each
         other than a highland stub is to an unrelated language (Basque)."""
-        andean = ancestry_similarity(get("es-PE-x-andino"), get("es-BO-x-andino"))
-        unrelated = ancestry_similarity(get("es-PE-x-andino"), get("eu"))
+        andean = linguatag.ancestry_similarity("es-PE-x-andino", "es-BO-x-andino")
+        unrelated = linguatag.ancestry_similarity("es-PE-x-andino", "eu")
         assert andean > unrelated

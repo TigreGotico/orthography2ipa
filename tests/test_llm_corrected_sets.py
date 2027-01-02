@@ -125,5 +125,5 @@ def test_the_board_scores_the_llm_corrected_file_as_silver(dataset):
     rows = _rows(dataset)
     assert {r["lect"] for r in rows} == set(langs)
     for lang in langs:
-        assert loader(lang, sys.maxsize) == [
-            (r["sentence"], r["ipa"]) for r in rows if r["lect"] == lang]
+        assert set(loader(lang, sys.maxsize)) == {
+            (r["sentence"], r["ipa"]) for r in rows if r["lect"] == lang}

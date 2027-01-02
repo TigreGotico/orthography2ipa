@@ -1,20 +1,30 @@
 # Public API stability
 
-This page lists the names that downstream code imports from `orthography2ipa`, and the deprecation rule that protects them. It also describes the surfaces that a caller can add to the engine without a change to the default output.
+<!-- agent-hint
+covers: which names downstream code imports, and the rule for a rename or a removal
+source: `orthography2ipa/__init__.py`, `orthography2ipa/pipeline.py`, `orthography2ipa/g2p.py`
+generated: no
+verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_feats_lm_deprecation.py tests/test_unmapped_digits.py`
+see: `docs/reference/api.md`, `docs/contributing/engine.md`
+-->
+
+This page lists the names that downstream code imports from `orthography2ipa`, and the rule for a rename or a removal. It also describes the surfaces that a caller can add to the engine without a change to the default output.
 
 ## The stability commitment
 
-No covered name is renamed or removed in one step. A rename or a removal follows the [semver](https://semver.org/) and [conventional-commit](https://www.conventionalcommits.org/) flow. The commit announces the change as breaking (`feat!:` or `BREAKING CHANGE:`), and a documented replacement supersedes the name. The name goes only after the major version passes the one that announced the deprecation. The removal version comes from `orthography2ipa/version.py` (`VERSION_MAJOR + 1`) at deprecation time, and no comment or page writes it by hand.
+A covered name can be renamed or removed only in a major version. The commit marks the change as breaking, with `!` after its type or with a `BREAKING CHANGE:` footer, as [semver](https://semver.org/) and [conventional commits](https://www.conventionalcommits.org/) require. The changelog entry of that version lists the pull request under its breaking changes, and the pull request names each old name and its replacement.
+
+When the old name can stay without cost, a `DeprecationWarning` comes first. The warning names the replacement and the removal version. That version is `VERSION_MAJOR + 1` from `orthography2ipa/version.py`, and no comment or page writes it by hand.
 
 The commitment covers each name in the two tables of the next section. It also covers the names of the sentence-context seam and of the feature export, which the sections below describe.
-
-The same rule covers the spec fields that `G2P` reads. The `plugins` field and the value `"plugin"` of `stress.source` are deprecated, and they go in the next major release. `G2P` raises a `DeprecationWarning` when it builds an engine on a spec that sets either one, once per engine. No shipped spec sets them, so `G2P(code)` stays silent for every code. A caller passes each step to one engine in a `Pipeline`.
 
 ## Names that downstream code imports
 
 The inventory comes from the Python imports on the `dev` branch of each downstream repository: [arbtok](https://github.com/TigreGotico/arbtok), [euskaphone](https://github.com/TigreGotico/euskaphone) and [tugaphone](https://github.com/TigreGotico/tugaphone). The scan parses every Python file of each repository, so it covers the library code, the tests, the scripts and the examples. It counts both `from orthography2ipa import X` and attribute access such as `orthography2ipa.get`. [phonematcher](https://github.com/TigreGotico/phonematcher) and [sotaque_forcado](https://github.com/TigreGotico/sotaque_forcado) import nothing from `orthography2ipa`.
 
 A name imported from a submodule and also re-exported at the top level is one name, and both import paths are covered.
+
+The `Downstream Smoke` workflow (`.github/workflows/downstream-smoke.yml`) tests the consumers in its matrix on each pull request to `dev` and on each push to `dev`. It checks out each one, such as arbtok, tugaphone and euskaphone, at its default branch. It installs the checkout under test over each one. Then `scripts/smoke_downstream.py` imports the consumer and transcribes one word with it, and the job runs the test suite of that consumer. A change that breaks a consumer therefore fails CI in this repository.
 
 ### Names in `__all__`
 
@@ -56,13 +66,10 @@ Downstream code also imports these public names straight from their submodules. 
 | `detect_stress_by_weight`, `is_cliticless` | `stress` | arbtok |
 | `is_ipa_vowel` | `vowels` | arbtok |
 | `is_front_vowel`, `is_orthographic_vowel` | `vowels` | tugaphone |
-| `lexicon_path` | `lexicon` | arbtok, euskaphone |
 | `parse_lexicon_text` | `lexicon` | euskaphone, tugaphone |
 | `parse_markup`, `MarkupError` | `markup` | tugaphone |
 
-One downstream import reaches a private name: `phonetok._expand_arabic_gemination` in arbtok. A private name has no guarantee, and it can change in any release.
-
-`assert_syllabifier_conforms` and `assert_rescorer_conforms` in `orthography2ipa.conformance` are deprecated. No downstream repository calls them. They go in the next major release, and until then each call raises a `DeprecationWarning` that names that release. A caller tests a step in its own suite: it compares `G2P(lang)` with `G2P(lang, pipeline=Pipeline(...))`, and for a rescorer it checks the output against `phoneme_inventory(spec)`.
+`expand_arabic_gemination` is public. Its private name `phonetok._expand_arabic_gemination`, which arbtok imports, is an alias of it until the next stable release.
 
 ## Other names in `__all__`
 
@@ -71,70 +78,56 @@ These names are public and importable, but no downstream repository uses them. T
 | Module | Names |
 | :--- | :--- |
 | `g2p` | `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
-| `registry` | `ancestry_chain`, `available_families`, `MissingPlugin`, `UnknownVariantWarning` |
-| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `is_ipa_string` |
+| `registry` | `ancestry_chain`, `available_families`, `UnknownVariantWarning` |
+| `lexicon` | `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
 | `types` | `Grapheme2IPA`, `AllophoneMap`, `PositionalGrapheme2IPA`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `OrthographyStandard`, `Location`, `SandhiRule`, `AllophoneRule`, `StressRules` |
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
 | `inventory` | `emission_inventory`, `dead_allophone_rules`, `STRESS_MARKS` |
-| `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `ancestry_similarity`, `geographic_distance`, `full_distance`, `pairwise_distances`, `feature_vector`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
-| `script_distance` | `ScriptFeatures`, `SCRIPT_REGISTRY`, `script_distance`, `script_distance_by_name` |
+| `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `full_distance`, `pairwise_distances`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
 | `transforms` | `apply_transform`, `debias_lisbon`, `available_profiles`, `DIALECT_PROFILES`, `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `load_clup_profile` |
 | `revision` | `spec_revision`, `lexicon_revision`: the format is covered by the commitment, see below |
-| `sentence`, `features` | `SentenceLattice`, `SentenceRescorer`, `SentenceRescoreContext`, `WordSlot`, `Position`, `WordFeatures`, `GraphemeFeatures`: covered by the commitment, see below |
+| `sentence`, `features` | `SentenceLattice`, `WordSlot`, `Position`, `WordFeatures`, `GraphemeFeatures`: covered by the commitment, see below |
 
 The exception types `UnmappedScriptError`, `UnmappedGraphemeWarning`, `StubSpecWarning` and `EngineSourceUnavailable` live in `orthography2ipa.exceptions` and are not re-exported at the top level. `slot_confidence` and `lattice_confidence` live in `orthography2ipa.phonetok` only.
 
 ## Spec revisions
 
-`spec_revision(code)` names the rules that an engine for `code` reads. A consumer records the value when it trains, and compares it with the value of the engine that it runs later.
+`spec_revision(code)` names the IR that `G2P(code)` runs. A consumer records the value when it trains, and compares it with the value of the engine that it runs later.
 
-The value is `"sha256:"` followed by a hex digest. It is a function of three inputs, in this order:
+The value is `"sha256:"` followed by a hex digest of the canonical IR document and the versions of the interpreter primitives that the IR uses. Section 8.1 of [o2i-ir-v1.md](../ir/o2i-ir-v1.md#81-versions-and-the-revision) gives the exact input. The IR holds the spec data with its parent and `<field>_base` chains, and the default compile options. So an edit that leaves the IR equal leaves the revision equal: a note in a spec, a comment in the engine, or a spec that is not on the chains of `code`.
 
-1. The spec-format version, `orthography2ipa.revision.SPEC_FORMAT_VERSION`. The version is `1`.
-2. The spec files that the loader merges into the spec. These are the file of the resolved code, then every file on its `parent` chain and on each `<field>_base` chain, sorted by code. A clade with no `parent`, or with a `parent` that names a code with no spec file, continues the chain through its first `parent`-role ancestor, because `LanguageSpec` takes its `parent` from there. Each file counts as its parsed JSON with sorted keys and no whitespace, tagged with its code. The other `ancestors` codes do not count, because the loader merges none of their data.
-3. The engine fingerprint. This is a sha256 over the version of the Unicode database of the running Python, `unicodedata.unidata_version`, and the tokens of the modules in `orthography2ipa.revision.ENGINE_MODULES`, the modules on the transcription path. The engine normalises and classifies text with `unicodedata`, so a Python with another Unicode version can give other output from the same spec. Comments, blank lines and the width of an indent do not count. Statement ends, block edges and docstrings count, so a line that moves into or out of a block changes the value. The package version does not count, because a daily alpha changes it with no change to the engine.
+The function reads the IR from the precompiled documents of the package, then from the user cache (`$O2I_IR_CACHE`, else `~/.cache/orthography2ipa/ir`). It compiles the spec only when neither holds the document. The cache key hashes the spec chain, the engine source, the `ir` package and the Unicode version, so a changed engine never reads a stale document.
 
-The revision covers the spec and the engine. It does not cover a step that a caller passes in a `Pipeline`. It also does not cover a third-party plugin that a spec names through the deprecated `plugins` field or `stress.source = "plugin"`. `G2P` raises a `DeprecationWarning` for both, and no shipped spec sets either. An installed plugin that no spec names never runs: `G2P` does not call `get_rescorers`, and the stress plugin runs only for `stress.source = "plugin"`.
+The revision covers the spec, the compiler and the interpreter. It does not cover a step that a caller passes in a `Pipeline`.
 
-The code resolves as `G2P` resolves it, so an alias and its canonical code give one revision. The value is computed at the first call for a code in a process, and the process keeps it. The engine files are read at that first call. If the package files change on disk before it, the value describes the files on disk and not the code that the process runs. A whitespace-only edit of a spec leaves the revision equal. An edit to a spec that is not on the chains of `code` leaves it equal too.
+The code resolves as `G2P` resolves it, so an alias and its canonical code give one revision. The cache key needs the `.py` source of each engine module. An install that ships only byte code still transcribes, but `spec_revision` raises `orthography2ipa.exceptions.EngineSourceUnavailable`, a `RuntimeError`.
 
-The engine fingerprint needs the `.py` source of each engine module. An install that ships only byte code still transcribes, but `spec_revision` raises `orthography2ipa.exceptions.EngineSourceUnavailable`, a `RuntimeError`.
+`transcription_revision(code, patches=False)` names the default path: the hash of `spec_revision(code)` and `lexicon_revision(code, patches)`, and of the packaged fragment file when an installed package supplies one for the code. The fragment counts when it is installed, whether or not the engine takes it. Record the value for output that `transcribe(text, code)` or `G2P(code)` gives with the packaged lexicon.
 
-The spec-format version goes up when a spec field starts to mean something else. An example is an engine that reads an existing key in a new way. Every spec revision then changes, although no spec file changed. A new optional field does not need a new version, because only the specs that use it change.
+`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
-`lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of the exceptions file and, with `patches=True`, the bytes of the patch file. The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
+## Tokenizer, distance and plugin classes
 
-## Deprecated names
+`PhonetokTokenizer.ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`. `G2P.candidates` and `G2P.transcribe` give the transcriptions of an engine.
 
-These names served plugin discovery by entry point, or a lexicon for the whole process. A caller passes each step and each lexicon to one engine in a `Pipeline` field, so they go in the next major release. Until then they keep working, and the commitment covers them. Each one raises a `DeprecationWarning` that names the release that removes it and the name to use. A function warns when a caller calls it, and a constant warns when a caller reads it. A class warns when a caller reads it from `orthography2ipa`, and when a subclass of it is defined.
-
-| Name | Module | Use in its place | Used by |
-| :--- | :--- | :--- | :--- |
-| `who_answers` | `registry` | `G2P.pipeline` | arbtok (tests) |
-| `get_syllabifier` | `registry` | `Pipeline(syllabifier=...)` | None |
-| `get_rescorers` | `registry` | `Pipeline(rescore=...)` | None |
-| `get_stress_plugin` | `registry` | The stress rules of the spec | None |
-| `get_declared_plugins` | `registry` | The `Pipeline` field of each stage | None |
-| `NormalizePlugin` | `plugins` | `Pipeline(expand=...)` or `Pipeline(mark=...)` | arbtok (tests) |
-| `RescorerPlugin` | `rescorer_plugin` | `Pipeline(rescore=...)` | arbtok (tests) |
-| `StressPlugin` | `stress_plugin` | The stress rules of the spec | None |
-| `STAGES`, `OUTPUT_CHANGING_STAGES`, `ENTRY_POINT_GROUPS` | `plugins` | The fields of `Pipeline` | None |
-| `register_lexicon`, `clear_lexicons` | `lexicon` | `Pipeline(lexicon=load_lexicon(source))` | arbtok (tests), euskaphone (tests), tugaphone (tests) |
-| `set_lexicon_dir`, `$ORTHOGRAPHY2IPA_LEXICON_DIR` | `lexicon` | `Pipeline(lexicon=load_lexicon(path))` | None |
-| `use_packaged_lexicons` | `lexicon` | `Pipeline(lexicon=packaged_lexicon(code))` | None |
-| `get_lexicon` | `lexicon` | `Pipeline.lexicon` | None |
-| The `lexicon` argument of `phoneme_atoms` and `tokenize` | `inventory` | No argument: the atoms come from the spec alone | None |
-| `G2P(normalizer=...)` | `g2p` | `Pipeline(expand=...)` or `Pipeline(mark=...)` | None |
-| `G2P(rescorer=...)` | `g2p` | `Pipeline(rescore=...)` | None |
-| `G2P(sentence_rescorer=...)` | `g2p` | `Pipeline(sandhi=...)` | None |
-| `G2P(plugins=...)` | `g2p` | The `Pipeline` field of each stage | arbtok (tests) |
+At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 
 `SyllabifierPlugin` and `SandhiPlugin` stay, because `Pipeline.syllabifier` and `Pipeline.sandhi` take them. Their `language_codes` property defaults to an empty list, and the engine does not read it.
 
 ## Surfaces that leave the default output unchanged
 
-The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa`, `ipa_best` or the scoreboard, whether a caller reads them or not.
+The surfaces below add information or a hook. None of them changes `transcribe`, `transcribe_detailed().ipa` or the scoreboard, whether a caller reads them or not.
+
+### Stress of an IPA word
+
+`G2P.stress_ipa(ipa) -> str` puts the stress mark of the spec on the IPA of one word. A downstream engine that assembles words, with its own cross-word rules, calls it after the assembly. The stability commitment covers this method.
+
+The input holds the phones of the spec. For a vowel that is not one of these phones, the place of the mark is not defined. A space does not start a new word, so pass one word in each call.
+
+A spec with weight-based stress, such as `ar`, places the mark by syllable weight. Each other spec with stress rules uses only its default position. It reads no written ending, accent, word or prefix. For a language whose stress follows the spelling, call `transcribe`.
+
+The method returns the input unchanged when it has no vowel or already has a primary stress mark. It does the same for a spec that has no stress rules or writes no stress mark, such as `zu`. The `apply_stress` option and the cliticless words of the spec do not apply, so the caller decides which words get no mark.
 
 ### Unmapped characters
 
@@ -153,7 +146,7 @@ A word can hold characters that the grapheme table of the spec does not cover, s
 | `"log"` | One `logging.warning` per distinct `(lang, word)` pair |
 | `"raise"` | `UnmappedScriptError` for that word, in place of a result |
 
-`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
+`UnmappedGraphemeWarning` is a `UserWarning` subclass, and its message names the spec code and the code point. Only Unicode letters (`L*`), marks (`M*`) and digits (`N*`) warn, and punctuation, symbols and spaces do not. A stub spec warns `StubSpecWarning` once instead. A letter that a lexicon entry or forced IPA supplies is mapped. Thus a supplied word does not warn, its `unmapped` is empty and its `coverage` is 1.0. When an entry supplies only the host of an elided clitic, the letters of the clitic still count. For a bare word without markup, `transcribe_detailed`, `word_confidence` and `confidence_breakdown` give the same values. When a mark stage changes the spelling, `transcribe_detailed` uses the original spelling for lexicon lookup. To turn the signal off, pass `on_unmapped="ignore"` or filter `UnmappedGraphemeWarning`.
 
 ### Per-word confidence
 
@@ -172,7 +165,7 @@ The value is the weakest link of three signals, each normalised to `[0, 1]`. The
 
 `G2P.word_candidates(word, *, k=5, beam_width=None) -> List[str]` returns the top *k* full transcriptions of one word, best first. A caller that reranks the lattice then needs no copy of the word-final pipeline. Each string has passed the same word-final stages as `transcribe_word`. These are geminate collapse, the rewrite of grammatical endings, the stress mark, and the lexicon or `word_exceptions` override.
 
-The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
+The method merges duplicates, so the result can be shorter than *k*. A word with an override has one reading and consults no beam. A word with an elided clitic has the readings of its host, each with the clitic before it. A word with no output that can be spoken returns an empty list. `beam_width` defaults to `max(k, 8)`.
 
 `G2P.candidates` is a different method. It returns the raw `IPAPath` beam paths, with none of those stages applied:
 
@@ -195,15 +188,14 @@ A caller that assumes `word_candidates` returns only readings that the grapheme 
 
 ### Sentence-context seam
 
-`G2P` and the `orthography2ipa.sentence` module give a cross-word surface. A downstream engine uses it in place of a sentence orchestrator of its own. The seam runs only when a caller calls `sentence_lattice`, or passes the deprecated `sentence_rescorer=`.
+`G2P` and the `orthography2ipa.sentence` module give a cross-word surface. A downstream engine uses it in place of a sentence orchestrator of its own. The seam runs only when a caller calls `sentence_lattice`.
 
 | Name | Meaning |
 | :--- | :--- |
-| `G2P(..., sentence_rescorer=None)` | Deprecated: use `Pipeline(sandhi=...)`. A `SentenceRescorer`, an iterable of them, or `None` (the default). Rescorers run before the declarative `sandhi_rules` of the spec |
 | `G2P.sentence_lattice(text, *, search="greedy", beam_width=8) -> SentenceLattice` | A pure read of the lattice, IPA, and phrase and utterance position of each word, in order |
-| `SentenceLattice`, `WordSlot`, `Position`, `SentenceRescorer`, `SentenceRescoreContext` | The shape a cross-word rule reads and rewrites, re-exported from `orthography2ipa` |
+| `SentenceLattice`, `WordSlot`, `Position` | The shape a cross-word rule reads, re-exported from `orthography2ipa` |
 
-`WordSlot.slots` is the `SegmentSlot` lattice of the word, and `WordSlot.initial_slot` and `final_slot` are its edge candidates. `Position` is an enum with the values `INITIAL`, `MEDIAL`, `FINAL` and `SOLE`. `SentenceRescoreContext.prev_word` and `next_word` give the adjacent words, and `phrase_position` and `utterance_position` give the position. The stability commitment covers these names. The seam adds no `LanguageSpec` field, because a cross-word rule is a plugin object that the caller supplies. [../engine/lattice.md](../engine/lattice.md#the-sentence-context-seam) documents the seam.
+`WordSlot.slots` is the `SegmentSlot` lattice of the word, and `WordSlot.initial_slot` and `final_slot` are its edge candidates. `Position` is an enum with the values `INITIAL`, `MEDIAL`, `FINAL` and `SOLE`. `WordSlot.phrase_position` and `utterance_position` give the position. The stability commitment covers these names. The seam adds no `LanguageSpec` field, because a cross-word rule is a plugin object that the caller supplies. [../engine/lattice.md](../engine/lattice.md#the-sentence-context-seam) documents the seam.
 
 ### Feature export
 
@@ -218,4 +210,4 @@ A caller that assumes `word_candidates` returns only readings that the grapheme 
 `margin` is `None` for a slot with one candidate. `as_dict()` returns a flat dict of scalars that `json.dumps` accepts, ready for [python-crfsuite](https://github.com/scrapinghub/python-crfsuite) or [sklearn-crfsuite](https://github.com/TeamHG-Memex/sklearn-crfsuite). The stability commitment covers these names, and the export adds no `LanguageSpec` field. [../engine/lattice.md](../engine/lattice.md#feature-export-for-a-learned-model) documents the export.
 
 ---
-[← Language Registry](registry.md) · [Home](../index.md) · [Architecture →](../engine/architecture.md)
+[← Language Registry](registry.md) · [Home](../index.md) · [Why a compiled IR →](../ir/why.md)

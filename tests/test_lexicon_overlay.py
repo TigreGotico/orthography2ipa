@@ -1,126 +1,58 @@
-"""Tests for the E3 lexicon-overlay mechanism (orthography2ipa/lexicon.py).
+"""Tests for the lexicon overlay (orthography2ipa/lexicon.py).
 
-Covers the four contract gates:
-
-- **Lazy load** — importing the package (and loading a spec) reads no lexicon
-  file; the first transcription for a language triggers exactly one read.
-- **Precedence** — inline ``word_exceptions`` > sidecar lexicon > rules.
+- **Precedence** — the engine's lexicon > inline ``word_exceptions`` > rules.
 - **Stress** — a lexicon hit still routes through the ``word_exceptions``
   pathway, so stress marks are applied (for a spec that declares stress).
-- **Data quality** — the validator callers run over a lexicon before registering it (format,
-  NFC, lowercase, IPA-only, sorted, no duplicates).
-- **Byte-identical** — a language with no lexicon file is unchanged.
+- **Data quality** — the validator callers run over a lexicon before an engine reads it
+  (format, NFC, lowercase, IPA-only, sorted, no duplicates).
+- **Byte-identical** — an engine with no lexicon entry is unchanged.
 """
-import subprocess
-import sys
-import unicodedata
-
 import pytest
 
 import orthography2ipa
 from orthography2ipa import lexicon as lexmod
 
 
-@pytest.fixture(autouse=True)
-def _clean_lexicons():
-    """No lexicon is bundled, so every test starts with none registered."""
-    lexmod.clear_lexicons()
-    yield
-    lexmod.clear_lexicons()
-
-
 @pytest.fixture
 def en_lexicon(tmp_path):
-    """Register a small en-GB lexicon, the way a caller would."""
+    """A small en-GB lexicon, the way a caller would load one."""
     p = tmp_path / "en-GB.tsv"
-    p.write_text("nature\tˈneɪtʃə\n", encoding="utf-8")
-    lexmod.register_lexicon("en-GB", str(p))
-    return p
+    p.write_text("nature\tˈneɪtjʊə\n", encoding="utf-8")
+    return lexmod.load_lexicon(p)
 
 
-# ─── lazy load ───────────────────────────────────────────────────────────────
-
-def test_import_spec_load_and_register_read_no_lexicon(tmp_path):
-    """A fresh interpreter: importing the package, loading a spec, and even
-    REGISTERING a lexicon must read no file; the first transcribe() triggers
-    exactly one read.
-
-    Run in a subprocess so the process-global lru_cache is pristine (other
-    tests in this session will have populated it otherwise).
-    """
-    lex = tmp_path / "en-GB.tsv"
-    lex.write_text("nature\tˈneɪtʃə\n", encoding="utf-8")
-    script = "\n".join([
-        "import orthography2ipa as o",
-        "from orthography2ipa import lexicon as L",
-        # import alone: nothing cached
-        "assert L.get_lexicon.cache_info().misses == 0, 'read at import'",
-        # loading a LanguageSpec must not read a lexicon either
-        "spec = o.get('en-GB')",
-        "assert L.get_lexicon.cache_info().misses == 0, 'read at spec load'",
-        # registering a source resolves nothing — that is lazy too
-        f"o.register_lexicon('en-GB', {str(lex)!r})",
-        "assert L.get_lexicon.cache_info().misses == 0, 'read at register'",
-        # first transcription triggers the (single) lazy read
-        "o.G2P('en-GB').transcribe_word('nature')",
-        "info = L.get_lexicon.cache_info()",
-        "assert info.misses == 1, info",
-        "print('OK')",
-    ])
-    out = subprocess.run(
-        [sys.executable, "-c", script],
-        capture_output=True, text=True,
-    )
-    assert out.returncode == 0, out.stderr
-    assert "OK" in out.stdout
+def _engine(code, lexicon):
+    return orthography2ipa.G2P(code, pipeline=orthography2ipa.Pipeline(lexicon=lexicon))
 
 
-def test_get_lexicon_cached_single_read():
-    """Repeated get_lexicon() for the same code does not re-read the file."""
-    lexmod.get_lexicon.cache_clear()
-    a = lexmod.get_lexicon("en-GB")
-    b = lexmod.get_lexicon("en-GB")
-    assert a is b  # identical cached object, not re-parsed
-    assert lexmod.get_lexicon.cache_info().misses == 1
+# ─── a caller lexicon ───────────────────────────────────────────────────────
+
+def test_a_loaded_lexicon_is_used(en_lexicon):
+    """No lexicon ships; the engine reads the one the caller gives it."""
+    assert en_lexicon["nature"] == "ˈneɪtjʊə"
+    assert _engine("en-GB", en_lexicon).transcribe_word("nature") == en_lexicon["nature"]
+    # bare "en" resolves to the en-GB spec
+    assert _engine("en", en_lexicon).transcribe_word("nature") == en_lexicon["nature"]
 
 
-def test_absent_lexicon_returns_empty_map():
-    assert lexmod.get_lexicon("pt-PT") == {}
-    assert lexmod.get_lexicon("zz-NONEXISTENT") == {}
-
-
-# ─── shipped pilot ───────────────────────────────────────────────────────────
-
-def test_a_registered_lexicon_is_used(en_lexicon):
-    """No lexicon ships; a registered one is used for its code."""
-    lex = lexmod.get_lexicon("en-GB")
-    assert lex["nature"] == "ˈneɪtʃə"
-    eng = orthography2ipa.G2P("en-GB")
-    assert eng.transcribe_word("nature") == lex["nature"]
-    # bare "en" resolves to the en-GB spec and shares the lexicon
-    assert orthography2ipa.G2P("en").transcribe_word("nature") == lex["nature"]
-
-
-# ─── precedence: inline > lexicon > rules ───────────────────────────────────
+# ─── precedence: lexicon > inline > rules ───────────────────────────────────
 
 def test_lexicon_beats_rules(en_lexicon):
     """A word only in the lexicon (not inline word_exceptions) uses the lexicon
     IPA, and that differs from the pure-rules output."""
-    eng = orthography2ipa.G2P("en-GB")
-    lex = lexmod.get_lexicon("en-GB")
+    eng = _engine("en-GB", en_lexicon)
     word = "nature"
     assert word not in (eng.spec.word_exceptions or {})
     with_lex = eng.transcribe_word(word)
-    assert with_lex == lex[word]
+    assert with_lex == en_lexicon[word]
     # an empty lexicon → rules-only path, which is different here
     rules_only = orthography2ipa.G2P(
         "en-GB", pipeline=orthography2ipa.Pipeline(lexicon={})).transcribe_word(word)
     assert rules_only != with_lex
 
 
-def test_inline_word_exceptions_beat_lexicon():
-    """When a word is in BOTH inline word_exceptions and the lexicon, the
-    inline value wins."""
+def test_the_row_of_a_cliticless_word_beats_the_lexicon():
+    """A lexicon holds the citation form of a clitic, so the row wins."""
     eng = orthography2ipa.G2P("en-GB")
     assert eng.spec.word_exceptions.get("the") == "ðə"
     # force a conflicting lexicon entry for the same word
@@ -128,12 +60,18 @@ def test_inline_word_exceptions_beat_lexicon():
     assert orthography2ipa.G2P("en-GB", pipeline=pipeline).transcribe_word("the") == "ðə"
 
 
+@pytest.mark.parametrize("word, text", [("drawer", "drawer"), ("drawer", "Drawer,")])
+def test_a_lexicon_entry_beats_the_row_of_an_ordinary_word(word, text):
+    pipeline = orthography2ipa.Pipeline(lexicon={word: "ˈtɛst"})
+    engine = orthography2ipa.G2P("en-GB", pipeline=pipeline)
+    assert word in engine.spec.word_exceptions
+    assert engine.transcribe_word(text) == "ˈtɛst"
+
+
 def test_no_override_falls_to_rules():
     """A word in neither inline nor lexicon transcribes via the beam."""
     eng = orthography2ipa.G2P("en-GB")
-    lex = lexmod.get_lexicon("en-GB")
-    word = "qwrtplk"  # not a real word; certainly not in inline/lexicon
-    assert word not in lex
+    word = "qwrtplk"  # not a real word; certainly not inline
     # does not raise, produces something from the rules
     assert isinstance(eng.transcribe_word(word), str)
 
@@ -156,8 +94,7 @@ def test_lexicon_entry_gets_stress_applied():
 def test_lexicon_hit_has_full_confidence(en_lexicon):
     """A lexicon override is a certain answer: confidence == 1.0, like an
     inline exception (coverage is 1.0 for a fully-mapped word)."""
-    eng = orthography2ipa.G2P("en-GB")
-    detail = eng.transcribe_detailed("nature")
+    detail = _engine("en-GB", en_lexicon).transcribe_detailed("nature")
     assert detail.words[0].confidence == 1.0
 
 
@@ -174,17 +111,11 @@ def test_non_lexicon_language_unchanged(lang):
     assert baseline == disabled
 
 
-def test_nothing_ships_a_lexicon():
-    """A word lexicon is a corpus, not a description of a language: the library
-    bundles none, so no language's behaviour depends on one being present."""
-    assert lexmod.available_lexicon_codes() == []
-
-
 # ─── data-quality guard over every shipped TSV ──────────────────────────────
 
 def test_validator_accepts_a_clean_lexicon_and_rejects_a_dirty_one():
-    """The data-quality guard callers should run before registering a lexicon."""
-    assert lexmod.validate_lexicon_text("cat\tkæt\nnature\tˈneɪtʃə\n") == []
+    """The data-quality guard callers should run before an engine reads a lexicon."""
+    assert lexmod.validate_lexicon_text("cat\tkæt\nnature\tˈneɪtjʊə\n") == []
     problems = lexmod.validate_lexicon_text("Cat\tkæt\nnoipa\n")
     assert problems and any("lowercase" in why for _, why in problems)
 

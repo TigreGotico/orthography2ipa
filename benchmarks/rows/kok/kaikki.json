@@ -1,0 +1,37 @@
+{
+ "lang": "kok",
+ "dataset": "kaikki",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:9917cb193f84a39ff81b0816e87530747dd9751006b53db81ffe3ad4ca0f8296",
+ "provenance": "crowd-scraped",
+ "gating": true,
+ "harness_version": "1.2",
+ "n_skipped": 3,
+ "hyp_sha256": "319e3b970ae79f89c2208150b26c822c7ebea14f942f70795e83b999e4b5dd10",
+ "full": {
+  "n": 830,
+  "per": 0.224,
+  "per_ci_low": 0.2109,
+  "per_ci_high": 0.2379,
+  "stress_acc": null,
+  "n_stress": 4,
+  "exact_match": 0.2566,
+  "oracle_per_top3": 0.1451,
+  "oracle_exact_top3": 0.3735,
+  "oracle_per_top5": 0.1332,
+  "oracle_exact_top5": 0.4036,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 830
+ },
+ "ci_sample": {
+  "n": 830,
+  "per": 0.224,
+  "per_ci_low": 0.2109,
+  "per_ci_high": 0.2379,
+  "stress_acc": null,
+  "n_stress": 4,
+  "exact_match": 0.2566
+ }
+}

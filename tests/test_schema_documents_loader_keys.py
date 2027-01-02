@@ -49,6 +49,14 @@ _SECTION_OF = {
     "raw_ceiling": "Valid Ceiling Schema",
     "raw_c": "Valid Ceiling Schema",
     "raw_a": "Audit Schema",
+    "raw_tables": "Syllable Tables Schema",
+    "raw_tables['stem_cuts']": "Syllable Tables Schema",
+    "raw_tables['prefix_boundaries']": "Syllable Tables Schema",
+    "raw_tables['seams']": "Syllable Tables Schema",
+    "raw_stems": "Syllable Tables Schema",
+    "raw_table": "Syllable Tables Schema",
+    "raw_row": "Syllable Tables Schema",
+    "raw_closed": "Syllable Tables Schema",
 }
 
 #: Variables that hold the value of one stress key. The row of that key lists
@@ -146,12 +154,12 @@ def test_scan_finds_the_computed_base_keys():
 
 
 def test_scan_reads_nested_keys_off_their_own_object():
-    """The scan attributes a key to the object it is read from: ``source``
+    """The scan attributes a key to the object it is read from: ``notes``
     is read off both the stress block and the location, and the two are
     documented in two tables."""
     reads = loader_reads()
-    assert ("raw_stress", "source") in reads
-    assert ("raw_loc", "source") in reads
+    assert ("raw_stress", "notes") in reads
+    assert ("raw_loc", "notes") in reads
     assert ("raw_hiatus", "pairs") in reads
 
 

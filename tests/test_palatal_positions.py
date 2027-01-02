@@ -23,6 +23,7 @@ from orthography2ipa.registry import get
 from orthography2ipa.types import AllophoneRule, GraphemePosition, LanguageSpec
 from orthography2ipa.allophony import compile_allophone_rescorer
 from orthography2ipa.vowels import is_palatal_consonant
+from tests.tok_best import best_ipa
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -73,10 +74,7 @@ def test_coronal_stop_alone_is_not_palatal():
 
 def _engine_with_spec(spec) -> G2P:
     """Build a G2P whose spec (and tokenizer) is the synthetic *spec*."""
-    engine = G2P(spec.code)
-    engine.spec = spec
-    engine._tokenizer = PhonetokTokenizer(spec)
-    return engine
+    return G2P(spec.code, spec=spec)
 
 
 def _palatal_spec(positional, *, extra_graphemes=None):
@@ -143,8 +141,8 @@ def test_before_palatal_inert_on_tokenizer_path():
     # Standalone tokenizer resolves positions too (no stress needed here).
     spec = _palatal_spec({"e": {GraphemePosition.BEFORE_PALATAL: ["ɐ"]}})
     tok = PhonetokTokenizer(spec)
-    assert tok.ipa_best("elh") == "ɐʎ"
-    assert tok.ipa_best("et") == "et"
+    assert best_ipa(tok, "elh") == "ɐʎ"
+    assert best_ipa(tok, "et") == "et"
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -183,7 +181,7 @@ def _spec(graphemes, rules=(), *, code="xx-test"):
 def _tok_best(spec, word):
     tok = PhonetokTokenizer(spec)
     resc = compile_allophone_rescorer(spec.allophone_rules)
-    return tok.ipa_best(word, rescorer=resc)
+    return best_ipa(tok, word, rescorer=resc)
 
 
 def test_followed_by_palatal_class_fires_only_before_palatal():

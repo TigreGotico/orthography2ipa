@@ -85,7 +85,9 @@ def _lexibank_cache_name(repo):
 # every language of every dataset and tripping real network I/O for the
 # ones that are not cached (see module history / #1470 follow-up).
 _CACHE_FILENAME_RESOLVERS = {
-    "wikipron": lambda lang: benchmark._WIKIPRON_FILES.get(lang),
+    "wikipron": lambda lang: (
+        benchmark.wikipron_cache_name(benchmark._WIKIPRON_FILES[lang])
+        if lang in benchmark._WIKIPRON_FILES else None),
     "ipadict": lambda lang: (
         "ipadict_" + benchmark._IPADICT_FILES[lang]
         if lang in benchmark._IPADICT_FILES else None),
@@ -198,7 +200,7 @@ def test_the_gold_marks_fixture_still_matches_the_real_golds():
     if not candidates:
         pytest.skip(
             "no cached gold under %s that this guard can check without "
-            "invoking a loader -- populate .benchmark_cache to re-derive "
+            "invoking a loader -- populate the gold cache to re-derive "
             "the apostrophe fixture" % cache)
 
     orig = benchmark.urllib.request.urlretrieve

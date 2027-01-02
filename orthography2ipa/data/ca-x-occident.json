@@ -2,9 +2,13 @@
   "code": "ca-x-occident",
   "name": "North-Western Catalan",
   "script": "Latin",
-  "parent": "ca-x-medieval",
+  "inherits": "ca-x-medieval",
   "graphemes_base": "ca-x-medieval",
+  "lexicon_base": false,
   "graphemes": {
+    "y": [
+      "j"
+    ],
     "v": [
       "b"
     ]
@@ -21,6 +25,17 @@
   },
   "positional_graphemes_base": "ca-x-medieval",
   "positional_graphemes": {
+    "y": {
+      "before_vowel": [
+        "j"
+      ],
+      "after_vowel": [
+        "j"
+      ],
+      "default": [
+        ""
+      ]
+    },
     "a": {
       "word_final": [
         "ɛ"
@@ -324,9 +339,7 @@
     "start_year": 1500,
     "end_year": null
   },
-  "glottolog_code": "cata1291",
   "iso639_3": "cat",
-  "wikidata_qid": "Q2941598",
   "location": {
     "latitude": 41.616667,
     "longitude": 0.633333,

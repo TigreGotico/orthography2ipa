@@ -1,0 +1,37 @@
+{
+ "lang": "acw-SA",
+ "dataset": "arabic_tts",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:9409037400570eb0347bb4425f63655c9b20bbf11e2ca337730fd17e8c572d73",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "0d6f51741c94f3a7cbb3e44f6d7c6afc5068ed84521c02905b1d347d684de1a4",
+ "full": {
+  "n": 20,
+  "per": 0.0723,
+  "per_ci_low": 0.0506,
+  "per_ci_high": 0.0973,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.15,
+  "oracle_per_top3": 0.0723,
+  "oracle_exact_top3": 0.15,
+  "oracle_per_top5": 0.0723,
+  "oracle_exact_top5": 0.15,
+  "oracle_fallback_words": 20,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 20,
+  "per": 0.0723,
+  "per_ci_low": 0.0506,
+  "per_ci_high": 0.0973,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.15
+ }
+}

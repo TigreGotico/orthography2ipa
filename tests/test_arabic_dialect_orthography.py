@@ -57,8 +57,11 @@ def test_classical_does_not_carry_the_msa_readings():
     """Guards the premise: ``arb`` is the layer that lacks them."""
     # Classical carries exactly the tāʾ marbūṭa positional pair — [at] when a
     # vowel follows (inflected context), [a] pre-pausally — which is Classical
-    # grammar (Wright I §297), not an MSA-only reading. Nothing else.
-    assert set((get("arb").positional_graphemes or {})) <= {"ة", "َة"}
+    # grammar (Wright I §297), not an MSA-only reading. The alif seat أ adds the
+    # bare hamza at the end of a word (Wright I §15). The alif waṣla ٱ reads ʔ
+    # plus the prosthetic vowel at the start of an utterance (Wright I §§18-19,
+    # §99). Nothing else.
+    assert set((get("arb").positional_graphemes or {})) <= {"ة", "َة", "أ", "ٱ", "ٱِ", "ٱُ", "ٱَ"}
 
 
 @pytest.mark.parametrize("code,expected_qaf", [

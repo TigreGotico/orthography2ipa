@@ -20,7 +20,7 @@ import orthography2ipa
 from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.registry import get
 
-_ALL_CODES = orthography2ipa.available_codes()
+_ALL_CODES = orthography2ipa.available_codes(include_stubs=True)
 
 
 @pytest.mark.slow

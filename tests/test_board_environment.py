@@ -20,7 +20,7 @@ import benchmark  # noqa: E402
 
 def _row(lang, dataset, per=0.1):
     return {"lang": lang, "dataset": dataset, "n": 50, "per": per,
-            "quality_tier": "research", "provenance": "crowd-scraped",
+            "quality_tier": "research", "provenance": "crowd-scraped", "gating": False,
             "harness_version": benchmark.HARNESS_VERSION, "limit": None}
 
 
@@ -38,6 +38,9 @@ def board(tmp_path, monkeypatch):
     monkeypatch.setattr(benchmark, "ENVIRONMENT_JSON",
                         str(tmp_path / "results_environment.json"),
                         raising=False)
+    monkeypatch.setattr(benchmark, "RESULTS_SUMMARY_JSON",
+                        str(tmp_path / "results_summary.json"))
+    monkeypatch.setattr(benchmark.board_rows, "ROWS_DIR", str(tmp_path / "rows"))
     return results, committed
 
 
@@ -103,22 +106,7 @@ def test_retired_row_is_not_reported_as_unscored(board, monkeypatch):
         ("wikipron", "ar"), ("wikipron_ar_diacritized", "ar")]
 
 
-class _Dist:
-    def __init__(self, name, version):
-        self.metadata = {"Name": name}
-        self.version = version
-
-
-class _EntryPoint:
-    def __init__(self, name, value, dist):
-        self.name, self.value, self.dist = name, value, dist
-
-
-def test_environment_records_plugin_and_scorer_versions(monkeypatch):
-    eps = {"orthography2ipa.rescore": [_EntryPoint(
-        "arbtok", "arbtok.plugin:Rescorer", _Dist("arbtok", "2.1.1a1"))]}
-    monkeypatch.setattr(benchmark, "entry_points",
-                        lambda group: eps.get(group, []))
+def test_environment_records_scorer_versions(monkeypatch):
     installed = {"text2tashkeel": "0.3.0a2"}
 
     def fake_version(name):
@@ -128,27 +116,20 @@ def test_environment_records_plugin_and_scorer_versions(monkeypatch):
 
     monkeypatch.setattr(benchmark, "package_version", fake_version)
     env = benchmark.board_environment()
-    assert env["plugins"]["orthography2ipa.rescore"] == {
-        "arbtok": {
-            "target": "arbtok.plugin:Rescorer",
-            "distribution": "arbtok", "version": "2.1.1a1"}}
     assert env["scorers"]["text2tashkeel"] == "0.3.0a2"
     assert env["scorers"]["rarfile"] is None
-    assert set(env["plugins"]) == {
-        f"orthography2ipa.{s}" for s in
-        ("normalize", "stress", "rescore", "sandhi")}
 
 
 def test_whole_board_run_writes_environment_beside_the_board(
         board, monkeypatch):
     results, committed = board
     monkeypatch.setattr(benchmark, "board_environment",
-                        lambda: {"plugins": {}, "scorers": {"x": "1"}})
+                        lambda: {"scorers": {"x": "1"}})
     _run(monkeypatch, ["--scoreboard"], scorer=lambda *a, **k: [
         _row("ar", "wikipron_ar_diacritized"), _row("ar", "wikipron")])
     written = json.loads(open(benchmark.ENVIRONMENT_JSON,
                               encoding="utf-8").read())
-    assert written == {"plugins": {}, "scorers": {"x": "1"}}
+    assert written == {"scorers": {"x": "1"}}
     assert isinstance(json.loads(results.read_text(encoding="utf-8")), list)
 
 

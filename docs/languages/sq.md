@@ -1,5 +1,13 @@
 # Albanian (`sq`)
 
+<!-- agent-hint
+covers: what the `sq` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/sq.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Albanian is an Albanian language, written in the Latin script. Glottolog places it in Albania. The `sq` spec is at the research tier. It cites 3 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
@@ -17,7 +25,8 @@ Albanian is an Albanian language, written in the Latin script. Glottolog places 
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
 | Attested | from 1462, living |
-| Parent | [Albanian](https://tigregotico.github.io/orthography2ipa/#x-clade-alba1267) `x-clade-alba1267` |
+| Ancestor | [Proto-Indo-European (reconstructed)](https://tigregotico.github.io/orthography2ipa/#ine) `ine` |
+| Child lects | 4, see [Related lects](#related-lects) |
 | Explorer | [`sq` in the data explorer](https://tigregotico.github.io/orthography2ipa/#sq) |
 | Spec file | [`sq.json`](../../orthography2ipa/data/sq.json) |
 <!-- atlas:header end -->
@@ -37,7 +46,12 @@ The [spec file](../../orthography2ipa/data/sq.json) holds the full notes, with t
 <!-- atlas:lects begin -->
 ## Related lects
 
-No spec names `sq` as its parent.
+These specs name `sq` as their parent. They are sorted by country, and a lect with no recorded country comes last.
+
+- [Gheg Albanian](https://tigregotico.github.io/orthography2ipa/#aln) `aln`: Albania, Bulgaria, Montenegro, North Macedonia, Romania, Serbia, skeleton tier
+- [Tosk Albanian](als.md) `als`: Albania, Greece, North Macedonia, research tier
+- [Arvanitika](https://tigregotico.github.io/orthography2ipa/#aat) `aat`: Greece, stub tier
+- [Arbëresh Albanian](https://tigregotico.github.io/orthography2ipa/#aae) `aae`: Italy, skeleton tier
 <!-- atlas:lects end -->
 
 <!-- atlas:sources begin -->

@@ -62,7 +62,7 @@ def test_gl_distincion():
     strict=True,
     reason="gl notes claim an apico-alveolar /s/ [s̺]; engine produces a plain "
     "unmarked [s] in casa — the apical diacritic the spec's own prose asserts is "
-    "never emitted (contrast mwl/pt-PT-x-tras-os-montes, which do mark it)",
+    "never emitted (contrast mwl/pt-PT-x-tras-os-montes, which do mark it)", raises=AssertionError,
 )
 def test_gl_apico_alveolar_s():
     """Galician /s/ is the apico-alveolar [s̺], not the Portuguese predorsal [s̻].
@@ -134,7 +134,7 @@ def test_gl_no_unstressed_vowel_reduction():
     strict=True,
     reason="gl notes cite irmán [ɐ̃] and corazón [õ]; engine produces [iˈɾmaŋ] and "
     "[koɾaˈθɔŋ] — the word-final nasal is realised as a separate velar [ŋ] and "
-    "the vowel is neither nasalised nor raised, so no nasal vowel is produced",
+    "the vowel is neither nasalised nor raised, so no nasal vowel is produced", raises=AssertionError,
 )
 def test_gl_word_final_nasal_vowels():
     """NASAL VOWELS word-finally: irmán has [ɐ̃], corazón has [õ].
@@ -266,7 +266,7 @@ def test_gl_occidental_gu_digraph_keeps_the_stop():
     reason="gl-ES-x-occident cites galego → [haˈlɛho]; engine produces [haleho] — "
     "the gheada itself fires, but the spec carries no stress block (no stress "
     "mark is emitted at all, unlike its parent gl) and the tonic ⟨e⟩ is the "
-    "close [e], not the cited open [ɛ]",
+    "close [e], not the cited open [ɛ]", raises=AssertionError,
 )
 def test_gl_occidental_cited_galego_transcription():
     """gl-ES-x-occident cites galego as [haˈlɛho].
@@ -469,21 +469,6 @@ def test_sp_word_initial_pretonic_en_raises_to_i():
 # ===========================================================================
 
 
-def test_rj_coda_r_velar():
-    """RJ_CODA_R_VELAR: a non-final coda /R/ is the velar fricative [x].
-
-    Rule notes: "Non-final coda /R/ (pre-consonantal: porta, carta) is the velar
-    fricative [x], the predominant cultured-Carioca variant (Callou 2010:138,
-    Callou 1987). Onset and intervocalic rhotics are untouched (they are not in
-    the coda)."
-
-    Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
-    """
-    assert _bare("pt-BR-x-rj", "porta") == "poxtɐ"
-    assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
-
-
 def test_rj_coda_r_final_aspiration():
     """RJ_CODA_R_FINAL: a word-final coda /R/ is the aspiration [h].
 
@@ -501,18 +486,6 @@ def test_rj_coda_r_final_aspiration():
 # ===========================================================================
 # pt-BR-x-fluminen — Fluminense
 # ===========================================================================
-
-
-def test_fluminense_coda_r_glottal():
-    """FLU_CODA_R_GLOTTAL: a non-final coda /R/ is the glottal fricative [h].
-
-    Rule notes: Silva (2023: 68, ALiB): 'no Rio de Janeiro, registramos 793
-    róticos, sendo 80% de glotal'.
-
-    Minimal pair against the pt-BR base, whose coda /R/ is the tap [ɾ].
-    """
-    assert _bare("pt-BR-x-fluminen", "porta") == "pohtɐ"
-    assert _bare("pt-BR", "porta") == "poɾtɐ"
 
 
 def test_fluminense_coda_r_final_aspiration():
@@ -546,7 +519,7 @@ def test_caipira_palatal_lateral_vocalises_to_glide():
     "palavra: andá, muié, esquecê'; engine produces [ɐ̃ˈdaɻ] for andar and "
     "[koˈmeɻ] for comer — the word-final rhotic is retroflexed, not elided. DATA "
     "gap: deletion IS expressible (cf. pt-PT-x-alentejo "
-    "ALE_FINAL_HIGH_VOWEL_DELETION), but no such rule is declared",
+    "ALE_FINAL_HIGH_VOWEL_DELETION), but no such rule is declared", raises=AssertionError,
 )
 def test_caipira_word_final_r_elides():
     """Word-final /r/ elides: andar → andá.
@@ -596,3 +569,15 @@ def test_mz_strong_rhotic_is_the_alveolar_trill():
     assert _bare("pt-MZ", "carro") == "karu"
     assert _bare("pt-PT", "carro") == "kaʁu"
     assert "ʁ" not in _bare("pt-MZ", "rato")
+
+
+def test_rj_coda_r_velar():
+    """A non-final coda /R/ is [x], the predominant cultured-Carioca variant
+    (Callou 2010: 138); the pt-BR base has the tap."""
+    assert _bare("pt-BR-x-rj", "carta") == "kaxtɐ"
+    assert _bare("pt-BR", "carta") == "kaɾtɐ"
+
+
+def test_fluminense_coda_r_glottal():
+    """A non-final coda /R/ is [h] (Silva 2023: 68, ALiB: 80% of 793 tokens)."""
+    assert _bare("pt-BR-x-fluminen", "carta") == "kahtɐ"

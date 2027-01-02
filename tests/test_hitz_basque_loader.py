@@ -75,7 +75,7 @@ def test_load_hitz_basque_skips_misaligned_paragraphs(monkeypatch):
 def test_hitz_basque_registered_in_datasets():
     assert "hitz_basque_ipa" in benchmark.DATASETS
     loader, langs = benchmark.DATASETS["hitz_basque_ipa"]
-    assert loader is benchmark.load_hitz_basque
+    assert (loader.func, loader.args) == (benchmark.load_pinned_gold, ("hitz_basque_ipa",))
     assert langs == ["eu"]
     # additive to, not a replacement of, the existing eu wikipron gold
     wikipron_loader, wikipron_langs = benchmark.DATASETS["wikipron"]

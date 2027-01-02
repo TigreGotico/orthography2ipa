@@ -1,0 +1,37 @@
+{
+ "lang": "ar-SA-x-rijal-alma",
+ "dataset": "primary_sources",
+ "dataset_repo": "TigreGotico/o2i-words-benchmark",
+ "dataset_revision": "618c410cbe18d11cdbcca6a872f499f807343d4d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:41cebcc562c973be69d56461ad4f5c24f38b93a25eb40f09c3cd869255c279b2",
+ "provenance": "expert-human",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "50c61f9e93b7f3852157754aa183a2cc0332c781b018ef9d9bc79e968b896f34",
+ "full": {
+  "n": 8,
+  "per": 0.2454,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.125,
+  "oracle_per_top3": 0.2454,
+  "oracle_exact_top3": 0.125,
+  "oracle_per_top5": 0.2454,
+  "oracle_exact_top5": 0.125,
+  "oracle_fallback_words": 0,
+  "oracle_scored_words": 8
+ },
+ "ci_sample": {
+  "n": 8,
+  "per": 0.2454,
+  "per_ci_low": null,
+  "per_ci_high": null,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.125
+ }
+}

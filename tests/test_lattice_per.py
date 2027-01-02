@@ -92,17 +92,17 @@ def _levenshtein(a, b):
 
 
 class TestBeamWidth:
-    # en-GB.json maps <c> to [k, s] and <ough> to [ɔː, əʊ, ʌf, ɒf, aʊ, uː].
-    # The top path of <cough> is [kɔː]; [kɒf] takes the fourth <ough>
-    # candidate, so only a lattice that keeps four or more candidates
+    # en-GB.json maps <ough> to [ɔː, əʊ, ʌf, ɒf, aʊ, uː].
+    # The top path of <chough> is [tʃɔː]; [tʃʌf] takes the third <ough>
+    # candidate, so only a lattice that keeps three or more candidates
     # per slot admits it.
 
     def test_lower_ranked_candidate_is_admissible(self):
-        assert lattice_per("kɒf", "cough", "en-GB", beam_width=8).distance == 0.0
+        assert lattice_per("tʃʌf", "chough", "en-GB", beam_width=8).distance == 0.0
 
     def test_width_one_admits_only_the_top_path(self):
-        # [kɒf] against [kɔː]: substitute ɔː by ɒ, insert f.
-        assert lattice_per("kɒf", "cough", "en-GB", beam_width=1).distance == 2.0
+        # [tʃʌf] against [tʃɔː]: substitute ɔː by ʌ, insert f.
+        assert lattice_per("tʃʌf", "chough", "en-GB", beam_width=1).distance == 2.0
 
     @pytest.mark.parametrize("hyp", ["kɒf", "kʌf", "suː", "kaʊf", "ɒf", ""])
     def test_oracle_is_the_minimum_over_every_beam_path(self, hyp):

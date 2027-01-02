@@ -1,5 +1,13 @@
 # Lithuanian (`lt`)
 
+<!-- agent-hint
+covers: what the `lt` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/lt.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Lithuanian is an Eastern Baltic language, written in the Latin script. Glottolog places it in 5 countries. The `lt` spec is at the research tier. It cites 2 sources and has 2 scored datasets.
 <!-- atlas:summary end -->
@@ -144,25 +152,25 @@ The spec applies 20 allophone rules after the letters are read. The change colum
 | Rule | Change | Example | Cited |
 |:--|:--|:--|:--|
 | `LT_PALATAL_B` | /b/ → [bʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
-| `LT_PALATAL_C` | /ts/ → [tsʲ], before a front vowel | - | - |
-| `LT_PALATAL_CH` | /tʃ/ → [tʃʲ], before a front vowel | - | - |
-| `LT_PALATAL_D` | /d/ → [dʲ], before a front vowel | - | - |
-| `LT_PALATAL_DZ` | /dʒ/ → [dʒʲ], before a front vowel | - | - |
-| `LT_PALATAL_DZ2` | /dz/ → [dzʲ], before a front vowel | - | - |
-| `LT_PALATAL_F` | /f/ → [fʲ], before a front vowel | - | - |
-| `LT_PALATAL_G` | /ɡ/ → [ɡʲ], before a front vowel | - | - |
-| `LT_PALATAL_K` | /k/ → [kʲ], before a front vowel | - | - |
-| `LT_PALATAL_L` | /l/ → [lʲ], before a front vowel | - | - |
-| `LT_PALATAL_M` | /m/ → [mʲ], before a front vowel | - | - |
-| `LT_PALATAL_N` | /n/ → [nʲ], before a front vowel | - | - |
-| `LT_PALATAL_P` | /p/ → [pʲ], before a front vowel | - | - |
-| `LT_PALATAL_R` | /r/ → [rʲ], before a front vowel | - | - |
-| `LT_PALATAL_S` | /s/ → [sʲ], before a front vowel | - | - |
-| `LT_PALATAL_SH` | /ʃ/ → [ʃʲ], before a front vowel | - | - |
-| `LT_PALATAL_T` | /t/ → [tʲ], before a front vowel | - | - |
-| `LT_PALATAL_V` | /v/ → [vʲ], before a front vowel | - | - |
-| `LT_PALATAL_Z` | /z/ → [zʲ], before a front vowel | - | - |
-| `LT_PALATAL_ZH` | /ʒ/ → [ʒʲ], before a front vowel | - | - |
+| `LT_PALATAL_C` | /ts/ → [tsʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_CH` | /tʃ/ → [tʃʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_D` | /d/ → [dʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_DZ` | /dʒ/ → [dʒʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_DZ2` | /dz/ → [dzʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_F` | /f/ → [fʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_G` | /ɡ/ → [ɡʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_K` | /k/ → [kʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_L` | /l/ → [lʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_M` | /m/ → [mʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_N` | /n/ → [nʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_P` | /p/ → [pʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_R` | /r/ → [rʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_S` | /s/ → [sʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_SH` | /ʃ/ → [ʃʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_T` | /t/ → [tʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_V` | /v/ → [vʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_Z` | /z/ → [zʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
+| `LT_PALATAL_ZH` | /ʒ/ → [ʒʲ], before a front vowel | - | [Bakšienė 2024](#src-baksiene_et_al_2024) |
 <!-- atlas:rules end -->
 
 <!-- atlas:examples begin -->

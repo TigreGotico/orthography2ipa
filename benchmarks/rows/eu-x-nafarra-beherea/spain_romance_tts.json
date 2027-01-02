@@ -1,0 +1,37 @@
+{
+ "lang": "eu-x-nafarra-beherea",
+ "dataset": "spain_romance_tts",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:f4c877137cc9a858bcf972a90d66cf9c48595bcf61769557c3900403b6318c1e",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "4452d010032cf3481fbf7b07fb5485debe1066fbd0177e33f1294590cee4a4d7",
+ "full": {
+  "n": 20,
+  "per": 0.0226,
+  "per_ci_low": 0.0126,
+  "per_ci_high": 0.0333,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.5,
+  "oracle_per_top3": 0.0226,
+  "oracle_exact_top3": 0.5,
+  "oracle_per_top5": 0.0226,
+  "oracle_exact_top5": 0.5,
+  "oracle_fallback_words": 20,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 20,
+  "per": 0.0226,
+  "per_ci_low": 0.0126,
+  "per_ci_high": 0.0333,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.5
+ }
+}

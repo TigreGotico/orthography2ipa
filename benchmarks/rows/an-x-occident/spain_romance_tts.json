@@ -1,0 +1,37 @@
+{
+ "lang": "an-x-occident",
+ "dataset": "spain_romance_tts",
+ "dataset_repo": "TigreGotico/o2i-sentences-benchmark",
+ "dataset_revision": "6b23b4c156d6392a6bf6a507d275da1bf6a8d13d",
+ "o2i_version": "10.3.6a1",
+ "spec_revision": "sha256:39481e8a58aa659d006acd2a7cf79b7ea69c5ea5732a387b91dfc0ffa34289fe",
+ "provenance": "llm-corrected",
+ "gating": false,
+ "harness_version": "1.2",
+ "n_skipped": 0,
+ "hyp_sha256": "66fe984d04720dd06c04e8f73ad84c44728a1e21fda63af76ba64811dc021257",
+ "full": {
+  "n": 20,
+  "per": 0.055,
+  "per_ci_low": 0.0363,
+  "per_ci_high": 0.0721,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2,
+  "oracle_per_top3": 0.055,
+  "oracle_exact_top3": 0.2,
+  "oracle_per_top5": 0.055,
+  "oracle_exact_top5": 0.2,
+  "oracle_fallback_words": 20,
+  "oracle_scored_words": 0
+ },
+ "ci_sample": {
+  "n": 20,
+  "per": 0.055,
+  "per_ci_low": 0.0363,
+  "per_ci_high": 0.0721,
+  "stress_acc": null,
+  "n_stress": 0,
+  "exact_match": 0.2
+ }
+}

@@ -1,5 +1,13 @@
 # Duala (`dua`)
 
+<!-- agent-hint
+covers: what the `dua` spec holds: its place in the family tree, its sources and scores, its sounds, its spelling rules and transcribed examples
+source: `orthography2ipa/data/dua.json`, `benchmarks/results.json`, `scripts/atlas_snapshot.json`
+generated: partly. `scripts/gen_language_atlas.py` writes this hint and the blocks between the `atlas:` markers. Edit the generator for those, and the page for the prose between them
+verify: `PYTHONPATH=$PWD python scripts/gen_language_atlas.py --check`
+see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/data/SCHEMA.md`
+-->
+
 <!-- atlas:summary begin -->
 Duala is a Bantu language, written in the Latin script. Glottolog places it in Cameroon. The `dua` spec is at the research tier. It cites 3 sources and has 0 scored datasets.
 <!-- atlas:summary end -->
@@ -16,7 +24,7 @@ Duala is a Bantu language, written in the Latin script. Glottolog places it in C
 | Region | [Africa](by-region.md#africa) > [Cameroon](by-region.md#cameroon) |
 | Script | [Latin](by-script.md#latin) (alphabet) |
 | Tier | [research](../specs/quality_tiers.md#research) |
-| Parent | [Bantu](https://tigregotico.github.io/orthography2ipa/#x-clade-narr1281) `x-clade-narr1281` |
+| Parent | [Bantu languages (family node)](https://tigregotico.github.io/orthography2ipa/#bnt) `bnt` |
 | Explorer | [`dua` in the data explorer](https://tigregotico.github.io/orthography2ipa/#dua) |
 | Spec file | [`dua.json`](../../orthography2ipa/data/dua.json) |
 <!-- atlas:header end -->
@@ -78,7 +86,7 @@ The spec can emit 32 segments. They come from the letter table, the positional r
 
 Sequences that the spec writes as one unit: [w] [ɓ] [ɗ] [ᵐb] [ᵐp] [ᵑk] [ᵑɡ].
 
-Tones: [◌́] high/rising, [unmarked] low/mid.
+Tones: [˦] high/rising, [˨] low/mid.
 <!-- atlas:inventory end -->
 
 <!-- atlas:spelling begin -->

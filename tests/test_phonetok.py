@@ -1,9 +1,9 @@
-"""Tests for orthography2ipa.phonetok — Tokenizer and IPA beam search.
+"""Tests for orthography2ipa.phonetok — Tokenizer and IPA lattice.
 
 Validates:
 - Maximal-munch grapheme tokenization
 - Token types (GRAPHEME, WHITESPACE, PUNCTUATION, DIGIT, UNKNOWN)
-- IPA beam search expansion
+- IPA lattice and best reading
 - Vocabulary and encode/decode round-trips
 - Edge cases: empty strings, all-punctuation, mixed content
 """
@@ -13,8 +13,8 @@ import orthography2ipa
 from orthography2ipa.phonetok import (
     PhonetokTokenizer,
     TokenKind,
-    IPAPath,
 )
+from tests.tok_best import best_ipa
 from orthography2ipa.types import LanguageSpec
 
 
@@ -139,50 +139,13 @@ class TestTokenizeRealLanguages:
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# IPA beam search
+# Best reading
 # ═══════════════════════════════════════════════════════════════════════════
 
-class TestIPABeam:
-    """Tests for ipa_beam() — the IPA expansion beam search."""
-
-    def test_returns_ipa_paths(self, tok_pt):
-        paths = tok_pt.ipa_beam("olho", beam_width=3)
-        assert len(paths) >= 1
-        for p in paths:
-            assert isinstance(p, IPAPath)
-
-    def test_best_path_has_score_zero(self, tok_simple):
-        """The canonical path (first IPA variant each) should score 0."""
-        paths = tok_simple.ipa_beam("ab", beam_width=1)
-        assert len(paths) == 1
-        assert paths[0].score == 0.0
-
-    def test_ambiguous_grapheme_generates_multiple_paths(self, tok_simple):
-        """'c' maps to ['k', 's'], so beam_width ≥ 2 should produce 2 paths."""
-        paths = tok_simple.ipa_beam("c", beam_width=4)
-        ipa_strings = [p.ipa for p in paths]
-        assert "k" in ipa_strings
-        assert "s" in ipa_strings
-
-    def test_beam_width_limits_output(self, tok_pt):
-        paths = tok_pt.ipa_beam("cat", beam_width=2)
-        assert len(paths) <= 2
-
-    def test_paths_sorted_by_score(self, tok_pt):
-        paths = tok_pt.ipa_beam("cat", beam_width=5)
-        scores = [p.score for p in paths]
-        assert scores == sorted(scores)
-
-    def test_ipa_best_matches_beam_width_1(self, tok_pt):
-        """ipa_best() should equal beam_width=1 result."""
-        best = tok_pt.ipa_best("casa")
-        paths = tok_pt.ipa_beam("casa", beam_width=1)
-        assert best == paths[0].ipa
-
+class TestBestReading:
     def test_portuguese_chuva(self, tok_pt):
-        best = tok_pt.ipa_best("chuva")
         # 'ch' → /ʃ/ in Portuguese
-        assert "ʃ" in best
+        assert "ʃ" in best_ipa(tok_pt, "chuva")
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -296,8 +259,8 @@ class TestEdgeCases:
     """Edge cases and boundary conditions."""
 
     def test_single_character(self, tok_pt):
-        paths = tok_pt.ipa_beam("a", beam_width=3)
-        assert len(paths) >= 1
+        slots = tok_pt.ipa_lattice("a", beam_width=3)
+        assert len(slots) == 1
 
     def test_whitespace_only(self, tok_pt):
         tokens = tok_pt.tokenize("   ")
