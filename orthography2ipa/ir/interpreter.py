@@ -44,7 +44,7 @@ _NO_STRESS = -1
 #: A bound keeps the cost of a long run linear.
 _MAX_JOINED_PARTS = 8
 #: The most results that one cache keeps. A full cache starts again, so the memory of a long process has a bound.
-_CACHE_SIZE = 8192
+_CACHE_SIZE = 16384
 
 WORD, WS, PUNCT, DIGIT, UNKNOWN = "grapheme", "whitespace", "punctuation", "digit", "unknown"
 

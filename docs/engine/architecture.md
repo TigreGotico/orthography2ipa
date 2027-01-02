@@ -201,7 +201,7 @@ An import of `orthography2ipa` indexes the file names in the data directory and 
 
 ### Bounded caches
 
-An engine keeps the tokens, syllables, lattice and reading of the words that it read, so a repeated word costs little. Each cache holds 8,192 results at most. A full cache starts again empty, so the memory of a long process does not grow with the number of different words.
+An engine keeps the tokens, syllables, lattice and reading of the words that it read, so a repeated word costs little. Each cache holds 16,384 results at most. A full cache starts again empty, so the memory of a long process does not grow with the number of different words.
 
 ## Downstream engines
 
