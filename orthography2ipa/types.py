@@ -369,8 +369,7 @@ class StressRules:
     Schema). ``docs/specs/data_model.md`` states the detection order and how the
     fields combine. :func:`orthography2ipa.stress.detect_stress` reads the block.
 
-    ``max_onset_declared`` is set by the loader, never by hand. ``source`` is
-    ``"rules"`` for this block; ``"plugin"`` is deprecated.
+    ``max_onset_declared`` is set by the loader, never by hand.
     """
     default_position: int = -2
     final_stress_endings: Tuple[str, ...] = ()
@@ -419,7 +418,6 @@ class StressRules:
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()
     syllable_tables: Mapping[str, Any] = field(default_factory=dict, hash=False)
-    source: str = "rules"
     notes: str = ""
 
 
@@ -1157,10 +1155,6 @@ FIELD_INHERITANCE: Dict[str, InheritanceMode] = {
     # Which marks the orthography omits is a property of the writing system, and
     # a spec that inherits a grapheme table does not thereby inherit a script —
     # so each spec declares its own, exactly as it declares script_type.
-    # A dialect inherits its parent's engine choices unless it says otherwise:
-    # Najdi wants the same diacritizer as MSA. OVERLAY_BY_ID would need ids; a
-    # plain dict merge is what "same, plus my overrides" means here.
-    "plugins": InheritanceMode.OWN_ONLY,
     "optional_marks": InheritanceMode.OWN_ONLY,
     "fold_diacritics": InheritanceMode.OWN_ONLY,
     "vowel_graphemes": InheritanceMode.OWN_ONLY,
@@ -1397,27 +1391,6 @@ class LanguageSpec:
     and it takes the inherent vowel exactly as the plain letter does: ⟨क़लम⟩
     is /qələm/, as ⟨कलम⟩ is /kələm/. Each entry is one codepoint. Empty (the
     default) lists no mark."""
-
-    plugins: Dict[str, Tuple[str, ...]] = field(default_factory=dict)
-    """Deprecated: which plugin this language wants, per stage — keyed by entry-point name.
-
-    ``G2P`` raises a ``DeprecationWarning`` when it builds an engine on a spec
-    that sets this field, once per engine. No shipped spec sets it. A caller
-    passes each step to one engine in a :class:`~orthography2ipa.pipeline.Pipeline`.
-
-    A plugin that CHANGES THE TRANSCRIPTION must be named here. That is what keeps
-    the output a function of the spec and the input rather than of whatever
-    happens to be installed::
-
-        "plugins": {"normalize": "text2tashkeel", "sandhi": "arbtok"}
-
-    A named plugin that is not installed is an ERROR, not a quiet fallback — a
-    quiet fallback is how you get two transcriptions for one word and no way to
-    know which one you got.
-
-    ``syllabify`` is deliberately NOT declared here: a syllabifier is a
-    refinement, not a decision. It must reach the same answer by better means. See
-    :mod:`orthography2ipa.plugins`."""
 
     constrain_onsets: bool = False
     """Opt in to phonotactically constrained syllabification. Off by default,
@@ -1984,7 +1957,7 @@ class LanguageSpec:
       1..n are lower-ranked licit readings, costed by rank exactly as an
       ordered grapheme list is (:mod:`orthography2ipa.weights`), and
       they reach :meth:`~orthography2ipa.g2p.G2P.word_candidates`,
-      oracle@k and any ``RescorerPlugin``. A one-element list of a
+      oracle@k and any ``LatticeRescorer``. A one-element list of a
       string is exactly equivalent to that string, and ``[null]``
       declares an ending that is NOT ambiguous — its only effect is
       longest-match shielding, which is how French ⟨-ment⟩ keeps the

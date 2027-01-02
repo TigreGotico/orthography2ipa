@@ -16,8 +16,6 @@ import pytest
 from orthography2ipa import G2P, Pipeline, packaged_lexicon
 from orthography2ipa import lexicon as lexmod
 
-pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
-
 GROUP = "orthography2ipa.lexicons"
 PATCH_GROUP = "orthography2ipa.lexicon_patches"
 
@@ -55,10 +53,8 @@ def installed(monkeypatch):
         return list(points.get(group, []))
 
     monkeypatch.setattr(lexmod, "entry_points", fake_entry_points)
-    monkeypatch.delenv(lexmod.LEXICON_DIR_ENV, raising=False)
-    lexmod.clear_lexicons()
-    yield points, calls
-    lexmod.clear_lexicons()
+    monkeypatch.setattr(lexmod, "_PACKAGED", {})
+    return points, calls
 
 
 def tsv(tmp_path, name, *rows):
@@ -169,11 +165,11 @@ def test_the_patch_group_is_read_only_when_patches_are_asked_for(pt_both):
     assert calls == [GROUP, PATCH_GROUP]
 
 
-def test_the_deprecated_switch_never_enables_patches(pt_both):
+def test_the_default_mapping_never_holds_patches(pt_both):
     # The patch provider is live, so its absence below is not vacuous.
     assert packaged_lexicon("pt-PT", patches=True)["rato"] == RATO_PATCH
 
-    lexmod.use_packaged_lexicons(["pt-PT"])
+    lexicon = packaged_lexicon("pt-PT")
 
-    assert lexmod.get_lexicon("pt-PT") == {"gato": GATO_EXCEPTION}
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_EXCEPTION
+    assert lexicon == {"gato": GATO_EXCEPTION}
+    assert G2P("pt-PT", pipeline=Pipeline(lexicon=lexicon)).transcribe_word("gato") == GATO_EXCEPTION

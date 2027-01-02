@@ -1607,7 +1607,6 @@
     "default_position": 1,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Old Irish stress is fixed on the first syllable of the word (Thurneysen 1946). `default_position=1` models that default. It is not the whole rule: in a compound verb the accent falls on the syllable after a proclitic preverb, the deuterotonic pattern the Wikipedia account of Old Irish phonology states as “in verbs it occurs on the second syllable when the first syllable is a clitic (the verbal prefix as- in as·beir)”. Whether a given spelling is a compound verb in deuterotonic form is morphosyntax that the spelling of an isolated word form does not record, so it is not modelled; see the RESIDUAL paragraph in `notes`."
   }
 }

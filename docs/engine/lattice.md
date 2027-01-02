@@ -183,7 +183,7 @@ normalize → tokenize → resolve branches (positional + weights)
              beam path selection → stress → sandhi → dialect
 ```
 
-A rescorer sees the fully resolved lattice, with the candidates of every neighbouring slot, not a half-selected beam path. A list of rescorers therefore composes in a fixed way: they apply in order, and each one sees the output of the one before. In the engine, the caller's rescorers run first. The rescorers of declared plugins run next, and the spec's allophone rules run last, so the spec has the last word. The plugin stage is in [architecture.md](architecture.md#pluggable-steps).
+A rescorer sees the fully resolved lattice, with the candidates of every neighbouring slot, not a half-selected beam path. A list of rescorers therefore composes in a fixed way: they apply in order, and each one sees the output of the one before. In the engine, the caller's rescorers run first. The spec's allophone rules run after them, so the spec has the last word. The stage is in [architecture.md](architecture.md#pluggable-steps).
 
 ### The API
 

@@ -1,13 +1,12 @@
 """The host hooks of the IR interpreter.
 
-Each runtime step a caller passes runs around the interpreter: a normalize
-plugin, a rescorer, a syllabifier, a sandhi plugin, a
+Each runtime step a caller passes runs around the interpreter: ``expand``, a
+rescorer, a syllabifier, a sandhi plugin, a
 forced word, a caller spec and ``expose_ambiguous_endings=False``. Each test
 checks that the engine has an interpreter, that the output equals the rules
 engine's recorded output (``tests/frozen_rules.py``), and that the hook
 changed the output the way an independent computation says it should.
 """
-import warnings
 from dataclasses import replace
 
 import pytest
@@ -31,11 +30,9 @@ def ir(code, **kw):
 
 
 def both(code, text, **kw):
-    """The IR output of *text*, checked against the rules engine, with warnings off."""
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", DeprecationWarning)
-        got = ir(code, **kw).transcribe_detailed(text, search="beam")
-        want = FrozenRules(code, **kw).transcribe_detailed(text, search="beam")
+    """The IR output of *text*, checked against the rules engine."""
+    got = ir(code, **kw).transcribe_detailed(text, search="beam")
+    want = FrozenRules(code, **kw).transcribe_detailed(text, search="beam")
     assert got.ipa == want.ipa
     assert [(w.word, w.ipa, w.confidence) for w in got.words] == \
         [(w.word, w.ipa, w.confidence) for w in want.words]
@@ -129,19 +126,14 @@ def test_sandhi_plugin_that_changes_the_word_count_raises():
         ir("pt-PT", pipeline=Pipeline(sandhi=Drop())).transcribe("o gato")
 
 
-def test_normalize_plugin_runs_on_the_ir_route(monkeypatch):
-    class Swap:
-        def normalize(self, text, lang):
-            return text.replace("rapaz", "menino")
-
-    monkeypatch.setitem(registry._declared, "normalize", {"swap": Swap()})
-    out = both("pt-PT", "o rapaz", plugins={"normalize": "swap"})
+def test_normalize_plugin_runs_on_the_ir_route():
+    out = both("pt-PT", "o rapaz", pipeline=Pipeline(expand=lambda t: t.replace("rapaz", "menino")))
     assert out == G2P("pt-PT").transcribe("o menino")
 
 
 def test_normalizer_does_not_see_a_forced_word():
     forced = 'o rapaz e o <phoneme ph="ʁɐˈpaʃ">rapaz</phoneme>'
-    out = both("pt-PT", forced, normalizer=lambda t: t.replace("rapaz", "menino"))
+    out = both("pt-PT", forced, pipeline=Pipeline(expand=lambda t: t.replace("rapaz", "menino")))
     words = out.split()
     assert words[-1] == "ʁɐˈpaʃ"
     assert words[1] == G2P("pt-PT").transcribe("menino")

@@ -2,11 +2,10 @@
 
 ``G2P(code).transcribe`` runs compile + interpret for a language the compiler
 accepts. The steps a caller passes at runtime stay host features: a lexicon,
-``expand``, ``mark`` and the normalizer run around the interpreter, and so
+``expand`` and ``mark`` run around the interpreter, and so
 do the hooks of ``tests/test_ir_hooks.py``. Each expected value is the
 rules engine's recorded output (``tests/frozen_rules.py``).
 """
-import warnings
 
 import pytest
 
@@ -78,11 +77,9 @@ def test_mark_that_changes_the_words_still_raises():
 
 
 def test_normalizer_runs_before_the_interpreter():
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", DeprecationWarning)
-        g = G2P("pt-PT", normalizer=str.upper)
-        want = FrozenRules("pt-PT", normalizer=str.upper).transcribe("gato")
-    assert g.transcribe("gato") == want
+    pipeline = Pipeline(expand=str.upper)
+    g = G2P("pt-PT", pipeline=pipeline)
+    assert g.transcribe("gato") == FrozenRules("pt-PT", pipeline=pipeline).transcribe("gato")
 
 
 class _Swap(LatticeRescorer):

@@ -12,6 +12,7 @@ import pytest
 
 from orthography2ipa import get
 from orthography2ipa.schema import StressRulesModel
+from orthography2ipa.json_loader import build_stress_rules
 from orthography2ipa.stress import apply_stress_mark, detect_stress, syllabify
 from orthography2ipa.types import StressRules
 
@@ -903,3 +904,12 @@ class TestCliticlessWords:
         # monosyllable is stressed exactly as before.
         from orthography2ipa import G2P
         assert G2P("pt-PT").transcribe_word("mais").startswith("ˈ")
+
+
+def test_falar_is_stressed_on_its_last_syllable():
+    assert detect_stress("falar", get("pt-PT").stress, lang="pt-PT") == 1
+
+
+def test_a_stress_block_with_an_unknown_key_is_refused():
+    with pytest.raises(ValueError, match="unknown stress key 'source'"):
+        build_stress_rules({"source": "rules"})

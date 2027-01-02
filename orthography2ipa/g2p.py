@@ -8,20 +8,19 @@ One call transcribes text in any covered language::
 
 :class:`G2P` compiles its spec to the IR (``docs/ir/o2i-ir-v1.md``) and runs it on
 :class:`~orthography2ipa.ir.interpreter.Interpreter`. The engine runs around the
-interpreter what a spec cannot hold: the lexicon, the ``Pipeline`` steps and the
-declared plugins, which the interpreter calls through its host hooks. It never
+interpreter what a spec cannot hold: the lexicon and the ``Pipeline`` steps, which
+the interpreter calls through its host hooks. It never
 loads external G2P implementations. Downstream engines (arbtok, tugaphone)
 consume this library and own their richer pipelines.
 """
 from __future__ import annotations
 
-import functools
 import logging
 import unicodedata
 import warnings
 from dataclasses import dataclass, replace
 from functools import cached_property
-from typing import Callable, Dict, FrozenSet, List, Optional, Set, Tuple
+from typing import Dict, FrozenSet, List, Optional, Set, Tuple
 
 from orthography2ipa.exceptions import (StubSpecWarning,
                                          UnmappedGraphemeWarning,
@@ -34,7 +33,6 @@ from orthography2ipa.features import (
 from orthography2ipa.inventory import phoneme_inventory
 from orthography2ipa.inventory import tokenize as inventory_tokenize
 from orthography2ipa.ir import interpreter as ir_kinds
-from orthography2ipa.lexicon import _process_lexicon, _warn_deprecated
 from orthography2ipa.markup import Chunk, MarkupError, parse_markup
 from orthography2ipa.phonetok import (
     Candidate,
@@ -53,7 +51,7 @@ from orthography2ipa.vowels import is_ipa_vowel
 from orthography2ipa.rescorer import (
     LatticeRescorer, RescorerArg, apply_rescorers, normalize_rescorers,
 )
-from orthography2ipa.registry import _get_declared_plugins, get, resolve
+from orthography2ipa.registry import get, resolve
 from orthography2ipa.sentence import (
     Position,
     SentenceLattice,
@@ -191,69 +189,11 @@ class TranscriptionResult:
     """The resolved canonical language code used."""
 
 
-
-def _as_names(plugins: dict) -> dict:
-    """Normalise a caller's ``{stage: name}`` / ``{stage: [names]}`` to tuples."""
-    return {
-        stage: ((names,) if isinstance(names, str) else tuple(names))
-        for stage, names in plugins.items()
-    }
-
-
-#: The :class:`Pipeline` field that replaces the old argument of each stage.
-_STAGE_FIELDS = {
-    "normalize": "Pipeline(expand=...) or Pipeline(mark=...)",
-    "rescore": "Pipeline(rescore=...)",
-    "sandhi": "Pipeline(sandhi=...)",
-}
-_STAGE_FIELDS_TEXT = ", ".join(f"{field} for {stage!r}" for stage, field in _STAGE_FIELDS.items())
-
-
-def _field_stages(pipeline: Pipeline, named: dict, normalizer, rescorer) -> Tuple[str, ...]:
-    """The plugin stages that *pipeline*'s fields take over.
-
-    Raises :class:`ValueError` when a caller also passes the old argument for a
-    stage, because either order would silently drop one of the two.
-    """
-    pairs = (
-        ("normalize", pipeline.expand is not None or pipeline.mark is not None,
-         "normalizer=", normalizer is not None),
-        ("rescore", bool(pipeline.rescore), "rescorer=", rescorer is not None),
-        ("sandhi", pipeline.sandhi is not None, "", False),
-    )
-    for stage, field_set, old, old_set in pairs:
-        if field_set and (old_set or named.get(stage)):
-            raise ValueError(
-                f"{old + ' and ' if old else ''}plugins={{{stage!r}: ...}} cannot run with "
-                f"{_STAGE_FIELDS[stage]}: pass the field")
-    return tuple(stage for stage, field_set, *_ in pairs if field_set)
-
-
-class _StagePlugins:
-    """The plugins this engine runs, resolved lazily and once per stage."""
-
-    def __init__(self, spec, declared: dict) -> None:
-        self._spec = spec
-        self._declared = declared
-        self._cache: dict = {}
-
-    def get(self, stage: str) -> list:
-        if stage not in self._cache:
-            # The caller's choice overrides the spec's, so resolve against the
-            # merged view rather than the spec's own block.
-            merged = replace(self._spec, plugins=self._declared)
-            self._cache[stage] = _get_declared_plugins(stage, merged)
-        return self._cache[stage]
-
-
 class G2P:
     """Grapheme→IPA engine for one language.
 
     ``lang`` resolves like :func:`orthography2ipa.get`. The keyword options are
-    documented in ``docs/guide/getting_started.md`` (Engine options). ``normalizer``,
-    ``rescorer`` and ``plugins`` are deprecated in favour of
-    ``Pipeline`` fields, and an old argument for a stage whose ``Pipeline`` field
-    is also set raises :class:`ValueError`.
+    documented in ``docs/guide/getting_started.md`` (Engine options).
     """
 
     def __init__(
@@ -266,25 +206,13 @@ class G2P:
         apply_sandhi: bool = True,
         apply_stress: bool = True,
         apply_allophony: bool = True,
-        normalizer: Optional[Callable[[str], str]] = None,
-        plugins: Optional[dict] = None,
         pipeline: Optional[Pipeline] = None,
         on_unmapped: str = "warn",
-        rescorer: RescorerArg = None,
         allow_undeclared_phonemes: bool = False,
         expose_ambiguous_endings: bool = True,
     ) -> None:
-        for name, value, stage in (("normalizer", normalizer, "normalize"),
-                                   ("rescorer", rescorer, "rescore")):
-            if value is not None:
-                _warn_deprecated(f"G2P({name}=...)", _STAGE_FIELDS[stage])
-        if plugins is not None:
-            _warn_deprecated("G2P(plugins=...)", _STAGE_FIELDS_TEXT)
         self.allow_undeclared_phonemes = allow_undeclared_phonemes
         self.pipeline: Pipeline = pipeline or Pipeline()
-        named = _as_names(plugins or {})
-        field_stages = _field_stages(
-            self.pipeline, named, normalizer, rescorer)
         #: Whether a list-valued ``grammatical_endings`` entry adds its
         #: lower-ranked readings to the beam. 1-best is unaffected.
         self.expose_ambiguous_endings = expose_ambiguous_endings
@@ -294,11 +222,6 @@ class G2P:
                 f"got {on_unmapped!r}")
         self.lang: str = resolve(lang)
         self.spec: LanguageSpec = get(self.lang) if spec is None else spec
-        if self.spec.plugins:
-            _warn_deprecated(f"the plugins field of the {self.spec.code} spec", _STAGE_FIELDS_TEXT)
-        if self.spec.stress is not None and self.spec.stress.source == "plugin":
-            _warn_deprecated(f'stress.source = "plugin" in the {self.spec.code} spec',
-                             "the stress rules of the spec")
         if self.is_stub:
             warnings.warn(
                 f"{self.lang}: this spec has no grapheme table; every "
@@ -311,22 +234,8 @@ class G2P:
         self.dialect_profile = dialect_profile
         self.apply_sandhi = apply_sandhi
         self.apply_stress = apply_stress
-        self.normalizer = normalizer
-
-        # The spec names the plugins intrinsic to the language and the caller
-        # overrides them, so a downstream engine composes its own pipeline.
-        # Discovery alone never decides.
-        self.plugins = {**(self.spec.plugins or {}), **named}
-        for stage in field_stages:
-            self.plugins.pop(stage, None)
-        self._stage_plugins = _StagePlugins(self.spec, self.plugins)
-
-        # Rescorers come from the caller and the declared plugins only: a
-        # rescorer changes the transcription, and ``pip install`` must not.
-        # They run as an IR hook, before the spec's allophone rules.
-        self._host_rescorers: Tuple[LatticeRescorer, ...] = normalize_rescorers(
-            self.pipeline.rescore or rescorer) + tuple(
-            r for plugin in self._stage_plugins.get("rescore") for r in plugin.rescorers(self.lang))
+        # The caller's rescorers run as an IR hook, before the spec's allophone rules.
+        self._rescorers: Tuple[LatticeRescorer, ...] = normalize_rescorers(self.pipeline.rescore)
 
         self.on_unmapped = on_unmapped
         self._warned_unmapped: Set[Tuple[str, str]] = set()
@@ -348,25 +257,16 @@ class G2P:
             options["expose_ambiguous_endings"] = False
         if self.pipeline.fragments:
             options["fragments"] = self.pipeline.fragments
-        if self._caller_spec or self.spec.plugins:
-            # The host runs the declared plugins, so the IR is compiled
-            # without them. A caller spec is compiled for this engine alone.
-            it = ir_kinds.Interpreter(build_ir(self.lang, spec=replace(self.spec, plugins=None), **options))
+        if self._caller_spec:
+            # A caller spec is compiled for this engine alone.
+            it = ir_kinds.Interpreter(build_ir(self.lang, spec=self.spec, **options))
         else:
             it = interpreter(self.lang, **options)
-        normalizers = [functools.partial(plugin.normalize, lang=self.lang)
-                       for plugin in self._stage_plugins.get("normalize")]
-        if self.normalizer is not None:
-            normalizers.append(self.normalizer)
-        sandhi = self.pipeline.sandhi
-        self._sandhi_plugins = [sandhi] if sandhi is not None else self._stage_plugins.get("sandhi")
         hooks = ir_kinds.Hooks(
-            text=(lambda run: functools.reduce(lambda t, f: f(t), normalizers, run))
-            if normalizers else None,
-            rescore=self._ir_rescore if self._host_rescorers else None,
+            rescore=self._ir_rescore if self._rescorers else None,
             syllables=(lambda word: plugin_syllables(word, self.lang, self.pipeline.syllabifier))
             if self.pipeline.syllabifier is not None else None,
-            sandhi=self._ir_sandhi if self._sandhi_plugins else None)
+            sandhi=self._ir_sandhi if self.pipeline.sandhi is not None else None)
         return it if hooks == ir_kinds.Hooks() else it.with_hooks(hooks)
 
     @staticmethod
@@ -401,23 +301,22 @@ class G2P:
         seg_slots = [SegmentSlot(grapheme=t.grapheme, span=(t.position, t.position + t.length),
                                  candidates=tuple(Candidate(ipa, cost / 1_000_000) for ipa, cost in slot))
                      for t, slot in zip(g_tokens, slots)]
-        rescored = apply_rescorers(seg_slots, contexts, self._host_rescorers,
+        rescored = apply_rescorers(seg_slots, contexts, self._rescorers,
                                    syll_for_token=syllables, stressed_syll_idx=stressed)
         return [[(c.ipa, round(c.cost * 1_000_000)) for c in s.candidates] for s in rescored]
 
     def _ir_sandhi(self, ipa_words: List[str], surfaces: List[str],
                    pausal: List[bool]) -> List[str]:
-        """The sandhi plugins, in order."""
-        for plugin in self._sandhi_plugins:
-            rewritten = plugin.apply(list(ipa_words), surfaces, pausal, self.lang)
-            if len(rewritten) != len(ipa_words):
-                raise ValueError(
-                    f"the sandhi plugin {type(plugin).__name__} returned "
-                    f"{len(rewritten)} words for {len(ipa_words)} — it rewrote the "
-                    f"sentence, not its sandhi"
-                )
-            ipa_words = rewritten
-        return list(ipa_words)
+        """Run ``Pipeline.sandhi`` on the words of one utterance."""
+        plugin = self.pipeline.sandhi
+        rewritten = plugin.apply(list(ipa_words), surfaces, pausal, self.lang)
+        if len(rewritten) != len(ipa_words):
+            raise ValueError(
+                f"the sandhi plugin {type(plugin).__name__} returned "
+                f"{len(rewritten)} words for {len(ipa_words)} — it rewrote the "
+                f"sentence, not its sandhi"
+            )
+        return list(rewritten)
 
     def _ir_runs(self, text: str) -> List[Tuple]:
         """*text* after ``expand`` and ``mark``, as interpreter runs: a plain
@@ -427,12 +326,8 @@ class G2P:
                 else (chunk.text, None, before.text)
                 for chunk, before in zip(self._marked(unmarked), unmarked)]
 
-    def _ir_lexicon(self):
-        lexicon = self.pipeline.lexicon
-        return _process_lexicon(self.lang) or None if lexicon is None else lexicon
-
     def _transcribe_ir(self, it, text: str, width: int) -> TranscriptionResult:
-        lexicon = self._ir_lexicon()
+        lexicon = self.pipeline.lexicon
         result = it.transcribe_runs(self._ir_runs(text), width=width, lexicon=lexicon)
         words = tuple(self._ir_word(it, wr, width, lexicon) for wr in result.words)
         return TranscriptionResult(ipa=result.ipa, words=words, lang=self.lang)
@@ -531,7 +426,7 @@ class G2P:
         """
         width = self._width(search, beam_width)
         it = self._interpreter
-        lexicon = self._ir_lexicon()
+        lexicon = self.pipeline.lexicon
         words = self._ir_words(it, text, lexicon)
         transcribed = [self._ir_word(it, it.transcribe_word(w.surface, width, lexicon, w.forced, w.key),
                                      width, lexicon) for w in words]
@@ -607,7 +502,7 @@ class G2P:
         """
         width = self._width(search, beam_width)
         it = self._interpreter
-        lexicon = self._ir_lexicon()
+        lexicon = self.pipeline.lexicon
         elements = self._ir_compound_elements(it, word, lexicon)
         surfaces = [self._ir_key(it, word, lexicon)] if elements is None else [w.surface for w in elements]
         ipa_words = [self._ir_word(it, it.transcribe_word(w, width, lexicon), width, lexicon).ipa
@@ -693,7 +588,7 @@ class G2P:
         word = unicodedata.normalize("NFC", word)
         read = self._rules_parts(word)
         unmapped, coverage = self._unmapped_chars(word, read)
-        if not read or self._interpreter._override_for(word, self._ir_lexicon()) is not None:
+        if not read or self._interpreter._override_for(word, self.pipeline.lexicon) is not None:
             slots: List[SegmentSlot] = []
             per_slot: Tuple[float, ...] = ()
             lattice = 1.0
@@ -718,7 +613,7 @@ class G2P:
         """
         out: List[WordFeatures] = []
         it = self._interpreter
-        for w in self._ir_words(it, text, self._ir_lexicon()):
+        for w in self._ir_words(it, text, self.pipeline.lexicon):
             word = w.surface
             slots = self.ipa_lattice(word)
             confidence = self.confidence_breakdown(word).value
@@ -771,11 +666,7 @@ class G2P:
         ipa = ipa.strip()
         if self.allow_undeclared_phonemes:
             return ipa
-        # The process-wide lexicon can change between calls; an engine's own
-        # lexicon and its spec cannot, so their inventory is read once.
-        declared = (phoneme_inventory(self.spec) if self.pipeline.lexicon is None
-                    else self._declared_inventory)
-        outside = [t for t in inventory_tokenize(ipa, self.spec) if t not in declared]
+        outside = [t for t in inventory_tokenize(ipa, self.spec) if t not in self._declared_inventory]
         if outside:
             raise MarkupError(
                 f"<phoneme ph={ipa!r}> uses {outside!r}, which the {self.spec.code} "
@@ -819,7 +710,7 @@ class G2P:
         """The candidates of *word*, with the empty reading of a silent host: a clitic
         before such a host is a word of its own (fr-FR ``l'h``)."""
         it = self._interpreter
-        lexicon = self._ir_lexicon()
+        lexicon = self.pipeline.lexicon
         word = self._ir_key(it, word, lexicon)
         override = it._override_for(word, lexicon)
         if override is not None:
@@ -863,7 +754,7 @@ class G2P:
         elided clitic for an entry of its host, the parts of the host for a suffix
         after an apostrophe, those of both parts for a compound with a listed last
         part, else *word*. *key* is the spelling to look up in place of *word*."""
-        it, lexicon = self._interpreter, self._ir_lexicon()
+        it, lexicon = self._interpreter, self.pipeline.lexicon
         if it._whole_word_override(key or word, lexicon) is not None:
             return ()
         if elided := it._elided_hosts(key or word):

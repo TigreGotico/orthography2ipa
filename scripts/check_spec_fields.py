@@ -109,7 +109,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
                                              {"a": {GraphemePosition.STEM_INITIAL: ("a",)}}}},
 }
 
-_SEED_STRS = ("a", "e", "i", "n", "k", "ka", "ə", "-", "alternating", "last", "plugin", "none")
+_SEED_STRS = ("a", "e", "i", "n", "k", "ka", "ə", "-", "alternating", "last", "none")
 
 
 def _hints(cls) -> Dict[str, Any]:

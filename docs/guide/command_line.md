@@ -68,6 +68,15 @@ $ orthography2ipa transcribe pt-PT "vaca vinho" --dialect-profile algarve_barlav
 /ˈvɔkɐ ˈviɲ/
 ```
 
+`--lexicon PATH` gives the engine a lexicon: a TSV file with one `word<TAB>ipa` row for each word ([lexicon.md](lexicon.md)). The engine reads it before the rules. Here `en-GB.tsv` holds the one row `nation<TAB>ˈneɪʃn̩`:
+
+```text
+$ orthography2ipa transcribe en-GB "nation"
+/ˈneɪʃən/
+$ orthography2ipa transcribe en-GB "nation" --lexicon en-GB.tsv
+/ˈneɪʃn̩/
+```
+
 `--json` gives the IPA of the whole text and of each word. The `candidates` list of a word holds the alternatives when the search is `beam`:
 
 ```text

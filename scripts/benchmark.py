@@ -107,7 +107,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-from importlib.metadata import PackageNotFoundError, entry_points
+from importlib.metadata import PackageNotFoundError
 from importlib.metadata import version as package_version
 from typing import (Callable, Dict, List, Mapping, NamedTuple, Optional,
                     Sequence, Tuple)
@@ -4543,39 +4543,24 @@ def board_row_document(row: dict, n_skipped: int, words: List[dict]) -> dict:
 OPTIONAL_SCORER_PACKAGES = (
     "huggingface_hub", "rarfile", "scriptconv", "text2tashkeel")
 
-#: The entry-point groups of the deprecated plugin stages. A plugin registered
-#: in one of them runs only when a spec or ``G2P(plugins=...)`` names it.
-PLUGIN_ENTRY_POINT_GROUPS = ("orthography2ipa.normalize", "orthography2ipa.stress",
-                             "orthography2ipa.rescore", "orthography2ipa.sandhi")
-
 #: Datasets whose scorer package no CI job installs, mapped to that package.
 #: Their rows are reproducible only on a box that carries it.
 NOT_CI_REPRODUCIBLE = {"wikipron_ar_diacritized": "text2tashkeel"}
 
 
 def board_environment() -> dict:
-    """The resolved version of every registered plugin and optional scorer.
+    """The resolved version of every optional scorer.
 
     A scorer that is not installed reads ``None``: a board scored without it
     has no row for it, and the record says why.
     """
-    plugins: Dict[str, dict] = {}
-    for group in PLUGIN_ENTRY_POINT_GROUPS:
-        plugins[group] = {
-            ep.name: {
-                "target": ep.value,
-                "distribution": ep.dist.metadata["Name"],
-                "version": ep.dist.version,
-            }
-            for ep in sorted(entry_points(group=group), key=lambda e: e.name)
-        }
     scorers: Dict[str, Optional[str]] = {}
     for name in OPTIONAL_SCORER_PACKAGES:
         try:
             scorers[name] = package_version(name)
         except PackageNotFoundError:
             scorers[name] = None
-    return {"plugins": plugins, "scorers": scorers}
+    return {"scorers": scorers}
 
 
 def write_environment() -> None:

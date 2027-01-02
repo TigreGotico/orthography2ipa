@@ -21,16 +21,16 @@ The compiler in `orthography2ipa/ir/compiler.py` lowers the stages below into th
 | Step | Stage | What happens |
 | :--- | :--- | :--- |
 | 1 | Markup | `markup.parse_markup` splits out each `<phoneme ph="…">` element. A forced word keeps its IPA through the word stages and gets no stress mark ([lexicon.md](../guide/lexicon.md)). |
-| 2 | Prepare the text | `Pipeline.expand` runs on each plain run, and then `Pipeline.mark` runs once on the sentence. With neither field set, the normalize plugin that the spec or the deprecated `plugins=` argument names runs, and then the deprecated `normalizer` callable. With none of them, the text passes through unchanged, because the library does not normalise text. |
+| 2 | Prepare the text | `Pipeline.expand` runs on each plain run, and then `Pipeline.mark` runs once on the sentence. With neither field set, the text passes through unchanged, because the library does not normalise text. |
 | 3 | Word override | Each word looks up the lexicon of the engine, and then the spec's `word_exceptions`. For a word of `cliticless_words` the spec comes first. A hit replaces the rules for that word. |
 | 4 | Tokenize | The interpreter cuts the word into grapheme tokens by maximal munch over a trie of the grapheme keys, as `PhonetokTokenizer` does. |
 | 5 | Select | Each grapheme slot gets its candidates and their costs from the positional overrides and the weights. |
-| 6 | Rescore | The rescorers re-cost each slot in the context of its neighbours. The rescorers of `Pipeline.rescore` run first, then the rescorers of declared plugins, then the allophone rules of the spec. |
+| 6 | Rescore | The rescorers re-cost each slot in the context of its neighbours. The rescorers of `Pipeline.rescore` run first, then the allophone rules of the spec. |
 | 7 | Beam select | Greedy search keeps one path, and beam search keeps `beam_width` paths. The best path wins. A grammatical ending can then rewrite the end of that path. |
 | 8 | Finalize the word | Computed tone, geminate collapse, the word-final virama vowel, tone-mark docking, iambic lengthening and the stress mark apply in that order. |
 | 9 | Compound stress | A spec with `compound_stress == "last"` marks hyphen-joined compounds. A word that ends in a `noncohering_suffixes` entry is two stress domains, marked the same way. |
 | 10 | Sandhi | The declarative `sandhi_rules` of the spec run. |
-| 11 | Sandhi plugin | `Pipeline.sandhi` sees the whole utterance and can rewrite across words. With no `Pipeline.sandhi`, a declared sandhi plugin runs in its place. |
+| 11 | Sandhi plugin | `Pipeline.sandhi` sees the whole utterance and can rewrite across words. |
 | 12 | Dialect transform | An optional `dialect_profile` rewrites the final IPA. |
 | 13 | NFC | The engine normalises the output to Unicode [Normalization Form C](https://unicode.org/reports/tr15/). |
 
@@ -115,21 +115,16 @@ A caller that is sensitive to quantity has already divided the transcription, be
 
 ## Pluggable steps
 
-Five stages accept a plugin. All of them can change the transcription, so the spec or the caller must name the plugin. Discovery alone never selects one, because the install of a package must not change a transcription. A caller passes each step as an object in a `Pipeline` field, and that step needs no entry point.
+A caller passes each step to one engine in a `Pipeline` field. An installed package changes no transcription, and the engine finds no step by entry point.
 
-| Stage | `Pipeline` field | Base class | Entry-point group |
-| :--- | :--- | :--- | :--- |
-| `normalize` | `expand`, `mark` | `NormalizePlugin` (`plugins.py`), deprecated | `orthography2ipa.normalize`, deprecated |
-| `syllabify` | `syllabifier` | `SyllabifierPlugin` (`syllabifier_plugin.py`) | None |
-| `stress` | None: the spec's stress rules | `StressPlugin` (`stress_plugin.py`), deprecated | `orthography2ipa.stress`, deprecated |
-| `rescore` | `rescore` | `RescorerPlugin` (`rescorer_plugin.py`), deprecated | `orthography2ipa.rescore`, deprecated |
-| `sandhi` | `sandhi` | `SandhiPlugin` (`plugins.py`) | `orthography2ipa.sandhi`, deprecated |
+| Stage | `Pipeline` field | Type |
+| :--- | :--- | :--- |
+| Text preparation | `expand`, `mark` | A function from text to text |
+| Syllables | `syllabifier` | `SyllabifierPlugin` (`syllabifier_plugin.py`) |
+| Rescore | `rescore` | `LatticeRescorer` objects (`rescorer.py`) |
+| Sandhi | `sandhi` | `SandhiPlugin` (`plugins.py`) |
 
-The spec names a plugin in its `plugins` field by entry-point name, such as `{"sandhi": "arbtok"}`. The caller overrides it with the `Pipeline` field of the stage, and the engine then does not resolve the name. The caller can also name a plugin with `G2P(lang, plugins={...})`, which is deprecated. A declared plugin that is not installed raises `MissingPlugin`, and the engine never falls back to the built-in answer. The discovery by entry point, the three deprecated base classes and the constants `STAGES`, `OUTPUT_CHANGING_STAGES` and `ENTRY_POINT_GROUPS` go in the next major release. Each one raises a `DeprecationWarning` when a caller uses it.
-
-A rescorer plugin may change the transcription, but it has three limits. It speaks only for the codes that it claims, so a Portuguese rescorer is invisible to Arabic. It emits no symbol outside the inventory of the spec, because a TTS front end builds its embedding table from the declared inventory before training, and a symbol that appears only at inference has no embedding. A plugin that needs a new symbol states it in the spec. Its output is deterministic: the same input gives the same output.
-
-`plugins.py` states the contract of each stage. Discovery uses Python [entry points](https://packaging.python.org/en/latest/specifications/entry-points/). [registry.md](../reference/registry.md#plugin-discovery) describes how the registry finds plugins and which one wins.
+A rescorer may change the transcription. It must emit no symbol outside the inventory of the spec, because a TTS front end builds its embedding table from the declared inventory before training. It must be deterministic: the same input gives the same output.
 
 ## Modules
 
@@ -138,7 +133,7 @@ A rescorer plugin may change the transcription, but it has three limits. It spea
 | `types.py` | The frozen data model and the inheritance manifest | `LanguageSpec`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `GraphemePosition`, `SandhiRule`, `AllophoneRule`, `StressRules`, `FIELD_INHERITANCE` |
 | `json_loader.py` | Loads a spec file and resolves its inheritance | `load_json_spec`, `load_all_json_specs`, `available_json_codes` |
 | `schema.py` | Pydantic validation behind `orthography2ipa validate` | |
-| `registry.py` | Code resolution, lazy loading, the deprecated plugin discovery | `get`, `resolve`, `available_codes`, `available_families`, `ancestry_chain`, `get_syllabifier`, `MissingPlugin` |
+| `registry.py` | Code resolution, lazy loading | `get`, `resolve`, `available_codes`, `available_families`, `ancestry_chain` |
 | `g2p.py` | The pipeline from text to IPA | `G2P`, `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
 | `phonetok.py` | Tokenizer, lattice and beam search | `PhonetokTokenizer`, `Token`, `TokenKind`, `IPAPath`, `Candidate`, `SegmentSlot`, `GraphemeContext`, `TokenSequence` |
 | `positional.py`, `weights.py` | Positional grapheme contexts, grammatical endings, and candidate weights | |

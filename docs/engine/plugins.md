@@ -40,14 +40,14 @@ True
 
 ## The hooks of the interpreter
 
-The interpreter has four fixed hooks, the fields of `orthography2ipa.ir.interpreter.Hooks`. The engine fills them from its pipeline, its plugins and its arguments. A hook is a host callback: the IR document is the same with hooks or without them.
+The interpreter has four fixed hooks, the fields of `orthography2ipa.ir.interpreter.Hooks`. The engine fills them from its pipeline. A hook is a host callback: the IR document is the same with hooks or without them.
 
 | Hook | When it runs | What fills it |
 | :--- | :--- | :--- |
-| `text(run) -> run` | on each plain run of the input, before the interpreter prepares it | the normalize plugins, then the deprecated `normalizer` |
-| `rescore(word, tokens, slots, syllables, stressed) -> slots` | on the beam slots of each word, before the allophony pass of the IR | `Pipeline(rescore=...)` and the rescore plugins |
+| `text(run) -> run` | on each plain run of the input, before the interpreter prepares it | nothing in `G2P`. A caller of the interpreter sets it |
+| `rescore(word, tokens, slots, syllables, stressed) -> slots` | on the beam slots of each word, before the allophony pass of the IR | `Pipeline(rescore=...)` |
 | `syllables(word) -> syllables or None` | in place of the written syllable division of the IR | `Pipeline(syllabifier=...)` |
-| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | `Pipeline(sandhi=...)` or the sandhi plugins |
+| `sandhi(words, surfaces, pausal) -> words` | after the sandhi of the IR, before the dialect program and NFC | `Pipeline(sandhi=...)` |
 
 The sentence stage runs in this order: the words, the IR sandhi, the `sandhi` hook, the dialect program, NFC.
 
@@ -101,16 +101,14 @@ The `spec` argument of `G2P` is compiled with `build_ir(code, spec=...)` for tha
 | :--- | :--- | :--- |
 | Lexicon | `Pipeline(lexicon=...)`, or the packaged lexicon of the `orthography2ipa.lexicons` entry points and the patches of `orthography2ipa.lexicon_patches` | interpreter argument |
 | Text preparation | `Pipeline(expand=..., mark=...)` | before the interpreter |
-| Normalize plugin | a plugin of the `orthography2ipa.normalize` entry points, named by the spec or the caller, and the `normalizer` argument | `text` |
-| Rescorer | `Pipeline(rescore=...)`, a plugin of the `orthography2ipa.rescore` entry points | `rescore` |
+| Rescorer | `Pipeline(rescore=...)` | `rescore` |
 | Syllabifier | `Pipeline(syllabifier=...)` | `syllables` |
-| Sandhi | `Pipeline(sandhi=...)`, a plugin of the `orthography2ipa.sandhi` entry points | `sandhi` |
+| Sandhi | `Pipeline(sandhi=...)` | `sandhi` |
 | Forced pronunciation | `<phoneme ph="...">` markup in the text | interpreter argument |
 | Caller spec | the `spec` argument of `G2P` | compile option |
 | Board option | `expose_ambiguous_endings=False` | compile option |
-| Stress | a plugin of the `orthography2ipa.stress` entry points, through `stress.source = "plugin"` | none: the compiler refuses the spec, and `G2P` raises `IRUnsupportedFeature` |
 
-The entry-point groups other than the two lexicon groups are deprecated. [architecture.md](architecture.md#pluggable-steps) gives the contract of each step.
+The engine reads entry points only for lexicons, patches and fragments. [architecture.md](architecture.md#pluggable-steps) gives the contract of each step.
 
 ## What an export leaves out
 

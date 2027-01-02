@@ -10,8 +10,6 @@ package only makes its lexicons discoverable, and entry points are read lazily:
 never at import and never during transcription. Precedence is
 the engine's lexicon, then ``spec.word_exceptions``, then the rules.
 
-The process-wide API (``register_lexicon``, ``set_lexicon_dir``,
-``use_packaged_lexicons``, ``clear_lexicons``, ``get_lexicon``) is deprecated.
 Contract, entry-point groups and examples: ``docs/guide/lexicon.md``.
 """
 from __future__ import annotations
@@ -21,37 +19,24 @@ import logging
 import os
 import unicodedata
 import urllib.request
-import warnings
-from functools import lru_cache
 from importlib.metadata import EntryPoint, entry_points
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
+from typing import Dict, List, Optional, Tuple, Union
 
 from orthography2ipa.registry import get, resolve, resolves_exactly
-from orthography2ipa.version import VERSION_MAJOR
 
 _LOG = logging.getLogger(__name__)
 
 __all__ = [
-    "get_lexicon",
-    "register_lexicon",
-    "clear_lexicons",
-    "set_lexicon_dir",
     "resolve_lexicon_source",
-    "available_lexicon_codes",
-    "use_packaged_lexicons",
     "load_lexicon",
     "packaged_lexicon",
     "packaged_lexicon_sources",
     "packaged_fragments",
-    "lexicon_path",
     "parse_lexicon_text",
     "validate_lexicon_text",
     "is_ipa_string",
 ]
-
-#: Env var naming a directory of ``{code}.tsv`` lexicons.
-LEXICON_DIR_ENV = "ORTHOGRAPHY2IPA_LEXICON_DIR"
 
 #: Entry-point group through which an installed package supplies default
 #: lexicons, one entry point per language code.
@@ -65,22 +50,14 @@ PATCH_ENTRY_POINT_GROUP = "orthography2ipa.lexicon_patches"
 #: for a code, read only by :func:`packaged_fragments`.
 FRAGMENT_ENTRY_POINT_GROUP = "orthography2ipa.fragments"
 
-#: The release that removes the process-wide lexicon API.
-_REMOVAL_VERSION = f"{VERSION_MAJOR + 1}.0.0"
-
 #: Where fetched remote lexicons are cached.
 CACHE_DIR = Path(
     os.environ.get("XDG_CACHE_HOME", Path.home() / ".cache")
 ) / "orthography2ipa" / "lexicons"
 
-# resolved code -> source (path, URL or hf:// id), set by register_lexicon()
-_REGISTERED: Dict[str, str] = {}
-_LEXICON_DIR: Optional[Path] = None
 # entry-point group -> {resolved code -> provider entry point}, filled per
 # group on its first discovery
 _PACKAGED: Dict[str, Dict[str, EntryPoint]] = {}
-# resolved codes whose packaged lexicon the caller enabled
-_ENABLED: Set[str] = set()
 
 # Non-letter IPA symbols allowed in a transcription: length/stress/tone marks,
 # spacing modifiers (aspiration, palatalisation …), tie bars and the affricate
@@ -94,15 +71,6 @@ _IPA_MODIFIERS = frozenset(
     ".|‖"         # syllable / prosodic boundaries (tolerated, not required)
     "˥˦˧˨˩"        # tone letters
 )
-
-
-def _warn_deprecated(name: str, replacement: str, stacklevel: int = 3) -> None:
-    warnings.warn(
-        f"{name} is deprecated and will be removed in {_REMOVAL_VERSION}; "
-        f"use {replacement}.",
-        DeprecationWarning,
-        stacklevel=stacklevel,
-    )
 
 
 def _is_ipa_char(ch: str) -> bool:
@@ -130,85 +98,6 @@ def is_ipa_string(ipa: str) -> bool:
     if unicodedata.normalize("NFC", ipa) != ipa:
         return False
     return all(_is_ipa_char(ch) for ch in ipa)
-
-
-def register_lexicon(code: str, source: str) -> None:
-    """Deprecated: register the lexicon *source* to use for language *code*.
-
-    Every engine with no lexicon of its own reads the registration. Use
-    ``G2P(code, pipeline=Pipeline(lexicon=load_lexicon(source)))``.
-
-    *source* is a local path, an ``http(s)://`` URL, or a Hugging Face id
-    (``hf://<repo_id>/<path>``, optionally ``@<revision>``). Nothing is read
-    or fetched here — resolution is lazy, on first transcription for *code*.
-
-    *code* is whatever tag the caller transcribes with (``en``, ``en-GB``): it
-    is resolved to the spec that :func:`~orthography2ipa.get` answers it with,
-    and the lexicon belongs to that spec. Two tags that resolve to the same
-    spec share one slot; the later registration replaces the earlier.
-    """
-    _warn_deprecated("register_lexicon", "Pipeline(lexicon=load_lexicon(source))")
-    _REGISTERED[resolve(code)] = source
-    _process_lexicon.cache_clear()
-
-
-def set_lexicon_dir(path) -> None:
-    """Deprecated: use *path* as a directory of ``{code}.tsv`` lexicons (``None`` to unset).
-
-    Every engine with no lexicon of its own reads the directory. Use
-    ``Pipeline(lexicon=load_lexicon(path))`` with the one file the engine needs.
-
-    A lexicon registered with :func:`register_lexicon` still wins for its code.
-    A file belongs to the spec its name resolves to, so ``en.tsv`` serves
-    ``en-GB``; a file named exactly for the resolved code wins over the others.
-    """
-    _warn_deprecated("set_lexicon_dir", "Pipeline(lexicon=load_lexicon(path))")
-    global _LEXICON_DIR
-    _LEXICON_DIR = Path(path).expanduser() if path is not None else None
-    _process_lexicon.cache_clear()
-
-
-def clear_lexicons() -> None:
-    """Deprecated: forget every registered lexicon, the lexicon dir and the enabled packaged lexicons.
-
-    An engine's :attr:`~orthography2ipa.pipeline.Pipeline.lexicon` needs no
-    clearing: it ends with the engine.
-    """
-    _warn_deprecated("clear_lexicons", "Pipeline(lexicon=...), which needs no clearing")
-    global _LEXICON_DIR
-    _REGISTERED.clear()
-    _LEXICON_DIR = None
-    _PACKAGED.clear()
-    _ENABLED.clear()
-    _process_lexicon.cache_clear()
-
-
-def use_packaged_lexicons(codes: Optional[Iterable[str]] = None) -> List[str]:
-    """Deprecated: enable the installed packaged lexicons for *codes*, or for all of them.
-
-    Every engine with no lexicon of its own reads an enabled lexicon, so this changes
-    engines that the caller did not name. Use
-    ``G2P(code, pipeline=Pipeline(lexicon=packaged_lexicon(code)))``. A packaged lexicon
-    comes from an installed package that declares an entry point in the
-    ``orthography2ipa.lexicons`` group. It ranks below :func:`register_lexicon` and
-    :func:`set_lexicon_dir`, above the rules, and :func:`clear_lexicons` disables it.
-    Returns the enabled codes. Raises ``LookupError`` when a code in *codes* has no
-    installed provider, never a quiet fall back to the rules.
-    """
-    _warn_deprecated("use_packaged_lexicons", "Pipeline(lexicon=packaged_lexicon(code))")
-    providers = _packaged_providers()
-    if codes is None:
-        wanted = set(providers)
-    else:
-        wanted = {resolve(code) for code in codes}
-        missing = sorted(wanted - set(providers))
-        if missing:
-            raise LookupError(
-                f"no installed package provides a lexicon for {missing}; "
-                f"installed: {sorted(providers) or 'nothing'}")
-    _ENABLED.update(wanted)
-    _process_lexicon.cache_clear()
-    return sorted(_ENABLED)
 
 
 def load_lexicon(source: Union[str, os.PathLike]) -> Dict[str, str]:
@@ -367,16 +256,6 @@ def _packaged_path(code: str, group: str = ENTRY_POINT_GROUP) -> Optional[Path]:
     return path
 
 
-def _lexicon_dir() -> Optional[Path]:
-    if _LEXICON_DIR is not None:
-        return _LEXICON_DIR
-    env = os.environ.get(LEXICON_DIR_ENV)
-    if not env:
-        return None
-    _warn_deprecated(f"${LEXICON_DIR_ENV}", "Pipeline(lexicon=load_lexicon(path))")
-    return Path(env).expanduser()
-
-
 def resolve_lexicon_source(source: str) -> Path:
     """Resolve a lexicon *source* to a local file, fetching it if remote.
 
@@ -441,37 +320,6 @@ def _fetch_hf(spec: str) -> Path:
     ))
 
 
-def lexicon_path(code: str) -> Optional[Path]:
-    """The local file backing *code*'s lexicon, or ``None`` if there is none.
-
-    The caller's registration wins, then the lexicon dir, then a packaged
-    lexicon the caller enabled with :func:`use_packaged_lexicons`. Fetches a remote source on first call. Never raises for an
-    unregistered language — that is the common case.
-    """
-    code = resolve(code)
-    source = _REGISTERED.get(code)
-    if source is not None:
-        return resolve_lexicon_source(source)
-    d = _lexicon_dir()
-    if d is not None:
-        exact = d / f"{code}.tsv"
-        if exact.is_file():
-            return exact
-        for p in sorted(d.glob("*.tsv")):
-            if resolve(p.stem) == code:
-                return p
-    return _packaged_path(code) if code in _ENABLED else None
-
-
-def available_lexicon_codes() -> List[str]:
-    """Sorted codes with a registered lexicon, a ``{code}.tsv`` in the dir, or an enabled packaged one."""
-    codes = set(_REGISTERED) | _ENABLED
-    d = _lexicon_dir()
-    if d is not None and d.is_dir():
-        codes.update(p.stem for p in d.glob("*.tsv"))
-    return sorted(codes)
-
-
 def parse_lexicon_text(text: str) -> Dict[str, str]:
     """Parse TSV *text* into a ``{word: ipa}`` map, first entry winning.
 
@@ -506,7 +354,7 @@ def validate_lexicon_text(text: str) -> List[Tuple[int, str]]:
     - IPA is NFC and contains only IPA characters (:func:`is_ipa_string`);
     - the word is not a duplicate of an earlier line.
 
-    Run it over a lexicon before registering it.
+    Run it over a lexicon before an engine reads it.
     """
     problems: List[Tuple[int, str]] = []
     seen: set = set()
@@ -531,37 +379,3 @@ def validate_lexicon_text(text: str) -> List[Tuple[int, str]]:
             problems.append((i, f"duplicate word: {word!r}"))
         seen.add(word)
     return problems
-
-
-@lru_cache(maxsize=None)
-def _process_lexicon(code: str) -> Dict[str, str]:
-    """The process-wide ``{word: ipa}`` overlay for *code*, or ``{}`` if none is set.
-
-    Reads (and, for a remote source, fetches) the lexicon on first call for
-    *code*, then caches it. Nothing is bundled: this returns ``{}`` unless the
-    caller registered a lexicon (:func:`register_lexicon`), set a lexicon dir
-    (:func:`set_lexicon_dir`), or enabled a packaged one
-    (:func:`use_packaged_lexicons`). An absent lexicon is the common case and
-    keeps the engine byte-identical for that language.
-
-    *code* must be the resolved, registered language code (e.g. ``"en-GB"``),
-    exactly as :attr:`orthography2ipa.g2p.G2P.lang` holds it.
-    """
-    path = lexicon_path(code)
-    if path is None or not path.is_file():
-        return {}
-    return parse_lexicon_text(path.read_text(encoding="utf-8"))
-
-
-def get_lexicon(code: str) -> Dict[str, str]:
-    """Deprecated: return the process-wide ``{word: ipa}`` overlay for *code*.
-
-    An engine's lexicon is the mapping the caller built, held in
-    :attr:`~orthography2ipa.pipeline.Pipeline.lexicon`.
-    """
-    _warn_deprecated("get_lexicon", "Pipeline.lexicon")
-    return _process_lexicon(code)
-
-
-get_lexicon.cache_clear = _process_lexicon.cache_clear
-get_lexicon.cache_info = _process_lexicon.cache_info

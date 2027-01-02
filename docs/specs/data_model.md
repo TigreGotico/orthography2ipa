@@ -77,7 +77,7 @@ A `LanguageSpec` holds all the data for one language, dialect, historical stage 
 | Whole words and endings | `word_exceptions`, `grammatical_endings`, `lexicon_base` | Overrides for an irregular set of words, and suffix readings at the word end. `lexicon_base` names the spec whose packaged lexicon this spec inherits |
 | Morpheme boundaries | `composition` | First elements and second parts of compounds and prefixed words, so that the position `stem_initial` and the rule conditions `stem_initial`, `stem_final` and `stem_follows` see a boundary. The IR route reads it |
 | Script behaviour | `inherent_vowel`, `inherent_vowel_final`, `virama_final_vowel`, `consonant_marks`, `dependent_vowels`, `preposed_vowels`, `coda_no_inherent_vowel`, `codas`, `consonant_nuclei`, `vowel_graphemes`, `fold_diacritics`, `optional_marks`, `word_internal_apostrophe`, `apostrophe_elision`, `apostrophe_suffixes`, `doubled_letters_geminate`, `collapse_geminates`, `trailing_vowel_axis_digraphs`, `prevocalic_glide_backoff`, `constrain_onsets` | How the tokenizer and the syllabifier read the script |
-| Rules | `stress`, `allophone_rules`, `allophone_passes`, `sandhi_rules`, `tone_rules`, `tone_inventory`, `tone_marks_syllable_final`, `plugins` | Stress placement, post-lexical rewrites, cross-word rules, tone and the deprecated plugin of a stage |
+| Rules | `stress`, `allophone_rules`, `allophone_passes`, `sandhi_rules`, `tone_rules`, `tone_inventory`, `tone_marks_syllable_final` | Stress placement, post-lexical rewrites, cross-word rules and tone |
 | Provenance | `quality`, `sources`, `wikipedia`, `urls`, `notes`, `audit`, `valid_ceiling` | The quality tier, the citations, the notes and the recorded audit results |
 | Place and time | `location`, `timespan`, `orthography_standard` | A representative point, the attestation period and the official spelling norm |
 
@@ -437,8 +437,6 @@ The weights need a complete transcription. An abjad needs diacritized input, bec
 
 `accent2_mark` applies to a penult-stressed word whose final letter is in `accent2_final_letters`. Accent 2 needs a syllable after the stress, so a word with antepenult stress keeps accent 1 (Riad 2014).
 
-`source` set to `"plugin"` hands the placement to a registered `StressPlugin`. A plugin that places the stress changes the transcription, and the transcription is a function of the spec and the input, never of the packages that are installed. So a spec must name the plugin. When none is registered, the engine raises an error and does not fall back to another answer.
-
 ## Emission inventory
 
 A neural TTS front end builds its embedding table from a fixed set of symbols before training. A symbol that appears only at inference has no embedding, and the word that carries it is mispronounced silently. So the symbols that a spec can emit form a closed set.
@@ -448,7 +446,7 @@ A neural TTS front end builds its embedding table from a fixed set of symbols be
 - the grapheme table and the positional grapheme table;
 - the surfaces of the allophone map and of the `allophone_rules`. A rule is a source of IPA of its own: an inventory read off the graphemes alone would miss the `ts` of Najdi;
 - the surfaces of the cross-word `sandhi_rules`, because sandhi runs after the tables and can add a linking tie or an assimilated segment;
-- the word-level overrides, which are the inline `word_exceptions` and the lexicon of the engine (the process-wide lexicon when `lexicon` is `None`). They carry arbitrary IPA per word and bypass the tables;
+- the word-level overrides, which are the inline `word_exceptions` and the lexicon of the engine. They carry arbitrary IPA per word and bypass the tables;
 - the stress marks, when the spec declares stress rules.
 
 It is an upper bound. The empty string is not in it, because a deleted slot emits no symbol.

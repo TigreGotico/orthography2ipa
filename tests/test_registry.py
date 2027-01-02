@@ -229,11 +229,6 @@ class TestCachedSpecIsImmutable:
         with pytest.raises(TypeError):
             spec.graphemes.update({"zzz": ["z"]})
 
-    def test_plugins_mapping_is_blocked(self):
-        spec = get("pt-PT")
-        with pytest.raises(TypeError):
-            spec.plugins["stress"] = ("bogus",)
-
     def test_attribute_rebinding_is_blocked(self):
         spec = get("pt-PT")
         with pytest.raises(Exception):  # FrozenInstanceError

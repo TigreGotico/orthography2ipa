@@ -237,7 +237,6 @@
   "default_position": 1,
   "quantity_sensitive": false,
   "stress_mark": "ˈ",
-  "source": "rules",
   "notes": "Middle Irish, like Old Irish, has fixed word-initial stress (Thurneysen 1946, A Grammar of Old Irish): the first syllable of the word is stressed, with pretonic preverbal particles being proclitic (unstressed) rather than shifting the accent. `default_position=1` models the default case; proclitic preverb sequences are not separately handled for lack of a closed enumerable list applicable at the grapheme level."
  },
  "positional_graphemes": {

@@ -53,7 +53,7 @@ The text of the element is the spelling, and it is not decoration. Cross-word ru
 
 ### Markup comes before normalization
 
-The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. A deprecated normalize plugin gets the same plain runs. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
+The engine reads the markup before it prepares the text. The `expand` step of a `Pipeline`, such as a number expander, never sees a tag. It gets the plain runs of text between the tags, which is the only text it must rewrite. The `mark` step sees a forced word as spelled, and the forced word keeps its written surface ([getting_started.md](getting_started.md#preparing-text-before-the-lattice)).
 
 ### Another form of a function word
 
@@ -130,7 +130,7 @@ The lexicon belongs to that engine. `load_lexicon` sets no state, so another eng
 engine = G2P("en-GB", pipeline=Pipeline(lexicon={"colonel": "ˈkɜːnəl"}))
 ```
 
-`Pipeline(lexicon={})` is a lexicon with no entries, so that engine takes the rules. With `Pipeline()` or with no pipeline, the engine reads the [process-wide lexicon](#the-process-wide-api), which is deprecated.
+`Pipeline(lexicon={})` is a lexicon with no entries, so that engine takes the rules. With `Pipeline()` or with no pipeline, the engine has no lexicon and takes the rules.
 
 A Hugging Face id has the form `hf://<owner>/<repo>/<path>`, with an optional `@<revision>`. The library fetches it from a dataset repository on the [Hugging Face Hub](https://huggingface.co/docs/huggingface_hub/index) with `huggingface_hub.hf_hub_download`, which keeps the file in the Hub's own cache. A plain URL downloads once into `$XDG_CACHE_HOME/orthography2ipa/lexicons`, which is `~/.cache/orthography2ipa/lexicons` when `XDG_CACHE_HOME` is not set ([XDG Base Directory specification](https://specifications.freedesktop.org/basedir-spec/latest/)).
 
@@ -182,7 +182,7 @@ A package can supply two kinds of lexicon for one code. The exceptions are the w
 engine = G2P("pt-PT", pipeline=Pipeline(lexicon=packaged_lexicon("pt-PT", patches=True)))
 ```
 
-The mapping then holds the exceptions and the patches. An exception wins over a patch of the same spec for the same word, and each own row wins over each inherited row. When no installed package supplies a patch file for the code or for a spec that it inherits from, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files. The deprecated `use_packaged_lexicons()` never enables the patches.
+The mapping then holds the exceptions and the patches. An exception wins over a patch of the same spec for the same word, and each own row wins over each inherited row. When no installed package supplies a patch file for the code or for a spec that it inherits from, the call raises `LookupError`. `packaged_lexicon_sources(patches=True)` lists the patch files.
 
 A provider declares its patches in a second group, `orthography2ipa.lexicon_patches`. The callable has the same signature:
 
@@ -216,9 +216,9 @@ A provider declares the fragment in the group `orthography2ipa.fragments`, with 
 
 #### When the entry points are read
 
-Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `lexicon_revision()`, `transcription_revision()` and `use_packaged_lexicons()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
+Only `packaged_lexicon()`, `packaged_lexicon_sources()`, `packaged_fragments()`, `lexicon_revision()` and `transcription_revision()` read the entry points, once per process. They read the patch group only when the call asks for the patches. Import, `get()` and transcription never read them. The name of the entry point must name a registered spec exactly. The library skips an entry point that only a nearest-language guess would place, and it logs a warning. When two packages serve one spec, the entry point named for the exact resolved code wins. Then the first by distribution name wins, and the library logs a warning.
 
-The benchmark never enables a packaged lexicon, so the board stays rules-only whatever is installed.
+The benchmark never reads a packaged lexicon, so the board stays rules-only whatever is installed.
 
 #### Recording which lexicon an engine read
 
@@ -269,12 +269,10 @@ Write the lexicon in the same broad IPA that the `graphemes` of the spec use. Th
 | `packaged_lexicon_sources(patches=False)` | yes | The installed packaged lexicons, as `{code: path}`. With `patches=True`, the patch files. Reads no entry |
 | `packaged_fragments(code)` | yes | The IR fragments an installed package supplies for a code, for `Pipeline(fragments=...)` |
 | `lexicon_revision(code, patches=False)` | yes | The `"sha256:"` hash of the files that `packaged_lexicon(code, patches)` reads |
-| `available_lexicon_codes()` | yes | The registered codes, the file stems in the directory, and the enabled packaged codes |
 | `resolve_lexicon_source(source)` | yes | The local file for a source, fetched if remote |
 | `validate_lexicon_text(text)` | yes | The list of problems in a lexicon body |
 | `is_ipa_string(ipa)` | yes | True for an NFC string of IPA characters |
-| `lexicon_path(code)` | `orthography2ipa.lexicon` only | The local file behind the lexicon of a code, or `None` |
-| `parse_lexicon_text(text)` | `orthography2ipa.lexicon` only | Parse a TSV body, first entry winning |
+| `parse_lexicon_text(text)` | yes | Parse a TSV body, first entry winning |
 
 `examples/08_lexicon_overlay.py` gives an engine a two-word lexicon and shows the overlay win over the rules:
 
@@ -283,21 +281,6 @@ colonel -> 'ˈkɒlənəl'                     # rules only
 colonel -> 'ˈkɜːnəl'   confidence=1.0     # with the lexicon
 choir   -> 'ˈkwaɪə'    confidence=1.0
 ```
-
-### The process-wide API
-
-These names act on the whole process: each engine with no lexicon in its pipeline reads them. A call made for one engine therefore changes the output of every other engine in the process. They are deprecated. They keep working for one stable cycle, and each one raises a `DeprecationWarning` that names the release that removes it.
-
-| Deprecated name | Purpose | Use in its place |
-| :--- | :--- | :--- |
-| `register_lexicon(code, source)` | Use `source` as the lexicon for `code` | `Pipeline(lexicon=load_lexicon(source))` |
-| `set_lexicon_dir(path)` | Use a directory of `{code}.tsv` files, or `None` to unset it | `Pipeline(lexicon=load_lexicon(path))` with the file of the language |
-| `$ORTHOGRAPHY2IPA_LEXICON_DIR` | The same directory, from the environment. `set_lexicon_dir()` overrides it | `Pipeline(lexicon=load_lexicon(path))` with the file of the language |
-| `use_packaged_lexicons(codes=None)` | Enable the installed packaged lexicons, for every code or for `codes` | `Pipeline(lexicon=packaged_lexicon(code))` |
-| `clear_lexicons()` | Forget every registration and the directory, and disable the packaged lexicons | Nothing: the lexicon of an engine ends with the engine |
-| `get_lexicon(code)` | The `{word: ipa}` map for a resolved code, or `{}` | `Pipeline.lexicon` |
-
-Their precedence is `register_lexicon()`, then the directory, then an enabled packaged lexicon, and the sources do not merge. `register_lexicon()` resolves `code` to the spec that `get()` returns for it, so two tags that resolve to the same spec share one slot. A file in the directory belongs to the spec that its name resolves to, and a file named for the exact resolved code wins over the others. The engine reads a process-wide lexicon on the first transcription for that language, and caches it for the life of the process.
 
 ## Building an English lexicon from CMUdict
 

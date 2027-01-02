@@ -118,7 +118,6 @@
     "default_position": -3,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Wolfart (1996, Sketch of Cree) documents that Plains Cree stress is independent of vowel length: 2-syllable words stress the final syllable, while words of 3+ syllables stress the antepenultimate syllable. `default_position=-3` models the longer (and more frequent multi-morpheme) case; the disyllabic exception is not separately encoded (no field expresses a word-length-conditioned rule) and is documented here rather than silently wrong."
   },
   "wikipedia": [

@@ -444,7 +444,7 @@ The `en-GB` pilot lexicon proves the mechanism. The script `scripts/build_en_lex
 
 ## Board environment
 
-A whole-board `--scoreboard` run writes `benchmarks/results_environment.json`. It lists the resolved version of every registered plugin entry point and of every optional scorer package, or `null` for one that is not installed. A scoped run with `--lang` or `--dataset` does not write it. The repository does not commit it either, so the file exists only on the machine that ran the whole board. When a row moves with no spec change, compare this file between the two machines first. A package with a floor pin, such as [scriptconv](https://github.com/TigreGotico/scriptconv), resolves to the newest release on each machine.
+A whole-board `--scoreboard` run writes `benchmarks/results_environment.json`. It lists the resolved version of every optional scorer package, or `null` for one that is not installed. A scoped run with `--lang` or `--dataset` does not write it. The repository does not commit it either, so the file exists only on the machine that ran the whole board. When a row moves with no spec change, compare this file between the two machines first. A package with a floor pin, such as [scriptconv](https://github.com/TigreGotico/scriptconv), resolves to the newest release on each machine.
 
 A whole-board run exits non-zero and writes nothing when it cannot score a row that the committed board carries. The message names each row as `dataset/lang`. A run scoped with `--lang` or `--dataset` prints the same names as a warning and keeps the committed values. A row whose scorer package no CI job installs carries `"ci_reproducible": false`, and the scoreboard shows `(not CI-reproducible)` in its `Provenance` cell.
 

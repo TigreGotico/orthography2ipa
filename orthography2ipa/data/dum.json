@@ -170,7 +170,6 @@
     "default_position": 1,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Middle Dutch keeps the inherited Common Germanic fixed root-initial stress (Van Loey 1976, Middelnederlandse Spraakkunst II). `default_position=1` (first syllable) models this; stress-neutral prefixes (e.g. ge-, be-, ver-) and French loanwords are not separately handled for lack of a documented closed list in the sources consulted."
   }
 }

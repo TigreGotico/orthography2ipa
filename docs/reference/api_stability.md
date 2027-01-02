@@ -1,22 +1,22 @@
 # Public API stability
 
 <!-- agent-hint
-covers: which names downstream code imports, the deprecation rule that protects them and the deprecated names
+covers: which names downstream code imports, and the rule for a rename or a removal
 source: `orthography2ipa/__init__.py`, `orthography2ipa/pipeline.py`, `orthography2ipa/g2p.py`
 generated: no
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_feats_lm_deprecation.py tests/test_unmapped_digits.py`
 see: `docs/reference/api.md`, `docs/contributing/engine.md`
 -->
 
-This page lists the names that downstream code imports from `orthography2ipa`, and the deprecation rule that protects them. It also describes the surfaces that a caller can add to the engine without a change to the default output.
+This page lists the names that downstream code imports from `orthography2ipa`, and the rule for a rename or a removal. It also describes the surfaces that a caller can add to the engine without a change to the default output.
 
 ## The stability commitment
 
-No covered name is renamed or removed in one step. A rename or a removal follows the [semver](https://semver.org/) and [conventional-commit](https://www.conventionalcommits.org/) flow. The commit announces the change as breaking (`feat!:` or `BREAKING CHANGE:`), and a documented replacement supersedes the name. The name goes only after the major version passes the one that announced the deprecation. The removal version comes from `orthography2ipa/version.py` (`VERSION_MAJOR + 1`) at deprecation time, and no comment or page writes it by hand.
+A covered name can be renamed or removed only in a major version. The commit marks the change as breaking, with `!` after its type or with a `BREAKING CHANGE:` footer, as [semver](https://semver.org/) and [conventional commits](https://www.conventionalcommits.org/) require. The changelog entry of that version lists the pull request under its breaking changes, and the pull request names each old name and its replacement.
+
+When the old name can stay without cost, a `DeprecationWarning` comes first. The warning names the replacement and the removal version. That version is `VERSION_MAJOR + 1` from `orthography2ipa/version.py`, and no comment or page writes it by hand.
 
 The commitment covers each name in the two tables of the next section. It also covers the names of the sentence-context seam and of the feature export, which the sections below describe.
-
-The same rule covers the spec fields that `G2P` reads. The `plugins` field and the value `"plugin"` of `stress.source` are deprecated, and they go in the next major release. `G2P` raises a `DeprecationWarning` when it builds an engine on a spec that sets either one, once per engine. No shipped spec sets them, so `G2P(code)` stays silent for every code. A caller passes each step to one engine in a `Pipeline`.
 
 ## Names that downstream code imports
 
@@ -66,7 +66,6 @@ Downstream code also imports these public names straight from their submodules. 
 | `detect_stress_by_weight`, `is_cliticless` | `stress` | arbtok |
 | `is_ipa_vowel` | `vowels` | arbtok |
 | `is_front_vowel`, `is_orthographic_vowel` | `vowels` | tugaphone |
-| `lexicon_path` | `lexicon` | arbtok, euskaphone |
 | `parse_lexicon_text` | `lexicon` | euskaphone, tugaphone |
 | `parse_markup`, `MarkupError` | `markup` | tugaphone |
 
@@ -79,8 +78,8 @@ These names are public and importable, but no downstream repository uses them. T
 | Module | Names |
 | :--- | :--- |
 | `g2p` | `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
-| `registry` | `ancestry_chain`, `available_families`, `MissingPlugin`, `UnknownVariantWarning` |
-| `lexicon` | `available_lexicon_codes`, `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
+| `registry` | `ancestry_chain`, `available_families`, `UnknownVariantWarning` |
+| `lexicon` | `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
 | `types` | `Grapheme2IPA`, `AllophoneMap`, `PositionalGrapheme2IPA`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `OrthographyStandard`, `Location`, `SandhiRule`, `AllophoneRule`, `StressRules` |
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
 | `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
@@ -100,7 +99,7 @@ The value is `"sha256:"` followed by a hex digest of the canonical IR document a
 
 The function reads the IR from the precompiled documents of the package, then from the user cache (`$O2I_IR_CACHE`, else `~/.cache/orthography2ipa/ir`). It compiles the spec only when neither holds the document. The cache key hashes the spec chain, the engine source, the `ir` package and the Unicode version, so a changed engine never reads a stale document.
 
-The revision covers the spec, the compiler and the interpreter. It does not cover a step that a caller passes in a `Pipeline`, or a plugin that a spec names through the deprecated `plugins` field. `G2P` raises a `DeprecationWarning` for that field, and no shipped spec sets it. An installed plugin that no spec names never runs.
+The revision covers the spec, the compiler and the interpreter. It does not cover a step that a caller passes in a `Pipeline`.
 
 The code resolves as `G2P` resolves it, so an alias and its canonical code give one revision. The cache key needs the `.py` source of each engine module. An install that ships only byte code still transcribes, but `spec_revision` raises `orthography2ipa.exceptions.EngineSourceUnavailable`, a `RuntimeError`.
 
@@ -108,30 +107,9 @@ The code resolves as `G2P` resolves it, so an alias and its canonical code give 
 
 `lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
-## Deprecated names
+## Tokenizer, distance and plugin classes
 
-These names served plugin discovery by entry point, or a lexicon for the whole process. A caller passes each step and each lexicon to one engine in a `Pipeline` field, so they go in the next major release. Until then they keep working, and the commitment covers them. Each one raises a `DeprecationWarning` that names the release that removes it and the name to use. A function warns when a caller calls it, and a constant warns when a caller reads it. A class warns when a caller reads it from `orthography2ipa`, and when a subclass of it is defined.
-
-| Name | Module | Use in its place | Used by |
-| :--- | :--- | :--- | :--- |
-| `who_answers` | `registry` | `G2P.pipeline` | arbtok (tests) |
-| `get_syllabifier` | `registry` | `Pipeline(syllabifier=...)` | None |
-| `get_rescorers` | `registry` | `Pipeline(rescore=...)` | None |
-| `get_stress_plugin` | `registry` | The stress rules of the spec | None |
-| `get_declared_plugins` | `registry` | The `Pipeline` field of each stage | None |
-| `NormalizePlugin` | `plugins` | `Pipeline(expand=...)` or `Pipeline(mark=...)` | arbtok (tests) |
-| `RescorerPlugin` | `rescorer_plugin` | `Pipeline(rescore=...)` | arbtok (tests) |
-| `StressPlugin` | `stress_plugin` | The stress rules of the spec | None |
-| `STAGES`, `OUTPUT_CHANGING_STAGES`, `ENTRY_POINT_GROUPS` | `plugins` | The fields of `Pipeline` | None |
-| `register_lexicon`, `clear_lexicons` | `lexicon` | `Pipeline(lexicon=load_lexicon(source))` | arbtok (tests), euskaphone (tests), tugaphone (tests) |
-| `set_lexicon_dir`, `$ORTHOGRAPHY2IPA_LEXICON_DIR` | `lexicon` | `Pipeline(lexicon=load_lexicon(path))` | None |
-| `use_packaged_lexicons` | `lexicon` | `Pipeline(lexicon=packaged_lexicon(code))` | None |
-| `get_lexicon` | `lexicon` | `Pipeline.lexicon` | None |
-| `G2P(normalizer=...)` | `g2p` | `Pipeline(expand=...)` or `Pipeline(mark=...)` | None |
-| `G2P(rescorer=...)` | `g2p` | `Pipeline(rescore=...)` | None |
-| `G2P(plugins=...)` | `g2p` | The `Pipeline` field of each stage | arbtok (tests) |
-
-`PhonetokTokenizer.ipa_beam` and `PhonetokTokenizer.ipa_best` are removed. Use `G2P.candidates` or `G2P.transcribe`, or `PhonetokTokenizer.ipa_lattice`. `ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`.
+`PhonetokTokenizer.ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`. `G2P.candidates` and `G2P.transcribe` give the transcriptions of an engine.
 
 At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 
