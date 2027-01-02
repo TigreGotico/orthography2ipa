@@ -14,7 +14,6 @@ import csv
 import os
 import sys
 import time
-from importlib.metadata import version
 from pathlib import Path
 from typing import Dict, Iterator, List, Optional, Tuple
 
@@ -65,11 +64,13 @@ def readings(code: str) -> Iterator[Tuple[Key, str]]:
 def write(path: Path, codes: List[str]) -> None:
     """Write the readings of *codes*. The file appears only when it is complete."""
     check_checkout()
+    import o2i_lexicons
+
     os.environ["O2I_IR_CACHE"] = "off"  # a cached spec hides a compiler change that its key misses
     expected = sum(len(words) + len(sentences) for words, sentences in map(inputs, codes))
     partial = path.with_name(path.name + ".partial")
     with partial.open("w", encoding="utf-8") as file:
-        file.write(f"#\t{' '.join(codes)}\t{expected}\to2i-lexicons {version('o2i-lexicons')}\n")
+        file.write(f"#\t{' '.join(codes)}\t{expected}\to2i-lexicons {o2i_lexicons.__version__}\n")
         for code in codes:
             start, count = time.perf_counter(), 0
             for count, (key, reading) in enumerate(readings(code), 1):
