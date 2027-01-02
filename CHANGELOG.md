@@ -1,5 +1,9 @@
 # Changelog
 
+## [13.0.2a2](https://github.com/TigreGotico/orthography2ipa/tree/13.0.2a2) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.2a1...13.0.2a2)
+
 ## [13.0.2a1](https://github.com/TigreGotico/orthography2ipa/tree/13.0.2a1) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.1a2...13.0.2a1)
@@ -364,10 +368,6 @@
 ## [11.4.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.4.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.3.0a2...11.4.0a1)
-
-**Merged pull requests:**
-
-- feat\(nl\): stress, loans and compounds of the frequent words from the INT dictionary [\#3432](https://github.com/TigreGotico/orthography2ipa/pull/3432) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [11.3.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.3.0a2) (2026-12-26)
 
