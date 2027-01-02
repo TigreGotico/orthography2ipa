@@ -1272,12 +1272,22 @@ def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[d
     return merged
 
 
+def _joined(own, added):
+    """*own* and *added* as one table or list. A row of *added* wins over the row of *own* with the same key."""
+    if not isinstance(own, tuple) or not isinstance(added, tuple):
+        return added
+    if added and isinstance(added[0], tuple):
+        return tuple({**dict(own), **dict(added)}.items())
+    return tuple(dict.fromkeys(own + added))
+
+
 def _with_stress_part(stress: Optional[StressRules], part: dict) -> StressRules:
-    """*stress* with the value of each key of *part* in place of its own."""
+    """*stress* with *part* added: a list or a table grows, and another value is replaced."""
     rules = json_loader.build_stress_rules(part)
+    if stress is None:
+        return rules
     keys = set(part) | {"max_onset_declared"} if "max_onset" in part else set(part)
-    values = {key: getattr(rules, key) for key in keys}
-    return dataclasses.replace(stress, **values) if stress is not None else rules
+    return dataclasses.replace(stress, **{key: _joined(getattr(stress, key), getattr(rules, key)) for key in keys})
 
 
 def _registry_spec(code: str, data_ref: Optional[str]) -> LanguageSpec:

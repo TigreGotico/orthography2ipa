@@ -8642,6 +8642,28 @@
       "hoewel": 1,
       "vanwege": 2,
       "tenslotte": 2
+    },
+    "compound_parts": [
+      "endertig",
+      "ennegentig",
+      "entachtig",
+      "entwintig",
+      "enveertig",
+      "envijftig",
+      "enzestig",
+      "enzeventig",
+      "ëndertig",
+      "ënnegentig",
+      "ëntachtig",
+      "ëntwintig",
+      "ënveertig",
+      "ënvijftig",
+      "ënzestig",
+      "ënzeventig"
+    ],
+    "compound_first_parts": {
+      "honderd": 1,
+      "duizend": 1
     }
   },
   "allophone_rules": [
@@ -13435,7 +13457,78 @@
       "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel after ⟨p v⟩ before ⟨rs⟩ + ⟨e i⟩: afpersing ˈɑf.pɛr.sɪŋ, diverse diː.ˈvɛr.sə."
     },
     {
-      "id": "NL_FULL_E_IN_ENTWINTIG",
+      "id": "NL_NUMERAL_EN_SCHWA",
+      "phonemes": [
+        "eː",
+        "ɛ"
+      ],
+      "surface": "ə",
+      "grapheme": [
+        "e",
+        "ë"
+      ],
+      "followed_by_grapheme": [
+        "n",
+        "nn"
+      ],
+      "word_contains_grapheme": [
+        "entwintig",
+        "ëntwintig",
+        "endertig",
+        "ëndertig",
+        "enveertig",
+        "ënveertig",
+        "envijftig",
+        "ënvijftig",
+        "enzestig",
+        "ënzestig",
+        "enzeventig",
+        "ënzeventig",
+        "entachtig",
+        "ëntachtig",
+        "ennegentig",
+        "ënnegentig"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry achtentwintig",
+      "citation_status": "cited",
+      "notes": "The linking en \"and\" between unit and ten has a schwa: achtentwintig."
+    },
+    {
+      "id": "NL_NUMERAL_ZES",
+      "phonemes": [
+        "eː",
+        "ə",
+        "ɛ"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "z"
+      ],
+      "followed_by_grapheme": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "zesentwintig",
+        "zesendertig",
+        "zesenveertig",
+        "zesenvijftig",
+        "zesenzestig",
+        "zesenzeventig",
+        "zesentachtig",
+        "zesennegentig",
+        "honderdzes"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry zesentwintig",
+      "citation_status": "cited",
+      "notes": "The unit zes keeps the vowel of the word zes: zesentwintig, honderdzes."
+    },
+    {
+      "id": "NL_NUMERAL_DERTIG",
       "phonemes": [
         "ə"
       ],
@@ -13443,23 +13536,126 @@
       "grapheme": [
         "e"
       ],
-      "stress": "posttonic",
+      "preceded_by_grapheme": [
+        "d"
+      ],
       "followed_by_grapheme": [
-        "n"
+        "r"
       ],
       "followed_by_grapheme_2": [
         "t"
       ],
-      "followed_by_phoneme_3": [
-        "ʋ"
+      "word_contains_grapheme": [
+        "dertig",
+        "dertien"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry vijfendertig",
+      "citation_status": "cited",
+      "notes": "The numerals dertig and dertien keep their vowel with no stress: vijfendertig."
+    },
+    {
+      "id": "NL_NUMERAL_DERDE",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "d"
+      ],
+      "followed_by_grapheme": [
+        "r"
+      ],
+      "followed_by_grapheme_2": [
+        "d"
+      ],
+      "followed_by_3": "vowel",
+      "word_contains_grapheme": [
+        "honderdderde"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry derde",
+      "citation_status": "cited",
+      "notes": "The ordinal derde keeps its vowel after honderd."
+    },
+    {
+      "id": "NL_NUMERAL_ELFDE",
+      "phonemes": [
+        "ə"
+      ],
+      "surface": "ɛ",
+      "grapheme": [
+        "e"
+      ],
+      "preceded_by_grapheme": [
+        "d"
+      ],
+      "followed_by_grapheme": [
+        "l"
+      ],
+      "followed_by_grapheme_2": [
+        "f"
       ],
       "word_contains_grapheme": [
-        "entwintig"
+        "elfde"
       ],
-      "source_id": "int2023",
-      "locator": "data/nl.txt",
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry elfde",
       "citation_status": "cited",
-      "notes": "INT pronunciation data (ipa-dict nl, CC BY, an automated conversion with no manual revision): an unstressed ⟨e⟩ after the stress keeps its full vowel in the numerals in -entwintig: eenentwintig ˈeːn.ɛn.tʋɪn.təx."
+      "notes": "The ordinal elfde keeps its vowel with no stress: honderdelfde."
+    },
+    {
+      "id": "NL_NUMERAL_ZESTIG",
+      "phonemes": [
+        "z"
+      ],
+      "surface": "s",
+      "grapheme": [
+        "z"
+      ],
+      "preceded_by_grapheme": [
+        "n"
+      ],
+      "followed_by_grapheme": [
+        "e"
+      ],
+      "followed_by_grapheme_2": [
+        "s"
+      ],
+      "word_contains_grapheme": [
+        "enzestig",
+        "ënzestig"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry eenenzestig",
+      "citation_status": "cited",
+      "notes": "The ten zestig begins with [s], also after en: eenenzestig."
+    },
+    {
+      "id": "NL_NUMERAL_HONDERD",
+      "phonemes": [
+        "d"
+      ],
+      "surface": "t",
+      "grapheme": [
+        "d"
+      ],
+      "preceded_by_grapheme": [
+        "r"
+      ],
+      "word_contains_grapheme": [
+        "honderdee",
+        "honderdacht",
+        "honderdelf",
+        "honderdnegen"
+      ],
+      "source_id": "enwiktionary_nl",
+      "locator": "Dutch entry honderdacht",
+      "citation_status": "cited",
+      "notes": "The [t] of honderd stays before a vowel and [n]: honderdacht, honderdnegen."
     },
     {
       "id": "NL_FULL_E_IN_VIDEO",
