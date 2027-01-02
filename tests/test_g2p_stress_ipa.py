@@ -15,8 +15,22 @@ def test_arabic_stress_follows_syllable_weight(ipa, expected):
     assert G2P("ar").stress_ipa(ipa) == expected
 
 
-def test_a_spec_without_weight_takes_its_default_position():
-    assert G2P("es").stress_ipa("kasa") == "ˈkasa"
+@pytest.mark.parametrize("lang, ipa, expected", [
+    ("es", "kasa", "ˈkasa"),
+    ("pt-PT", "ɡatu", "ˈɡatu"),  # the ending "u" stresses a spelling, not a phone
+    ("pga", "kalam", "ˈkalam"),
+])
+def test_a_spec_without_weight_takes_its_default_position(lang, ipa, expected):
+    assert G2P(lang).stress_ipa(ipa) == expected
+
+
+def test_a_vowel_outside_the_phones_of_the_spec_is_not_a_syllable():
+    assert G2P("ar").stress_ipa("ʃoføːr") == "ˈʃoføːr"  # ø is no phone of ar
+    assert G2P("ar").stress_ipa("ʃøf") == "ʃøf"
+
+
+def test_a_secondary_mark_does_not_stop_the_primary_mark():
+    assert G2P("ar").stress_ipa("ˌkitaːb") == "ˌkiˈtaːb"
 
 
 @pytest.mark.parametrize("ipa", ["", ".", "ktb", "kiˈtaːb"])
