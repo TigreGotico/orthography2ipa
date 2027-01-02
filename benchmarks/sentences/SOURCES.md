@@ -43,9 +43,19 @@ The licence of a UD treebank is the statement of its authors. The text comes fro
 | `written` | The word as the sentence has it, without the punctuation around it. |
 | `spoken` | The lower-case word that a Dutch reader says. |
 | `reading` | The reading in the notation of the dictionary. ` \| ` separates variants. ` + ` separates parts. |
+| `match` | What the reading covers: `full`, `stem`, `parts` or `unknown`. |
 | `source` | `INT`, `nl.wiktionary`, `en.wiktionary` or `parts`. |
 | `address` | The INT headword, the Wiktionary page, or the headwords of the parts. |
 | `note` | The choice that was made, if there is one. |
+
+Values of `match`:
+
+- `full`: the reading is the whole spoken word. It can lack a final `-n`.
+- `stem`: the reading is the headword or another form. The ending differs. A form is also `stem` when the word does not contain the infinitive ending of the reading.
+- `parts`: the reading holds the readings of the parts. It has no stress for the whole word.
+- `unknown`: no source has a reading.
+
+A scorer compares only `full` rows as words.
 
 | Source | URL | Licence, and where it is stated |
 | :--- | :--- | :--- |
@@ -57,14 +67,14 @@ A row with a Wiktionary reading keeps CC BY-SA 4.0 in a copy.
 
 Rules:
 
-- One row holds one spoken word. A number or a `+` sign gives the words that a newsreader says. These rows repeat `written`.
+- One row holds one spoken word. A number or a `+` sign gives the words that a newsreader says. These rows repeat `written`. The two rows of `SSN/TIN` repeat it too.
 - A letter word gives one row with the note `letters`.
-- A reading is a copy. Notation, stress marks and syllable dots stay as the dictionary prints them.
+- A reading is a copy. Notation, stress marks and syllable dots stay as the dictionary prints them. Some Wiktionary readings write stress with an ASCII apostrophe.
 - The sources have this order: INT, Dutch Wiktionary, English Wiktionary. The first source with a reading wins.
 - A homograph gets the reading that the sentence needs. The note says why.
 - A small word such as `de` or `het` gets its dictionary form. A scorer must accept its weak forms.
-- An inflected form with no reading gets the reading of its headword. The note names the headword and the ending. Such a reading does not include the ending.
-- A compound with no reading gets `parts`: the readings of its parts. It gives no stress for the whole word.
+- An inflected form with no reading gets the reading of its headword. The note names the headword and the ending.
+- A compound with no reading gets the source `parts`: the readings of its parts.
 - A word with no source gets `UNKNOWN`.
 
 ## Selection
