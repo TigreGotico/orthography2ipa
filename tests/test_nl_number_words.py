@@ -1,4 +1,4 @@
-"""Dutch number words read as unit, en and ten. Sounds: INT, en.wiktionary and nl.wiktionary, as the rules cite. Stress: INT and ANS §1.6.5.5; nl.wiktionary stresses the last part of honderdacht."""
+"""Dutch number words read as unit, en and ten. Sounds: INT, en.wiktionary and nl.wiktionary, as the rules cite. Stress: INT; ANS §1.6.5.5 gives both above 100, and nl.wiktionary stresses the last part of honderdacht."""
 import pytest
 
 from orthography2ipa import G2P
