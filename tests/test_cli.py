@@ -139,14 +139,15 @@ def test_transcribe_names_each_faulty_lexicon_row(tmp_path, capsys):
     from orthography2ipa.cli import main
 
     path = tmp_path / "bad.tsv"
-    path.write_text("\ufeffcasa\tkˈazɐ\nsol t\nlua\t\nMar\tmˈaɾ\n", encoding="utf-8")
+    path.write_text("\ufeffcasa\tkˈazɐ\nsol t\nlua\t\nMar\tm aɾ\npé \tpˈɛ\n", encoding="utf-8")
     main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
     out, err = capsys.readouterr()
     assert out.strip() == "/kˈazɐ/"
     assert err.splitlines() == [
         f"{path}:2: expected 'word<TAB>ipa', got 1 fields",
         f"{path}:3: empty word or IPA",
-        f"{path}:4: word not lowercase: 'Mar'",
+        f"{path}:4: word not lowercase: 'Mar'; IPA not NFC / not IPA-only: 'm aɾ'",
+        f"{path}:5: space beside the word: 'pé '",
     ]
 
 
@@ -154,7 +155,7 @@ def test_transcribe_gives_the_number_of_the_other_faulty_rows(tmp_path, capsys):
     from orthography2ipa.cli import main
 
     path = tmp_path / "bad.tsv"
-    path.write_text("sol t\n" * 25, encoding="utf-8")
+    path.write_text("Sol\ts l\n" * 25, encoding="utf-8")
     main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
     err = capsys.readouterr().err.splitlines()
     assert len(err) == 11
@@ -168,3 +169,21 @@ def test_transcribe_with_an_empty_lexicon_path_fails(capsys):
         main(["transcribe", "pt-PT", "casa", "--lexicon", ""])
     assert failure.value.code == 1
     assert "Cannot read the lexicon" in capsys.readouterr().err
+
+
+def test_transcribe_with_a_hub_lexicon_and_no_hub_package_fails(monkeypatch, capsys):
+    from orthography2ipa.cli import main
+
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)
+    with pytest.raises(SystemExit) as failure:
+        main(["transcribe", "pt-PT", "casa", "--lexicon", "hf://owner/repo/pt-PT.tsv"])
+    assert failure.value.code == 1
+    assert "Cannot read the lexicon" in capsys.readouterr().err
+
+
+def test_load_lexicon_skips_a_byte_order_mark(tmp_path):
+    from orthography2ipa import load_lexicon
+
+    path = tmp_path / "bom.tsv"
+    path.write_text("\ufeffcasa\tkˈazɐ\n", encoding="utf-8")
+    assert load_lexicon(path) == {"casa": "kˈazɐ"}

@@ -17,7 +17,7 @@ import sys
 from typing import Dict, List, Optional, Tuple
 
 #: Faulty lexicon rows that ``transcribe --lexicon`` prints, before it gives only their number.
-_SHOWN_PROBLEMS = 10
+_SHOWN_ROWS = 10
 
 
 def _language_counts() -> Tuple[int, int]:
@@ -253,11 +253,13 @@ def _read_lexicon(source: str) -> Dict[str, str]:
     from orthography2ipa.lexicon import parse_lexicon_text, resolve_lexicon_source, validate_lexicon_text
 
     text = resolve_lexicon_source(source).read_text(encoding="utf-8-sig")
-    problems = validate_lexicon_text(text)
-    for line, reason in problems[:_SHOWN_PROBLEMS]:
-        print(f"{source}:{line}: {reason}", file=sys.stderr)
-    if len(problems) > _SHOWN_PROBLEMS:
-        print(f"{source}: {len(problems) - _SHOWN_PROBLEMS} more faulty rows", file=sys.stderr)
+    faulty: Dict[int, List[str]] = {}
+    for line, reason in validate_lexicon_text(text):
+        faulty.setdefault(line, []).append(reason)
+    for line, reasons in list(faulty.items())[:_SHOWN_ROWS]:
+        print(f"{source}:{line}: {'; '.join(reasons)}", file=sys.stderr)
+    if len(faulty) > _SHOWN_ROWS:
+        print(f"{source}: {len(faulty) - _SHOWN_ROWS} more faulty rows", file=sys.stderr)
     return parse_lexicon_text(text)
 
 

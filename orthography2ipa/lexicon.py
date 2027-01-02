@@ -350,7 +350,7 @@ def validate_lexicon_text(text: str) -> List[Tuple[int, str]]:
 
     - exactly one TAB (``word<TAB>ipa`` shape);
     - word and IPA both non-empty;
-    - word is NFC and lowercase (``word == word.lower()``);
+    - word is NFC and lowercase (``word == word.lower()``), with no space beside it;
     - IPA is NFC and contains only IPA characters (:func:`is_ipa_string`);
     - the word is not a duplicate of an earlier line.
 
@@ -371,6 +371,8 @@ def validate_lexicon_text(text: str) -> List[Tuple[int, str]]:
             continue
         if unicodedata.normalize("NFC", word) != word:
             problems.append((i, f"word not NFC-normalised: {word!r}"))
+        if word != word.strip():
+            problems.append((i, f"space beside the word: {word!r}"))
         if word != word.lower():
             problems.append((i, f"word not lowercase: {word!r}"))
         if not is_ipa_string(ipa):
