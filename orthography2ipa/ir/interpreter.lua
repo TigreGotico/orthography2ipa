@@ -745,7 +745,7 @@ function M.new(doc, donors)
   self.syll = ir.syllable or {}
   self._composition = ir.composition
   self._bounds_cache = {}
-  self._cached = {_bounds_cache = 0, _hiatus_cache = 0, _syll_cache = 0}
+  self._cached = {_bounds_cache = 0, _hiatus_cache = 0, _syll_cache = 0, _seg_cache = 0}
   self._allo = ir.allophony
   if ir.allophone_map ~= nil then
     self._allophone_map = {}
@@ -757,7 +757,7 @@ function M.new(doc, donors)
   self._tilde = ir.beam.tilde
   self._hiatus_cache = {}
   self._syll_cache = {}
-  self._seg_cache = setmetatable({}, {__mode = "k"})
+  self._seg_cache = {}
   self._cliticless = setof(T(self.stress) and self.stress.cliticless or {})
   if T(self.stress) then
     self._stress_words = {}
@@ -958,11 +958,22 @@ end
 
 -- ─── segmentation (primitive 11) ───────────────────────────────────────────
 
+-- The most results that one cache keeps. A full cache starts again, so the memory of a long process has a bound.
+local CACHE_SIZE = 16384
+
+function P:_remember(cache, key, value)
+  if self._cached[cache] >= CACHE_SIZE then
+    self[cache] = {}
+    self._cached[cache] = 0
+  end
+  self[cache][key] = value
+  self._cached[cache] = self._cached[cache] + 1
+end
+
 function P:segment(ipa, atoms)
   atoms = atoms or self._no_atoms
   local cache = self._seg_cache[atoms]
-  if not cache then cache = {}; self._seg_cache[atoms] = cache end
-  local hit = cache[ipa]
+  local hit = cache and cache[ipa]
   if hit then return lsl(hit) end
   local segments = {}
   local i, n = 0, slen(ipa)
@@ -982,7 +993,12 @@ function P:segment(ipa, atoms)
     segments[#segments + 1] = seg
     i = i + slen(seg)
   end
-  cache[ipa] = segments
+  if self._cached._seg_cache >= CACHE_SIZE then
+    self._seg_cache, self._cached._seg_cache = {}, 0
+  end
+  if not self._seg_cache[atoms] then self._seg_cache[atoms] = {} end
+  self._seg_cache[atoms][ipa] = segments
+  self._cached._seg_cache = self._cached._seg_cache + 1
   return lsl(segments)
 end
 
@@ -1281,18 +1297,6 @@ function P:_backoff(text, pos, gkey, tokens)
     end
   end
   return gkey
-end
-
--- The most results that one cache keeps. A full cache starts again, so the memory of a long process has a bound.
-local CACHE_SIZE = 16384
-
-function P:_remember(cache, key, value)
-  if self._cached[cache] >= CACHE_SIZE then
-    self[cache] = {}
-    self._cached[cache] = 0
-  end
-  self[cache][key] = value
-  self._cached[cache] = self._cached[cache] + 1
 end
 
 function P:_hiatus_prefix(text, pos, gkey)

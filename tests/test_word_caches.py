@@ -36,3 +36,9 @@ def test_lua_has_the_same_bound():
     lua = Path(interpreter.__file__).with_name("interpreter.lua").read_text(encoding="utf-8")
     assert int(re.search(r"^local CACHE_SIZE = (\d+)$", lua, re.M).group(1)) == interpreter._CACHE_SIZE
     assert not re.findall(r"self\._(?:bounds|hiatus|syll)_cache\[\w+\] = ", lua)
+
+
+def test_python_stores_in_a_word_cache_only_through_remember():
+    source = Path(interpreter.__file__).read_text(encoding="utf-8")
+    assert not re.findall(rf"self\.(?:{'|'.join(CACHES)})\[[^\]]+\] = ", source)
+    assert {name for name in CACHES if f"remember(self.{name}, " in source} == set(CACHES)
