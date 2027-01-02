@@ -1,8 +1,8 @@
 # Sentences
 
 <!-- agent-hint
-covers: the source, the licence and the selection of the sentences in `benchmarks/sentences/`
-source: `benchmarks/sentences/*.tsv`
+covers: the source, the licence, the selection and the score of the sentences in `benchmarks/sentences/`
+source: `benchmarks/sentences/*.tsv`, `scripts/score_sentences.py`
 generated: no
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_snapshot_readings.py`
 see: `benchmarks/README.md`
@@ -76,6 +76,41 @@ Rules:
 - An inflected form with no reading gets the reading of its headword. The note names the headword and the ending.
 - A compound with no reading gets the source `parts`: the readings of its parts.
 - A word with no source gets `UNKNOWN`.
+
+## Score
+
+`scripts/score_sentences.py` compares the readings of `orthography2ipa` with each `<code>.gold.tsv`. It writes `benchmarks/results_sentences.json`.
+
+```bash
+PYTHONPATH=$PWD python scripts/score_sentences.py --write
+PYTHONPATH=$PWD python scripts/score_sentences.py --check
+```
+
+The script needs the package `o2i-lexicons`. `--write` writes the file. `--check` exits with code 1 when the file differs from a fresh run. A new version of `orthography2ipa` or of `o2i-lexicons` also makes a difference, because the file records both versions.
+
+### What is measured
+
+The scorer reads each `spoken` word of a `full` row alone, because the gold is the reading of the word alone. It does not read the sentence, so the score has no sandhi and no choice of a homograph from its context.
+
+It reads each word two times: with the packaged lexicon and fragments, and with the fragments only.
+
+For each language the file counts the words with the right sounds, with the right stress and with both. A word has the right sounds or stress when one variant of the gold agrees. It has both when one variant agrees on the two.
+
+The stress is the number of the stressed syllable. A word of one syllable always has the right stress. A gold with no stress mark in any variant states no stress, and each stress agrees with it.
+
+`words` holds each row of the gold in order. `wrong` lists the words that do not have both with the lexicon, the most frequent first.
+
+### What is not scored
+
+The rows with the match `stem`, `parts` and `unknown` are not scored. `not_scored` counts them by match.
+
+Secondary stress and syllable dots are not compared.
+
+### Folds
+
+`benchmarks/sentence_folds.json` holds the folds of each language. A fold makes two notations of one sound equal. It never makes two different sounds equal.
+
+Each fold is a regular expression `from`, a replacement `to` and a `reason`. The folds apply in order. A fold with `side` applies only to the gold (`gold`) or only to the reading of `orthography2ipa` (`ours`). A fold with `source` applies only to the rows of that source.
 
 ## Selection
 

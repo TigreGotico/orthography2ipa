@@ -1,0 +1,31 @@
+{
+ "nl-NL": [
+  {"from": "[/\\[\\]]", "to": "", "reason": "Slashes and square brackets enclose a reading."},
+  {"from": "\\.", "to": "", "reason": "INT prints syllable dots, as in /ˈʋɛrk.xeː.vər/."},
+  {"from": "'", "to": "ˈ", "reason": "Some Wiktionary readings write the stress mark as an ASCII apostrophe, as in 'ketərar."},
+  {"from": "ˌ", "to": "", "reason": "Only the main stress is compared."},
+  {"from": "[̯̝]", "to": "", "reason": "Narrow marks on a sound that the broad reading writes without them: ɛi̯, o̝ː."},
+  {"from": "ʔ", "to": "", "reason": "The glottal stop before a vowel is not a phoneme of Dutch: ˌsebeˈʔɛs."},
+  {"from": "[()]", "to": "", "side": "gold", "reason": "The dictionary brackets a sound that a speaker can leave out. The fold reads it as said."},
+  {"from": "w", "to": "ʋ", "side": "gold", "source": "nl.wiktionary", "reason": "Dutch Wiktionary writes w for the sound that INT writes ʋ: ˈwɛlkə."},
+  {"from": "ɱ(?=ˈ?[fv])", "to": "n", "side": "gold", "reason": "ɱ is the form of /n/ before f and v: ˈenəɱˌvɛiftəx."},
+  {"from": "[χɣ]", "to": "x", "reason": "One dorsal fricative of Netherlands Dutch: INT writes x and ɣ, Wiktionary also χ, and the spec writes χ."},
+  {"from": "ɦ", "to": "h", "reason": "The dictionaries write h for the breathy ɦ."},
+  {"from": "ɹ", "to": "r", "reason": "ɹ is the coda form of /r/."},
+  {"from": "[ʉɵ]", "to": "ʏ", "reason": "INT writes ʉ and Wiktionary ʏ or ɵ for the short vowel of ⟨u⟩."},
+  {"from": "ʌ[uʊ]", "to": "ɑu", "reason": "Two notations of the diphthong of ⟨ou⟩ and ⟨au⟩: /ˈblʌʊʋə/."},
+  {"from": "e[iᵊ]", "to": "eː", "side": "ours", "reason": "The spec writes the phone of /eː/: ei, and eᵊ before r. The dictionaries write the phoneme."},
+  {"from": "o[uᵊ]", "to": "oː", "side": "ours", "reason": "The spec writes the phone of /oː/: ou, and oᵊ before r."},
+  {"from": "ø[yᵊ]", "to": "øː", "side": "ours", "reason": "The spec writes the phone of /øː/: øy, and øᵊ before r."},
+  {"from": "e(?!ː|i)", "to": "eː", "side": "gold", "source": "nl.wiktionary", "reason": "Dutch Wiktionary writes no length, and a plain e is the long vowel: ˈpremis."},
+  {"from": "o(?!ː)", "to": "oː", "side": "gold", "source": "nl.wiktionary", "reason": "A plain o in Dutch Wiktionary is the long vowel: ɣəˈtont."},
+  {"from": "ø(?!ː)", "to": "øː", "side": "gold", "source": "nl.wiktionary", "reason": "A plain ø in Dutch Wiktionary is the long vowel."},
+  {"from": "a(?!ː)", "to": "aː", "side": "gold", "reason": "a is only the long vowel in Dutch, and the short one is ɑ. Dutch Wiktionary writes no length: ˈlatstə."},
+  {"from": "([iyu])ː", "to": "\\1", "reason": "Length does not separate two vowels for i, y and u. INT writes ˈniːt and Wiktionary ˈniwə."},
+  {"from": "(?<=[iy])(ˈ?)[jʋ](?=aː)", "to": "\\1", "side": "gold", "reason": "INT writes the glide between i or y and a following aː: /jaː.nyː.ˈʋaː.riː/, /ˈviː.jaː/."},
+  {"from": "yu(?![aɑeɛioɔuyʏœøəɪ])", "to": "yʋ", "side": "ours", "reason": "⟨uw⟩ at the end of a syllable: the spec writes yu, as Paardekooper (1987, p. XVIII) does, and INT writes yːʋ."},
+  {"from": "(?<=ɑu)ʋ", "to": "", "side": "gold", "reason": "The ⟨w⟩ of ⟨ouw⟩ and ⟨auw⟩ is the end of the diphthong. Paardekooper (1987, p. XVIII) transcribes no w there."},
+  {"from": "(?<=[uo])i", "to": "j", "reason": "Two notations of the glide that ends ⟨oei⟩ and ⟨ooi⟩: /ˈxruːj/."},
+  {"from": "ən$", "to": "ə", "reason": "A final -n after schwa is often not said, and a full reading can lack it: /ˈhɛ.bə/."}
+ ]
+}

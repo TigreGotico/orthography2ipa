@@ -1,0 +1,6009 @@
+{
+ "languages": {
+  "nl-NL": {
+   "not_scored": {
+    "parts": 14,
+    "stem": 34,
+    "unknown": 2
+   },
+   "scored": 615,
+   "with_lexicon": {
+    "both": 587,
+    "sounds": 598,
+    "stress": 598
+   },
+   "without_lexicon": {
+    "both": 577,
+    "sounds": 589,
+    "stress": 595
+   },
+   "words": [
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈkɔmt",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "komt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "y",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "yu",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈʋɛɹkχeivəɹ",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "werkgever",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "tɔt",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "tot",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ən",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈɔplɔsɪŋ",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "oplossing",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "də",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈɪndeilɪŋ",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "indeling",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "yu",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈɑudəɹsχɑpsfəɹlɔf",
+     "sentence_id": "nl-NL-001",
+     "sounds": true,
+     "spoken": "ouderschapsverlof",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈvrɛidɑχ",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "vrijdag",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈɑχt",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "acht",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "jaːnyˈaːri",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "januari",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 4,
+     "sentence_id": "nl-NL-002",
+     "spoken": "publiceert"
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ət",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈkps",
+     "sentence_id": "nl-NL-002",
+     "sounds": false,
+     "spoken": "cbs",
+     "stress": false
+    },
+    {
+     "match": "stem",
+     "n": 7,
+     "sentence_id": "nl-NL-002",
+     "spoken": "voorlopige"
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈsɛifəɹs",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "cijfers",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "də",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈstɛɹftə",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "sterfte",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈʋeik",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "week",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈeinənvɛiftəχ",
+     "sentence_id": "nl-NL-002",
+     "sounds": true,
+     "spoken": "eenenvijftig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈbɛinaː",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "bijna",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "də",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈɦɛlft",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "helft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "də",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "bəˈvɔlkɪŋ",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "bevolking",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 7,
+     "sentence_id": "nl-NL-003",
+     "spoken": "bestelde"
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈmaːltɛidən",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "maaltijden",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ən",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "rɛstoᵊˈrɑnt",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "restaurant",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈfɑstfoutkeitən",
+     "sentence_id": "nl-NL-003",
+     "sounds": false,
+     "spoken": "fastfoodketen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-003",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈkaːtəraːɹ",
+     "sentence_id": "nl-NL-003",
+     "sounds": false,
+     "spoken": "cateraar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈklɛin",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "klein",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈχeimis",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "chemisch",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈɑfɑl",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "afval",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈkaː",
+     "sentence_id": "nl-NL-004",
+     "sounds": false,
+     "spoken": "kca",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "kʏnt",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "kunt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "y",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈɪnleivərən",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "inleveren",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ən",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 10,
+     "sentence_id": "nl-NL-004",
+     "spoken": "gemeentedepot"
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈχeimoukɑɹ",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "chemokar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-004",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 13,
+     "sentence_id": "nl-NL-004",
+     "spoken": "kca-depot"
+    },
+    {
+     "match": "unknown",
+     "n": 1,
+     "sentence_id": "nl-NL-005",
+     "spoken": "vergeleken"
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ət",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈdɛɹdə",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "derde",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "kʋɑɹˈtaːl",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "kwartaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈvoᵊrəχ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "vorig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈjaːɹ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "jaar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈlɑχ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "lag",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ət",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 12,
+     "sentence_id": "nl-NL-005",
+     "spoken": "nareizigers"
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ɦɛtˈsɛlvdə",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "hetzelfde",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "kʋɑɹˈtaːl",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "kwartaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ˈjaːɹ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "jaar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "ˈneiχənɛntʋɪntəχ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "negenentwintig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 20,
+     "ours": "ˈlaːχəɹ",
+     "sentence_id": "nl-NL-005",
+     "sounds": true,
+     "spoken": "lager",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈtʋei",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "twee",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "χəˈmeintən",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "gemeenten",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ət",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 6,
+     "sentence_id": "nl-NL-006",
+     "spoken": "hoogste"
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈaːndeil",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "aandeel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "mɪljouˈnɛːɹs",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "miljonairs",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈlɪχən",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "liggen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈnoᵊɹtɦɔlɑnt",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "noord-holland",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈblumədaːl",
+     "sentence_id": "nl-NL-006",
+     "sounds": false,
+     "spoken": "bloemendaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈlaːrən",
+     "sentence_id": "nl-NL-006",
+     "sounds": true,
+     "spoken": "laren",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ət",
+     "sentence_id": "nl-NL-007",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈɦɑndəlstəkɔɹt",
+     "sentence_id": "nl-NL-007",
+     "sounds": true,
+     "spoken": "handelstekort",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-007",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈrʏslɑnt",
+     "sentence_id": "nl-NL-007",
+     "sounds": true,
+     "spoken": "rusland",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 5,
+     "sentence_id": "nl-NL-007",
+     "spoken": "daalde"
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ət",
+     "sentence_id": "nl-NL-007",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 7,
+     "sentence_id": "nl-NL-007",
+     "spoken": "sterkst"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈdoᵊɹχaːns",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "doorgaans",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈlɪχt",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "ligt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "vəɹˈɦɑudɪŋ",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "verhouding",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈtʏsən",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "tussen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈɦɔndəɹtfiːɹ",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "honderdvier",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈɦɔndəɹtfɛif",
+     "sentence_id": "nl-NL-008",
+     "sounds": true,
+     "spoken": "honderdvijf",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "də",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "touˈtaːlə",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "totale",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "bəˈvɔlkɪŋ",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "bevolking",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈleiftɛit",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "leeftijd",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈaːndeil",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "aandeel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈneiχəntin",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "negentien",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-009",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈvɛifəndɛɹtəχ",
+     "sentence_id": "nl-NL-010",
+     "sounds": false,
+     "spoken": "vijfendertig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈkɔχt",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "kocht",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "myˈzik",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "muziek",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈviaː",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "via",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ən",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 7,
+     "sentence_id": "nl-NL-010",
+     "spoken": "streamingsdienst"
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈdɑunlout",
+     "sentence_id": "nl-NL-010",
+     "sounds": false,
+     "spoken": "download",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ən",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "aːbɔnəˈmɛnt",
+     "sentence_id": "nl-NL-010",
+     "sounds": false,
+     "spoken": "abonnement",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈɪntəɹnɛt",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "internet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 15,
+     "sentence_id": "nl-NL-010",
+     "spoken": "mobiele"
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "teiləˈfoun",
+     "sentence_id": "nl-NL-010",
+     "sounds": true,
+     "spoken": "telefoon",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈtʋei",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "twee",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈmaːɹt",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "maart",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 4,
+     "sentence_id": "nl-NL-011",
+     "spoken": "publiceert"
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ət",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈkps",
+     "sentence_id": "nl-NL-011",
+     "sounds": false,
+     "spoken": "cbs",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ən",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈniʋə",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "nieuwe",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈʏbdeit",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "update",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈɔndəɹzuk",
+     "sentence_id": "nl-NL-011",
+     "sounds": true,
+     "spoken": "onderzoek",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "χəˈmeintə",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "gemeente",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 3,
+     "sentence_id": "nl-NL-012",
+     "spoken": "controleert"
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "y",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "aːn",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "aan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈɛis",
+     "sentence_id": "nl-NL-012",
+     "sounds": true,
+     "spoken": "eis",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-012",
+     "spoken": "voldoet"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈouk",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "ook",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "zɛin",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "zijn",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɛɹ",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "er",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "doᵊɹ",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "door",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɪntəɹnaːtʃouˈnaːlə",
+     "sentence_id": "nl-NL-013",
+     "sounds": false,
+     "spoken": "internationale",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 6,
+     "sentence_id": "nl-NL-013",
+     "spoken": "ontwikkelingen"
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈɔndəɹdeilən",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "onderdelen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈtuχəvuχt",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "toegevoegd",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "aːn",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "aan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ət",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "prouˈχrɑmaː",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "programma",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "də",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈtɔp",
+     "sentence_id": "nl-NL-013",
+     "sounds": true,
+     "spoken": "top",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "sɪnts",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "sinds",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "də",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈlaːtstə",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "laatste",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈʋeik",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "week",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "feibryˈaːri",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "februari",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈʋeik",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "week",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈɑχt",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "acht",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈlɑχ",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "lag",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "də",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈstɛɹftə",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "sterfte",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈχrup",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "groep",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈsteits",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "steeds",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈɔndəɹ",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "onder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "də",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "vəɹˈʋɑχtə",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "verwachte",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "ˈstɛɹftə",
+     "sentence_id": "nl-NL-014",
+     "sounds": true,
+     "spoken": "sterfte",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-015",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈχaːt",
+     "sentence_id": "nl-NL-015",
+     "sounds": true,
+     "spoken": "gaat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-015",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈbaːzɪs",
+     "sentence_id": "nl-NL-015",
+     "sounds": false,
+     "spoken": "basis",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-015",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "vəɹˈtrɑuən",
+     "sentence_id": "nl-NL-015",
+     "sounds": true,
+     "spoken": "vertrouwen",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 1,
+     "sentence_id": "nl-NL-016",
+     "spoken": "algemene"
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈbɛistɑnt",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "bijstand",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ɛɹ",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "er",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɑls",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "als",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "y",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "χəˈnuχ",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "genoeg",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈχɛlt",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "geld",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈɪŋkoumən",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "inkomen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "vəɹˈmouχən",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "vermogen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɦeift",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "heeft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ɔm",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "om",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "yu",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ˈleivəsɔndəɹɦɑut",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "levensonderhoud",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "tə",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "te",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "voᵊɹˈzin",
+     "sentence_id": "nl-NL-016",
+     "sounds": true,
+     "spoken": "voorzien",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "dɑt",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "dat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ən",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈɪmbrøyk",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "inbreuk",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "yu",
+     "sentence_id": "nl-NL-017",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 7,
+     "sentence_id": "nl-NL-017",
+     "spoken": "intellectuele-eigendomsrecht"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "rəlaːˈtif",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "relatief",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "χəˈzin",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "gezien",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ʋɛɹdən",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "werden",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ɛɹ",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "er",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "feibryˈaːri",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "februari",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "də",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 8,
+     "sentence_id": "nl-NL-018",
+     "spoken": "meeste"
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-018",
+     "spoken": "faillissementen"
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈœytχəsproukən",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "uitgesproken",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "də",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɪndʏsˈtri",
+     "sentence_id": "nl-NL-018",
+     "sounds": true,
+     "spoken": "industrie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "bəˈkɛik",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "bekijk",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "də",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 3,
+     "sentence_id": "nl-NL-019",
+     "spoken": "actuele"
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "bəˈdraːχən",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "bedragen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ət",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "souˈʃaːl",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "sociaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈminimʏm",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "minimum",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "də",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈʋɛpsɑjt",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "website",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-019",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈyuf",
+     "sentence_id": "nl-NL-019",
+     "sounds": false,
+     "spoken": "uwv",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈsχoul",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "school",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "kɑn",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "kan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈɦiːɹvoᵊɹ",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "hiervoor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "kɔnˈtɑkt",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "contact",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈɔpneimən",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "opnemen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "də",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈaːmbidəɹs",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "aanbieders",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "də",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈtutsən",
+     "sentence_id": "nl-NL-020",
+     "sounds": true,
+     "spoken": "toetsen",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 1,
+     "sentence_id": "nl-NL-021",
+     "spoken": "gehandicaptenparkeerplaatsen"
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ən",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "mɑksiˈmaːl",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "maximaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈyːrən",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "uren",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈɦuvən",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "hoeven",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈχein",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "geen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈblɑuə",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "blauwe",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈstreip",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "streep",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "tə",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "te",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɦɛbən",
+     "sentence_id": "nl-NL-021",
+     "sounds": true,
+     "spoken": "hebben",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "vəɹˈsχɪlən",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "verschillen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "təˈvreidəɦɛit",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "tevredenheid",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 7,
+     "sentence_id": "nl-NL-022",
+     "spoken": "financiële"
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "sityˈaːtsi",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "situatie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈtʏsən",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "tussen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈɦœysɦɑudəns",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "huishoudens",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈɦɑŋən",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "hangen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈsaːmən",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "samen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ət",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈɪŋkouməsnivou",
+     "sentence_id": "nl-NL-022",
+     "sounds": true,
+     "spoken": "inkomensniveau",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈdaːrɔm",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "daarom",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ʋɔɹdən",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "worden",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "χəˈmeintən",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "gemeenten",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ən",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 8,
+     "sentence_id": "nl-NL-023",
+     "spoken": "detailaspecten"
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈbreidə",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "brede",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈʋɛlvaːɹt",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "welvaart",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "χəˈtount",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "getoond",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "də",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈmounitɔɹ",
+     "sentence_id": "nl-NL-023",
+     "sounds": true,
+     "spoken": "monitor",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 1,
+     "sentence_id": "nl-NL-024",
+     "spoken": "meldingen"
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "də",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "kʋaːliˈtɛit",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "kwaliteit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈzɔɹχ",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "zorg",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "kʏnt",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "kunt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "y",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈdun",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "doen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ət",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈlɑndələk",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "landelijk",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈmɛltpʏnt",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "meldpunt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈzɔɹχ",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "zorg",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "də",
+     "sentence_id": "nl-NL-024",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 18,
+     "sentence_id": "nl-NL-024",
+     "spoken": "igj"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈouvəɹɦɛit",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "overheid",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈpɑst",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "past",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "zouˈdundə",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "zodoende",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "də",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈχrɔntslɑχ",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "grondslag",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "də",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈpreimis",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "premies",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ət",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "taːˈrif",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "tarief",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "aːn",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "aan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "də",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈχrui",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "groei",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "də",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "ˈœytχaːvən",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "uitgaven",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 20,
+     "ours": "aːn",
+     "sentence_id": "nl-NL-025",
+     "sounds": true,
+     "spoken": "aan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɛɹ",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "er",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ʋaːrən",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "waren",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈtʋeidœyzənt",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "tweeduizend",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈviːrɛntʋɪntəχ",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "vierentwintig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈʋɛl",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "wel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈmeᵊɹ",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "meer",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 8,
+     "sentence_id": "nl-NL-026",
+     "spoken": "museumbezoeken"
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ən",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈmysøymkaːɹt",
+     "sentence_id": "nl-NL-026",
+     "sounds": false,
+     "spoken": "museumkaart",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈplʏs",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "plus",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈtʋei",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "twee",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-026",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "yu",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "χəˈmeintə",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "gemeente",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 3,
+     "sentence_id": "nl-NL-027",
+     "spoken": "bepaalt"
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈɦu",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "hoe",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "zɛi",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "zij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈʋaːɹdə",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "waarde",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "yu",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈʋounɪŋ",
+     "sentence_id": "nl-NL-027",
+     "sounds": true,
+     "spoken": "woning",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 11,
+     "sentence_id": "nl-NL-027",
+     "spoken": "vaststelt"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 2,
+     "sentence_id": "nl-NL-028",
+     "spoken": "leeftijdsafbakening"
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈdi",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "die",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ət",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈkps",
+     "sentence_id": "nl-NL-028",
+     "sounds": false,
+     "spoken": "cbs",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "daːɹˈbɛi",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "daarbij",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 7,
+     "sentence_id": "nl-NL-028",
+     "spoken": "hanteert"
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ɪntəɹnɑtʃouˈnaːl",
+     "sentence_id": "nl-NL-028",
+     "sounds": true,
+     "spoken": "internationaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈɑfχəstəmt",
+     "sentence_id": "nl-NL-028",
+     "sounds": false,
+     "spoken": "afgestemd",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "kɑn",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "kan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɑls",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "als",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "də",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "vəɹˈɦyːɹdəɹ",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "verhuurder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈɦyːɹ",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "huur",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈmeᵊɹ",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "meer",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-029",
+     "spoken": "verhoogt"
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "dɑn",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "dan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "mɑksiˈmaːl",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "maximaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈtuχəstaːn",
+     "sentence_id": "nl-NL-029",
+     "sounds": true,
+     "spoken": "toegestaan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈɦœysɦɑudəns",
+     "sentence_id": "nl-NL-030",
+     "sounds": true,
+     "spoken": "huishoudens",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "kʏnən",
+     "sentence_id": "nl-NL-030",
+     "sounds": true,
+     "spoken": "kunnen",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-030",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈmeᵊɹdərə",
+     "sentence_id": "nl-NL-030",
+     "sounds": true,
+     "spoken": "meerdere",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 5,
+     "sentence_id": "nl-NL-030",
+     "spoken": "schuldregistraties"
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈvoᵊɹkoumən",
+     "sentence_id": "nl-NL-030",
+     "sounds": true,
+     "spoken": "voorkomen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈlɛt",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "let",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 4,
+     "sentence_id": "nl-NL-031",
+     "spoken": "problemen"
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ən",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈproudʏkt",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "product",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "mut",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "moet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "də",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "vəɹˈkoupəɹ",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "verkoper",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ən",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈɔplɔsɪŋ",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "oplossing",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈzɔɹχən",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "zorgen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "də",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "fɑbriˈkɑnt",
+     "sentence_id": "nl-NL-031",
+     "sounds": true,
+     "spoken": "fabrikant",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "y",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "mut",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "moet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "aːn",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "aan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ən",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈvoᵊɹʋaːɹdən",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "voorwaarden",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "vɔlˈdun",
+     "sentence_id": "nl-NL-032",
+     "sounds": true,
+     "spoken": "voldoen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈbɑŋkən",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "banken",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɦɛbən",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "hebben",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈtuχəzɛχt",
+     "sentence_id": "nl-NL-033",
+     "sounds": false,
+     "spoken": "toegezegd",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "dɑt",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "dat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "zɛi",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "zij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈtʋeidœyzənt",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "tweeduizend",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈeinɛntʋɪntəχ",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "eenentwintig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈχein",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "geen",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 11,
+     "sentence_id": "nl-NL-033",
+     "spoken": "rekeningen"
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "bəˈɛindəχən",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "beëindigen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ət",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ɔndˈbreikən",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "ontbreken",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ən",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 18,
+     "sentence_id": "nl-NL-033",
+     "spoken": "ssn"
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "ˈtɪn",
+     "sentence_id": "nl-NL-033",
+     "sounds": true,
+     "spoken": "tin",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ət",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈmaːkt",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "maakt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈdeizə",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "deze",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈvraːχəlɛist",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "vragenlijst",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "œyt",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "uit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈʋɛlkə",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "welke",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "bəˈpɛɹkɪŋ",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "beperking",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "y",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ɦeift",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "heeft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈɦu",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "hoe",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈdi",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "die",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ɔntˈstaːn",
+     "sentence_id": "nl-NL-034",
+     "sounds": true,
+     "spoken": "ontstaan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "voᵊˈrɑl",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "vooral",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈtɛidəns",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "tijdens",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "də",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈeᵊɹstə",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "eerste",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈχɔlf",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "golf",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "də",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "koᵊˈrounaːpɑndeimi",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "coronapandemie",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-035",
+     "spoken": "daalde"
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ət",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-035",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 12,
+     "sentence_id": "nl-NL-035",
+     "spoken": "huwelijkssluitingen"
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈidəɹ",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "ieder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈkɪnt",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "kind",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈtʏsən",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "tussen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈvɛif",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "vijf",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈzɛstin",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "zestien",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈjaːɹ",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "jaar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "mut",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "moet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "naːɹ",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "naar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈsχoul",
+     "sentence_id": "nl-NL-036",
+     "sounds": true,
+     "spoken": "school",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "prousəˈdyːrəs",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "procedures",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈdi",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "die",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "zɛin",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "zijn",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 5,
+     "sentence_id": "nl-NL-037",
+     "spoken": "gestart"
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ən",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "vəɹˈzuksχrɪft",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "verzoekschrift",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈɦeit",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "heet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "də",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈɑndərə",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "andere",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "pɑɹˈtɛi",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "partij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "də",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "vəɹˈʋeᵊɹdəɹ",
+     "sentence_id": "nl-NL-037",
+     "sounds": true,
+     "spoken": "verweerder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "y",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "mut",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "moet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "dɑn",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "dan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈʋɛl",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "wel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈaːntounən",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "aantonen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "dɑt",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "dat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "y",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "doᵊɹ",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "door",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "də",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "bəˈslɪsɪŋ",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "beslissing",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈsχaːdə",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "schade",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈlɛit",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "lijdt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈɦu",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "hoe",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈχrout",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "groot",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈdi",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "die",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ˈsχaːdə",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "schade",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-038",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "bɛi",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "bij",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈtʋei",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "twee",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 3,
+     "sentence_id": "nl-NL-039",
+     "spoken": "goederencategorieën"
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈkleidɪŋ",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "kleding",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈbrout",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "brood",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 8,
+     "sentence_id": "nl-NL-039",
+     "spoken": "bakkerijproducten"
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-039",
+     "spoken": "domineert"
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "də",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 11,
+     "sentence_id": "nl-NL-039",
+     "spoken": "binnenlandse"
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈɑfsɛt",
+     "sentence_id": "nl-NL-039",
+     "sounds": true,
+     "spoken": "afzet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈmeᵊɹ",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "meer",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ɪnfɔɹˈmaːtsi",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "informatie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈɦiːrouvəɹ",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "hierover",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈvɪnt",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "vind",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "jə",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "je",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈvaːk",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "vaak",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "də",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈʋɛpsɑjt",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "website",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "də",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "χəˈmeintə",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "gemeente",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "jɑu",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "jouw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈkøyzə",
+     "sentence_id": "nl-NL-040",
+     "sounds": true,
+     "spoken": "keuze",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 1,
+     "sentence_id": "nl-NL-041",
+     "spoken": "verandert"
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "yu",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "vəɹˈɦyːɹdəɹ",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "verhuurder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "də",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈsʏɹvəs",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "service",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "voᵊɹ",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "voor",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ən",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈaːntɑl",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "aantal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ˈɦyːɹdəɹs",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "huurders",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "təχəˈlɛikəɹtɛit",
+     "sentence_id": "nl-NL-041",
+     "sounds": true,
+     "spoken": "tegelijkertijd",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈɦɛlft",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "helft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ɦɛn",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "hen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɔntˈfɪŋ",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "ontving",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ən",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈœytkeᵊrɪŋ",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "uitkering",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "pɛnˈʃun",
+     "sentence_id": "nl-NL-042",
+     "sounds": true,
+     "spoken": "pensioen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈdɪt",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "dit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈɛχtəɹ",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "echter",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ət",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈeinəχə",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "enige",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "vəɹˈsχɪl",
+     "sentence_id": "nl-NL-043",
+     "sounds": true,
+     "spoken": "verschil",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈnoᵊɹtɦɔlɑnt",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "noord-holland",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈveᵊɹtin",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "veertien",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈdœyzənt",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "duizend",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈnoᵊɹdbraːbɑnt",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "noord-brabant",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈtʋaːlf",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "twaalf",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈdœyzənt",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "duizend",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ʋɛɹdən",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "werden",
+     "stress": false
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈouk",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "ook",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈveil",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "veel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈʋounɪŋən",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "woningen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "χəˈbɑut",
+     "sentence_id": "nl-NL-044",
+     "sounds": true,
+     "spoken": "gebouwd",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 1,
+     "sentence_id": "nl-NL-045",
+     "spoken": "belangrijke"
+    },
+    {
+     "match": "stem",
+     "n": 2,
+     "sentence_id": "nl-NL-045",
+     "spoken": "misdrijven"
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ˈdi",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "die",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈkʋaː",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "qua",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈaːntɑlən",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "aantallen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ˈmɪndəɹ",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "minder",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈvoᵊɹkoumən",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "voorkomen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ɛn",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "en",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "də",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈbʏɹχəɹ",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "burger",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈdoᵊɹχaːns",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "doorgaans",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈnit",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "niet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "diːˈrɛkt",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "direct",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "ˈraːkən",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "raken",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈblɛivən",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "blijven",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈɦiːɹ",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "hier",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ˈbœytən",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "buiten",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "bəˈsχɑuɪŋ",
+     "sentence_id": "nl-NL-045",
+     "sounds": true,
+     "spoken": "beschouwing",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "vəɹˈsχɪlt",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "verschilt",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "y",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈmeinɪŋ",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "mening",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "yu",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈʋɛɹkχeivəɹ",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "werkgever",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "yu",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈziktə",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "ziekte",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ɔf",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "of",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈouvəɹ",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "over",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "yu",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "uw",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "reiɪntəˈχraːtsi",
+     "sentence_id": "nl-NL-046",
+     "sounds": true,
+     "spoken": "re-integratie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɦeift",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "heeft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "y",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "u",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ən",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈkɪnt",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "kind",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "dɑt",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "dat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "naːɹ",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "naar",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈsχoul",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "school",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈχaːt",
+     "sentence_id": "nl-NL-047",
+     "sounds": true,
+     "spoken": "gaat",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "də",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 2,
+     "sentence_id": "nl-NL-048",
+     "spoken": "onlineomzet"
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈʋɪŋkəls",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "winkels",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ʋaːɹˈvɑn",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "waarvan",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "də",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ˈvɛɹkoup",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "verkoop",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈviaː",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "via",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "ət",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ˈɪntəɹnɛt",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "internet",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ən",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "parts",
+     "n": 12,
+     "sentence_id": "nl-NL-048",
+     "spoken": "nevenactiviteit"
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ɪs",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "is",
+     "stress": true
+    },
+    {
+     "match": "unknown",
+     "n": 14,
+     "sentence_id": "nl-NL-048",
+     "spoken": "multi-channelers"
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ʋɑs",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "was",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ˈvɛif",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "vijf",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "ˈkɔmaː",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "komma",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "ˈdri",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "drie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 19,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 20,
+     "ours": "ˈlaːχəɹ",
+     "sentence_id": "nl-NL-048",
+     "sounds": true,
+     "spoken": "lager",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ɔp",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "op",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ˈsaːbaː",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "saba",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ʋɑs",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "was",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "də",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ɪnˈflaːtsi",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "inflatie",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "ət",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈviːɹdə",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "vierde",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 9,
+     "ours": "kʋɑɹˈtaːl",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "kwartaal",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "ən",
+     "sentence_id": "nl-NL-049",
+     "sounds": false,
+     "spoken": "een",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ˈkɔmaː",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "komma",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "ˈneiχən",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "negen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "prouˈsɛnt",
+     "sentence_id": "nl-NL-049",
+     "sounds": true,
+     "spoken": "procent",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 1,
+     "ours": "ˈzou",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "zo",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 2,
+     "ours": "ɦeift",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "heeft",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 3,
+     "ours": "ɑmstəɹˈdɑm",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "amsterdam",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 4,
+     "ours": "ˈveil",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "veel",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 5,
+     "ours": "ˈχrɔnt",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "grond",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 6,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 7,
+     "ours": "bəˈzɪt",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "bezit",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 8,
+     "ours": "ˈʋɑt",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "wat",
+     "stress": true
+    },
+    {
+     "match": "stem",
+     "n": 9,
+     "sentence_id": "nl-NL-050",
+     "spoken": "samenhangt"
+    },
+    {
+     "match": "full",
+     "n": 10,
+     "ours": "mɛt",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "met",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 11,
+     "ours": "ət",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "het",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 12,
+     "ours": "veilˈvʏldəχ",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "veelvuldig",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 13,
+     "ours": "ˈvoᵊɹkoumən",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "voorkomen",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 14,
+     "ours": "vɑn",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "van",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 15,
+     "ours": "ˈɛɹfpɑχt",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "erfpacht",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 16,
+     "ours": "ɪn",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "in",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 17,
+     "ours": "də",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "de",
+     "stress": true
+    },
+    {
+     "match": "full",
+     "n": 18,
+     "ours": "χəˈmeintə",
+     "sentence_id": "nl-NL-050",
+     "sounds": true,
+     "spoken": "gemeente",
+     "stress": true
+    }
+   ],
+   "wrong": [
+    {
+     "count": 3,
+     "gold": "ˌsebeˈʔɛs",
+     "ours": "ˈkps",
+     "word": "cbs"
+    },
+    {
+     "count": 2,
+     "gold": "/ˈhɛ.bə/",
+     "ours": "ɦɛbən",
+     "word": "hebben"
+    },
+    {
+     "count": 2,
+     "gold": "ˈwɛrdə(n) | [ˈʋɛrdə(n)] | [ˈβ̞ɛrdə(n)] | [ˈwɛrdə(n)]",
+     "ours": "ʋɛɹdən",
+     "word": "werden"
+    },
+    {
+     "count": 1,
+     "gold": "/ɑ.bɔ.nə.ˈmɛnt/",
+     "ours": "aːbɔnəˈmɛnt",
+     "word": "abonnement"
+    },
+    {
+     "count": 1,
+     "gold": "ˈɑfxəstɛmt",
+     "ours": "ˈɑfχəstəmt",
+     "word": "afgestemd"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈbaː.zəs/",
+     "ours": "ˈbaːzɪs",
+     "word": "basis"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈblu.mə(n)ˌdaːl/",
+     "ours": "ˈblumədaːl",
+     "word": "bloemendaal"
+    },
+    {
+     "count": 1,
+     "gold": "'ketərar",
+     "ours": "ˈkaːtəraːɹ",
+     "word": "cateraar"
+    },
+    {
+     "count": 1,
+     "gold": "'dɔunlot",
+     "ours": "ˈdɑunlout",
+     "word": "download"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈeːn/",
+     "ours": "ən",
+     "word": "een"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈfɑst.fuːtˌkeː.tə(n)/",
+     "ours": "ˈfɑstfoutkeitən",
+     "word": "fastfoodketen"
+    },
+    {
+     "count": 1,
+     "gold": "ˌhɔndərtˈfir",
+     "ours": "ˈɦɔndəɹtfiːɹ",
+     "word": "honderdvier"
+    },
+    {
+     "count": 1,
+     "gold": "ˌhɔndərtˈfɛif",
+     "ours": "ˈɦɔndəɹtfɛif",
+     "word": "honderdvijf"
+    },
+    {
+     "count": 1,
+     "gold": "/ɪn.tər.nɑ.tʃoː.ˈnaː.lə/",
+     "ours": "ɪntəɹnaːtʃouˈnaːlə",
+     "word": "internationale"
+    },
+    {
+     "count": 1,
+     "gold": "ˌkaseˈʔa",
+     "ours": "ˈkaː",
+     "word": "kca"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈkʉ.nə/",
+     "ours": "kʏnən",
+     "word": "kunnen"
+    },
+    {
+     "count": 1,
+     "gold": "/myˈzeː.ʏmˌkaːrt/",
+     "ours": "ˈmysøymkaːɹt",
+     "word": "museumkaart"
+    },
+    {
+     "count": 1,
+     "gold": "nordˈbrabɑnt | /no̝ːrd.ˈbra.bɑnt/ | /noːrd.ˈbra.bɑnt/ | /ˌnoːrd.bra.bɑnd/",
+     "ours": "ˈnoᵊɹdbraːbɑnt",
+     "word": "noord-brabant"
+    },
+    {
+     "count": 1,
+     "gold": "proˈdʏkt",
+     "ours": "ˈproudʏkt",
+     "word": "product"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈtoɣəˌzɛxt/",
+     "ours": "ˈtuχəzɛχt",
+     "word": "toegezegd"
+    },
+    {
+     "count": 1,
+     "gold": "yweˈve",
+     "ours": "ˈyuf",
+     "word": "uwv"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈvɛif.ɛn.dɛr.təx/",
+     "ours": "ˈvɛifəndɛɹtəχ",
+     "word": "vijfendertig"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈʋaː.rə/",
+     "ours": "ʋaːrən",
+     "word": "waren"
+    },
+    {
+     "count": 1,
+     "gold": "/ˈʋɔr.də/",
+     "ours": "ʋɔɹdən",
+     "word": "worden"
+    }
+   ]
+  }
+ },
+ "versions": {
+  "o2i-lexicons": "0.20.3a1",
+  "orthography2ipa": "12.5.1a3"
+ }
+}
