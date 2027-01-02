@@ -9,7 +9,7 @@ see: `docs/languages/a-z.md`, `docs/specs/quality_tiers.md`, `orthography2ipa/da
 -->
 
 <!-- atlas:summary begin -->
-Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 31 sources and has 4 scored datasets.
+Dutch is a West Germanic language, written in the Latin script. Its code names Netherlands. The `nl-NL` spec is at the research tier. It cites 32 sources and has 4 scored datasets.
 <!-- atlas:summary end -->
 
 <!-- atlas:header begin -->
@@ -39,7 +39,7 @@ The notes of the spec file open with these words:
 
 > Standard Dutch (ABN / Algemeen Nederlands). ⟨g⟩ and ⟨ch⟩ are the voiceless uvular [χ].
 
-The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 31 works, from 1980 to 2026. [Sources](#sources) lists them. The spec file writes all 135 spellings of its letter table itself.
+The spec is at the [research](../specs/quality_tiers.md#research) tier, which asks for a cited description, with stress and a measured gold. It cites 32 works, from 1980 to 2026. [Sources](#sources) lists them. The spec file writes all 135 spellings of its letter table itself.
 
 The [spec file](../../orthography2ipa/data/nl-NL.json) holds the full notes, with the caveats of the spec.
 <!-- atlas:overview end -->
@@ -60,7 +60,7 @@ These specs name `nl-NL` as their parent. They are sorted by country, and a lect
 <!-- atlas:sources begin -->
 ## Sources
 
-The spec cites 31 works. 28 of them have a DOI or a URL. The spec file holds a note on what 13 of them support.
+The spec cites 32 works. 29 of them have a DOI or a URL. The spec file holds a note on what 14 of them support.
 
 1. <a id="src-gussenhoven1999"></a>Gussenhoven, C. (1999). *Dutch*. Cambridge University Press.
 2. <a id="src-vdHulst_ritter1999"></a>van der Hulst, H. & Ritter, N.A. (eds.) (1999). *The Syllable: Views and Facts*. Mouton de Gruyter.
@@ -93,6 +93,7 @@ The spec cites 31 works. 28 of them have a DOI or a URL. The spec file holds a n
 29. <a id="src-stroop2017"></a>Stroop, J. (2017). *‘Wij zeggen gewoon van Uitrecht’*. Neerlandistiek. [neerlandistiek.nl](https://neerlandistiek.nl/2017/08/wij-zeggen-gewoon-van-uitrecht)
 30. <a id="src-enwiktionary_nl"></a>Wiktionary contributors (2026). *Wiktionary, the free dictionary: Dutch entries*. Wikimedia Foundation. [en.wiktionary.org](https://en.wiktionary.org/wiki/Category:Dutch_numerals)
 31. <a id="src-nlwiktionary"></a>Wiktionary contributors (2026). *WikiWoordenboek*. Wikimedia Foundation. [nl.wiktionary.org](https://nl.wiktionary.org/wiki/honderdacht)
+32. <a id="src-ans_klemtoon_telwoorden"></a>Algemene Nederlandse Spraakkunst (2020). *Klemtoon in samengestelde telwoorden (§1.6.5.5)*. Instituut voor de Nederlandse Taal. [e-ans.ivdnt.org](https://e-ans.ivdnt.org/topics/pid/topic-15995722296708807)
 <!-- atlas:sources end -->
 
 <!-- atlas:datasets begin -->
