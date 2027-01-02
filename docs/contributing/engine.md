@@ -44,6 +44,20 @@ and that change is the violation being undone. Ask "is this how the language
 works?" and "can the architecture express it?". Do not ask whether the change
 lowers PER.
 
+## Compare the readings before and after a refactoring
+
+`scripts/snapshot_readings.py` reads 26,000 words in 26 languages and 1,800 sentences in six varieties. Write one file before the change and one after it, with the same `o2i-lexicons` installed:
+
+```bash
+PYTHONPATH=$PWD python scripts/snapshot_readings.py write before.tsv
+PYTHONPATH=$PWD python scripts/snapshot_readings.py write after.tsv
+PYTHONPATH=$PWD python scripts/snapshot_readings.py compare before.tsv after.tsv
+```
+
+`compare` prints each reading that differs and exits 1 when there is one. `write` compiles every spec again, because a cached spec can hide a change of the compiler.
+
+The set does not cover every spec or every rule field. Tone rules and inherent vowels, for example, occur in none of its languages. The [conformance vectors](../ir/vectors.md) hold cases for more fields, so run `python -I scripts/gen_ir_vectors.py --check` too.
+
 ## Add a capability
 
 1. Add the capability as a language-neutral predicate or rule field, such as

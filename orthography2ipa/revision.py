@@ -132,14 +132,19 @@ def _fingerprint(sources: Iterable[Tuple[str, bytes]]) -> str:
     return digest.hexdigest()
 
 
+def _package_source(package) -> bytes:
+    """The source of every module under the directory *package*, in name order."""
+    return b"".join(_package_source(entry) if entry.is_dir() else entry.read_bytes()
+                    for entry in sorted(package.iterdir(), key=lambda entry: entry.name)
+                    if entry.is_dir() or entry.name.endswith(".py"))
+
+
 def _module_source(name: str) -> bytes:
     """The source of module *name*, or of every module of package *name* in name order."""
     root = files("orthography2ipa")
     try:
         if (root / name).is_dir():
-            return b"".join((root / name / f).read_bytes()
-                            for f in sorted(p.name for p in (root / name).iterdir()
-                                            if p.name.endswith(".py")))
+            return _package_source(root / name)
         return (root / f"{name}.py").read_bytes()
     except OSError as e:
         raise EngineSourceUnavailable(
