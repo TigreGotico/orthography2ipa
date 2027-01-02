@@ -105,7 +105,6 @@ Files are named `{code}.json` where `code` is the primary BCP-47 language code.
 | `doubled_letters_geminate`  | bool   | no       | Two identical adjacent consonant letters spell one long segment, so an allophone rule cannot rewrite one half (default `true`). Set `false` for a consonant-skeleton transliteration such as Egyptological ⟨bbr⟩, where the two letters are two consonants. |
 | `constrain_onsets`          | bool   | no       | Limit the syllabifier's maximal onset to the onset shapes in `orthography2ipa.stress` (default `false`). These shapes fit Germanic and Romance. Do not set it for a language with other onsets, such as Greek ⟨κτ σμ⟩. Inherited along `graphemes_base`. A spec states `false` to opt out. |
 | `allophone_passes`          | int    | no       | How many times the `allophone_rules` pass runs (default `1`). Each extra pass reads the previous pass's output, so one rule can feed another: pt-BR ⟨estes⟩ raises its final vowel to [i] and then affricates the /t/. Not inherited. |
-| `plugins`                   | object | no       | Deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. The plugin to use for a pipeline stage, keyed by stage (`normalize`, `stress`, `rescore`, `sandhi`) and naming an entry point: `{"sandhi": "arbtok"}`. A named plugin that is not installed raises `MissingPlugin`. No shipped spec declares it. The `Pipeline` field of a stage overrides the plugin named here. The deprecated `G2P(code, plugins=...)` takes the same mapping. See `orthography2ipa/plugins.py`. |
 | `iso639_3`                  | string | no       | ISO 639-3 three-letter code for cross-referencing |
 | `sandhi_rules`              | array  | no       | Cross-word-boundary phonological rules       |
 | `drop_sandhi`               | array  | no       | Ids of inherited `sandhi_rules` that the spec does not apply. Its children inherit the list without them. An id that names no inherited rule raises `ValueError` at load. Example: a colloquial Arabic root drops the MSA rule `AR_HAMZAT_WASL_WORD`. |
@@ -526,7 +525,7 @@ states its whole block, and its `notes` say how it differs.
 | `compound_first_parts` | object of string to integer | no | Words that begin a compound, each with its stressed syllable counted from the start: Dutch `{"machine": 2}` gives *machinebouw* the stress of *machine*, also when `compound_parts` does not list *bouw*. Tested after `stress_words` and `marked_vowels` and before `compound_parts`. The longest word applies, and it must leave three letters or more, with a vowel letter. A second part of `compound_parts` does not begin inside that word. The list holds words, so it belongs in a fragment of o2i-lexicons |
 | `derivation_endings` | array | no | Endings that make no compound after a word of `compound_first_parts`, because they carry or place the stress: Dutch `eren` in *protesteren*. The whole rest of the word must be equal to an entry |
 | `neutral_endings` | object of string to array | no | Endings that leave the stress of the base in place, each with the base endings to try in order. Dutch `{"uten": ["uut"]}` gives *minuten* the stress of *minuut*. The table is the last test before `default_position`. Only the longest ending that matches applies, and an empty array stops the test. The base takes its stress from `stress_words`, `marked_vowels`, an ending list, `second_stress_beginnings` or this table, never from the default. A base ending is not longer than its ending |
-| `source` | string | no | Where the stress comes from. `"rules"` (default) is this block. `"plugin"` is deprecated: `G2P` raises a `DeprecationWarning` for a spec that sets it, once per engine. It hands the placement to the registered `StressPlugin` for the code, and the engine raises `MissingStressPlugin` when none is installed (see [plugin discovery](../../docs/reference/registry.md#plugin-discovery)) |
+| `source` | string | no | Where the stress comes from. The one value is `"rules"` (default), which is this block. |
 | `notes` | string | no | Provenance / convention notes |
 
 ## Timespan Schema
@@ -900,7 +899,7 @@ An ambiguous ending is therefore declared as an **ordered candidate list**: the 
 - **Elements 1..n are lower-ranked licit readings.** Each becomes an extra
   costed path, ranked by declaration order with the same rank cost an ordered
   grapheme list gets, so it reaches `word_candidates`, oracle@k and any
-  rescorer plugin, and can never displace rank 1.
+  rescorer, and can never displace rank 1.
 - **`null` is only valid at element 0.** As an alternative it would have to
   mean "this ending may also be silent", which is written `""`. An empty list
   is rejected.

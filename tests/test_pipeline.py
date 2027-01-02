@@ -37,8 +37,6 @@ from orthography2ipa import lexicon as lexmod
 from orthography2ipa.inventory import phoneme_atoms, tokenize
 from orthography2ipa.markup import MarkupError
 
-pytestmark = pytest.mark.filterwarnings("ignore::DeprecationWarning")
-
 GROUP = "orthography2ipa.lexicons"
 PACKAGE = Path(orthography2ipa.__file__).parent
 
@@ -51,14 +49,6 @@ CANTABA_RULES = "kanˈtaβa"
 CANTABA_ONE_SYLLABLE = "kantaˈβa"
 # A click: no Portuguese table emits it, so only a lexicon can declare it.
 CLICK = "ʘ"
-
-
-@pytest.fixture(autouse=True)
-def _no_process_lexicon(monkeypatch):
-    monkeypatch.delenv(lexmod.LEXICON_DIR_ENV, raising=False)
-    lexmod.clear_lexicons()
-    yield
-    lexmod.clear_lexicons()
 
 
 def tsv(tmp_path, name, *rows):
@@ -91,7 +81,7 @@ def installed(monkeypatch):
     monkeypatch.setattr(
         lexmod, "entry_points",
         lambda group=None: list(points) if group == GROUP else [])
-    lexmod.clear_lexicons()
+    monkeypatch.setattr(lexmod, "_PACKAGED", {})
     return points
 
 
@@ -111,7 +101,6 @@ def test_plain_engine_keeps_output_after_another_engine_takes_a_lexicon(pt_packa
 
     assert other.transcribe_word("gato") == GATO_ENTRY
     assert G2P("pt-PT").transcribe_word("gato") == GATO_RULES
-    assert lexmod.available_lexicon_codes() == []
 
 
 def test_engines_with_different_lexicons_run_side_by_side():
@@ -147,29 +136,10 @@ def test_a_word_outside_the_pipeline_lexicon_takes_the_rules():
     assert engine.transcribe_word("gato") == GATO_RULES
 
 
-def test_pipeline_lexicon_replaces_the_process_lexicon(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(
-        tmp_path, "global.tsv", ("gato", GATO_OTHER), ("rato", GATO_OTHER))))
-
-    engine = G2P("pt-PT", pipeline=Pipeline(lexicon={"gato": GATO_ENTRY}))
-
-    assert engine.transcribe_word("gato") == GATO_ENTRY
-    assert engine.transcribe_word("rato") == "ˈʁatu"
-
-
-def test_empty_pipeline_lexicon_is_a_lexicon_with_no_entries(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "global.tsv", ("gato", GATO_OTHER))))
-
+def test_empty_pipeline_lexicon_is_a_lexicon_with_no_entries():
     engine = G2P("pt-PT", pipeline=Pipeline(lexicon={}))
 
     assert engine.transcribe_word("gato") == GATO_RULES
-
-
-def test_pipeline_without_a_lexicon_reads_the_process_lexicon(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "global.tsv", ("gato", GATO_OTHER))))
-
-    assert G2P("pt-PT", pipeline=Pipeline()).transcribe_word("gato") == GATO_OTHER
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_OTHER
 
 
 def test_the_lexicon_report_scores_rules_and_lexicon_on_separate_engines(tmp_path, monkeypatch):
@@ -190,7 +160,6 @@ def test_the_lexicon_report_scores_rules_and_lexicon_on_separate_engines(tmp_pat
     assert row["per_with_lexicon_covered"] == 0.0
     # ɡ a t u against ɡ ɔ t ɔ: two of the four phones differ.
     assert row["per_rules_only_covered"] == 0.5
-    assert lexmod.available_lexicon_codes() == []
 
 
 # ─── a hit takes the same path as a word exception ──────────────────────────
@@ -222,7 +191,6 @@ def test_load_lexicon_returns_the_file_entries(tmp_path):
 def test_load_lexicon_sets_no_state(tmp_path):
     load_lexicon(tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY)))
 
-    assert lexmod.available_lexicon_codes() == []
     assert G2P("pt-PT").transcribe_word("gato") == GATO_RULES
 
 
@@ -272,14 +240,6 @@ def test_engine_inventory_counts_its_own_lexicon():
         G2P("pt-PT").transcribe(forced)
 
 
-def test_engine_inventory_ignores_the_process_lexicon(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "global.tsv", ("gato", CLICK))))
-    engine = G2P("pt-PT", pipeline=Pipeline(lexicon={}))
-
-    with pytest.raises(MarkupError, match=CLICK):
-        engine.transcribe(f'<phoneme ph="{CLICK}">x</phoneme>')
-
-
 def test_an_engine_reads_its_inventory_once(monkeypatch):
     calls = []
     real = g2p_module.phoneme_inventory
@@ -292,7 +252,7 @@ def test_an_engine_reads_its_inventory_once(monkeypatch):
     assert len(calls) == 1
 
 
-def test_inventory_functions_read_the_mapping_they_are_given(tmp_path):
+def test_inventory_functions_read_the_mapping_they_are_given():
     spec = get("pt-PT")
     lexicon = {"x": f"{CLICK}a"}
 
@@ -304,11 +264,6 @@ def test_inventory_functions_read_the_mapping_they_are_given(tmp_path):
     assert f"{CLICK}a" not in phoneme_inventory(spec, lexicon)
     assert f"{CLICK}a" not in phoneme_atoms(spec)
     assert tokenize(f"{CLICK}a", spec) == [CLICK, "a"]
-
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "global.tsv", ("gato", "ǃ"))))
-    assert "ǃ" in emission_inventory(spec)
-    assert "ǃ" not in emission_inventory(spec, lexicon)
-    assert "ǃ" not in emission_inventory(spec, {})
 
 
 # ─── the syllabifier ────────────────────────────────────────────────────────
@@ -411,7 +366,7 @@ def test_pipeline_is_frozen():
         pipeline.lexicon = {}
 
 
-# ─── the process-wide API is deprecated and still works ─────────────────────
+# ─── warnings ─────────────────────
 
 def _removal_version() -> str:
     text = (PACKAGE / "version.py").read_text(encoding="utf-8")
@@ -426,49 +381,9 @@ def _warns(name: str):
               rf"{re.escape(_removal_version())}")
 
 
-def test_register_lexicon_warns_and_works(tmp_path):
-    path = tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY))
-    with _warns("register_lexicon"):
-        lexmod.register_lexicon("pt-PT", str(path))
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_ENTRY
-
-
-def test_set_lexicon_dir_warns_and_works(tmp_path):
-    tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY))
-    with _warns("set_lexicon_dir"):
-        lexmod.set_lexicon_dir(tmp_path)
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_ENTRY
-
-
-def test_lexicon_dir_variable_warns_and_works(tmp_path, monkeypatch):
-    tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY))
-    monkeypatch.setenv(lexmod.LEXICON_DIR_ENV, str(tmp_path))
-    with _warns(f"${lexmod.LEXICON_DIR_ENV}"):
-        assert G2P("pt-PT").transcribe_word("gato") == GATO_ENTRY
-
-
-def test_use_packaged_lexicons_warns_and_works(pt_package):
-    with _warns("use_packaged_lexicons"):
-        assert lexmod.use_packaged_lexicons(["pt-PT"]) == ["pt-PT"]
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_ENTRY
-
-
-def test_clear_lexicons_warns_and_works(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY))))
-    with _warns("clear_lexicons"):
-        lexmod.clear_lexicons()
-    assert G2P("pt-PT").transcribe_word("gato") == GATO_RULES
-
-
 def test_get_syllabifier_warns_and_finds_nothing():
     with _warns("get_syllabifier"):
         assert orthography2ipa.get_syllabifier("pt-PT") is None
-
-
-def test_get_lexicon_warns_and_works(tmp_path):
-    lexmod.register_lexicon("pt-PT", str(tsv(tmp_path, "pt-PT.tsv", ("gato", GATO_ENTRY))))
-    with _warns("get_lexicon"):
-        assert orthography2ipa.get_lexicon("pt-PT") == {"gato": GATO_ENTRY}
 
 
 def test_the_new_path_warns_about_nothing(pt_package):

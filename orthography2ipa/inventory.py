@@ -15,7 +15,6 @@ import unicodedata
 from typing import FrozenSet, List, Mapping, Optional, Sequence, Set, Tuple
 
 from orthography2ipa.allophony import _is_modifier, segment_ipa
-from orthography2ipa.lexicon import _process_lexicon
 from orthography2ipa.phonetok import (
     _AR_SHADDA, _NASAL_CARRIERS, _carrier_split_index, _carrier_tail,
 )
@@ -117,8 +116,7 @@ def _word_emissions(
             emissions.add(rank1)
         emissions.update(alternatives)
     emissions.update((spec.apostrophe_suffixes or {}).values())
-    emissions.update(
-        (_process_lexicon(spec.code) if lexicon is None else lexicon).values())
+    emissions.update((lexicon or {}).values())
     emissions.discard("")
     return emissions
 
@@ -152,9 +150,9 @@ def emission_inventory(
 
     The union of the grapheme and positional tables, the allophone map and
     ``allophone_rules`` surfaces, the cross-word ``sandhi_rules`` surfaces, the word-level
-    overrides (inline ``word_exceptions`` and the sidecar lexicon, which is *lexicon*, the
-    engine's :attr:`~orthography2ipa.pipeline.Pipeline.lexicon`, or the process-wide one
-    when *lexicon* is ``None``) and the stress marks of a spec that declares stress rules.
+    overrides (inline ``word_exceptions`` and *lexicon*, the engine's
+    :attr:`~orthography2ipa.pipeline.Pipeline.lexicon`) and the stress marks of a spec that
+    declares stress rules.
     A rule or a sandhi surface is a source of IPA that the graphemes alone would miss. The
     empty string is excluded, because a deleted slot emits no symbol. See
     ``docs/specs/data_model.md``.

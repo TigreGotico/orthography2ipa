@@ -28,6 +28,7 @@ from orthography2ipa.allophony import (
     compile_allophone_rescorer,
 )
 from orthography2ipa.g2p import G2P
+from orthography2ipa.pipeline import Pipeline
 
 
 def _ipa(lang: str, word: str) -> str:
@@ -150,7 +151,8 @@ def test_stress_condition_fires_only_on_unstressed_engine_path():
     # stressed) is rewritten.
     rule = AllophoneRule(id="RED_A", phonemes=("a",), surface="ɐ",
                          stress="unstressed")
-    eng = G2P("es-ES", apply_allophony=False, rescorer=AllophoneRescorer((rule,)))
+    eng = G2P("es-ES", apply_allophony=False,
+              pipeline=Pipeline(rescore=(AllophoneRescorer((rule,)),)))
     out = eng.transcribe_word("casa")
     assert "ɐ" in out          # the unstressed final 'a' reduced
     assert out.count("a") >= 1  # the stressed 'a' stayed full

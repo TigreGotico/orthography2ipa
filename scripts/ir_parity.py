@@ -31,7 +31,6 @@ from orthography2ipa import G2P, registry  # noqa: E402
 from orthography2ipa.ir.compiler import IRUnsupportedFeature, build_ir  # noqa: E402
 from orthography2ipa.ir.interpreter import Interpreter  # noqa: E402
 from orthography2ipa.stress import _ipa_judge  # noqa: E402
-from orthography2ipa.lexicon import _process_lexicon  # noqa: E402
 
 REPO = Path(__file__).resolve().parent.parent
 
@@ -164,7 +163,7 @@ def main() -> None:
         for code in args.lang or sorted(golden):
             rows = golden[code]
             results.append(run(code, [r[0] for r in rows], [r[1] for r in rows],
-                               lexicon=_process_lexicon(code) or None, show=args.show))
+                               show=args.show))
             sys.stdout.flush()
         total = sum(r.get("n", 0) for r in results)
         same = sum(r.get("same", 0) for r in results)

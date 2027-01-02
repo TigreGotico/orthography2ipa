@@ -27,7 +27,7 @@ here, so never edit one by hand. The procedure is in
 `docs/evaluation/generated/scoreboard.md`, `docs/evaluation/generated/comparison.md`, `docs/evaluation/generated/lexicon_scoreboard.md` and
 `docs/evaluation/generated/espeak_agreement.md` are the rendered pages of these files. A
 whole-board `--scoreboard` run also writes `results_environment.json`, the
-versions of the plugin and scorer packages it used.
+versions of the scorer packages it used.
 
 After a board regeneration, run `PYTHONPATH=$PWD python scripts/gen_doc_charts.py --write` to redraw the charts of the evaluation pages.
 

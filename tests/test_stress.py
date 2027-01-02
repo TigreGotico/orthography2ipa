@@ -903,3 +903,7 @@ class TestCliticlessWords:
         # monosyllable is stressed exactly as before.
         from orthography2ipa import G2P
         assert G2P("pt-PT").transcribe_word("mais").startswith("ˈ")
+
+
+def test_falar_is_stressed_on_its_last_syllable():
+    assert detect_stress("falar", get("pt-PT").stress, lang="pt-PT") == 1

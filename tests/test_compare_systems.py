@@ -35,7 +35,6 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 
 import compare_systems as cs  # noqa: E402
 from orthography2ipa import G2P, Pipeline, load_lexicon  # noqa: E402
-from orthography2ipa.lexicon import available_lexicon_codes  # noqa: E402
 
 
 class FakeEngine:
@@ -3957,7 +3956,6 @@ class TestO2iLexOverlayIsActuallyConsulted:
         pairs = cs._o2i_lex_pass("en", str(tsv), ["boatswain"], {"boatswain": gold})
 
         assert pairs == [("ˈbəʊsən", gold)]
-        assert available_lexicon_codes() == []
         assert G2P("en").transcribe_word("boatswain") != "ˈbəʊsən"
 
 

@@ -507,7 +507,7 @@ interpret(ir, text, hooks):
   H0  host: <phoneme> markup splits text into plain runs and forced words (markup.py)
   H1  host: Pipeline.expand, per plain run
   H2  host: Pipeline.mark, whole sentence
-  H3  host: declared normalize plugins, then the G2P normalizer callable 
+  H3  host: the text hook, per plain run; G2P does not set it
   S1  prepared, offsets = prepare(text)                               3.2
   S2  words = group_words(tokenize(prepared), text, offsets)           3.11
   for each word w:
@@ -519,7 +519,7 @@ interpret(ir, text, hooks):
       S4  slots = tokenize(w) -> grapheme slots                        3.3
       S5  written syllables, stress index, secondary set of w          3.7, 3.8
       S6  cands = positional(slots)                                    3.4
-      H5  host: Pipeline.rescore and declared rescorers, in order
+      H5  host: Pipeline.rescore, in order
       S7  cands = allophony(cands), allophone_passes times             3.6
       S8  constrain_nasal_carriers; beam; final sort                   3.3
       S8b grammatical ending rewrite of the paths                      3.5
@@ -533,7 +533,7 @@ interpret(ir, text, hooks):
         f stress: weight branch or decision list, then mark placement  3.8
   S10 compound stress                                                  3.11
   S11 sandhi rules                                                     3.10
-  H7  host: Pipeline.sandhi or declared sandhi plugins
+  H7  host: Pipeline.sandhi
   S12 join non-empty words with U+0020                                 3.12
   S13 dialect program on the joined string (compile option)          3.10.2
   S14 remove the space after U+203F, then NFC by table                 3.12
@@ -1179,7 +1179,7 @@ The second part keeps the stress that it has as a word, as a secondary stress wi
 
 `stress.neutral` gives an inflected word the stress of its base (Dutch *minuten* has the stress of *minuut*). The spec key `neutral_endings` is an object `{"<ending>": ["<base ending>", ...]}`, and the compiler writes a list of pairs, longest ending first. Only the longest ending that matches applies. An ending with an empty list stops the test, so the word takes the default. The index counts syllables from the start of the base, and it stands for the word also. A base ending is not longer than its ending. A base as long as the word does not use the table again, so the test ends for every table. The default of the base is not used: when no table knows the base, the word takes its own default.
 
-`stress.source == "plugin"` is deprecated, no spec sets it, and IR v1 does not carry it. `plain_lower` is a separate char map, `char_maps.plain_lower`, equal to Python `str.lower()` on the known chars. The Turkish pairs are not in it, as the rules-engine decision lowercases with `str.lower()`. `rime` is `_rime`, which strips the onset by char bit `orth_vowel`.
+`stress.source` takes the one value `"rules"`, and IR v1 does not carry it. `plain_lower` is a separate char map, `char_maps.plain_lower`, equal to Python `str.lower()` on the known chars. The Turkish pairs are not in it, as the rules-engine decision lowercases with `str.lower()`. `rime` is `_rime`, which strips the onset by char bit `orth_vowel`.
 
 The weight branch replaces the decision when `quantity_sensitive` holds. The compiler writes the object `stress.weight` with `max_onset` and `superheavy_final` (from `superheavy_final_attracts`), with the semantics version `weight`. The interpreter splits the finished IPA with `syllabify_ipa` (3.7.3), weighs a syllable from its first vowel segment on, and decides an end-anchored index, as `detect_stress_by_weight` does:
 
@@ -1896,9 +1896,9 @@ Each row says how IR v1 carries a behaviour or field. "IR" means a table or rule
 | 43 | `expand_allophones` and the `allophones` map | `g2p.py`, `positional.py` | IR: compile option |
 | 44 | `apply_stress`, `apply_allophony`, `apply_sandhi` | `g2p.py` | IR: compile options |
 | 45 | `on_unmapped` | `g2p.py` | Host, over the dropped-char report |
-| 46 | `normalizer`, normalize plugins | `g2p.py` | Host H3 |
+| 46 | Text hook | `interpreter.py` | Host H3 |
 | 47 | Pipeline expand, mark | `pipeline.py` | Host H1, H2 |
-| 48 | Pipeline rescore, declared rescorers | `g2p.py` | Host H5 |
+| 48 | Pipeline rescore | `g2p.py` | Host H5 |
 | 49 | Pipeline sandhi | `g2p.py` | Host H7 |
 | 50 | `<phoneme>` markup | `markup.py` | Host H0 |
 | 51 | Sandhi contexts and templates | `sandhi.py` | IR: patterns |

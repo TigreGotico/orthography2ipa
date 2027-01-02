@@ -776,14 +776,6 @@ def _dialect_program(name: str, spirants: bool) -> List[dict]:
 
 
 # ─── the compiler ────────────────────────────────────────────────────────
-def _check_supported(spec: LanguageSpec) -> None:
-    if spec.plugins:
-        raise IRUnsupportedFeature(spec.code, "declared plugins")
-    st = spec.stress
-    if st is not None and st.source == "plugin":
-        raise IRUnsupportedFeature(spec.code, 'stress.source = "plugin"')
-
-
 def _readings_of(spec: LanguageSpec, entries: Dict[str, Tuple[str, ...]]) -> Set[str]:
     out: Set[str] = set()
     for rs in entries.values():
@@ -1563,7 +1555,6 @@ def _base_ir(code: str, data_ref: Optional[str], apply_stress: bool, apply_allop
 def _build(spec: LanguageSpec, data_ref, apply_stress, apply_allophony, apply_sandhi,
            expand_allophones) -> Tuple[dict, bool]:
     from orthography2ipa.ir.compile_patterns import compile_pattern, compile_template
-    _check_supported(spec)
     table, weights = grapheme_tables(spec)
     positional_vowel_keys = {
         g for g, positions in (spec.positional_graphemes or {}).items()

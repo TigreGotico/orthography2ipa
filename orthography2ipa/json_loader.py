@@ -98,7 +98,7 @@ _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
 _STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
-                   "source": ("rules", "plugin")}
+                   "source": ("rules",)}
 _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
 #: List keys whose entries are non-empty strings.
 _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
@@ -685,10 +685,6 @@ def load_json_spec(code: str) -> LanguageSpec:
         quality=raw.get("quality", QualityTier.RESEARCH),
         script_type=raw.get("script_type", ScriptType.ALPHABET),
         inherent_vowel=raw.get("inherent_vowel"),
-        plugins={
-            stage: ((names,) if isinstance(names, str) else tuple(names))
-            for stage, names in (raw.get("plugins", {}) or {}).items()
-        },
         optional_marks=tuple(raw.get("optional_marks", ()) or ()),
         fold_diacritics=tuple(raw.get("fold_diacritics", ()) or ()),
         vowel_graphemes=tuple(raw.get("vowel_graphemes", ()) or ()),

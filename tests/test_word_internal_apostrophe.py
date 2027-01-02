@@ -28,10 +28,11 @@ def lexicon(tmp_path):
     path = tmp_path / "en-GB.tsv"
     path.write_text("".join(f"{w}\t{ipa}\n" for w, ipa in ENTRIES.items()),
                     encoding="utf-8")
-    o2i.clear_lexicons()
-    o2i.register_lexicon("en-GB", str(path))
-    yield
-    o2i.clear_lexicons()
+    return _engine("en-GB", o2i.load_lexicon(path))
+
+
+def _engine(code, lexicon):
+    return o2i.G2P(code, pipeline=o2i.Pipeline(lexicon=lexicon))
 
 
 @pytest.mark.parametrize("text, expected", [
@@ -41,12 +42,12 @@ def lexicon(tmp_path):
     ("Who'll", "hˈuːl"),
     ("what'll", "wˈɒtəl"),
 ])
-def test_a_registered_contraction_is_looked_up_whole(lexicon, text, expected):
-    assert o2i.transcribe(text, "en-GB") == expected
+def test_a_listed_contraction_is_looked_up_whole(lexicon, text, expected):
+    assert lexicon.transcribe(text) == expected
 
 
 def test_a_lexicon_entry_inside_a_sentence(lexicon):
-    assert o2i.transcribe("what'll who'll", "en-GB") == "wˈɒtəl hˈuːl"
+    assert lexicon.transcribe("what'll who'll") == "wˈɒtəl hˈuːl"
 
 
 @pytest.mark.parametrize("word", ["oughtn't", "quilter's", "that'd", "dog's"])
@@ -105,17 +106,13 @@ def test_the_reported_script_verbatim():
     import tempfile
     import orthography2ipa as o2i
 
-    o2i.clear_lexicons()
-    try:
-        lex = os.path.join(tempfile.mkdtemp(), "en.tsv")
-        with open(lex, "w", encoding="utf-8") as f:
-            f.write("oughtn't\tˈɔːtənt\ni'm\tˈaɪm\nwhat'll\twˈɒtəl\nhello\thɛlˈəʊ\n")
-        o2i.register_lexicon("en", lex)
-        got = {w: o2i.transcribe(w, "en")
-               for w in ["oughtn't", "oughtn’t", "I'm", "what'll", "hello",
-                         "Hello", "quilter's"]}
-    finally:
-        o2i.clear_lexicons()
+    lex = os.path.join(tempfile.mkdtemp(), "en.tsv")
+    with open(lex, "w", encoding="utf-8") as f:
+        f.write("oughtn't\tˈɔːtənt\ni'm\tˈaɪm\nwhat'll\twˈɒtəl\nhello\thɛlˈəʊ\n")
+    engine = _engine("en", o2i.load_lexicon(lex))
+    got = {w: engine.transcribe(w)
+           for w in ["oughtn't", "oughtn’t", "I'm", "what'll", "hello",
+                     "Hello", "quilter's"]}
     assert got["oughtn't"] == "ˈɔːtənt"
     assert got["oughtn’t"] == "ˈɔːtənt"
     assert got["I'm"] == "ˈaɪm"
@@ -124,45 +121,9 @@ def test_the_reported_script_verbatim():
     assert " " not in got["quilter's"]
 
 
-def _tsv(tmp_path, name, word, ipa):
-    path = tmp_path / name
-    path.write_text(f"{word}\t{ipa}\n", encoding="utf-8")
-    return str(path)
-
-
 @pytest.mark.parametrize("tag", ["en", "en-GB", "en-gb"])
-def test_a_lexicon_registered_under_any_tag_reaches_the_resolved_spec(tmp_path, tag):
-    o2i.clear_lexicons()
-    try:
-        o2i.register_lexicon(tag, _tsv(tmp_path, "a.tsv", "hello", "hɛlˈəʊ"))
-        for used in ("en", "en-GB"):
-            assert o2i.transcribe("hello", used) == "hɛlˈəʊ"
-    finally:
-        o2i.clear_lexicons()
-
-
-def test_two_tags_of_one_spec_share_a_slot_and_the_later_wins(tmp_path):
-    o2i.clear_lexicons()
-    try:
-        o2i.register_lexicon("en-GB", _tsv(tmp_path, "a.tsv", "hello", "fˈɜːst"))
-        o2i.register_lexicon("en", _tsv(tmp_path, "b.tsv", "hello", "sˈɛkənd"))
-        assert o2i.transcribe("hello", "en-GB") == "sˈɛkənd"
-        assert o2i.available_lexicon_codes() == ["en-GB"]
-    finally:
-        o2i.clear_lexicons()
-
-
-def test_a_lexicon_dir_file_named_for_the_tag_serves_the_resolved_spec(tmp_path):
-    _tsv(tmp_path, "en.tsv", "hello", "bˈaɪ")
-    o2i.clear_lexicons()
-    try:
-        o2i.set_lexicon_dir(tmp_path)
-        assert o2i.transcribe("hello", "en-GB") == "bˈaɪ"
-        _tsv(tmp_path, "en-GB.tsv", "hello", "ɪɡzˈakt")
-        o2i.set_lexicon_dir(tmp_path)
-        assert o2i.transcribe("hello", "en") == "ɪɡzˈakt"
-    finally:
-        o2i.clear_lexicons()
+def test_an_engine_under_any_tag_of_the_spec_reads_the_lexicon(tag):
+    assert _engine(tag, {"hello": "hɛlˈəʊ"}).transcribe("hello") == "hɛlˈəʊ"
 
 
 def _unmapped(record):

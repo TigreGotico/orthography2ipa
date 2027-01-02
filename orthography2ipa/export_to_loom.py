@@ -53,19 +53,17 @@ def host_hooks(engine: G2P) -> List[str]:
     reads ``"S5 syllables: name"``. H0 is the markup of the input, which an
     engine does not hold.
     """
-    pipeline, stages = engine.pipeline, engine._stage_plugins
+    pipeline = engine.pipeline
     found = []
     if pipeline.expand is not None:
         found.append(("H1", "expand", _label(pipeline.expand)))
     if pipeline.mark is not None:
         found.append(("H2", "mark", _label(pipeline.mark)))
-    normalizers = ([engine.normalizer] if engine.normalizer is not None else []) + stages.get("normalize")
-    found += [("H3", "normalize", _label(n)) for n in normalizers]
     if pipeline.syllabifier is not None:
         found.append(("S5", "syllables", _label(pipeline.syllabifier)))
-    found += [("H5", "rescore", _label(r)) for r in engine._host_rescorers]
-    sandhi = [pipeline.sandhi] if pipeline.sandhi is not None else stages.get("sandhi")
-    found += [("H7", "sandhi", _label(p)) for p in sandhi]
+    found += [("H5", "rescore", _label(r)) for r in engine._rescorers]
+    if pipeline.sandhi is not None:
+        found.append(("H7", "sandhi", _label(pipeline.sandhi)))
     return [f"{h} {stage}: {name}" for h, stage, name in found]
 
 

@@ -181,7 +181,7 @@ def test_noop_rescorer_matches_default():
 
 def test_engine_default_path_byte_identical():
     eng = G2P("pt")
-    eng_r = G2P("pt", rescorer=None)
+    eng_r = G2P("pt", pipeline=Pipeline(rescore=()))
     for w in ["casa", "cena", "gato", "chuva"]:
         assert eng.transcribe(w) == eng_r.transcribe(w)
 

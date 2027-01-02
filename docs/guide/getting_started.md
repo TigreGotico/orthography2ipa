@@ -261,28 +261,11 @@ The two functions stand in for a number expander and a diacritic marker, such as
 
 `transcribe`, `transcribe_detailed`, `sentence_lattice` and `features` run both roles. A word method such as `transcribe_word` takes a prepared word and runs neither.
 
-`normalizer=` and `plugins={"normalize": ...}` cannot run with these fields, and `G2P` raises `ValueError` if a caller passes both. A field replaces a `normalize` plugin that the spec names.
-
 ## Rescorers and sandhi in a pipeline
 
 `Pipeline(rescore=...)` holds the rescorers of one engine, in order. They run in every word path, before the allophone rules of the spec.
 
 `Pipeline(sandhi=...)` holds a `SandhiPlugin` instance. Its `apply` method gets the IPA, the spelling and the pause flag of each word, after the `sandhi_rules` of the spec, and it returns one IPA string per word. A different length raises `ValueError`. `apply_sandhi=False` turns off the rules of the spec, not this field.
-
-`rescorer=` or `plugins={"rescore": ...}` with `rescore`, and `plugins={"sandhi": ...}` with `sandhi`, raise `ValueError`. A field replaces a plugin of that stage that the spec names.
-
-## The deprecated stage arguments
-
-The `G2P` arguments `normalizer=`, `rescorer=` and `plugins=` are deprecated. They keep working for one stable cycle. Each one raises a `DeprecationWarning` that names the release that removes it and the field to use.
-
-| Deprecated argument | Use in its place |
-| :--- | :--- |
-| `normalizer=` | `Pipeline(expand=...)`, and `Pipeline(mark=...)` for the marks that it adds |
-| `plugins={"normalize": name}` | `Pipeline(expand=...)` or `Pipeline(mark=...)`, by what the plugin does |
-| `rescorer=`, `plugins={"rescore": name}` | `Pipeline(rescore=...)` |
-| `plugins={"sandhi": name}` | `Pipeline(sandhi=...)` |
-
-`Pipeline(sandhi=...)` runs after the `sandhi_rules` of the spec. A `SandhiPlugin` gets the spelling and the pause flag of each word, which a cross-word rule needs.
 
 ## Installing and writing a plugin
 
@@ -308,8 +291,6 @@ engine.pipeline.syllabifier             # the SilabificadorSyllabifier instance
 G2P("pt-PT").pipeline == Pipeline()     # True: no step, the rules alone
 ```
 
-`orthography2ipa.who_answers(code)` is deprecated. It lists the installed rescorer plugins, and `G2P` does not run them.
-
 `language_codes` is optional on `SyllabifierPlugin` and `SandhiPlugin`, because the caller chooses the engine that runs the step.
 
 To write a plugin, do these steps:
@@ -318,7 +299,7 @@ To write a plugin, do these steps:
 2. Test the class in your own suite. Compare `G2P(lang)` with `G2P(lang, pipeline=Pipeline(...))` over words of your language, and check that a syllabifier joins back to the word.
 3. For a syllabifier, pass an instance in `Pipeline(syllabifier=...)`. This stage has no entry point.
 4. For a rescorer, pass the `LatticeRescorer` objects in `Pipeline(rescore=...)`. For a sandhi plugin, pass the instance in `Pipeline(sandhi=...)`. A text step for `Pipeline(expand=...)` or `Pipeline(mark=...)` is a function from text to text.
-5. Do not register an entry point. Discovery by entry point, and the base classes `NormalizePlugin`, `RescorerPlugin` and `StressPlugin`, are deprecated and go in the next major release. A subclass of one of these classes raises a `DeprecationWarning`.
+5. Do not register an entry point. The engine finds no step by entry point.
 
 A syllabifier for Italian that closes a syllable after each vowel run joins back to each word, and moves no transcription of these words:
 

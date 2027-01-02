@@ -580,7 +580,7 @@ class StressRulesModel(_Strict):
     written_split: Optional[List[str]] = None
     written_join: Optional[List[str]] = None
     syllable_tables: Optional[SyllableTablesModel] = None
-    source: Literal["rules", "plugin"] = "rules"
+    source: Literal["rules"] = "rules"
     notes: Optional[str] = None
 
     @field_validator("default_position")

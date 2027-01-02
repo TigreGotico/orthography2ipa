@@ -5,22 +5,12 @@ Expected values come from a plain engine that reads the prepared text directly, 
 from a string written by hand.
 """
 import unicodedata
-from dataclasses import replace
 
 import pytest
 
-from orthography2ipa import G2P, Pipeline, get
-from orthography2ipa.registry import MissingPlugin
+from orthography2ipa import G2P, Pipeline
 
 FORCED = 'o <phoneme ph="ˈɡatu">gato</phoneme> bebe água'
-
-# These tests check that a deprecated G2P argument still works.
-OLD_ARGUMENT = pytest.mark.filterwarnings(
-    r"ignore:G2P\(\w+=\.\.\.\) is deprecated:DeprecationWarning")
-# These tests check that the deprecated spec field still works.
-SPEC_FIELD = pytest.mark.filterwarnings(
-    r"ignore:the plugins field of the [\w-]+ spec is deprecated:DeprecationWarning")
-
 
 class Recorder:
     """A stage that records its input and applies *rewrite*."""
@@ -60,15 +50,12 @@ def test_expand_runs_before_mark():
     assert ipa == G2P("pt-PT").transcribe("tenho sêde")
 
 
-@OLD_ARGUMENT
-def test_mark_runs_once_on_the_sentence_and_normalizer_once_per_run():
-    mark, normalizer = Recorder(), Recorder()
+def test_mark_runs_once_on_the_sentence():
+    mark = Recorder()
 
     G2P("pt-PT", pipeline=Pipeline(mark=mark)).transcribe(FORCED)
-    G2P("pt-PT", normalizer=normalizer).transcribe(FORCED)
 
     assert mark.calls == ["o gato bebe água"]
-    assert normalizer.calls == ["o ", " bebe água"]
 
 
 def test_expand_runs_on_plain_runs_only():
@@ -184,17 +171,13 @@ def test_word_methods_run_neither_field(call):
     assert mark.calls == []
 
 
-@OLD_ARGUMENT
-def test_a_compound_word_keeps_normalizer_and_runs_neither_field():
-    """``transcribe_word`` reads a compound's elements through the word splitter.
-    That reaches the old argument, and it does not reach the fields."""
-    mark, normalizer = Recorder(), Recorder()
+def test_a_compound_word_runs_neither_field():
+    expand, mark = Recorder(), Recorder()
 
-    G2P("pt-PT", pipeline=Pipeline(mark=mark)).transcribe_word("guarda-chuva")
-    G2P("pt-PT", normalizer=normalizer).transcribe_word("guarda-chuva")
+    G2P("pt-PT", pipeline=Pipeline(expand=expand, mark=mark)).transcribe_word("guarda-chuva")
 
+    assert expand.calls == []
     assert mark.calls == []
-    assert normalizer.calls == ["guarda-chuva"]
 
 
 def test_sentence_lattice_and_features_read_the_prepared_text():
@@ -210,28 +193,3 @@ def test_sentence_lattice_and_features_read_the_prepared_text():
     assert ([w.word for w in engine.features("tenho sede")]
             == [w.word for w in plain.features("tenho sêde")])
     assert mark.calls == ["tenho sede", "tenho sede"]
-
-
-@OLD_ARGUMENT
-@pytest.mark.parametrize("field", ["expand", "mark"])
-@pytest.mark.parametrize("old", [
-    {"normalizer": str},
-    {"plugins": {"normalize": "anything"}},
-    {"plugins": {"normalize": ("anything",)}},
-])
-def test_an_old_argument_and_a_field_cannot_both_be_set(field, old):
-    with pytest.raises(ValueError, match="normalizer=.*Pipeline"):
-        G2P("pt-PT", pipeline=Pipeline(**{field: str}), **old)
-
-
-@SPEC_FIELD
-@pytest.mark.parametrize("field", ["expand", "mark"])
-def test_a_field_stands_in_for_a_spec_named_normalize_plugin(field):
-    spec = replace(get("pt-PT"), plugins={"normalize": ("not-installed",)})
-
-    with pytest.raises(MissingPlugin):
-        G2P("pt-PT", spec=spec).transcribe("sede")
-
-    engine = G2P("pt-PT", spec=spec, pipeline=Pipeline(**{field: str}))
-
-    assert engine.transcribe("sede") == G2P("pt-PT").transcribe("sede")

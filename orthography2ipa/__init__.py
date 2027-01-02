@@ -37,20 +37,13 @@ from orthography2ipa.g2p import (
 from orthography2ipa.features import GraphemeFeatures, WordFeatures
 from orthography2ipa.exceptions import UnmappedGraphemeWarning
 from orthography2ipa.lexicon import (
-    available_lexicon_codes,
-    lexicon_path,
     parse_lexicon_text,
-    clear_lexicons,
-    get_lexicon,
     load_lexicon,
     packaged_lexicon,
     is_ipa_string,
-    register_lexicon,
     resolve_lexicon_source,
     packaged_fragments,
     packaged_lexicon_sources,
-    set_lexicon_dir,
-    use_packaged_lexicons,
     validate_lexicon_text,
 )
 from orthography2ipa.phonetok import (
@@ -96,10 +89,8 @@ from orthography2ipa.transforms import (
     debias_lisbon,
     load_clup_profile,
 )
-from orthography2ipa.registry import get_rescorers, who_answers
 from orthography2ipa.plugins import SandhiPlugin
-from orthography2ipa.registry import MissingPlugin, UnknownVariantWarning
-from orthography2ipa.registry import get_stress_plugin
+from orthography2ipa.registry import UnknownVariantWarning
 from orthography2ipa.phonemes import phoneme_set
 from orthography2ipa.inventory import (
     STRESS_MARKS,
@@ -148,13 +139,7 @@ __all__ = [
     "ancestry_chain",
     "available_codes",
     "available_families",
-    "get_lexicon",
-    "set_lexicon_dir",
     "resolve_lexicon_source",
-    "register_lexicon",
-    "clear_lexicons",
-    "available_lexicon_codes",
-    "use_packaged_lexicons",
     "load_lexicon",
     "packaged_lexicon",
     "packaged_fragments",
@@ -182,12 +167,8 @@ __all__ = [
     "AllophoneRescorer",
     "compile_allophone_rescorer",
     "StressRules",
-    "get_rescorers",
-    "who_answers",
     "SandhiPlugin",
-    "MissingPlugin",
     "UnknownVariantWarning",
-    "get_stress_plugin",
     "emission_inventory",
     "phoneme_inventory",
     "phoneme_set",
@@ -211,7 +192,6 @@ __all__ = [
     "MarkupError",
     "parse_markup",
     "parse_lexicon_text",
-    "lexicon_path",
     "UnmappedGraphemeWarning",
     "Token",
     "TokenKind",

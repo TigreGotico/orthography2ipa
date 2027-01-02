@@ -28,8 +28,7 @@ __all__ = ["Pipeline"]
 class Pipeline:
     """What one :class:`~orthography2ipa.g2p.G2P` engine uses in place of the defaults.
 
-    Fields: ``lexicon`` (``{word: ipa}``, lowercase NFC keys; ``None`` leaves the
-    choice to the deprecated process-wide API), ``syllabifier``, ``expand``,
+    Fields: ``lexicon`` (``{word: ipa}``, lowercase NFC keys), ``syllabifier``, ``expand``,
     ``mark``, ``rescore``, ``sandhi`` and ``fragments`` (plugin fragments, parts
     as in ``docs/ir/o2i-ir-v1.md`` section 3.5). Precedence for a word:
     ``lexicon``, fragment words, ``spec.word_exceptions``, rules. For a word of

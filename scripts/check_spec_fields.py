@@ -33,6 +33,7 @@ IGNORED_IR_KEYS = ("source", "debug", "chars", "char_maps", "fallback")
 
 # Fields that hold no G2P behaviour. Key: "Class.field".
 INERT: Dict[str, str] = {
+    "StressRules.source": "one allowed value, rules",
     "LanguageSpec.name": "display name",
     "LanguageSpec.family": "classification metadata",
     "LanguageSpec.family_path": "classification metadata",
@@ -109,7 +110,7 @@ HINTS: Dict[str, Dict[str, Any]] = {
                                              {"a": {GraphemePosition.STEM_INITIAL: ("a",)}}}},
 }
 
-_SEED_STRS = ("a", "e", "i", "n", "k", "ka", "ə", "-", "alternating", "last", "plugin", "none")
+_SEED_STRS = ("a", "e", "i", "n", "k", "ka", "ə", "-", "alternating", "last", "none")
 
 
 def _hints(cls) -> Dict[str, Any]:
