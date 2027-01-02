@@ -23,6 +23,8 @@ board files, so never edit one by hand. The procedure is in
 | `lexicon_results.json` | Rules-only PER against PER with a lexicon | `scripts/benchmark.py --lexicon-report` |
 | `espeak_agreement.json` | Symbol-level agreement with espeak-ng | `scripts/espeak_agreement.py` |
 | `sentences/<code>.tsv` | 300 sentences for each of six varieties, with [source and licence](sentences/SOURCES.md) | By hand |
+| `sentence_folds.json` | The notation folds of the [sentence score](sentences/SOURCES.md#score) | By hand |
+| `results_sentences.json` | The readings of the words of `sentences/<code>.gold.tsv`, [scored](sentences/SOURCES.md#score) | `scripts/score_sentences.py --write` |
 | `snapshot/<code>.txt` | The words that `scripts/snapshot_readings.py` reads: about 2,000 from the packaged lexicon and 2,000 outside it for the six varieties, 100 for each of 20 other languages. The words outside the lexicon are headwords of [WikiPron](https://github.com/CUNY-CL/wikipron) (Wiktionary, CC BY-SA) and [ipa-dict](https://github.com/open-dict-data/ipa-dict) (MIT), taken at equal steps of the sorted list | By hand |
 | `latency.py` | A script that times `G2P.transcribe` per utterance | Run it: `python benchmarks/latency.py` |
 

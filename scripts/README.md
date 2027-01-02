@@ -27,6 +27,7 @@ module docstring with its usage, and most take `--help`.
 | `check_board_row_counts.py` | Fails when a row scored more words than its gold now holds |
 | `snapshot_readings.py` | Writes the readings of a fixed word and sentence set, and compares two such files. Use it for a change that must not alter a reading |
 | `espeak_agreement.py` | Measures symbol-level agreement with espeak-ng |
+| `score_sentences.py` | Scores the words of `benchmarks/sentences/*.gold.tsv` with `--write` and `--check` |
 | `error_analysis.py`, `rank_diag.py`, `rank_eval.py`, `rank_sweep.py` | Diagnose why a language misses its gold |
 | `folded_per.py`, `omission_score.py`, `fold_*_notation.py` | Measure how much of a row's PER comes from notation the spelling does not write |
 | `gold_composition.py`, `spec_diagnostics.py`, `check_unmapped_graphemes.py` | Diagnostics over the gold sets and the specs |
