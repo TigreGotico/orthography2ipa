@@ -3,49 +3,6 @@
   "*": 100,
   "word_exceptions": 200
  },
- "closed": {
-  "nl": [
-   {
-    "class": "numerals",
-    "source": "Unicode CLDR, common/rbnf/nl.xml, the rulesets spellout-cardinal, number-en and spellout-ordinal",
-    "words": [
-     "een",
-     "twee",
-     "drie",
-     "vier",
-     "vijf",
-     "zes",
-     "zeven",
-     "acht",
-     "negen",
-     "tien",
-     "elf",
-     "twaalf",
-     "dertien",
-     "veertien",
-     "vijftien",
-     "zestien",
-     "zeventien",
-     "achttien",
-     "negentien",
-     "twintig",
-     "dertig",
-     "veertig",
-     "vijftig",
-     "zestig",
-     "zeventig",
-     "tachtig",
-     "negentig",
-     "honderd",
-     "duizend",
-     "eerste",
-     "derde",
-     "en",
-     "ën"
-    ]
-   }
-  ]
- },
  "limits": {
   "ar": {
    "allophone_rules.word_contains_grapheme_not": 120

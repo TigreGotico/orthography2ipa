@@ -21,10 +21,11 @@ letters, and the alternatives of a sandhi spelling pattern.
 
 - ``closed``: the closed classes of a language that rule 7 allows, each with its
   ``source`` and its ``words``. An entry that is one of these words, or several
-  of them in a row (*zes-en-twintig*), does not take a field over its limit.
+  of them in a row (*zes-en-twintig*), is not counted.
 
-The limits only go down. With ``--base``, the limits of the base ref are the
-ones that apply, and a limit that is higher than at the base fails.
+The limits only go down. With ``--base``, the limits and the closed classes of
+the base ref are the ones that apply, and a limit that is higher than at the
+base fails. So a class goes in before the pull request that uses it.
 
     python -I scripts/check_word_lists.py --base origin/dev
     python -I scripts/check_word_lists.py --lower     # after a removal
@@ -72,7 +73,7 @@ FREE = frozenset({
 
 def closed_words(closed: dict, code: str) -> re.Pattern:
     """A pattern of the entries that the closed classes of the language of *code* give."""
-    words = [word for part in closed.get(code.split("-")[0], ()) for word in part["words"]]
+    words = [word for part in closed.get(code.split("-")[0], ()) for word in map(re.escape, part["words"])]
     return re.compile(f"(?:{'|'.join(words)})+" if words else "(?!)")
 
 
@@ -178,15 +179,14 @@ def main() -> int:
     ap.add_argument("--lower", action="store_true", help="write each limit that the present count is under")
     args = ap.parse_args()
     limits = json.loads(args.limits.read_text(encoding="utf-8"))
-    found = counts()
+    found = counts(limits.get("closed", {}))
     if args.lower:
         limits = lowered(limits, found)
         args.limits.write_text(json.dumps(limits, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     base = at_ref(args.base) if args.base else None
-    open_entries = counts(limits.get("closed", {}))
-    problems = over(open_entries, limits) + slack(found, limits)
+    problems = over(found, limits) + slack(found, limits)
     if base is not None:
-        problems = sorted({*problems, *over(open_entries, base), *raised(base, limits)})
+        problems = sorted({*problems, *over(counts(base.get("closed", {})), base), *raised(base, limits)})
     print(f"{len(found)} specs, {sum(map(sum, (f.values() for f in found.values())))} entries counted, "
           f"{len(problems)} problems")
     if problems:
