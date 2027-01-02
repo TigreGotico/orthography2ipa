@@ -1272,22 +1272,23 @@ def merge_compound_fragments(fragments: Sequence[dict], code: str) -> Optional[d
     return merged
 
 
-def _joined(own, added):
-    """*own* and *added* as one table or list. A row of *added* wins over the row of *own* with the same key."""
-    if not isinstance(own, tuple) or not isinstance(added, tuple):
-        return added
-    if added and isinstance(added[0], tuple):
-        return tuple({**dict(own), **dict(added)}.items())
-    return tuple(dict.fromkeys(own + added))
+#: The word tables of a ``stress`` part: their rows are added to those of the spec (docs/ir/o2i-ir-v1.md, 3.5.2).
+_WORD_TABLES = frozenset({"stress_words", "neutral_endings", "compound_parts", "compound_first_parts"})
 
 
 def _with_stress_part(stress: Optional[StressRules], part: dict) -> StressRules:
-    """*stress* with *part* added: a list or a table grows, and another value is replaced."""
+    """*stress* with *part*: the rows of a word table are added, and a row of *part* wins over the
+    row with the same key; an empty table clears it. Each other value is replaced."""
     rules = json_loader.build_stress_rules(part)
     if stress is None:
         return rules
     keys = set(part) | {"max_onset_declared"} if "max_onset" in part else set(part)
-    return dataclasses.replace(stress, **{key: _joined(getattr(stress, key), getattr(rules, key)) for key in keys})
+    values = {key: getattr(rules, key) for key in keys}
+    for key in _WORD_TABLES & keys:
+        if values[key]:
+            rows = getattr(stress, key) + values[key]
+            values[key] = tuple(dict.fromkeys(rows)) if key == "compound_parts" else tuple(dict(rows).items())
+    return dataclasses.replace(stress, **values)
 
 
 def _registry_spec(code: str, data_ref: Optional[str]) -> LanguageSpec:
