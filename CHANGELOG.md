@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/13.0.0a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.1a4...13.0.0a1)
+
+**Breaking changes:**
+
+- refactor!: remove the deprecated lexicon and plugin API [\#3542](https://github.com/TigreGotico/orthography2ipa/pull/3542) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [12.5.1a4](https://github.com/TigreGotico/orthography2ipa/tree/12.5.1a4) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/12.5.1a3...12.5.1a4)
@@ -384,10 +392,6 @@
 ## [11.0.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.0.0a1) (2026-12-25)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/10.5.0a2...11.0.0a1)
-
-**Breaking changes:**
-
-- feat!: a caller's lexicon beats the word rows of the spec [\#3422](https://github.com/TigreGotico/orthography2ipa/pull/3422) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [10.5.0a2](https://github.com/TigreGotico/orthography2ipa/tree/10.5.0a2) (2026-12-25)
 
