@@ -160,15 +160,15 @@ def _chain(code: str, raw: Dict[str, dict]) -> List[Dict[str, Optional[str]]]:
 
 def _scan_gold(spec, pairs: Sequence[Tuple[str, str]], sample: int) \
         -> Tuple[Set[str], List[str], int, int]:
-    """Run the shipped tokenizer over the gold orthography.
+    """Tokenize the gold orthography with the engine.
 
-    The tokenizer is the authority on what the engine can consume, so the
+    The engine is the authority on what the engine can consume, so the
     unmapped set is read from its own verdicts rather than guessed from the
     grapheme keys. That distinction matters: a character that only ever
     occurs inside a multigraph is still consumed, while a character with no
     reading at any length is deleted before a rule can see it.
 
-    ``UNKNOWN`` is not the whole story, though: the tokenizer also silently
+    ``UNKNOWN`` is not the whole story, though: the engine also silently
     swallows apostrophe-class characters (``'``, ``’``, ``‘``, quote marks) as
     ``PUNCTUATION`` unless a spec's grapheme table explicitly claims them —
     which is correct for languages that use them only as delimiters, and
@@ -180,9 +180,10 @@ def _scan_gold(spec, pairs: Sequence[Tuple[str, str]], sample: int) \
     Returns the gold character set, the unmapped characters, the number of gold
     words containing at least one unmapped character, and the words scanned.
     """
-    from orthography2ipa.phonetok import PhonetokTokenizer, TokenKind
+    from orthography2ipa.ir.compiler import build_ir
+    from orthography2ipa.ir.interpreter import PUNCT, UNKNOWN, Interpreter
 
-    tokenizer = PhonetokTokenizer(spec)
+    engine = Interpreter(build_ir(spec.code, spec=spec))
     gold: Set[str] = set()
     unmapped: Set[str] = set()
     hit_words = 0
@@ -197,13 +198,13 @@ def _scan_gold(spec, pairs: Sequence[Tuple[str, str]], sample: int) \
                 continue
             gold.add(char)
         try:
-            tokens = tokenizer.tokenize(word)
+            tokens = engine.tokenize(engine.prepare(word))
         except Exception:
             continue
         bad = {
             char
             for token in tokens
-            if token.kind in (TokenKind.UNKNOWN, TokenKind.PUNCTUATION)
+            if token.kind in (UNKNOWN, PUNCT)
             for char in (token.grapheme or "").lower()
             if char not in IGNORED_CHARS
             and unicodedata.category(char) not in IGNORED_CATEGORIES

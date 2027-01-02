@@ -26,11 +26,12 @@ they stand on their own outside en-GB:
 """
 from __future__ import annotations
 
-from orthography2ipa.allophony import compile_allophone_rescorer
-from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
+from orthography2ipa import G2P
+from orthography2ipa.pipeline import Pipeline
+from orthography2ipa.phonetok import Candidate
 from orthography2ipa.rescorer import LatticeRescorer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa
 
 
 def _spec(graphemes, rules=(), *, code="xx-surf2"):
@@ -41,10 +42,8 @@ def _spec(graphemes, rules=(), *, code="xx-surf2"):
 
 
 def _tok_best(spec, word, extra_rescorers=()):
-    tok = PhonetokTokenizer(spec)
-    resc = compile_allophone_rescorer(spec.allophone_rules)
-    chain = list(extra_rescorers) + ([resc] if resc else [])
-    return best_ipa(tok, word, rescorer=chain)
+    engine = G2P(spec.code, spec=spec, pipeline=Pipeline(rescore=list(extra_rescorers)))
+    return best_ipa(engine, word)
 
 
 class _PromoteIPA(LatticeRescorer):

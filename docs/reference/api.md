@@ -22,13 +22,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `PositionalGrapheme2IPA` | type alias | `Dict[str, Dict[GraphemePosition, List[str]]]` |
 | `STRESS_MARKS` | constant | A `tuple` |
 
-## `orthography2ipa.allophony`
-
-| Name | Kind | Summary |
-| --- | --- | --- |
-| `AllophoneRescorer` | class | A `LatticeRescorer` compiled from a spec's `allophone_rules`. |
-| `compile_allophone_rescorer` | function | Compile `allophone_rules` into a rescorer, or `None` if empty. |
-
 ## `orthography2ipa.distance`
 
 | Name | Kind | Summary |
@@ -111,10 +104,9 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `Candidate` | class | One ranked IPA option for a single lattice slot. |
 | `GraphemeContext` | class | A context-aware view over one GRAPHEME `Token`. |
 | `IPAPath` | class | One possible IPA transcription path through a token sequence. |
-| `PhonetokTokenizer` | class | Language-agnostic grapheme tokenizer with an IPA lattice. |
 | `SegmentSlot` | class | One position in the structured pronunciation lattice. |
-| `Token` | class | A single token emitted by `PhonetokTokenizer`. |
-| `TokenKind` | class | Classification of a single token produced by the tokenizer. |
+| `Token` | class | One token of a text: a grapheme, a space, a mark, a number or an unknown. |
+| `TokenKind` | class | Classification of a single token of a text. |
 | `TokenSequence` | class | An indexed, context-aware view over a tokenised string. |
 | `expand_arabic_gemination` | function | Expand shadda gemination: double the carrying consonant, drop shadda. |
 

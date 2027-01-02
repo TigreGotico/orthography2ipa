@@ -118,7 +118,7 @@ The three mid-vowel pairs /e ɛ/, /ø œ/ and /o ɔ/ follow the syllable. The cl
 
 The law is about a pronounced coda, but the engine has only letters. So it asks a spelling question instead. It removes the graphemes that this spec declares silent at the end of a word, and then looks at how the syllable ends. Two consequences follow, and a reader must know them before trusting an aperture value.
 
-First, a final syllable whose only vowel letter is a mute ⟨e⟩ has no nucleus. The function `positional.merge_nucleusless_final_syllable` joins it to the syllable before it. So ⟨jeune⟩ becomes one syllable, which ends in ⟨n⟩ and is closed, and it gives `ʒœn`. The same applies to ⟨heure⟩, ⟨veuve⟩ `vœv` and ⟨seule⟩.
+First, a final syllable whose only vowel letter is a mute ⟨e⟩ has no nucleus. The engine joins it to the syllable before it. So ⟨jeune⟩ becomes one syllable, which ends in ⟨n⟩ and is closed, and it gives `ʒœn`. The same applies to ⟨heure⟩, ⟨veuve⟩ `vœv` and ⟨seule⟩.
 
 Second, the strip then runs a second time on the merged string, on letters that are not final in speech. That is why ⟨meute⟩ gives `møt` and ⟨heureuse⟩ gives `øʁøz`. Both strip back to an open syllable because the spec calls final ⟨t⟩ and ⟨s⟩ silent, yet the /t/ and the /z/ are pronounced. The close-mid vowel is right in both words, but for another reason: /z/ keeps the vowel close (see below).
 

@@ -16,10 +16,9 @@ from pydantic import ValidationError
 from orthography2ipa.ir import layout
 from orthography2ipa.ir.compiler import build_ir
 from orthography2ipa.ir.interpreter import Interpreter
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.schema import LanguageSpecModel
 from orthography2ipa.types import AllophoneRule, GraphemePosition as P, LanguageSpec, StressRules
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 REPO = Path(__file__).resolve().parent.parent
 LUA_CLI = REPO / "scripts" / "ir_lua_cli.lua"
@@ -135,7 +134,7 @@ def test_the_first_vowel_of_a_second_part_has_its_own_positions(word, ipa, tmp_p
 
 
 def test_the_legacy_tokenizer_loads_the_spec_and_ignores_the_table():
-    assert isinstance(best_ipa(PhonetokTokenizer(_spec()), "girosole"), str)
+    assert isinstance(best_ipa(table_g2p(_spec()), "girosole"), str)
 
 
 @pytest.mark.parametrize("composition,message", [

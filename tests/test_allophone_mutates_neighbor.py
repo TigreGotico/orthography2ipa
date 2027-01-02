@@ -16,10 +16,9 @@ These are synthetic-spec mechanism tests, mirroring the style of
 ``test_allophone_rules.py``; the real-language application (Manx slender
 contexts) is exercised in ``test_manx_slender_marking.py``.
 """
-from orthography2ipa.allophony import compile_allophone_rescorer
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.types import AllophoneRule, LanguageSpec
-from tests.tok_best import best_ipa
+from orthography2ipa import G2P
+from tests.lattice_best import best_ipa
 
 
 def _spec(graphemes, rules):
@@ -30,9 +29,7 @@ def _spec(graphemes, rules):
 
 
 def _tok_best(spec, word):
-    tok = PhonetokTokenizer(spec)
-    resc = compile_allophone_rescorer(spec.allophone_rules)
-    return best_ipa(tok, word, rescorer=resc)
+    return best_ipa(G2P(spec.code, spec=spec), word)
 
 
 # A minimal synthetic slender-marking spec: ⟨g⟩ = /ɡ/, a "slender" ⟨i⟩ = /i/

@@ -1,16 +1,7 @@
-"""The IR compiler builds its grapheme tables without the legacy tokenizer."""
-import re
+"""The IR table builder does not depend on ``phonetok``."""
 from pathlib import Path
 
-import orthography2ipa.ir.compiler as compiler
 import orthography2ipa.ir.tables as tables
-
-_TOKENIZER = re.compile(r"\bPhonetokTokenizer\b")
-
-
-def test_compiler_does_not_name_the_legacy_tokenizer():
-    assert not _TOKENIZER.search(Path(compiler.__file__).read_text(encoding="utf-8"))
-
 
 def test_tables_module_does_not_import_phonetok():
     source = Path(tables.__file__).read_text(encoding="utf-8")

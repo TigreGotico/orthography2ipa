@@ -12,7 +12,7 @@ from pathlib import Path
 import pytest
 
 import orthography2ipa as o
-from orthography2ipa import PhonetokTokenizer, compile_allophone_rescorer, get
+from orthography2ipa import G2P, get
 
 _SCRIPT = Path(__file__).resolve().parent.parent / "scripts" / "gen_glide_article_keys.py"
 _spec = importlib.util.spec_from_file_location("gen_glide_article_keys", _SCRIPT)
@@ -83,8 +83,7 @@ def _first_reading(spec, key):
 def test_every_vowel_initial_key_makes_the_yaa_consonantal(code):
     """The kasra + yāʾ digraph reads /ij/ before every key whose first reading begins with a vowel."""
     spec = get(code)
-    tokenizer = PhonetokTokenizer(spec)
-    rescorer = compile_allophone_rescorer(spec.allophone_rules)
+    g2p = G2P(code, spec=spec)
     wrong = []
     for key in sorted(set(spec.graphemes) | set(spec.positional_graphemes or {})):
         if key in ("و", "ي") or key[0] in "َُِّْ":
@@ -93,7 +92,7 @@ def test_every_vowel_initial_key_makes_the_yaa_consonantal(code):
         if not reading or reading[0] not in VOWEL_ONSETS:
             continue
         for tail in ("", "ن"):
-            slots = tokenizer.ipa_lattice("ك" + KASRA_YA + key + tail, rescorer=[rescorer])
+            slots = g2p.ipa_lattice("ك" + KASRA_YA + key + tail, stress_context=False)
             if slots[1].grapheme == KASRA_YA and slots[2].grapheme == key and slots[1].top.ipa != "ij":
                 wrong.append((key, tail, slots[1].top.ipa))
     assert wrong == []

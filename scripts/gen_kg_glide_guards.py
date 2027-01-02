@@ -22,7 +22,7 @@ warnings.simplefilter("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from orthography2ipa import PhonetokTokenizer, compile_allophone_rescorer, get  # noqa: E402
+from orthography2ipa import G2P, get  # noqa: E402
 
 DATA = ROOT / "orthography2ipa" / "data"
 KASRA_YA = "ِي"
@@ -39,14 +39,13 @@ RULES = {
 def glide_keys(code: str) -> list:
     """The grapheme keys after ⟨كِي⟩ that make the spec of *code* read the yāʾ as /j/."""
     spec = get(code)
-    tokenizer = PhonetokTokenizer(spec)
-    rescorer = compile_allophone_rescorer(spec.allophone_rules)
+    g2p = G2P(code, spec=spec)
     keys = set(spec.graphemes) | set(spec.positional_graphemes)
     found = []
     for key in sorted(keys):
         glide = 0
         for tail in ("", "ن"):
-            slots = tokenizer.ipa_lattice("ك" + KASRA_YA + key + tail, rescorer=[rescorer])
+            slots = g2p.ipa_lattice("ك" + KASRA_YA + key + tail, stress_context=False)
             glide += (len(slots) > 2 and slots[1].grapheme == KASRA_YA
                       and slots[2].grapheme == key and slots[1].top.ipa == "ij")
         if glide == 2:

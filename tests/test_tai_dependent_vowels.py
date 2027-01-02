@@ -18,7 +18,7 @@ that Devanagari and friends never exercise, because they never occur there:
    and leaves the vowel token silent, so token list order (and therefore
    every position-dependent consumer downstream — surface reconstruction,
    stress, span reporting) stays in TEXT order. See the preposed-vowel
-   branch of ``PhonetokTokenizer.tokenize``.
+   branch of ``Interpreter.tokenize``.
 
 3. A third mechanism, added later (``LanguageSpec.coda_no_inherent_vowel``,
    see its docstring in ``types.py``): a bare consonant that immediately
@@ -45,7 +45,7 @@ import unicodedata
 import pytest
 
 from orthography2ipa import G2P, get
-from orthography2ipa.phonetok import PhonetokTokenizer
+from tests.lattice_best import grapheme_tokens, table_g2p
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -68,14 +68,14 @@ def test_lo_declares_dependent_vowels_covering_its_lo_category_signs():
 
 def test_postposed_dependent_vowel_cancels_the_inherent_vowel_thai():
     # กา = ก + า. Without the fix ก keeps its inherent /o/: *[kao].
-    tokens = PhonetokTokenizer(get("th")).grapheme_tokens("กา")
+    tokens = grapheme_tokens(table_g2p(get("th")), "กา")
     assert tokens[0].ipa[0] == "k", "inherent vowel not cancelled by ⟨า⟩"
     assert G2P("th").transcribe("กา") == "kaː˧"
 
 
 def test_postposed_dependent_vowel_cancels_the_inherent_vowel_lao():
     # ລາ = ລ + າ.
-    tokens = PhonetokTokenizer(get("lo")).grapheme_tokens("ລາ")
+    tokens = grapheme_tokens(table_g2p(get("lo")), "ລາ")
     assert tokens[0].ipa[0] == "l", "inherent vowel not cancelled by ⟨າ⟩"
     assert G2P("lo").transcribe("ລາ") == "laː"
 
@@ -101,8 +101,7 @@ def test_preposed_vowel_token_is_silent_and_stays_in_text_order():
     # position) — only the IPA content moves. This is what keeps surface
     # reconstruction (Interpreter._group_words) and every other position-dependent
     # consumer working unmodified.
-    tokens = PhonetokTokenizer(get("th")).tokenize("เก")
-    g_tokens = [t for t in tokens if t.grapheme]
+    g_tokens = grapheme_tokens(table_g2p(get("th")), "เก")
     assert [t.grapheme for t in g_tokens] == ["เ", "ก"]
     assert g_tokens[0].ipa == (), "the preposed vowel token must be silent"
     assert g_tokens[0].position == 0
@@ -135,7 +134,7 @@ def test_word_rebuild_preserves_preposed_vowel_order():
 def test_preposed_vowel_with_nothing_following_falls_back_to_its_own_reading():
     # Two preposed vowels or a preposed vowel at the very end of input: no
     # consonant to fold into, so it reads as itself rather than vanishing.
-    tokens = PhonetokTokenizer(get("th")).grapheme_tokens("เ")
+    tokens = grapheme_tokens(table_g2p(get("th")), "เ")
     assert tokens[0].ipa[0] == "eː"
 
 
@@ -151,8 +150,7 @@ def test_lao_circumfix_vowel_is_one_orthographic_unit():
     # supplies the WHOLE nucleus, and the preposed ⟨ເ⟩ contributes nothing
     # of its own so the vowel is not doubled (*/seːɯːə/). The nucleus is
     # the long ua-type diphthong /ɯːə/ (Enfield 2007): ⟨ເມືອງ⟩ is /mɯːəŋ/.
-    tokens = PhonetokTokenizer(get("lo")).tokenize("ເສືອ")
-    g_tokens = [t for t in tokens if t.grapheme]
+    g_tokens = grapheme_tokens(table_g2p(get("lo")), "ເສືອ")
     assert [t.grapheme for t in g_tokens] == ["ເ", "ສ", "ືອ"]
     assert g_tokens[0].ipa == (), "preposed half of a circumfix must be silent"
     assert g_tokens[1].ipa[0] == "s"
@@ -170,7 +168,7 @@ def test_devanagari_matra_cancellation_unaffected_by_the_lo_category_escape_hatc
     spec = get("hi")
     assert spec.dependent_vowels == ()
     assert spec.preposed_vowels == ()
-    tokens = PhonetokTokenizer(spec).grapheme_tokens("का")
+    tokens = grapheme_tokens(table_g2p(spec), "का")
     assert tokens[0].ipa[0] == "k"
     assert G2P("hi").transcribe("का") == "kaː"
 
@@ -209,8 +207,7 @@ class TestSilentSlotLatticeContract:
 
     def test_tokenizer_lattice_matches_contract_too(self):
         from orthography2ipa import get
-        from orthography2ipa.phonetok import PhonetokTokenizer
-        tok = PhonetokTokenizer(get("th"))
+        tok = table_g2p(get("th"))
         lat = tok.ipa_lattice("เก")
         assert all(s.candidates for s in lat)
         assert "".join(s.top.ipa for s in lat) == "keː"
@@ -283,7 +280,7 @@ class TestCodaRuleLatticeContract:
         assert G2P("th").word_confidence("มาก") > 0.0
 
     def test_tokenizer_lattice_matches_contract_too(self):
-        tok = PhonetokTokenizer(get("lo"))
+        tok = table_g2p(get("lo"))
         lat = tok.ipa_lattice("ລາວ")
         assert all(s.candidates for s in lat)
         # The lattice is the PHONEMIC level, before the allophone pass: Lao

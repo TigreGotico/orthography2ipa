@@ -53,11 +53,11 @@ The medial default is the largest single source of error on undiacritized text. 
 
 ## Normalisation before tokenisation
 
-Two Arabic-script transforms in `orthography2ipa/phonetok.py` run before the grapheme table sees the text. Both apply to every spec that reads Arabic script.
+Two Arabic-script rewrites run before the grapheme table sees the text. Both apply to every spec that reads Arabic script.
 
 ### Presentation forms and the lam-alif ligatures
 
-The function `_decompose_arabic_presentation_forms` maps two Unicode blocks to their canonical letters: Presentation Forms-A (U+FB50 to U+FDFF) and Presentation Forms-B (U+FE70 to U+FEFF). These blocks hold contextual glyph variants and ligatures. The important ones are the four lam-alif ligatures ﻻ ﻷ ﻵ ﻹ, which decompose to ل followed by ا, أ, آ or إ. The grapheme table holds only canonical letters, so an undecomposed ligature would match nothing.
+The engine maps two Unicode blocks to their canonical letters: Presentation Forms-A (U+FB50 to U+FDFF) and Presentation Forms-B (U+FE70 to U+FEFF). These blocks hold contextual glyph variants and ligatures. The important ones are the four lam-alif ligatures ﻻ ﻷ ﻵ ﻹ, which decompose to ل followed by ا, أ, آ or إ. The grapheme table holds only canonical letters, so an undecomposed ligature would match nothing.
 
 ```python
 >>> orthography2ipa.transcribe("ﻻ", "ar")

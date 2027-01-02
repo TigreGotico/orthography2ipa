@@ -230,10 +230,10 @@ def test_sources_are_declared(code, source_ids):
 # The rules are REACHABLE — the slot-shape invariant
 # ═══════════════════════════════════════════════════════════════════════════
 #
-# ``AllophoneRescorer._realize`` matches a whole SLOT's IPA string
+# ``Interpreter._realize`` matches a whole SLOT's IPA string
 # (``ipa in rule.phonemes``). In an abugida a slot is one grapheme, so its IPA
 # is only ever a candidate of that grapheme, optionally with the inherent vowel
-# appended (phonetok: the inherent vowel surfaces unless a matra or virama
+# appended (the inherent vowel surfaces unless a matra or virama
 # cancels it) — ``k`` or ``ka``, NEVER ``kaː``/``ki``/``ku``, because a matra is
 # a slot of its own. A rule keyed on ``kaː`` is therefore dead by construction.
 #

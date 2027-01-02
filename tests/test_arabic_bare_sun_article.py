@@ -10,6 +10,7 @@ from __future__ import annotations
 import pytest
 
 from orthography2ipa.g2p import G2P
+from tests.lattice_best import grapheme_tokens, table_g2p
 
 # The 13 sun letters other than lām, with their ``ar`` consonant values.
 SUN = {
@@ -120,6 +121,5 @@ def test_vocalized_word_without_shadda_keeps_the_lam(ar):
 def test_article_stays_its_own_slot(ar):
     # Downstream rescorers (arbtok SunLetterRescorer) find the article by its
     # grapheme; a fused article+letter grapheme would hide it.
-    from orthography2ipa.phonetok import PhonetokTokenizer
-    tokens = PhonetokTokenizer(ar.spec).tokenize("الشمس")
+    tokens = grapheme_tokens(table_g2p(ar.spec), "الشمس")
     assert tokens[0].grapheme == "ال"

@@ -5,17 +5,15 @@ and encoded in orthography2ipa/data/ast-PT-x-rionor.json.
 
 Two test levels:
 - resolve_grapheme(): tests positional_graphemes (context-sensitive rules)
-- the tokenizer lattice (best_ipa): tests flat grapheme tokenization (no positional context)
+- the table lattice (best_ipa): tests the readings without stress context or allophone rules
 
-Note: The PhonetokTokenizer uses only spec.graphemes (flat lookup).
 Positional rules in spec.positional_graphemes are tested via resolve_grapheme().
 """
 import pytest
 
 import orthography2ipa
 from orthography2ipa.types import GraphemePosition
-from orthography2ipa.phonetok import PhonetokTokenizer
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, grapheme_tokens, table_g2p
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -30,8 +28,8 @@ def rionor():
 
 @pytest.fixture(scope="module")
 def tok(rionor):
-    """PhonetokTokenizer wrapping Rionorese spec."""
-    return PhonetokTokenizer(rionor)
+    """The table engine of the Rionorese spec."""
+    return table_g2p(rionor)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -313,7 +311,7 @@ class TestPositionalGraphemes:
 # ═══════════════════════════════════════════════════════════════════════════
 
 class TestTokenizerTranscription:
-    """Word-level transcription using the PhonetokTokenizer lattice.
+    """Word-level transcription using the table lattice.
 
     The tokenizer uses the flat graphemes table without positional context.
     Only words with no context-sensitive graphemes (c, g, r, qu) are tested here.
@@ -381,20 +379,16 @@ class TestTokenizerTranscription:
 
     def test_tokenizer_handles_tch(self, tok):
         """Tokenizer matches tch as a single trigraph token (not t+ch)."""
-        from orthography2ipa.phonetok import TokenKind
-        tokens = tok.tokenize("tcha")
-        grapheme_tokens = [t for t in tokens if t.kind == TokenKind.GRAPHEME]
+        found = grapheme_tokens(tok, "tcha")
         # first token should be the trigraph tch, not individual letters
-        assert grapheme_tokens[0].grapheme == "tch"
-        assert "tʃ" in grapheme_tokens[0].ipa
+        assert found[0].grapheme == "tch"
+        assert "tʃ" in found[0].ipa
 
     def test_tokenizer_ch_is_fricative(self, tok):
         """Tokenizer: ch → ʃ (not tʃ)."""
-        from orthography2ipa.phonetok import TokenKind
-        tokens = tok.tokenize("chamar")
-        grapheme_tokens = [t for t in tokens if t.kind == TokenKind.GRAPHEME]
-        assert grapheme_tokens[0].grapheme == "ch"
-        assert grapheme_tokens[0].ipa == ("ʃ",)
+        found = grapheme_tokens(tok, "chamar")
+        assert found[0].grapheme == "ch"
+        assert found[0].ipa == ("ʃ",)
 
 
 # ═══════════════════════════════════════════════════════════════════════════

@@ -22,13 +22,12 @@ import pytest
 from orthography2ipa import ConfidenceBreakdown, G2P, WordTranscription
 from orthography2ipa.phonetok import (
     Candidate,
-    PhonetokTokenizer,
     SegmentSlot,
     lattice_confidence,
     slot_confidence,
 )
 from orthography2ipa.registry import get
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 def _slot(*costs: float) -> SegmentSlot:
@@ -174,7 +173,7 @@ class TestByteIdentical:
         # confidence read — the chosen ipa must equal the lattice top and be
         # stable regardless of whether confidence is inspected.
         e = G2P(lang)
-        tok = PhonetokTokenizer(get(lang))
+        tok = table_g2p(get(lang))
         for w in _CORPUS[lang]:
             detailed = e.transcribe_detailed(w)
             # Reading confidence does not change the transcription.

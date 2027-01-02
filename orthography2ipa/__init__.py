@@ -50,7 +50,6 @@ from orthography2ipa.phonetok import (
     Candidate,
     GraphemeContext,
     IPAPath,
-    PhonetokTokenizer,
     SegmentSlot,
     Token,
     TokenKind,
@@ -63,10 +62,6 @@ from orthography2ipa.sentence import (
     Position,
     SentenceLattice,
     WordSlot,
-)
-from orthography2ipa.allophony import (
-    AllophoneRescorer,
-    compile_allophone_rescorer,
 )
 from orthography2ipa.registry import (
     ancestry_chain,
@@ -163,8 +158,6 @@ __all__ = [
     "ScriptType",
     "SandhiRule",
     "AllophoneRule",
-    "AllophoneRescorer",
-    "compile_allophone_rescorer",
     "StressRules",
     "SandhiPlugin",
     "UnknownVariantWarning",
@@ -182,7 +175,6 @@ __all__ = [
     "syllabify",
     "syllabify_ipa",
     "SyllabifierPlugin",
-    "PhonetokTokenizer",
     "expand_arabic_gemination",
     "detect_stress_by_weight",
     "is_cliticless",

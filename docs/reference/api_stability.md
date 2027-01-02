@@ -40,11 +40,10 @@ The `Downstream Smoke` workflow (`.github/workflows/downstream-smoke.yml`) tests
 | `load_lexicon` | `lexicon` | arbtok, euskaphone |
 | `validate_lexicon_text` | `lexicon` | arbtok, euskaphone |
 | `packaged_lexicon` | `lexicon` | tugaphone |
-| `PhonetokTokenizer`, `TokenKind` | `phonetok` | arbtok, tugaphone |
+| `TokenKind` | `phonetok` | None |
 | `Candidate`, `SegmentSlot` | `phonetok` | arbtok |
 | `LatticeRescorer`, `RescoreContext` | `rescorer` | arbtok |
 | `SandhiPlugin` | `plugins` | arbtok |
-| `compile_allophone_rescorer` | `allophony` | arbtok |
 | `segment_distance` | `distance` | arbtok |
 | `phoneme_inventory`, `tokenize` | `inventory` | arbtok |
 | `is_underdetermined`, `underdetermined_positions`, `mark_density` | `underspecification` | arbtok |
@@ -82,7 +81,8 @@ These names are public and importable, but no downstream repository uses them. T
 | `lexicon` | `resolve_lexicon_source`, `packaged_lexicon_sources`, `packaged_fragments`, `is_ipa_string` |
 | `types` | `Grapheme2IPA`, `AllophoneMap`, `PositionalGrapheme2IPA`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `OrthographyStandard`, `Location`, `SandhiRule`, `AllophoneRule`, `StressRules` |
 | `phonetok` | `Token`, `IPAPath`, `GraphemeContext`, `TokenSequence` |
-| `allophony`, `sandhi` | `AllophoneRescorer`, `SandhiEngine` |
+| `allophony` | `segment_ipa` |
+| `sandhi` | `SandhiEngine` |
 | `inventory` | `emission_inventory`, `dead_allophone_rules`, `STRESS_MARKS` |
 | `distance` | `inventory_distance`, `grapheme_divergence`, `spelling_divergence`, `allophone_overlap`, `phonological_distance`, `full_distance`, `pairwise_distances`, `InventoryDistance`, `GraphemeDivergence`, `SpellingDivergence`, `PhonologicalDistance` |
 | `transforms` | `apply_transform`, `debias_lisbon`, `available_profiles`, `DIALECT_PROFILES`, `DialectTransform`, `IPARule`, `IPAChainShift`, `IPALexicalRule`, `load_clup_profile` |
@@ -107,9 +107,9 @@ The code resolves as `G2P` resolves it, so an alias and its canonical code give 
 
 `lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
-## Tokenizer, distance and plugin classes
+## Lattice, distance and plugin classes
 
-`PhonetokTokenizer.ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`. `G2P.candidates` and `G2P.transcribe` give the transcriptions of an engine.
+`G2P.ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`. `G2P.candidates` and `G2P.transcribe` give the transcriptions of an engine.
 
 At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 

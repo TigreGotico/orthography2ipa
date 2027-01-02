@@ -16,13 +16,14 @@ import json
 import re
 import sys
 import warnings
+from dataclasses import replace
 from pathlib import Path
 
 warnings.simplefilter("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from orthography2ipa import PhonetokTokenizer, compile_allophone_rescorer, get  # noqa: E402
+from orthography2ipa import G2P, get  # noqa: E402
 
 DATA = ROOT / "orthography2ipa" / "data"
 KASRA_YA = "ِي"
@@ -46,9 +47,8 @@ def article_keys() -> list:
     found = set()
     for code in lects():
         spec = get(code)
-        tokenizer = PhonetokTokenizer(spec)
         rules = [r for r in spec.allophone_rules if r.id != RULE_ID]
-        rescorer = compile_allophone_rescorer(rules)
+        g2p = G2P(code, spec=replace(spec, allophone_rules=rules))
         for key in set(spec.graphemes) | set(spec.positional_graphemes or {}):
             if key in ("و", "ي") or key[0] in MARKS:
                 continue
@@ -56,7 +56,7 @@ def article_keys() -> list:
             if not cands or not cands[0] or cands[0][0] not in VOWEL_ONSETS:
                 continue
             for tail in ("", "ن"):
-                slots = tokenizer.ipa_lattice("ك" + KASRA_YA + key + tail, rescorer=[rescorer])
+                slots = g2p.ipa_lattice("ك" + KASRA_YA + key + tail, stress_context=False)
                 if (len(slots) > 2 and slots[1].grapheme == KASRA_YA
                         and slots[2].grapheme == key and slots[1].top.ipa != "ij"):
                     found.add(key)

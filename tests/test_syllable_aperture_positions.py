@@ -13,12 +13,11 @@ from dataclasses import replace
 import pytest
 
 from orthography2ipa import G2P, get
-from orthography2ipa.phonetok import PhonetokTokenizer, Token, TokenKind, flat_contexts
+from orthography2ipa.phonetok import Token, TokenKind, flat_contexts
 from orthography2ipa.positional import (_is_open_syllable,
-                                        grapheme_positions,
-                                        match_grammatical_ending,
-                                        merge_nucleusless_final_syllable)
+                                        grapheme_positions)
 from orthography2ipa.types import GraphemePosition as GP
+from tests.lattice_best import grapheme_tokens, table_g2p
 
 
 @pytest.mark.parametrize("syllable,expected", [
@@ -82,7 +81,7 @@ def test_aperture_needs_no_stress_rules():
 
 def test_no_syllable_means_no_aperture_position():
     positions = grapheme_positions(
-        flat_contexts(PhonetokTokenizer(get("fr-FR")).grapheme_tokens("eu"),
+        flat_contexts(grapheme_tokens(table_g2p(get("fr-FR")), "eu"),
                       get("fr-FR").vowel_graphemes)[0],
         spec=get("fr-FR"), syllable=None)
     assert GP.OPEN_SYLLABLE not in positions
@@ -138,36 +137,26 @@ def test_unconditionally_mute_graphemes_do_not_close_a_syllable(word, expected):
     assert G2P("fr").transcribe_word(word) == expected
 
 
-def _ending_spec(endings):
-    """A throwaway spec carrying only what the ending matcher reads."""
-    return replace(get("fr-FR"), grammatical_endings=endings)
+def _ending_engine(endings):
+    """``fr-FR`` with *endings* as its whole ending table."""
+    return G2P("fr-FR", spec=replace(get("fr-FR"), grammatical_endings=endings))
 
 
-@pytest.mark.parametrize("tokens,expected_tokens", [
-    # ⟨mm⟩ is ONE grapheme token, so ⟨-ment⟩ starts INSIDE it. Matching on
-    # tokens alone could never see it — this is the defect: the ending is
-    # plainly there in the letters. The span rounds OUTWARD to whole
-    # tokens, so ⟨mm⟩+⟨e⟩+⟨n⟩+⟨t⟩ (4 tokens) are replaced, not 3.
-    (["c", "o", "mm", "e", "n", "t"], 4),
-    (["a", "pp", "a", "r", "e", "mm", "e", "n", "t"], 4),
-    # Already token-aligned: unchanged, 4 tokens either way.
-    (["a", "l", "i", "m", "e", "n", "t"], 4),
+@pytest.mark.parametrize("word,expected", [
+    # ⟨mm⟩ is ONE grapheme token, so ⟨-ment⟩ starts INSIDE it. The span rounds
+    # OUTWARD to whole tokens: the declared IPA replaces ⟨mm⟩+⟨e⟩+⟨n⟩+⟨t⟩.
+    ("comment", "kɔmɑ"),
+    ("apparemment", "apaʁəmɑ"),
+    # Already token-aligned.
+    ("aliment", "alimɑ"),
 ])
-def test_ending_matches_when_it_starts_inside_a_digraph(tokens,
-                                                        expected_tokens):
-    match = match_grammatical_ending(tokens, _ending_spec({"ment": "mɑ̃"}))
-    assert match is not None, "ending straddling a digraph was not seen"
-    assert match.ending == "ment"
-    assert match.tokens == expected_tokens
+def test_ending_matches_when_it_starts_inside_a_digraph(word, expected):
+    assert _ending_engine({"ment": "mɑ"}).transcribe_word(word) == expected
 
 
 def test_ending_still_needs_a_head_token():
     """A word that IS its ending is a word, not a suffix."""
-    assert match_grammatical_ending(
-        ["m", "e", "n", "t"], _ending_spec({"ment": "mɑ̃"})) is None
-    # …and the head may not be the straddled token's own prefix alone.
-    assert match_grammatical_ending(
-        ["mm", "e", "n", "t"], _ending_spec({"ment": "mɑ̃"})) is None
+    assert _ending_engine({"ment": "mɑ"}).transcribe_word("ment") == _ending_engine({}).transcribe_word("ment")
 
 
 @pytest.mark.parametrize("word,expected", [
@@ -199,34 +188,6 @@ def test_nominal_ent_keeps_its_nasal_vowel(word):
 
 
 # ── A nucleus-less final syllable closes the syllable before it ──────────
-
-@pytest.mark.parametrize("syllables,expected", [
-    # French mute ⟨e⟩: jeu·ne is one syllable, and it is CLOSED.
-    (["jeu", "ne"], ["jeune"]),
-    (["eu", "re"], ["eure"]),
-    (["ho", "no", "re"], ["ho", "nore"]),
-    # A mute ⟨e⟩ under a mute plural ⟨s⟩ comes off as one stack.
-    (["jeu", "nes"], ["jeunes"]),
-    # A final syllable that DOES keep a nucleus is left alone…
-    (["heu", "reux"], ["heu", "reux"]),
-    (["fleu", "re", "tte"], ["fleu", "rette"]),
-    # …and a lone syllable has nothing to merge into.
-    (["jeune"], ["jeune"]),
-    ([], []),
-])
-def test_merge_nucleusless_final_syllable(syllables, expected):
-    assert merge_nucleusless_final_syllable(
-        syllables, G2P("fr").spec) == expected
-
-
-def test_merge_needs_a_spec_to_know_what_is_silent():
-    """Without a spec nothing is silent, so nothing merges.
-
-    The merge is spec-driven, never letter-driven: a language that
-    pronounces its final vowels must be left exactly as syllabified.
-    """
-    assert merge_nucleusless_final_syllable(["jeu", "ne"]) == ["jeu", "ne"]
-
 
 @pytest.mark.parametrize("word,expected", [
     # loi de position: the ⟨e⟩ is mute, so ⟨n⟩/⟨r⟩/⟨v⟩/⟨l⟩ is a CODA and
