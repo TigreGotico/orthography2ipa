@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.0.3a1](https://github.com/TigreGotico/orthography2ipa/tree/13.0.3a1) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.2a2...13.0.3a1)
+
+**Merged pull requests:**
+
+- fix: bound the segment cache of the Lua interpreter [\#3556](https://github.com/TigreGotico/orthography2ipa/pull/3556) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [13.0.2a2](https://github.com/TigreGotico/orthography2ipa/tree/13.0.2a2) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.0.2a1...13.0.2a2)
@@ -384,10 +392,6 @@
 ## [11.2.1a1](https://github.com/TigreGotico/orthography2ipa/tree/11.2.1a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.2.0a2...11.2.1a1)
-
-**Merged pull requests:**
-
-- fix\(it\): names, loans and learned nouns read as DìPIn prints them [\#3435](https://github.com/TigreGotico/orthography2ipa/pull/3435) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [11.2.0a2](https://github.com/TigreGotico/orthography2ipa/tree/11.2.0a2) (2026-12-25)
 
