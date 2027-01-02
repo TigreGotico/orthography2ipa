@@ -1,5 +1,13 @@
 # Changelog
 
+## [13.1.0a3](https://github.com/TigreGotico/orthography2ipa/tree/13.1.0a3) (2027-01-02)
+
+[Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.1.0a2...13.1.0a3)
+
+**Merged pull requests:**
+
+- ci: let a closed class with a source into a spec [\#3564](https://github.com/TigreGotico/orthography2ipa/pull/3564) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [13.1.0a2](https://github.com/TigreGotico/orthography2ipa/tree/13.1.0a2) (2027-01-02)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/13.1.0a1...13.1.0a2)
@@ -376,10 +384,6 @@
 ## [11.5.0a1](https://github.com/TigreGotico/orthography2ipa/tree/11.5.0a1) (2026-12-26)
 
 [Full Changelog](https://github.com/TigreGotico/orthography2ipa/compare/11.4.1a2...11.5.0a1)
-
-**Merged pull requests:**
-
-- feat\(nl\): the spelling of loans, and the stress of inflected words [\#3444](https://github.com/TigreGotico/orthography2ipa/pull/3444) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
 ## [11.4.1a2](https://github.com/TigreGotico/orthography2ipa/tree/11.4.1a2) (2026-12-26)
 
