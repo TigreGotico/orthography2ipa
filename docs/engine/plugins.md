@@ -85,7 +85,7 @@ Each hook gets values and returns values. It never gets the interpreter, the IR 
 | `syllables` | where the word splits | syllables that spell the word | an empty result falls back to the IR division |
 | `sandhi` | the IPA of each word | one string per word, in word order | a wrong word count raises `ValueError` |
 
-The interpreter may call a hook more than once for the same text, and it caches some results. The `rescore` hook also runs on the parts of a word with a clitic. The `syllables` hook runs once per distinct word, and the interpreter keeps the list it returns. A hook must therefore return the same result for the same input, keep no state between calls, and never change a list after it returns it.
+The interpreter may call a hook more than once for the same text, and it caches some results. The `rescore` hook also runs on the parts of a word with a clitic. The interpreter keeps the list that the `syllables` hook returns, and the hook runs again for a word only when that cache was full. A hook must therefore return the same result for the same input, keep no state between calls, and never change a list after it returns it.
 
 ## Forced words, caller specs and the board option
 

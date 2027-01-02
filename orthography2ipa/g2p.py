@@ -555,12 +555,12 @@ class G2P:
         if cached is None:
             it = self._interpreter
             ir_tokens, cands = it._slots(self._ir_surface(it, word), stress_context)
-            cached = self._lattice_cache[cache_key] = (
+            cached = ir_kinds.remember(self._lattice_cache, cache_key, (
                 self._phonetok_tokens(ir_tokens),
                 [SegmentSlot(grapheme=tok.grapheme, span=(tok.position, tok.position + tok.length),
                              candidates=tuple(Candidate(ipa=ipa, cost=cost / 1_000_000)
                                               for ipa, cost in slot))
-                 for tok, slot in zip(ir_tokens, cands)])
+                 for tok, slot in zip(ir_tokens, cands)]))
         g_tokens, slots = cached
         rescorers = normalize_rescorers(rescorer)
         if rescorers:

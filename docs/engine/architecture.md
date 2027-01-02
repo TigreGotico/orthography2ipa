@@ -199,6 +199,10 @@ Ambiguous graphemes multiply the paths of a word: English ⟨c⟩ alone gives /k
 
 An import of `orthography2ipa` indexes the file names in the data directory and parses no JSON. `registry.get()` loads a spec on first request and caches it. So a session loads only the languages it uses.
 
+### Bounded caches
+
+An engine keeps the tokens, syllables, lattice and reading of the words that it read, so a repeated word costs little. Each cache holds 16,384 results at most. A full cache starts again empty, so the memory of a long process does not grow with the number of different words.
+
 ## Downstream engines
 
 `orthography2ipa` hosts no G2P engine plugins. Nothing here discovers or calls a whole engine. Language-specific engines consume this library. They read its spec data, drive its lattice and add their own rescorers, or keep a tokenizer of their own ([lattice.md](lattice.md#refine-the-lattice-or-fork-the-tokenizer) covers the choice). That is the opposite direction from a plugin.
