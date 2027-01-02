@@ -108,7 +108,7 @@ def test_an_unknown_base_fails():
 
 def test_the_specs_are_inside_the_limits():
     limits = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))
-    found = guard.counts()
+    found = guard.counts(limits.get("closed", {}))
     assert guard.over(found, limits) + guard.slack(found, limits) == []
 
 
