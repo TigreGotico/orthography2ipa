@@ -23,8 +23,8 @@
   {"from": "a(?!ː)", "to": "aː", "side": "gold", "reason": "a is only the long vowel in Dutch, and the short one is ɑ. Dutch Wiktionary writes no length: ˈlatstə."},
   {"from": "([iyu])ː", "to": "\\1", "reason": "Length does not separate two vowels for i, y and u. INT writes ˈniːt and Wiktionary ˈniwə."},
   {"from": "(?<=[iy])(ˈ?)[jʋ](?=aː)", "to": "\\1", "side": "gold", "reason": "INT writes the glide between i or y and a following aː: /jaː.nyː.ˈʋaː.riː/, /ˈviː.jaː/."},
-  {"from": "yu(?![aɑeɛioɔuyʏœøəɪ])", "to": "yʋ", "side": "ours", "reason": "⟨uw⟩ at the end of a syllable: the spec writes yu, as Paardekooper (1987, p. XVIII) does, and INT writes yːʋ."},
-  {"from": "(?<=ɑu)ʋ", "to": "", "side": "gold", "reason": "The ⟨w⟩ of ⟨ouw⟩ and ⟨auw⟩ is the end of the diphthong. Paardekooper (1987, p. XVIII) transcribes no w there."},
+  {"from": "yu(?![aɑeɛioɔuyʏœøəɪ])", "to": "yʋ", "side": "ours", "reason": "Two notations of the glide that ends ⟨uw⟩: the spec writes yu and INT writes yːʋ."},
+  {"from": "(?<=ɑu)ʋ", "to": "", "side": "gold", "reason": "The diphthong ends in the glide of the ⟨w⟩. INT writes the glide a second time: /ˈbɑuʋt/."},
   {"from": "(?<=[uo])i", "to": "j", "reason": "Two notations of the glide that ends ⟨oei⟩ and ⟨ooi⟩: /ˈxruːj/."},
   {"from": "ən$", "to": "ə", "reason": "A final -n after schwa is often not said, and a full reading can lack it: /ˈhɛ.bə/."}
  ]

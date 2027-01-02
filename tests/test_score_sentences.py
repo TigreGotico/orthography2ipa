@@ -14,9 +14,9 @@ FOLDS = json.loads(scorer.FOLDS.read_text(encoding="utf-8"))
 SOURCES = ["INT", "nl.wiktionary", "en.wiktionary"]
 
 
-def _row(n, spoken, reading, match="full"):
+def _row(n, spoken, reading, match="full", note=""):
     return {"sentence_id": "x-001", "n": str(n), "spoken": spoken, "reading": reading,
-            "match": match, "source": "INT"}
+            "match": match, "source": "INT", "note": note}
 
 
 def test_the_counts():
@@ -24,19 +24,21 @@ def test_the_counts():
             _row(2, "bed", "/ˈbɛt/"),
             _row(3, "kanon", "/kaː.ˈnɔn/"),
             _row(4, "lag", "lɑk | /lɑx/"),
-            _row(5, "fietspad", "ˈfits + ˈpɑt", match="parts")]
-    readings = {"water": "ˈʋaːtəɹ", "bed": "ˈbeːt", "kanon": "ˈkaːnɔn", "lag": "lɑχ"}
+            _row(5, "fietspad", "ˈfits + ˈpɑt", match="parts"),
+            _row(6, "cbs", "ˌseːbeːˈɛs", note="letters"),
+            _row(7, "hebben", "/ˈhɛ.bə/")]
+    readings = {"water": "ˈʋaːtəɹ", "bed": "ˈbeːt", "kanon": "ˈkaːnɔn", "lag": "lɑχ", "hebben": "ɦɛbən"}
     rules = {**readings, "water": "ˈʋɑtəɹ"}
 
     result = scorer.score(rows, readings.__getitem__, rules.__getitem__, FOLDS["nl-NL"])
 
-    assert result["scored"] == 4
-    assert result["not_scored"] == {"parts": 1}
-    assert result["with_lexicon"] == {"sounds": 3, "stress": 3, "both": 2}
-    assert result["without_lexicon"] == {"sounds": 2, "stress": 3, "both": 1}
+    assert result["scored"] == 5
+    assert result["not_scored"] == {"parts": 1, "letters": 1}
+    assert result["with_lexicon"] == {"sounds": 4, "stress": 4, "both": 3}
+    assert result["without_lexicon"] == {"sounds": 3, "stress": 4, "both": 2}
     assert [(w["spoken"], w.get("sounds"), w.get("stress")) for w in result["words"]] == [
         ("water", True, True), ("bed", False, True), ("kanon", True, False), ("lag", True, True),
-        ("fietspad", None, None)]
+        ("fietspad", None, None), ("cbs", None, None), ("hebben", True, True)]
     assert result["wrong"] == [{"word": "bed", "ours": "ˈbeːt", "gold": "/ˈbɛt/", "count": 1},
                                {"word": "kanon", "ours": "ˈkaːnɔn", "gold": "/kaː.ˈnɔn/", "count": 1}]
 

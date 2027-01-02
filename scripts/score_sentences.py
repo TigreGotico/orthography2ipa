@@ -55,11 +55,12 @@ def stressed_syllable(reading: str) -> int | None:
 def judge(ours: str, row: dict, folds: list[dict]) -> tuple[bool, bool, bool]:
     """Whether *ours* has the sounds, the stress, and both in one variant of the gold.
 
-    One syllable has no stress to get wrong. A gold with no stress mark in any variant states none.
+    One syllable has no stress to get wrong. No mark in *ours* (a weak form) or in any variant of the
+    gold states no stress.
     """
     ours = fold(ours, folds, "ours", row["source"])
     golds = [fold(variant, folds, "gold", row["source"]) for variant in row["reading"].split(" | ")]
-    unmarked = all(stressed_syllable(gold) is None for gold in golds)
+    unmarked = "ˈ" not in ours or all(stressed_syllable(gold) is None for gold in golds)
     verdicts = []
     for gold in golds:
         sounds = ours.replace("ˈ", "") == gold.replace("ˈ", "")
@@ -80,8 +81,10 @@ def score(rows: list[dict], read: Callable[[str], str], read_rules: Callable[[st
         word = {"sentence_id": row["sentence_id"], "n": int(row["n"]),
                 "spoken": row["spoken"], "match": row["match"]}
         words.append(word)
-        if row["match"] != "full":
-            not_scored[row["match"]] += 1
+        # The letter names come from text2spoken, not from this package.
+        reason = "letters" if row["note"] == "letters" else row["match"]
+        if reason != "full":
+            not_scored[reason] += 1
             continue
         ours = read(row["spoken"])
         sounds, stress, both = judge(ours, row, folds)

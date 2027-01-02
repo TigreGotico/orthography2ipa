@@ -96,13 +96,13 @@ It reads each word two times: with the packaged lexicon and fragments, and with 
 
 For each language the file counts the words with the right sounds, with the right stress and with both. A word has the right sounds or stress when one variant of the gold agrees. It has both when one variant agrees on the two.
 
-The stress is the number of the stressed syllable. A word of one syllable always has the right stress. A gold with no stress mark in any variant states no stress, and each stress agrees with it.
+The stress is the number of the stressed syllable. A word of one syllable always has the right stress. A weak form that `orthography2ipa` writes without a mark, for example *hebben*, has the right stress too. A gold with no stress mark in any variant states no stress, and each stress agrees with it.
 
 `words` holds each row of the gold in order. `wrong` lists the words that do not have both with the lexicon, the most frequent first.
 
 ### What is not scored
 
-The rows with the match `stem`, `parts` and `unknown` are not scored. `not_scored` counts them by match.
+The rows with the match `stem`, `parts` and `unknown` are not scored. A row with the note `letters`, for example *CBS*, is not scored either: `text2spoken` writes its letter names before `orthography2ipa` reads them. `not_scored` counts each kind.
 
 Secondary stress and syllable dots are not compared.
 

@@ -2,20 +2,21 @@
  "languages": {
   "nl-NL": {
    "not_scored": {
-    "parts": 14,
+    "letters": 7,
+    "parts": 12,
     "stem": 34,
     "unknown": 2
    },
-   "scored": 615,
+   "scored": 610,
    "with_lexicon": {
-    "both": 587,
+    "both": 594,
     "sounds": 598,
-    "stress": 598
+    "stress": 605
    },
    "without_lexicon": {
-    "both": 577,
+    "both": 584,
     "sounds": 589,
-    "stress": 595
+    "stress": 602
    },
    "words": [
     {
@@ -198,11 +199,8 @@
     {
      "match": "full",
      "n": 6,
-     "ours": "ˈkps",
      "sentence_id": "nl-NL-002",
-     "sounds": false,
-     "spoken": "cbs",
-     "stress": false
+     "spoken": "cbs"
     },
     {
      "match": "stem",
@@ -426,11 +424,8 @@
     {
      "match": "full",
      "n": 4,
-     "ours": "ˈkaː",
      "sentence_id": "nl-NL-004",
-     "sounds": false,
-     "spoken": "kca",
-     "stress": false
+     "spoken": "kca"
     },
     {
      "match": "full",
@@ -1233,11 +1228,8 @@
     {
      "match": "full",
      "n": 6,
-     "ours": "ˈkps",
      "sentence_id": "nl-NL-011",
-     "sounds": false,
-     "spoken": "cbs",
-     "stress": false
+     "spoken": "cbs"
     },
     {
      "match": "full",
@@ -1969,7 +1961,7 @@
      "sentence_id": "nl-NL-018",
      "sounds": true,
      "spoken": "werden",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -2163,11 +2155,8 @@
     {
      "match": "full",
      "n": 13,
-     "ours": "ˈyuf",
      "sentence_id": "nl-NL-019",
-     "sounds": false,
-     "spoken": "uwv",
-     "stress": false
+     "spoken": "uwv"
     },
     {
      "match": "full",
@@ -2380,7 +2369,7 @@
      "sentence_id": "nl-NL-021",
      "sounds": true,
      "spoken": "hebben",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -2530,7 +2519,7 @@
      "sentence_id": "nl-NL-023",
      "sounds": true,
      "spoken": "worden",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -3007,7 +2996,7 @@
      "sentence_id": "nl-NL-026",
      "sounds": true,
      "spoken": "waren",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -3243,11 +3232,8 @@
     {
      "match": "full",
      "n": 5,
-     "ours": "ˈkps",
      "sentence_id": "nl-NL-028",
-     "sounds": false,
-     "spoken": "cbs",
-     "stress": false
+     "spoken": "cbs"
     },
     {
      "match": "full",
@@ -3421,7 +3407,7 @@
      "sentence_id": "nl-NL-030",
      "sounds": true,
      "spoken": "kunnen",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -3712,7 +3698,7 @@
      "sentence_id": "nl-NL-033",
      "sounds": true,
      "spoken": "hebben",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -5014,7 +5000,7 @@
      "sentence_id": "nl-NL-044",
      "sounds": true,
      "spoken": "werden",
-     "stress": false
+     "stress": true
     },
     {
      "match": "full",
@@ -5856,24 +5842,6 @@
    ],
    "wrong": [
     {
-     "count": 3,
-     "gold": "ˌsebeˈʔɛs",
-     "ours": "ˈkps",
-     "word": "cbs"
-    },
-    {
-     "count": 2,
-     "gold": "/ˈhɛ.bə/",
-     "ours": "ɦɛbən",
-     "word": "hebben"
-    },
-    {
-     "count": 2,
-     "gold": "ˈwɛrdə(n) | [ˈʋɛrdə(n)] | [ˈβ̞ɛrdə(n)] | [ˈwɛrdə(n)]",
-     "ours": "ʋɛɹdən",
-     "word": "werden"
-    },
-    {
      "count": 1,
      "gold": "/ɑ.bɔ.nə.ˈmɛnt/",
      "ours": "aːbɔnəˈmɛnt",
@@ -5941,18 +5909,6 @@
     },
     {
      "count": 1,
-     "gold": "ˌkaseˈʔa",
-     "ours": "ˈkaː",
-     "word": "kca"
-    },
-    {
-     "count": 1,
-     "gold": "/ˈkʉ.nə/",
-     "ours": "kʏnən",
-     "word": "kunnen"
-    },
-    {
-     "count": 1,
      "gold": "/myˈzeː.ʏmˌkaːrt/",
      "ours": "ˈmysøymkaːɹt",
      "word": "museumkaart"
@@ -5977,27 +5933,9 @@
     },
     {
      "count": 1,
-     "gold": "yweˈve",
-     "ours": "ˈyuf",
-     "word": "uwv"
-    },
-    {
-     "count": 1,
      "gold": "/ˈvɛif.ɛn.dɛr.təx/",
      "ours": "ˈvɛifəndɛɹtəχ",
      "word": "vijfendertig"
-    },
-    {
-     "count": 1,
-     "gold": "/ˈʋaː.rə/",
-     "ours": "ʋaːrən",
-     "word": "waren"
-    },
-    {
-     "count": 1,
-     "gold": "/ˈʋɔr.də/",
-     "ours": "ʋɔɹdən",
-     "word": "worden"
     }
    ]
   }
