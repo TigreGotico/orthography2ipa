@@ -456,7 +456,7 @@ def test_stems_and_plurals(nl, word, ipa):
     ("keldervenster", "ˈkɛldəɹvɛnstəɹ"),
     ("winkelcentrum", "ˈʋɪŋkəlsɛntrʏm"),
     ("topsnelheid", "ˈtɔpsnɛlɦɛit"),
-    ("eenentwintig", "ˈeinɛntʋɪntəχ"),
+    ("eenentwintig", "ˈeinəntʋɪntəχ"),
     ("maatregel", "ˈmaːtreiχəl"),
     ("onderwereld", "ˈɔndəɹʋeᵊrəlt"),
     ("losgeld", "ˈlɔsχɛlt"),
@@ -763,7 +763,7 @@ def test_geld_and_verbs_in_gelen(nl, word, ipa):
     ("onzentwil", "ˈɔnzəntʋɪl"),
     ("gejodel", "χəˈjoudəl"),
     ("onbekend", "ɔmbəˈkɛnt"),  # guard
-    ("eenentwintig", "ˈeinɛntʋɪntəχ"),  # guard
+    ("eenentwintig", "ˈeinəntʋɪntəχ"),  # guard
 ])
 def test_nouns_with_an_initial_stress(nl, word, ipa):
     """ipadict: onbegrip /ˈɔm.bə.ɣrɪp/, onbehagen /ˈɔm.bə.haː.ɣə/, onverstand /ˈɔn.vər.stɑnt/, onverlaat /ˈɔn.vər.laːt/, onderdruk /ˈɔn.dər.drʉk/, mijnentwil /ˈmɛi.nənt.ʋɪl/, onzentwil /ˈɔn.zənt.ʋɪl/, gejodel /xə.ˈjoː.dəl/."""
