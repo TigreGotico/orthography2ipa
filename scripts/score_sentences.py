@@ -47,6 +47,12 @@ def fold(reading: str, folds: list[dict], side: str, source: str) -> str:
     return reading
 
 
+def variants(reading: str) -> list[str]:
+    """The readings of a gold cell. A bracketed sound is one that a speaker can leave out."""
+    return [text for variant in reading.split(" | ")
+            for text in {re.sub(r"\((.+?)\)", r"\1", variant), re.sub(r"\(.+?\)", "", variant)}]
+
+
 def stressed_syllable(reading: str) -> int | None:
     mark = reading.find("ˈ")
     return None if mark < 0 else len(NUCLEUS.findall(reading[:mark]))
@@ -59,7 +65,7 @@ def judge(ours: str, row: dict, folds: list[dict]) -> tuple[bool, bool, bool]:
     gold states no stress.
     """
     ours = fold(ours, folds, "ours", row["source"])
-    golds = [fold(variant, folds, "gold", row["source"]) for variant in row["reading"].split(" | ")]
+    golds = [fold(variant, folds, "gold", row["source"]) for variant in variants(row["reading"])]
     unmarked = "ˈ" not in ours or all(stressed_syllable(gold) is None for gold in golds)
     verdicts = []
     for gold in golds:
@@ -76,7 +82,7 @@ def score(rows: list[dict], read: Callable[[str], str], read_rules: Callable[[st
     """Score the ``full`` rows with the readers *read* (lexicon) and *read_rules* (none)."""
     totals = {"with_lexicon": Counter(sounds=0, stress=0, both=0),
               "without_lexicon": Counter(sounds=0, stress=0, both=0)}
-    words, wrong, not_scored = [], Counter(), Counter()
+    words, wrong, not_scored, unmarked = [], Counter(), Counter(), Counter()
     for row in rows:
         word = {"sentence_id": row["sentence_id"], "n": int(row["n"]),
                 "spoken": row["spoken"], "match": row["match"]}
@@ -90,6 +96,8 @@ def score(rows: list[dict], read: Callable[[str], str], read_rules: Callable[[st
         sounds, stress, both = judge(ours, row, folds)
         totals["with_lexicon"].update(sounds=sounds, stress=stress, both=both)
         word.update(ours=ours, sounds=sounds, stress=stress)
+        if "ˈ" not in ours and len(NUCLEUS.findall(fold(ours, folds, "ours", row["source"]))) > 1:
+            unmarked[row["spoken"]] += 1
         if not both:
             wrong[row["spoken"], ours, row["reading"]] += 1
         sounds, stress, both = judge(read_rules(row["spoken"]), row, folds)
@@ -98,14 +106,15 @@ def score(rows: list[dict], read: Callable[[str], str], read_rules: Callable[[st
         "scored": len(rows) - sum(not_scored.values()),
         "not_scored": dict(not_scored),
         **{name: dict(counts) for name, counts in totals.items()},
+        "unmarked": dict(unmarked),
         "words": words,
         "wrong": [{"word": word, "ours": ours, "gold": gold, "count": count}
                   for (word, ours, gold), count in sorted(wrong.items(), key=lambda item: (-item[1], item[0]))],
     }
 
 
-def run() -> str:
-    """The text of the results file for every gold file."""
+def run() -> dict:
+    """The results for every gold file."""
     folds = json.loads(FOLDS.read_text(encoding="utf-8"))
     languages = {}
     for path in sorted(SENTENCES.glob("*.gold.tsv")):
@@ -115,9 +124,8 @@ def run() -> str:
         rules = G2P(code, pipeline=Pipeline(fragments=fragments))
         languages[code] = score(read_gold(path), with_lexicon.transcribe_word, rules.transcribe_word,
                                 folds[code])
-    results = {"versions": {"orthography2ipa": VERSION_STR, "o2i-lexicons": o2i_lexicons.version.VERSION_STR},
-               "languages": languages}
-    return json.dumps(results, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
+    return {"versions": {"orthography2ipa": VERSION_STR, "o2i-lexicons": o2i_lexicons.version.VERSION_STR},
+            "languages": languages}
 
 
 def main() -> int:
@@ -126,13 +134,14 @@ def main() -> int:
     mode.add_argument("--write", action="store_true", help=f"write {RESULTS.name}")
     mode.add_argument("--check", action="store_true", help=f"exit 1 when {RESULTS.name} differs from a fresh run")
     args = parser.parse_args()
-    text = run()
+    results = run()
+    text = json.dumps(results, ensure_ascii=False, indent=1, sort_keys=True) + "\n"
     if args.write:
         RESULTS.write_text(text, encoding="utf-8")
     elif RESULTS.read_text(encoding="utf-8") != text:
         print(f"{RESULTS.name} differs from a fresh run. Run with --write.")
         return 1
-    for code, result in json.loads(text)["languages"].items():
+    for code, result in results["languages"].items():
         print(code, {key: value for key, value in result.items() if key not in ("words", "wrong")})
     return 0
 

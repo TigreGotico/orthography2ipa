@@ -33,6 +33,7 @@ def test_the_counts():
     result = scorer.score(rows, readings.__getitem__, rules.__getitem__, FOLDS["nl-NL"])
 
     assert result["scored"] == 5
+    assert result["unmarked"] == {"hebben": 1}
     assert result["not_scored"] == {"parts": 1, "letters": 1}
     assert result["with_lexicon"] == {"sounds": 4, "stress": 4, "both": 3}
     assert result["without_lexicon"] == {"sounds": 3, "stress": 4, "both": 2}
@@ -46,6 +47,16 @@ def test_the_counts():
 @pytest.mark.parametrize("reading, verdict", [("nordˈbraː | noːrd.braː", False), ("noːrd.braː", True)])
 def test_unmarked_variant_states_no_stress_only_alone(reading, verdict):
     assert scorer.judge("ˈnoːrdbraː", _row(1, "noordbra", reading), FOLDS["nl-NL"])[1] is verdict
+
+
+@pytest.mark.parametrize("ours, gold, verdict", [
+    ("ˈblumədaːl", "/ˈblu.mə(n)ˌdaːl/", True), ("ˈblumənˌdaːl", "/ˈblu.mə(n)ˌdaːl/", True),
+    ("ə", "/ˈən/", False), ("ˈhɛbən", "/ˈhɛ.bə/", True),
+    ("diˈʋaːn", "/diː.ˈʋaːn/", True), ("diˈaːn", "/diː.ˈʋaːn/", False),
+    ("ˈviaː", "/ˈviː.jaː/", True), ("ˈjaːnyaːri", "/ˈjaː.nyː.ʋaː.riː/", True),
+    ("ˈmoːi", "/ˈmoːj/", True), ("ˈχrui", "/ˈxruːj/", True)])
+def test_the_sounds_of_one_word(ours, gold, verdict):
+    assert scorer.judge(ours, _row(1, "x", gold), FOLDS["nl-NL"])[0] is verdict
 
 
 @pytest.mark.parametrize("code", sorted(FOLDS))

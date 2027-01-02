@@ -8,9 +8,16 @@
     "unknown": 2
    },
    "scored": 610,
+   "unmarked": {
+    "hebben": 2,
+    "kunnen": 1,
+    "waren": 1,
+    "werden": 2,
+    "worden": 1
+   },
    "with_lexicon": {
-    "both": 594,
-    "sounds": 598,
+    "both": 595,
+    "sounds": 599,
     "stress": 605
    },
    "without_lexicon": {
@@ -777,7 +784,7 @@
      "n": 12,
      "ours": "ˈblumədaːl",
      "sentence_id": "nl-NL-006",
-     "sounds": false,
+     "sounds": true,
      "spoken": "bloemendaal",
      "stress": true
     },
@@ -5861,12 +5868,6 @@
     },
     {
      "count": 1,
-     "gold": "/ˈblu.mə(n)ˌdaːl/",
-     "ours": "ˈblumədaːl",
-     "word": "bloemendaal"
-    },
-    {
-     "count": 1,
      "gold": "'ketərar",
      "ours": "ˈkaːtəraːɹ",
      "word": "cateraar"
@@ -5941,7 +5942,7 @@
   }
  },
  "versions": {
-  "o2i-lexicons": "0.20.3a1",
+  "o2i-lexicons": "0.20.4a1",
   "orthography2ipa": "12.5.1a3"
  }
 }

@@ -6,7 +6,6 @@
   {"from": "ˌ", "to": "", "reason": "Only the main stress is compared."},
   {"from": "[̯̝]", "to": "", "reason": "Narrow marks on a sound that the broad reading writes without them: ɛi̯, o̝ː."},
   {"from": "ʔ", "to": "", "reason": "The glottal stop before a vowel is not a phoneme of Dutch: ˌsebeˈʔɛs."},
-  {"from": "[()]", "to": "", "side": "gold", "reason": "The dictionary brackets a sound that a speaker can leave out. The fold reads it as said."},
   {"from": "w", "to": "ʋ", "side": "gold", "source": "nl.wiktionary", "reason": "Dutch Wiktionary writes w for the sound that INT writes ʋ: ˈwɛlkə."},
   {"from": "ɱ(?=ˈ?[fv])", "to": "n", "side": "gold", "reason": "ɱ is the form of /n/ before f and v: ˈenəɱˌvɛiftəx."},
   {"from": "[χɣ]", "to": "x", "reason": "One dorsal fricative of Netherlands Dutch: INT writes x and ɣ, Wiktionary also χ, and the spec writes χ."},
@@ -22,10 +21,10 @@
   {"from": "ø(?!ː)", "to": "øː", "side": "gold", "source": "nl.wiktionary", "reason": "A plain ø in Dutch Wiktionary is the long vowel."},
   {"from": "a(?!ː)", "to": "aː", "side": "gold", "reason": "a is only the long vowel in Dutch, and the short one is ɑ. Dutch Wiktionary writes no length: ˈlatstə."},
   {"from": "([iyu])ː", "to": "\\1", "reason": "Length does not separate two vowels for i, y and u. INT writes ˈniːt and Wiktionary ˈniwə."},
-  {"from": "(?<=[iy])(ˈ?)[jʋ](?=aː)", "to": "\\1", "side": "gold", "reason": "INT writes the glide between i or y and a following aː: /jaː.nyː.ˈʋaː.riː/, /ˈviː.jaː/."},
+  {"from": "(?<=i)(ˈ?)j(?=aː)|(?<=y)(ˈ?)ʋ(?=aː)", "to": "\\1\\2", "side": "gold", "reason": "INT writes the glide j between i and aː, and ʋ between y and aː: /jaː.nyː.ˈʋaː.riː/, /ˈviː.jaː/."},
   {"from": "yu(?![aɑeɛioɔuyʏœøəɪ])", "to": "yʋ", "side": "ours", "reason": "Two notations of the glide that ends ⟨uw⟩: the spec writes yu and INT writes yːʋ."},
   {"from": "(?<=ɑu)ʋ", "to": "", "side": "gold", "reason": "The diphthong ends in the glide of the ⟨w⟩. INT writes the glide a second time: /ˈbɑuʋt/."},
-  {"from": "(?<=[uo])i", "to": "j", "reason": "Two notations of the glide that ends ⟨oei⟩ and ⟨ooi⟩: /ˈxruːj/."},
-  {"from": "ən$", "to": "ə", "reason": "A final -n after schwa is often not said, and a full reading can lack it: /ˈhɛ.bə/."}
+  {"from": "(?<=u|ː)i", "to": "j", "reason": "Two notations of the glide that ends ⟨oei⟩ and ⟨ooi⟩: /ˈxruːj/."},
+  {"from": "([aɑeɛioɔuyʏœøəɪ].*ə)n$", "to": "\\1", "reason": "A final -n after schwa is often not said, and a full reading can lack it: /ˈhɛ.bə/. The article een is one syllable and keeps its n."}
  ]
 }

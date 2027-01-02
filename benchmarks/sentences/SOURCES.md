@@ -94,9 +94,9 @@ The scorer reads each `spoken` word of a `full` row alone, because the gold is t
 
 It reads each word two times: with the packaged lexicon and fragments, and with the fragments only.
 
-For each language the file counts the words with the right sounds, with the right stress and with both. A word has the right sounds or stress when one variant of the gold agrees. It has both when one variant agrees on the two.
+For each language the file counts the words with the right sounds, with the right stress and with both. A word has the right sounds or stress when one variant of the gold agrees. A sound in brackets gives two variants, with the sound and without it. It has both when one variant agrees on the two.
 
-The stress is the number of the stressed syllable. A word of one syllable always has the right stress. A weak form that `orthography2ipa` writes without a mark, for example *hebben*, has the right stress too. A gold with no stress mark in any variant states no stress, and each stress agrees with it.
+The stress is the number of the stressed syllable. A word of one syllable always has the right stress. A weak form that `orthography2ipa` writes without a mark, for example *hebben*, has the right stress too. `unmarked` lists these words, so that a lost mark is visible. A gold with no stress mark in any variant states no stress, and each stress agrees with it.
 
 `words` holds each row of the gold in order. `wrong` lists the words that do not have both with the lexicon, the most frequent first.
 
