@@ -7,7 +7,7 @@ from orthography2ipa.ir import interpreter
 
 WORDS = {
     "nl-NL": "de kat zit op een mooie stoel bij het raam en kijkt naar buiten naar vogels".split(),
-    "pt-PT": "a saída da baía fica ali ao lado do país onde a rainha caía".split(),
+    "pt-PT": "a rainha ainda vai cair na raiz do moinho e a saída do país é ruim".split(),
 }
 CACHES = ("_tokens", "_segments", "_words", "_bounds_cache", "_hiatus_cache", "_syll_cache")
 
