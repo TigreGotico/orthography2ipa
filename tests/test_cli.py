@@ -122,3 +122,14 @@ def test_transcribe_with_a_missing_lexicon_file_fails(tmp_path, capsys):
         main(["transcribe", "en-GB", "nation", "--lexicon", str(tmp_path / "gone.tsv")])
     assert exc.value.code == 1
     assert "gone.tsv" in capsys.readouterr().err
+
+
+def test_transcribe_with_a_lexicon_that_is_not_utf8_fails(tmp_path, capsys):
+    from orthography2ipa.cli import main
+
+    path = tmp_path / "utf16.tsv"
+    path.write_bytes("ação\tɐˈsɐ̃w̃".encode("utf-16"))
+    with pytest.raises(SystemExit) as exc:
+        main(["transcribe", "pt-PT", "casa", "--lexicon", str(path)])
+    assert exc.value.code == 1
+    assert "Cannot read the lexicon" in capsys.readouterr().err

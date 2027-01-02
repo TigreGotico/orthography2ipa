@@ -253,7 +253,7 @@ def _cmd_transcribe(args: argparse.Namespace) -> None:
 
     try:
         lexicon = load_lexicon(args.lexicon) if args.lexicon else None
-    except FileNotFoundError as exc:
+    except (OSError, ValueError) as exc:
         print(f"Cannot read the lexicon: {exc}", file=sys.stderr)
         sys.exit(1)
 
