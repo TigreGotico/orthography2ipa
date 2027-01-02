@@ -8,8 +8,8 @@ verify: `PYTHONPATH=$PWD python -m pytest tests/test_thin_row_marker.py`
 see: `docs/contributing/board.md`, `docs/evaluation/benchmarks.md`
 -->
 
-This directory holds the committed board files. Scripts write every file
-here, so never edit one by hand. The procedure is in
+This directory holds the committed board files. Scripts write the
+board files, so never edit one by hand. The procedure is in
 [docs/contributing/board.md](../docs/contributing/board.md).
 
 | File | Holds | Written by |
@@ -22,6 +22,8 @@ here, so never edit one by hand. The procedure is in
 | `comparison.json` | The same gold rows scored by espeak-ng, epitran, gruut and other systems | `scripts/compare_systems.py --scoreboard` |
 | `lexicon_results.json` | Rules-only PER against PER with a lexicon | `scripts/benchmark.py --lexicon-report` |
 | `espeak_agreement.json` | Symbol-level agreement with espeak-ng | `scripts/espeak_agreement.py` |
+| `sentences/<code>.tsv` | 300 sentences for each of six varieties, with [source and licence](sentences/SOURCES.md) | By hand |
+| `snapshot/<code>.txt` | The words that `scripts/snapshot_readings.py` reads: 2,000 from the lexicon and 2,000 outside it for the six varieties, 100 for each of 20 other languages | By hand |
 | `latency.py` | A script that times `G2P.transcribe` per utterance | Run it: `python benchmarks/latency.py` |
 
 `docs/evaluation/generated/scoreboard.md`, `docs/evaluation/generated/comparison.md`, `docs/evaluation/generated/lexicon_scoreboard.md` and

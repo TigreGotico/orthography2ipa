@@ -25,6 +25,7 @@ module docstring with its usage, and most take `--help`.
 | `check_board_freshness.py` | Fails when a touched spec no longer produces its committed rows |
 | `check_board_not_reverting.py` | Fails when a merge would put back an old board value or grow a burn-down list |
 | `check_board_row_counts.py` | Fails when a row scored more words than its gold now holds |
+| `snapshot_readings.py` | Writes the readings of a fixed word and sentence set, and compares two such files. Use it for a change that must not alter a reading |
 | `espeak_agreement.py` | Measures symbol-level agreement with espeak-ng |
 | `error_analysis.py`, `rank_diag.py`, `rank_eval.py`, `rank_sweep.py` | Diagnose why a language misses its gold |
 | `folded_per.py`, `omission_score.py`, `fold_*_notation.py` | Measure how much of a row's PER comes from notation the spelling does not write |

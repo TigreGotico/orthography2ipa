@@ -44,6 +44,18 @@ and that change is the violation being undone. Ask "is this how the language
 works?" and "can the architecture express it?". Do not ask whether the change
 lowers PER.
 
+## Prove that a refactoring changes no reading
+
+`scripts/snapshot_readings.py` reads 26,000 words in 26 languages and 1,800 sentences in six varieties. Write one file before the change and one after it, with the same `o2i-lexicons` installed:
+
+```bash
+PYTHONPATH=$PWD python scripts/snapshot_readings.py write before.tsv
+PYTHONPATH=$PWD python scripts/snapshot_readings.py write after.tsv
+PYTHONPATH=$PWD python scripts/snapshot_readings.py compare before.tsv after.tsv
+```
+
+`compare` prints each reading that differs and exits 1 when there is one.
+
 ## Add a capability
 
 1. Add the capability as a language-neutral predicate or rule field, such as
