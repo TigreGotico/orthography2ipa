@@ -23,7 +23,7 @@ The compiler in `orthography2ipa/ir/compiler.py` lowers the stages below into th
 | 1 | Markup | `markup.parse_markup` splits out each `<phoneme ph="…">` element. A forced word keeps its IPA through the word stages and gets no stress mark ([lexicon.md](../guide/lexicon.md)). |
 | 2 | Prepare the text | `Pipeline.expand` runs on each plain run, and then `Pipeline.mark` runs once on the sentence. With neither field set, the text passes through unchanged, because the library does not normalise text. |
 | 3 | Word override | Each word looks up the lexicon of the engine, and then the spec's `word_exceptions`. For a word of `cliticless_words` the spec comes first. A hit replaces the rules for that word. |
-| 4 | Tokenize | The interpreter cuts the word into grapheme tokens by maximal munch over a trie of the grapheme keys, as `PhonetokTokenizer` does. |
+| 4 | Tokenize | The interpreter cuts the word into grapheme tokens by maximal munch over a trie of the grapheme keys. |
 | 5 | Select | Each grapheme slot gets its candidates and their costs from the positional overrides and the weights. |
 | 6 | Rescore | The rescorers re-cost each slot in the context of its neighbours. The rescorers of `Pipeline.rescore` run first, then the allophone rules of the spec. |
 | 7 | Beam select | Greedy search keeps one path, and beam search keeps `beam_width` paths. The best path wins. A grammatical ending can then rewrite the end of that path. |
@@ -54,24 +54,21 @@ flowchart TD
 
 ### Tokenizer and lattice
 
-`phonetok.py` is the tokenizer, and it works from a `LanguageSpec` alone. `_GraphemeTrie` matches the longest grapheme key at each position. [tokenizer.md](tokenizer.md) describes the token kinds and the context view.
+The interpreter in `ir/interpreter.py` matches the longest grapheme key at each position. [tokenizer.md](tokenizer.md) describes the token kinds and the context view.
 
 ```
 text
   │
   ▼
-PhonetokTokenizer.tokenize()
+tokenize
   ├── trie lookup (maximal munch) → GRAPHEME tokens
-  ├── regex match → WHITESPACE, PUNCTUATION, DIGIT
+  ├── punctuation, space and digit runs → WHITESPACE, PUNCTUATION, DIGIT
   └── fallback → UNKNOWN tokens
   │
   ▼
-List[Token]   (each with .grapheme and the .ipa candidates)
-  │
-  ▼
-PhonetokTokenizer.ipa_lattice()
+G2P.ipa_lattice()
   ├── resolve the candidates of each slot (positional overrides, weights)
-  └── rescore (optional): re-cost each slot given its neighbours
+  └── rescore: caller rescorers, then the allophone rules
   │
   ▼
 List[SegmentSlot]   (candidates sorted by cost, best first)
@@ -83,9 +80,9 @@ The pronunciation lattice and the rescorer seam both rest on the `GraphemeContex
 
 ### Allophony
 
-The allophony stage is the rescorer built into the engine. A spec's `allophone_rules` are post-lexical rewrites from phoneme to surface form, such as final devoicing, place assimilation, reduction and flapping. `allophony.compile_allophone_rescorer` compiles them into an `AllophoneRescorer`, the last rescorer of the rescore stage. `allophone_passes` sets how many times the pass runs, so one rule can feed another.
+The allophony stage is the last step of the rescore stage. A spec's `allophone_rules` are post-lexical rewrites from phoneme to surface form, such as final devoicing, place assimilation, reduction and flapping. The compiler puts them in the IR. `allophone_passes` sets how many times the pass runs, so one rule can feed another.
 
-The stage turns the phoneme lattice into an allophone lattice. It needs the stress context of the engine, so a stress-conditioned rule does not fire on the standalone tokenizer path. Sandhi and stress marks are absent from that path for the same reason. A spec with no `allophone_rules` compiles to no rescorer. [allophony.md](allophony.md) describes the rules.
+The stage turns the phoneme lattice into an allophone lattice. A stress-conditioned rule needs the stress context, so it does not fire with `stress_context=False`. A spec with no `allophone_rules` has no pass. [allophony.md](allophony.md) describes the rules.
 
 ### Stress and syllabification
 
@@ -135,10 +132,10 @@ A rescorer may change the transcription. It must emit no symbol outside the inve
 | `schema.py` | Pydantic validation behind `orthography2ipa validate` | |
 | `registry.py` | Code resolution, lazy loading | `get`, `resolve`, `available_codes`, `available_families`, `ancestry_chain` |
 | `g2p.py` | The pipeline from text to IPA | `G2P`, `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
-| `phonetok.py` | Tokenizer, lattice and beam search | `PhonetokTokenizer`, `Token`, `TokenKind`, `IPAPath`, `Candidate`, `SegmentSlot`, `GraphemeContext`, `TokenSequence` |
-| `positional.py`, `weights.py` | Positional grapheme contexts, grammatical endings, and candidate weights | |
+| `phonetok.py` | Token and lattice types, confidence, text rules of the compiler | `Token`, `TokenKind`, `IPAPath`, `Candidate`, `SegmentSlot`, `GraphemeContext`, `TokenSequence` |
+| `positional.py`, `weights.py` | Positional grapheme contexts and candidate weights | |
 | `vowels.py` | Phonological classes of graphemes and segments | `grapheme_is_vowel`, `is_ipa_vowel` |
-| `rescorer.py`, `allophony.py` | The rescorer seam and the allophone rules compiled onto it | `LatticeRescorer`, `RescoreContext`, `AllophoneRescorer`, `compile_allophone_rescorer` |
+| `rescorer.py`, `allophony.py` | The rescorer seam and the allophone rules compiled onto it | `LatticeRescorer`, `RescoreContext`, `segment_ipa` |
 | `stress.py`, `tone.py` | Syllabification, stress placement and tone marks | `syllabify`, `syllabify_ipa`, `detect_stress`, `apply_stress_mark` |
 | `sandhi.py`, `sentence.py` | Cross-word rules and the sentence lattice | `SandhiEngine`, `SentenceLattice`, `WordContext` |
 | `pipeline.py` | The configuration that a caller gives to one engine | `Pipeline` |

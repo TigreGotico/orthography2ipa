@@ -156,7 +156,7 @@ The pages under `evaluation/generated/` are written by scripts.
 | [architecture.md](engine/architecture.md) | Module layout, the pipeline stages and the design decisions |
 | [ir.md](engine/ir.md) | The compiler, the IR and the interpreters, with one word followed through every stage |
 | [plugins.md](engine/plugins.md) | The extensions that run in the Python host, and why an export leaves them out |
-| [tokenizer.md](engine/tokenizer.md) | `PhonetokTokenizer`, maximal-munch tokenization and beam search |
+| [tokenizer.md](engine/tokenizer.md) | Maximal-munch tokenization, the grapheme context and beam search |
 | [lattice.md](engine/lattice.md) | Candidate costs, the lattice, rescorers, per-word confidence, the sentence seam and feature export |
 | [lattice_per.md](engine/lattice_per.md) | Phone error rate for ASR against every reading the lattice admits |
 | [allophony.md](engine/allophony.md) | Post-lexical `allophone_rules` |

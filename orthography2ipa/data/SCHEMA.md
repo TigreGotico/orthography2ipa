@@ -569,7 +569,7 @@ without a location, which is honest, whereas a made-up point is not.
 
 ## Composition Schema
 
-The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it, and `PhonetokTokenizer` does not. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial`, `nucleus_stem_open` and `nucleus_stem_closed` keys.
+The `composition` table lets a position or a rule see the start of the second part of a compound or of a prefixed word. The IR route (`G2P`) reads it. The algorithm is section 3.4.1 of [o2i-ir-v1.md](../../docs/ir/o2i-ir-v1.md). A spec that states the table keeps it whole. A spec that does not state it takes the table of its `graphemes_base`, else of its same-language `inherits` spec. A spec that redefines `positional_graphemes` for a letter replaces that letter's whole entry and so loses its `stem_initial`, `nucleus_stem_open` and `nucleus_stem_closed` keys.
 
 | Key | Type | Required | Description |
 |---|---|---|---|

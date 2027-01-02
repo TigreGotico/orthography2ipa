@@ -11,19 +11,19 @@ beam gives every word a defensible transcription, and a rescorer re-costs
 candidates where domain knowledge beats the generic ranking.
 """
 
-from orthography2ipa import get, G2P
-from orthography2ipa.phonetok import PhonetokTokenizer, Candidate
+from orthography2ipa import G2P
+from orthography2ipa.phonetok import Candidate
 from orthography2ipa.rescorer import LatticeRescorer
 
 
 # ── 1. The ranked lattice: every option per grapheme, with a -log P cost ────
 
-tok = PhonetokTokenizer(get("en-GB"))
+g = G2P("en-GB", apply_allophony=False)  # the table readings, before the rules
 
 print("=" * 60)
 print("1. IPA lattice for 'cough'")
 print("=" * 60)
-for slot in tok.ipa_lattice("cough"):
+for slot in g.ipa_lattice("cough"):
     options = [(c.ipa, c.cost) for c in slot.candidates]
     print(f"  {slot.grapheme:6s} -> {options}")
 
@@ -33,7 +33,6 @@ for slot in tok.ipa_lattice("cough"):
 print("\n" + "=" * 60)
 print("2. Per-word confidence (top-1 vs top-2 margin x coverage)")
 print("=" * 60)
-g = G2P("en-GB")
 for word in ["bar", "cough", "bar你"]:
     print(f"  {word:8s} -> {g.word_confidence(word):.4f}")
 
@@ -56,7 +55,7 @@ print("\n" + "=" * 60)
 print("3. Refining the lattice with a rescorer")
 print("=" * 60)
 def top_reading(word, rescorer=None):
-    return "".join(slot.top.ipa for slot in tok.ipa_lattice(word, rescorer=rescorer))
+    return "".join(slot.top.ipa for slot in g.ipa_lattice(word, rescorer=rescorer))
 
 
 print(f"  generic lattice: tough -> {top_reading('tough')!r}")

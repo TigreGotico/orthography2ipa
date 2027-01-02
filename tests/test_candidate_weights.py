@@ -13,7 +13,6 @@ import warnings
 import pytest
 
 from orthography2ipa.registry import get
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.types import (
     FIELD_INHERITANCE,
     InheritanceMode,
@@ -25,6 +24,7 @@ from orthography2ipa.weights import (
     normalize_grapheme_value,
     split_weighted_graphemes,
 )
+from tests.lattice_best import table_g2p
 
 
 # ── candidate_base_costs ───────────────────────────────────────────────
@@ -120,7 +120,7 @@ class TestPlainBranchesUnchanged:
             allophones={},
             grapheme_weights={"z": [0.1, 0.9]},
         )
-        tok = PhonetokTokenizer(spec)
+        tok = table_g2p(spec)
         candidates = tok.ipa_lattice("z", beam_width=4)[0].candidates
         # Higher-weight candidate 'y' wins despite being declared second.
         assert [c.ipa for c in candidates] == ["y", "x"]
@@ -130,17 +130,17 @@ class TestPlainBranchesUnchanged:
             code="zz", name="Synthetic", family="test", script="Latin",
             graphemes={"z": ["x", "y"]}, allophones={},
         )
-        tok = PhonetokTokenizer(spec)
+        tok = table_g2p(spec)
         candidates = tok.ipa_lattice("z", beam_width=4)[0].candidates
         assert [c.ipa for c in candidates] == ["x", "y"]
 
-    def test_weights_for_returns_none_when_absent(self):
+    def test_absent_weights_give_rank_costs(self):
         spec = LanguageSpec(
             code="zz", name="Synthetic", family="test", script="Latin",
             graphemes={"z": ["x", "y"]}, allophones={},
         )
-        tok = PhonetokTokenizer(spec)
-        assert tok.weights_for("z") is None
+        tok = table_g2p(spec)
+        assert [c.cost for c in tok.ipa_lattice("z")[0].candidates] == [0.0, 1.0]
 
 
 # ── inheritance: own-only weights, byte-identical children ─────────────
@@ -166,8 +166,8 @@ class TestInheritance:
         assert child.graphemes["er"] == parent.graphemes["er"]
         # …but no weights on the child.
         assert not child.grapheme_weights
-        tok = PhonetokTokenizer(child)
-        assert tok.weights_for("er") is None
+        costs = [c.cost for c in table_g2p(child).ipa_lattice("er")[0].candidates]
+        assert costs == [float(rank) for rank in range(len(costs))]
 
     def test_child_override_replaces_ipa_and_weights_together(self):
         # A child spec that re-declares 'z' as a plain list overrides both
@@ -179,9 +179,10 @@ class TestInheritance:
             graphemes={"z": ["x", "y"]}, allophones={},
             # no grapheme_weights → rank ordering, regardless of any parent
         )
-        tok = PhonetokTokenizer(child)
-        assert tok.weights_for("z") is None
-        assert tok.ipa_lattice("z", beam_width=2)[0].top.ipa == "x"
+        tok = table_g2p(child)
+        slot = tok.ipa_lattice("z", beam_width=2)[0]
+        assert slot.top.ipa == "x"
+        assert [c.cost for c in slot.candidates] == [0.0, 1.0]
 
 
 # ── pydantic schema accepts weighted form, rejects malformed ───────────

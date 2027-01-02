@@ -1,24 +1,20 @@
-"""positional — shared positional grapheme→IPA resolution.
+"""positional — positional grapheme→IPA overrides and word-end rules.
 
-The engine and the standalone tokenizer beam must agree, per word, on the IPA
-candidate that a grapheme takes in context, so both call :func:`resolve_branches`.
 :func:`grapheme_positions` returns the positions to try, most specific first:
 exact letter (``BEFORE_E``), then vowel class (``BEFORE_FRONT_VOWEL``), then
 generic (``BEFORE_VOWEL``), then ``DEFAULT``. :func:`positional_candidates`
 returns the first matching override of ``spec.positional_graphemes``, or ``None``
-so the flat table with its weights applies. :func:`build_branches` turns
-candidates into ``(ipa, cost)`` branches.
+so the flat table with its weights applies.
 
-The stress-conditioned positions need ``syll_idx`` and ``stressed_syll_idx``,
-which only the engine computes. When ``stressed_syll_idx`` is ``None``, they are
-omitted. See ``docs/engine/positional_graphemes.md``.
+The stress-conditioned positions need ``syll_idx`` and ``stressed_syll_idx``.
+When ``stressed_syll_idx`` is ``None``, they are omitted. See
+``docs/engine/positional_graphemes.md``.
 """
 from __future__ import annotations
 
-import bisect
 import unicodedata
 
-from typing import (Callable, Dict, FrozenSet, List, NamedTuple, Optional,
+from typing import (Dict, FrozenSet, List, NamedTuple, Optional,
                     Sequence, Tuple)
 
 from orthography2ipa.types import GraphemePosition, LanguageSpec
@@ -29,18 +25,13 @@ from orthography2ipa.vowels import (
     is_ipa_vowel,
     is_orthographic_vowel,
 )
-from orthography2ipa.weights import candidate_base_costs
 
 __all__ = [
     "WordEnd",
     "effective_word_end",
-    "GrammaticalEnding",
     "normalize_ending_value",
-    "match_grammatical_ending",
     "grapheme_positions",
     "positional_candidates",
-    "build_branches",
-    "resolve_branches",
 ]
 
 
@@ -228,33 +219,6 @@ def effective_word_end(ctx, spec: Optional[LanguageSpec]) -> WordEnd:
                    silent_final_vowel=silent_final_vowel)
 
 
-class GrammaticalEnding(NamedTuple):
-    """A matched ``grammatical_endings`` entry, in token terms.
-
-    ``tokens`` counts the trailing grapheme tokens the match covers —
-    the ending itself plus the transparent grammatical suffix behind it,
-    if any — so the caller replaces exactly that many emitted segments
-    with :attr:`ipa` and never touches the word's interior.
-
-    :attr:`ipa` is ``None`` for a **deferring** ending: rank 1 is
-    whatever the grapheme tables already produced, and only the
-    :attr:`alternatives` are contributed. See
-    :func:`normalize_ending_value`.
-    """
-
-    #: The orthographic ending as declared in the spec (lowercase).
-    ending: str
-    #: Its rank-1 IPA realisation, replacing the whole matched tail, or
-    #: ``None`` when the ending defers rank 1 to the grapheme tables.
-    ipa: Optional[str]
-    #: How many trailing grapheme tokens the tail spans.
-    tokens: int
-    #: Lower-ranked licit realisations of the same tail, in declared
-    #: order. Each enters the beam as a costed alternative reading; it
-    #: never displaces rank 1.
-    alternatives: Tuple[str, ...] = ()
-
-
 def normalize_ending_value(
     value: object,
 ) -> Tuple[Optional[str], Tuple[str, ...]]:
@@ -290,82 +254,6 @@ def normalize_ending_value(
         return head, tuple(value[1:])
     raise ValueError(
         f"grammatical_endings value must be a string or a list, got {value!r}")
-
-
-class _EndSlot(NamedTuple):
-    """Minimal duck-typed grapheme context for :func:`effective_word_end`.
-
-    The ending matcher works on grapheme *keys*, not on the tokenizer's
-    context objects, but the "is this slot effectively word-final?"
-    question must be answered by the one function that owns it. Two of
-    these slots reproduce exactly the fields it reads."""
-
-    grapheme: str
-    next: Optional["_EndSlot"]
-    is_vowel: bool = False
-
-
-def match_grammatical_ending(
-    graphemes: Sequence[str], spec: Optional[LanguageSpec]
-) -> Optional[GrammaticalEnding]:
-    """Longest ``spec.grammatical_endings`` entry sitting at the word end.
-
-    *graphemes* are the word's grapheme-token keys. A match needs all three:
-
-    1. The ending is effectively word-final: it holds the last tokens, or the last tokens
-       before a transparent suffix (⟨s⟩/⟨x⟩ that the spec silences, per
-       :func:`effective_word_end`). The matcher reads tokens, never the lexicon, so French
-       ``vers`` matches ⟨-er⟩, and ``word_exceptions`` outranks it.
-    2. It is matched on letters and replaced by whole tokens: the span is rounded outward, so
-       an ending that starts inside a digraph still matches (⟨-ment⟩ in ``comment``, where
-       ⟨mm⟩ is one token). The declared IPA stands for the rounded span: [kɔ] + [mɑ̃].
-    3. At least one token precedes the span.
-
-    The longest match wins, so ⟨-stion⟩ overrides ⟨-tion⟩, and a deferring ending (French
-    ⟨-ment⟩, ``[null]``) shields its class from ⟨-ent⟩. See :func:`normalize_ending_value`.
-    """
-    endings = spec.grammatical_endings if spec else None
-    if not endings or len(graphemes) < 2:
-        return None
-
-    # Trailing transparent grammatical suffix, if the spec declares one.
-    suffix_tokens = 0
-    last = _EndSlot(graphemes[-1].lower(), None)
-    if effective_word_end(_EndSlot(graphemes[-2].lower(), last),
-                          spec).last_audible_slot:
-        suffix_tokens = 1
-
-    end = len(graphemes) - suffix_tokens
-    # Letter offset at which each candidate token span starts, so a
-    # surface-letter ending can be rounded outward to whole tokens.
-    stem = [g.lower() for g in graphemes[:end]]
-    surface = "".join(stem)
-    starts = []
-    offset = 0
-    for token in stem:
-        starts.append(offset)
-        offset += len(token)
-    if not surface:
-        return None
-    # Ascending letter cut => the first hit is the longest ending. A cut
-    # inside a token rounds OUTWARD to that token's start, and the span
-    # is admissible only while at least one whole token still precedes
-    # it (a word that IS its ending is a word, not a suffix).
-    for cut in range(1, len(surface)):
-        if surface[cut:] not in endings:
-            continue
-        rank1, alternatives = normalize_ending_value(endings[surface[cut:]])
-        first = bisect.bisect_right(starts, cut) - 1
-        if first < 1:
-            # This ending's outward-rounded span leaves no head token; a
-            # SHORTER ending later in the scan may still fit, so keep
-            # looking rather than aborting the search.
-            continue
-        return GrammaticalEnding(
-            ending=surface[cut:], ipa=rank1,
-            tokens=end - first + suffix_tokens,
-            alternatives=alternatives)
-    return None
 
 
 def _silent_word_finally(spec: Optional[LanguageSpec], letters: str) -> bool:
@@ -421,37 +309,6 @@ def _strip_silent_tail(syllable: str, spec: Optional[LanguageSpec]) -> str:
     return syllable
 
 
-def merge_nucleusless_final_syllable(
-    syllables: Sequence[str],
-    spec: Optional[LanguageSpec] = None,
-) -> List[str]:
-    """Fold a final syllable with no audible nucleus into the one before.
-
-    A syllabifier works on letters, so it can emit a final syllable whose only vowel letter
-    the spec silences (French *jeu·ne*). Its consonants are the coda of the syllable before,
-    which is closed. Unmerged, that syllable looks open and the ``OPEN_SYLLABLE``
-    alternations read it wrongly: *jeune* [ʒøn] for [ʒœn] (loi de position: Fougeron & Smith
-    1993; Tranel 1987 ch. 3-4). Silence is asked of the spec (:func:`_strip_silent_tail`).
-
-    This is orthographic bookkeeping, not a phonetic coda test. :func:`_is_open_syllable`
-    strips the merged string again, though its letters are no longer word-final. French
-    *meute* and *heureuse* strip back to an open *meu*/*reu* and get the right vowel for the
-    wrong reason. A pronounced coda that the spec does not silence still closes (*neutre*),
-    which is wrong for the obstruent+liquid class that the loi de position exempts. Returns
-    a new list.
-    """
-    result = list(syllables)
-    if len(result) < 2:
-        return result
-    core = result[-1]
-    while core and not (core[-1].isalpha() or unicodedata.combining(core[-1])):
-        core = core[:-1]
-    core = _strip_silent_tail(core, spec)
-    if core and any(is_orthographic_vowel(ch) for ch in core):
-        return result
-    return result[:-2] + [result[-2] + result[-1]]
-
-
 def _is_open_syllable(
     syllable: Optional[str],
     *,
@@ -467,8 +324,7 @@ def _is_open_syllable(
 
     Aperture concerns a pronounced coda, so in the word's last syllable the
     trailing graphemes that the spec emits nothing for are stripped first
-    (:func:`_strip_silent_tail`). It approximates the coda (see
-    :func:`merge_nucleusless_final_syllable`). French *heureux* is heu·reux with a
+    (:func:`_strip_silent_tail`). It approximates the coda. French *heureux* is heu·reux with a
     mute ⟨x⟩ and an open final syllable ([øʁø]); *chanteurs* has a mute ⟨s⟩ over a
     pronounced ⟨r⟩ and stays closed. Only the last syllable gets this treatment,
     because only there does a ``word_final`` entry apply.
@@ -776,85 +632,3 @@ def positional_candidates(
         if position in pg:
             return pg[position]
     return None
-
-
-def build_branches(
-    candidates: Sequence[str],
-    weights: Optional[Sequence[float]],
-    allophone_map: Optional[Dict[str, List[str]]],
-    grapheme: str,
-) -> List[Tuple[str, float]]:
-    """Turn ordered *candidates* into deduped ``(ipa, cost)`` beam branches.
-
-    ``weights`` (or ``None``) feed
-    :func:`~orthography2ipa.weights.candidate_base_costs` — ``None`` gives
-    the uniform-descending rank cost, byte-identical to the pre-weights
-    behaviour. When *allophone_map* is given each phoneme further branches
-    into its allophonic variants at ``+0.5`` per rank beyond the first.
-    Duplicate IPA strings collapse to their lowest cost; the result is
-    sorted ``(cost, ipa)``.
-    """
-    costs = candidate_base_costs(candidates, weights, grapheme=grapheme)
-    branches: List[Tuple[str, float]] = []
-    for rank, phoneme in enumerate(candidates):
-        base_cost = costs[rank]
-        if allophone_map and phoneme in allophone_map:
-            for a_rank, allophone in enumerate(allophone_map[phoneme]):
-                branches.append((allophone, base_cost + 0.5 * a_rank))
-        else:
-            branches.append((phoneme, base_cost))
-    seen: Dict[str, float] = {}
-    for ipa, cost in branches:
-        if ipa not in seen or cost < seen[ipa]:
-            seen[ipa] = cost
-    return sorted(seen.items(), key=lambda x: (x[1], x[0]))
-
-
-def resolve_branches(
-    spec: LanguageSpec,
-    ctx,
-    *,
-    weights_for: Callable[[str], Optional[Sequence[float]]],
-    allophone_map: Optional[Dict[str, List[str]]] = None,
-    syll_idx: Optional[int] = None,
-    stressed_syll_idx: Optional[int] = None,
-    secondary_syll_idxs: FrozenSet[int] = frozenset(),
-    syllable: Optional[str] = None,
-    syllable_final: Optional[bool] = None,
-) -> List[Tuple[str, float]]:
-    """The full per-grapheme branch resolution that both beams share.
-
-    Consults ``positional_graphemes`` most-specific-first. When an override fires,
-    its candidates rank first and the remaining flat-table candidates follow, so the
-    beam space is kept. Otherwise the flat table applies with its per-candidate
-    weights.
-
-    *ctx* is the grapheme's :class:`~orthography2ipa.phonetok.GraphemeContext`, and its
-    ``ipa`` tuple is the flat-table candidate list. *weights_for* maps a grapheme to
-    its weights or ``None``. *allophone_map* enables allophone expansion. The stress
-    and aperture arguments are those of :func:`grapheme_positions`.
-    """
-    grapheme = ctx.grapheme
-    base_candidates = list(ctx.ipa)
-
-    positions = grapheme_positions(
-        ctx, spec=spec, syll_idx=syll_idx,
-        stressed_syll_idx=stressed_syll_idx,
-        secondary_syll_idxs=secondary_syll_idxs, syllable=syllable,
-        syllable_final=syllable_final)
-    pos_candidates = positional_candidates(spec, grapheme, positions)
-
-    if pos_candidates is None:
-        # Flat table: per-candidate weights (if any) apply.
-        candidates = base_candidates
-        weights = weights_for(grapheme)
-    else:
-        # Positional winner first, then flat alternatives not already
-        # covered. Positional overrides carry their own ordering; flat
-        # weights do not apply to them.
-        seen = set(pos_candidates)
-        extra = [c for c in base_candidates if c not in seen]
-        candidates = list(pos_candidates) + extra
-        weights = None
-
-    return build_branches(candidates, weights, allophone_map, grapheme)

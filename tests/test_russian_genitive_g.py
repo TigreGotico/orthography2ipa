@@ -213,7 +213,7 @@ def test_pronoun_genitive_has_desinential_stress(word, expected):
 
     сего is here for a second reason too: an ending equal to the WHOLE word
     can never fire (a match must leave a nonempty head — see
-    positional.match_grammatical_ending), so the "сего" ending covers всего
+    the ending match of the interpreter), so the "сего" ending covers всего
     but not сего itself, which needs its own exception.
 
     ``ru`` declares no stress rules (Russian stress is lexical and free), so

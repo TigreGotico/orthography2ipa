@@ -22,7 +22,6 @@ import pytest
 
 from orthography2ipa.g2p import G2P
 from orthography2ipa.phonetok import (
-    _decompose_arabic_presentation_forms,
     expand_arabic_gemination,
 )
 
@@ -39,6 +38,11 @@ def ar():
 
 # ─── 1. Presentation forms / ligatures ─────────────────────────────────────
 
+def ar_prepare(text: str) -> str:
+    """*text* after the text rewrites of the ``ar`` engine."""
+    return G2P("ar")._interpreter.prepare(text)
+
+
 def test_lam_alif_ligature_transcribes(ar):
     # ﻻ (U+FEFB, lam-alif isolated form) must decompose to ل + ا and
     # transcribe as [laː], never the empty string.
@@ -48,7 +52,7 @@ def test_lam_alif_ligature_transcribes(ar):
 def test_lam_alif_ligatures_all_forms():
     # All four lam-alif ligature codepoints decompose to lam + an alif form.
     for lig in ("ﻻ", "ﻷ", "ﻵ", "ﻹ"):
-        out = _decompose_arabic_presentation_forms(lig)
+        out = ar_prepare(lig)
         assert out != lig
         assert out[0] == "ل"  # lam
 
@@ -56,13 +60,13 @@ def test_lam_alif_ligatures_all_forms():
 def test_presentation_form_letter_decomposes():
     # An Arabic Presentation Forms-B isolated letter (ﺏ U+FE8F, beh)
     # decomposes to its canonical letter ب (U+0628).
-    assert _decompose_arabic_presentation_forms("ﺏ") == "ب"
+    assert ar_prepare("ﺏ") == "ب"
 
 
 def test_presentation_form_normalization_is_arabic_scoped():
     # A Latin ligature (ﬁ U+FB01) sits outside the Arabic presentation-form
     # ranges and must be left untouched (no global NFKC folding).
-    assert _decompose_arabic_presentation_forms("ﬁ") == "ﬁ"
+    assert ar_prepare("ﬁ") == "ﬁ"
 
 
 # ─── 2. Gemination (shadda) ────────────────────────────────────────────────

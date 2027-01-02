@@ -10,7 +10,6 @@ from dataclasses import replace
 import pytest
 
 from orthography2ipa.g2p import G2P
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.registry import get
 from orthography2ipa.types import GraphemePosition
 from orthography2ipa.vowels import is_back_vowel, is_front_vowel

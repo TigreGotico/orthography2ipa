@@ -10,7 +10,7 @@ see: `docs/engine/positional_graphemes.md`, `orthography2ipa/data/SCHEMA.md`
 
 The library models pronunciation as two maps. The pre-lexical map takes orthography to phonemes. `positional_graphemes`, the vowel-class positions and the candidate weights condition it. The post-lexical map takes a phoneme to its surface allophone. `allophone_rules` make this second map conditional on context.
 
-A spec declares an ordered list of `allophone_rules`. Each rule is a declarative `phoneme → surface` rewrite with context conditions. The list compiles into a [lattice rescorer](lattice.md), `orthography2ipa.allophony.AllophoneRescorer`. The rescorer replaces a chosen phoneme with its one context-correct surface form at the same beam cost. It realises the phoneme and does not add beam branches.
+A spec declares an ordered list of `allophone_rules`. Each rule is a declarative `phoneme → surface` rewrite with context conditions. The rules compile into the IR, and the engine applies them to the [lattice](lattice.md). A rule replaces a chosen phoneme with its one context-correct surface form at the same beam cost. It realises the phoneme and does not add beam branches.
 
 The flat `spec.allophones` table is a different thing. It lists the variants of each phoneme with no context. Only `expand_allophones` reads it. That option puts every variant into the beam: the first variant keeps the cost of the phoneme, and each later variant adds 0.5 per place down the list.
 
@@ -32,7 +32,7 @@ flowchart TD
 
 The allophony stage runs after phoneme selection, so it sees the chosen phoneme and its resolved neighbours. It runs after any user rescorer and before beam path selection. So it runs before stress-mark insertion and before cross-word sandhi, which act on the whole utterance. In the structured lattice, it turns the phoneme lattice into the allophone lattice.
 
-Stress and syllable context come only from the engine path (`G2P.transcribe` and `G2P.ipa_lattice`). The standalone tokenizer path (`PhonetokTokenizer.ipa_lattice`) has no stress context, so a stress-conditioned rule does not fire there. The stress-conditioned positional entries behave the same way. Word-position and neighbour conditions work on both paths.
+Stress and syllable context come from `G2P.transcribe` and `G2P.ipa_lattice`. With `G2P.ipa_lattice(word, stress_context=False)` there is no stress context, so a stress-conditioned rule does not fire. The stress-conditioned positional entries behave the same way. Word-position and neighbour conditions do not need the stress context.
 
 ## The condition vocabulary
 
@@ -103,7 +103,7 @@ sv.transcribe_word("vit")    # 'ˈviːt'
 sv.transcribe_word("vitt")   # 'ˈvɪtː'
 ```
 
-State the context as a class. Do not list the clusters as grapheme keys (`bl`, `bf`, `st`). Such keys assert spellings the orthography does not have, and their number grows with every pair. The tokenizer also reads the longest key first, so a cluster key changes how the neighbouring rules see the word.
+State the context as a class. Do not list the clusters as grapheme keys (`bl`, `bf`, `st`). Such keys assert spellings the orthography does not have, and their number grows with every pair. The engine also matches the longest key first, so a cluster key changes how the neighbouring rules see the word.
 
 Some letter groups hide a cluster behind one phoneme. Swedish vowels are short before ⟨ng⟩, ⟨nk⟩ and ⟨sk⟩, but ⟨ng⟩ maps to the single [ŋ]. `followed_by_grapheme` states these by spelling.
 

@@ -12,17 +12,18 @@ fpe gold every one of the 261 words is fully toned, and of its 391 vowel
 tokens 259 are H and 132 are L, with no untoned vowel anywhere.
 """
 from orthography2ipa import get, transcribe
-from orthography2ipa.phonetok import PhonetokTokenizer, TokenKind
+from orthography2ipa.ir.interpreter import PUNCT, UNKNOWN
+from tests.lattice_best import table_g2p, tokens
 
 
 def test_fpe_h_tone_vowels_are_graphemes_not_unknown():
     """Every accented H-tone vowel must resolve to a real grapheme token,
     not UNKNOWN/PUNCTUATION (the silent-deletion failure mode)."""
     spec = get("fpe")
-    tok = PhonetokTokenizer(spec)
+    tok = table_g2p(spec)
     for word in ("bájin", "nyandá", "sidɔ́n", "sistɛlɔ́", "kwís", "smɔ́l"):
-        tokens = tok.tokenize(word)
-        bad = [t for t in tokens if t.kind in (TokenKind.UNKNOWN, TokenKind.PUNCTUATION)]
+        found = tokens(tok, word)
+        bad = [t for t in found if t.kind in (UNKNOWN, PUNCT)]
         assert not bad, f"{word!r} produced dropped tokens: {bad}"
 
 

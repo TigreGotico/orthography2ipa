@@ -1,6 +1,6 @@
 """Tests for T-22: full-pipeline integration tests.
 
-Validates the complete flow: orthographic text → PhonetokTokenizer → IPA →
+Validates the complete flow: orthographic text → lattice → IPA →
 debias_lisbon → apply_transform → dialect IPA.
 
 Also includes T-17 tests for CLUP allophone weight loading and parameterization.
@@ -14,7 +14,7 @@ from orthography2ipa.transforms import (
     debias_lisbon_preserve_spirants,
     load_clup_profile,
 )
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 # ---------------------------------------------------------------------------
@@ -30,7 +30,7 @@ class TestPipelinePtPT:
 
     @pytest.fixture()
     def tok_pt(self, spec_pt):
-        return orthography2ipa.PhonetokTokenizer(spec_pt)
+        return table_g2p(spec_pt)
 
     def test_tokenize_then_northern(self, tok_pt):
         """vaca → IPA → Northern betacism."""
@@ -64,7 +64,7 @@ class TestPipelineRionorese:
 
     @pytest.fixture()
     def tok_rio(self, spec_rio):
-        return orthography2ipa.PhonetokTokenizer(spec_rio)
+        return table_g2p(spec_rio)
 
     def test_tokenize_chamar(self, tok_rio):
         """Rionorese 'chamar' should produce ʃ (not tʃ — tokenizer uses flat
@@ -95,7 +95,7 @@ class TestPipelineBarranquenho:
 
     @pytest.fixture()
     def tok_barr(self, spec_barr):
-        return orthography2ipa.PhonetokTokenizer(spec_barr)
+        return table_g2p(spec_barr)
 
     def test_tokenize_vaca(self, tok_barr):
         """Barranquenho: v→b (betacism in spec graphemes)."""

@@ -18,8 +18,7 @@ import pytest
 
 import orthography2ipa
 from orthography2ipa.types import QualityTier
-from orthography2ipa.phonetok import PhonetokTokenizer
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 @pytest.fixture(scope="module")
@@ -29,7 +28,7 @@ def kab():
 
 @pytest.fixture(scope="module")
 def tok(kab):
-    return PhonetokTokenizer(kab)
+    return table_g2p(kab)
 
 
 # ---------------------------------------------------------------------------

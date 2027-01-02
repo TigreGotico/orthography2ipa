@@ -271,13 +271,13 @@ class G2P:
 
     @staticmethod
     def _phonetok_tokens(tokens) -> List[Token]:
-        """The interpreter's grapheme *tokens* as tokenizer tokens, the type rescorers read."""
+        """The interpreter's grapheme *tokens* as :class:`Token`, the type rescorers read."""
         return [Token(TokenKind.GRAPHEME, t.grapheme, t.readings, t.position, t.length)
                 for t in tokens]
 
     def _run_contexts(self, g_tokens) -> List[GraphemeContext]:
         """Neighbour contexts of *g_tokens*. A gap in the word (an unknown
-        character) ends a run of neighbours, as on the tokenizer beam."""
+        character) ends a run of neighbours."""
         contexts = []
         start = 0
         for i, tok in enumerate(g_tokens):

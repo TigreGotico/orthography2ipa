@@ -1,68 +1,48 @@
 """
-03_tokenizer.py — Grapheme tokenization, n-best readings and the lattice.
+03_tokenizer.py — Graphemes, n-best readings and the lattice.
 
 Demonstrates:
-- PhonetokTokenizer: maximal-munch grapheme segmentation
-- Token kinds (GRAPHEME, WHITESPACE, PUNCTUATION, UNKNOWN)
+- G2P.ipa_lattice: maximal-munch grapheme segmentation
+- G2P.unmapped: the characters that no grapheme rule reads
 - G2P.candidates: n-best IPA readings of a word with scores
 - ipa_lattice: per-grapheme candidates, with and without allophones
 - Multi-language comparison
 """
 
-import orthography2ipa
 from orthography2ipa import G2P
-from orthography2ipa.phonetok import PhonetokTokenizer, TokenKind
 
-en = orthography2ipa.get("en-GB")
-pt = orthography2ipa.get("pt-PT")
-fr = orthography2ipa.get("fr-FR")
+g2p_pt = G2P("pt-PT")
+g2p_en = G2P("en-GB")
+g2p_fr = G2P("fr-FR")
 
 
-# ── 1. Basic tokenization ────────────────────────────────────────────────
+# ── 1. Grapheme segmentation ─────────────────────────────────────────────
 
 print("=" * 60)
-print("1. Grapheme tokenization (maximal munch)")
+print("1. Grapheme segmentation (maximal munch)")
 print("=" * 60)
-
-tok_pt = PhonetokTokenizer(pt)
-tok_en = PhonetokTokenizer(en)
-tok_fr = PhonetokTokenizer(fr)
 
 examples = [
-    (tok_pt, "pt", "chuva"),
-    (tok_pt, "pt", "lhano"),
-    (tok_en, "en", "through"),
-    (tok_en, "en", "the cat"),
-    (tok_fr, "fr", "château"),
+    (g2p_pt, "pt", "chuva"),
+    (g2p_pt, "pt", "lhano"),
+    (g2p_en, "en", "through"),
+    (g2p_fr, "fr", "château"),
 ]
 
-for tok, lang, word in examples:
-    tokens = tok.tokenize(word)
-    segmented = " | ".join(t.grapheme for t in tokens)
+for g2p, lang, word in examples:
+    segmented = " | ".join(slot.grapheme for slot in g2p.ipa_lattice(word))
     print(f"\n  [{lang}] {word!r}")
     print(f"    → {segmented}")
 
 
-# ── 2. Token kinds ───────────────────────────────────────────────────────
+# ── 2. Unmapped characters ───────────────────────────────────────────────
 
 print("\n" + "=" * 60)
-print("2. Token kinds")
+print("2. Unmapped characters")
 print("=" * 60)
 
-sentence = "the cat, too!"
-tokens = tok_en.tokenize(sentence)
-print(f"\n  [{sentence!r}]")
-for t in tokens:
-    marker = ""
-    if t.kind == TokenKind.GRAPHEME:
-        marker = "grapheme"
-    elif t.kind == TokenKind.WHITESPACE:
-        marker = "space"
-    elif t.kind == TokenKind.PUNCTUATION:
-        marker = "punct"
-    elif t.kind == TokenKind.UNKNOWN:
-        marker = "unknown"
-    print(f"    {t.grapheme!r:6s}  {marker}")
+sentence = "the cat, ж too!"
+print(f"\n  [{sentence!r}]  →  {g2p_en.unmapped(sentence)}")
 
 
 # ── 3. N-best readings ───────────────────────────────────────────────────
@@ -97,7 +77,7 @@ print("=" * 60)
 for expand in (False, True):
     label = "with" if expand else "without"
     print(f"\n  [en] 'cat'  {label} allophones:")
-    for slot in tok_en.ipa_lattice("cat", expand_allophones=expand):
+    for slot in G2P("en-GB", expand_allophones=expand).ipa_lattice("cat"):
         shown = ", ".join(f"/{c.ipa}/ {c.cost:.1f}" for c in slot.candidates)
         print(f"    {slot.grapheme!r:4}  {shown}")
 

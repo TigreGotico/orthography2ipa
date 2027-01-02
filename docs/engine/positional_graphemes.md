@@ -118,7 +118,7 @@ The positions are standard environments of phonological description. Kenstowicz 
 
 `orthography2ipa.positional.positional_candidates` walks this list and returns the candidates of the first position the spec declares. If the grapheme has a positional entry, the winning candidates rank first and the flat candidates follow them. The beam keeps the full search space this way. If no position matches, the flat table and its weights apply.
 
-The diagram below shows how `resolve_branches` uses the list to pick the candidates of one grapheme.
+The diagram below shows how the engine uses the list to pick the candidates of one grapheme.
 
 ```mermaid
 flowchart TD
@@ -126,7 +126,7 @@ flowchart TD
     B --> C{"a declared position matches"}
     C -->|yes| D["positional candidates first, then flat candidates; rank costs"]
     C -->|no| E["flat table; candidate weights apply"]
-    D --> F["build_branches"]
+    D --> F["candidate costs"]
     E --> F
 ```
 
@@ -230,20 +230,19 @@ The proxy is only as good as the syllable boundary. A syllabifier that maximises
 
 A spec can declare `stress.secondary_stress`. A syllable that heads a secondary foot then takes `nucleus_secondary` and no unstressed position. It takes neither `nucleus_unstressed` nor its aperture pair, because such a syllable is not weak (Liberman & Prince 1977, Hayes 1995 ch. 3). If the spec declares nothing for `nucleus_secondary`, the grapheme falls through to its default mapping, which is the full vowel. The reduction entries then reach only the syllables with no stress. A spec without the declaration does not change.
 
-## The engine and the standalone lattice
+## The lattice without stress context
 
-The standalone tokenizer lattice (`PhonetokTokenizer.ipa_lattice`) reads the same positional entries as the engine. The lattice calls `orthography2ipa.positional.resolve_branches`, and the compiler lowers the same entries into the IR that the engine runs.
+`G2P.ipa_lattice(word, stress_context=False)` reads the same positional entries with no stress context and no syllabification. So the stress positions and the aperture positions do not fire there, and the lattice adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference:
 
 ```python
-from orthography2ipa import get
-from orthography2ipa.phonetok import PhonetokTokenizer
+from orthography2ipa import G2P
 
-G2P("es-ES").transcribe_word("cena")                       # 'ˈθena'
-slots = PhonetokTokenizer(get("es-ES")).ipa_lattice("cena")
-"".join(s.top.ipa for s in slots)                          # 'θena'
+fr = G2P("fr-FR")
+fr.transcribe_word("fleur")                                          # 'flœʁ'
+"".join(s.top.ipa for s in fr.ipa_lattice("fleur", stress_context=False))  # 'fløʁ'
 ```
 
-The lattice has no stress context and no syllabification. So the stress positions and the aperture positions fire on the engine path only, and the lattice adds no stress marks and no sandhi. French ⟨fleur⟩ shows the difference. The engine gives `flœʁ` from the closed syllable, and the top of the lattice gives `fløʁ` from the default entry. Every other position resolves the same on both paths.
+The engine gives `flœʁ` from the closed syllable, and the top of the lattice gives `fløʁ` from the default entry.
 
 ## Reading positions from Python
 

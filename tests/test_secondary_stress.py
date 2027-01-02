@@ -16,11 +16,12 @@ import pytest
 
 from orthography2ipa.g2p import G2P
 from orthography2ipa.positional import grapheme_positions
-from orthography2ipa.phonetok import flat_contexts, PhonetokTokenizer
+from orthography2ipa.phonetok import flat_contexts
 from orthography2ipa.stress import (
     SECONDARY_ALTERNATING, apply_stress_mark, secondary_stress_positions,
 )
 from orthography2ipa.types import GraphemePosition, StressRules
+from tests.lattice_best import grapheme_tokens, table_g2p
 
 
 PLAIN = StressRules(default_position=1)
@@ -78,8 +79,7 @@ def test_a_syllable_never_carries_two_levels():
 def _positions(word, spec, tok_index, syll_idx, primary, secondary):
     """Positions emitted for the *tok_index*-th grapheme that carries a
     nucleus (a vowel token), under the given prominence assignment."""
-    tokenizer = PhonetokTokenizer(spec)
-    tokens = tokenizer.grapheme_tokens(word)
+    tokens = grapheme_tokens(table_g2p(spec), word)
     contexts = flat_contexts(tokens, spec.vowel_graphemes)
     vowels = [c for c in contexts if c.is_vowel]
     return grapheme_positions(

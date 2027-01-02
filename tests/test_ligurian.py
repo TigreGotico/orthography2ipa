@@ -15,8 +15,7 @@ import pytest
 
 import orthography2ipa
 from orthography2ipa.types import GraphemePosition, QualityTier
-from orthography2ipa.phonetok import PhonetokTokenizer
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 @pytest.fixture(scope="module")
@@ -26,7 +25,7 @@ def lij():
 
 @pytest.fixture(scope="module")
 def tok(lij):
-    return PhonetokTokenizer(lij)
+    return table_g2p(lij)
 
 
 # ---------------------------------------------------------------------------

@@ -4,14 +4,13 @@ Validates :class:`GraphemeContext` / :class:`TokenSequence`:
 - word-local neighbour access (prev/next/at/neighbors) incl. boundaries
 - character spans
 - phonological-class predicates delegating to vowels.py
-- additivity: tokenize()/grapheme_tokens()/lattice top unchanged
+- each context wraps its grapheme token
 """
 import pytest
 
 import orthography2ipa
 from orthography2ipa.phonetok import (
     GraphemeContext,
-    PhonetokTokenizer,
     TokenKind,
     TokenSequence,
 )
@@ -21,7 +20,8 @@ from orthography2ipa.vowels import (
     is_front_vowel,
     is_orthographic_vowel,
 )
-from tests.tok_best import best_ipa
+from orthography2ipa import G2P
+from tests.lattice_best import context_sequence, table_g2p
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -29,12 +29,12 @@ from tests.tok_best import best_ipa
 # ═══════════════════════════════════════════════════════════════════════════
 
 @pytest.fixture
-def tok_pt() -> PhonetokTokenizer:
-    return PhonetokTokenizer(orthography2ipa.get("pt-PT"))
+def tok_pt() -> G2P:
+    return table_g2p(orthography2ipa.get("pt-PT"))
 
 
 @pytest.fixture
-def tok_digraph() -> PhonetokTokenizer:
+def tok_digraph() -> G2P:
     """Spec with a vowel digraph and consonant digraphs to exercise the
     leading-character predicate rule."""
     spec = LanguageSpec(
@@ -51,7 +51,7 @@ def tok_digraph() -> PhonetokTokenizer:
         },
         allophones={},
     )
-    return PhonetokTokenizer(spec)
+    return table_g2p(spec)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -59,7 +59,7 @@ def tok_digraph() -> PhonetokTokenizer:
 # ═══════════════════════════════════════════════════════════════════════════
 
 def test_prev_next_within_word(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("cat")
+    seq = context_sequence(tok_digraph, "cat")
     assert [c.grapheme for c in seq] == ["c", "a", "t"]
     c, a, t = seq[0], seq[1], seq[2]
     # first grapheme: no prev; last: no next
@@ -72,7 +72,7 @@ def test_prev_next_within_word(tok_digraph):
 
 
 def test_at_relative_offset_and_clamp(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("cats")
+    seq = context_sequence(tok_digraph, "cats")
     c, a, t, s = list(seq)
     assert c.at(0) is c
     assert c.at(2) is t
@@ -84,7 +84,7 @@ def test_at_relative_offset_and_clamp(tok_digraph):
 
 
 def test_neighbors_window_and_edge_clamp(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("cats")
+    seq = context_sequence(tok_digraph, "cats")
     c, a, t, s = list(seq)
     # interior grapheme, full +/-1 window
     assert [x.grapheme for x in a.neighbors(1)] == ["c", "t"]
@@ -97,7 +97,7 @@ def test_neighbors_window_and_edge_clamp(tok_digraph):
 
 
 def test_neighbours_are_word_local(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("cat sun")
+    seq = context_sequence(tok_digraph, "cat sun")
     graphs = [c.grapheme for c in seq]
     assert graphs == ["c", "a", "t", "s", "u", "n"]
     t = seq[2]   # last grapheme of "cat"
@@ -110,7 +110,7 @@ def test_neighbours_are_word_local(tok_digraph):
 
 
 def test_punctuation_ends_a_word_run(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("ca-ni")
+    seq = context_sequence(tok_digraph, "ca-ni")
     # hyphen is punctuation, splitting the run
     assert [c.grapheme for c in seq] == ["c", "a", "n", "i"]
     a = seq[1]
@@ -125,7 +125,7 @@ def test_punctuation_ends_a_word_run(tok_digraph):
 
 def test_span_maps_back_to_input(tok_digraph):
     text = "chai"
-    seq = tok_digraph.tokenize_with_context(text)
+    seq = context_sequence(tok_digraph, text)
     # maximal munch: "ch" then "ai"
     assert [c.grapheme for c in seq] == ["ch", "ai"]
     for c in seq:
@@ -141,7 +141,7 @@ def test_span_contract_uppercase_and_nfd(tok_digraph):
 
     # (1) Uppercase input: grapheme is case-folded, offsets index un-folded text
     upper = "Cena"
-    seq = tok_digraph.tokenize_with_context(upper)
+    seq = context_sequence(tok_digraph, upper)
     c = seq[0]
     start, end = c.span
     assert c.grapheme == "c"
@@ -155,7 +155,7 @@ def test_span_contract_uppercase_and_nfd(tok_digraph):
     nfd = "ane\u0301"          # a, n, e + U+0301 combining acute
     assert len(nfd) == 4        # genuinely decomposed, not NFC
     assert unicodedata.normalize("NFC", nfd) == "ané"
-    seq2 = tok_digraph.tokenize_with_context(nfd)
+    seq2 = context_sequence(tok_digraph, nfd)
     e_acute = seq2[2]
     start, end = e_acute.span
     assert e_acute.grapheme == "é"
@@ -167,7 +167,7 @@ def test_span_contract_uppercase_and_nfd(tok_digraph):
 
 def test_span_offsets_after_whitespace(tok_digraph):
     text = "at un"
-    seq = tok_digraph.tokenize_with_context(text)
+    seq = context_sequence(tok_digraph, text)
     spans = {c.grapheme: c.span for c in seq}
     assert spans["u"] == (3, 4)
     assert text[3:4] == "u"
@@ -179,7 +179,7 @@ def test_span_offsets_after_whitespace(tok_digraph):
 
 @pytest.mark.parametrize("grapheme", ["a", "e", "i", "o", "u", "é", "á", "ü", "y"])
 def test_is_vowel_matches_vowels_module(tok_digraph, grapheme):
-    seq = tok_digraph.tokenize_with_context(grapheme)
+    seq = context_sequence(tok_digraph, grapheme)
     c = seq[0]
     assert c.is_vowel is is_orthographic_vowel(grapheme[0])
     assert c.is_consonant is (not c.is_vowel)
@@ -187,7 +187,7 @@ def test_is_vowel_matches_vowels_module(tok_digraph, grapheme):
 
 @pytest.mark.parametrize("grapheme", ["e", "i", "y", "é", "ü"])
 def test_front_predicate_matches_vowels_module(tok_digraph, grapheme):
-    seq = tok_digraph.tokenize_with_context(grapheme)
+    seq = context_sequence(tok_digraph, grapheme)
     c = seq[0]
     assert c.is_front is is_front_vowel(grapheme[0])
     assert c.is_front is True
@@ -195,14 +195,14 @@ def test_front_predicate_matches_vowels_module(tok_digraph, grapheme):
 
 @pytest.mark.parametrize("grapheme", ["a", "o", "u", "á"])
 def test_back_predicate_matches_vowels_module(tok_digraph, grapheme):
-    seq = tok_digraph.tokenize_with_context(grapheme)
+    seq = context_sequence(tok_digraph, grapheme)
     c = seq[0]
     assert c.is_back is is_back_vowel(grapheme[0])
     assert c.is_back is True
 
 
 def test_consonant_digraph_predicates(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("chuqu")
+    seq = context_sequence(tok_digraph, "chuqu")
     ch = seq[0]
     assert ch.grapheme == "ch"
     assert ch.is_consonant is True
@@ -211,7 +211,7 @@ def test_consonant_digraph_predicates(tok_digraph):
 
 
 def test_vowel_digraph_classified_by_leading_char(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("ai")
+    seq = context_sequence(tok_digraph, "ai")
     ai = seq[0]
     assert ai.grapheme == "ai"
     assert ai.is_vowel is True         # leading 'a' is a vowel
@@ -221,11 +221,11 @@ def test_vowel_digraph_classified_by_leading_char(tok_digraph):
 
 def test_softening_context_use_case(tok_digraph):
     """The class-predicate replacement for `next_char in 'ei'` softening."""
-    seq = tok_digraph.tokenize_with_context("ce")
+    seq = context_sequence(tok_digraph, "ce")
     c, e = seq[0], seq[1]
     # a downstream author writes: c.next.is_front  -> soft realisation
     assert c.next.is_front is True
-    seq2 = tok_digraph.tokenize_with_context("ca")
+    seq2 = context_sequence(tok_digraph, "ca")
     assert seq2[0].next.is_front is False
     assert seq2[0].next.is_back is True
 
@@ -235,7 +235,7 @@ def test_softening_context_use_case(tok_digraph):
 # ═══════════════════════════════════════════════════════════════════════════
 
 def test_sequence_indices_are_global(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("cat sun")
+    seq = context_sequence(tok_digraph, "cat sun")
     assert [c.index for c in seq] == [0, 1, 2, 3, 4, 5]
     assert len(seq) == 6
     assert isinstance(seq, TokenSequence)
@@ -243,7 +243,7 @@ def test_sequence_indices_are_global(tok_digraph):
 
 
 def test_sequence_retains_full_token_stream(tok_digraph):
-    seq = tok_digraph.tokenize_with_context("at un")
+    seq = context_sequence(tok_digraph, "at un")
     kinds = [t.kind for t in seq.tokens]
     assert TokenKind.WHITESPACE in kinds
     # grapheme contexts exclude whitespace
@@ -251,36 +251,12 @@ def test_sequence_retains_full_token_stream(tok_digraph):
 
 
 # ═══════════════════════════════════════════════════════════════════════════
-# Additivity — existing outputs must be byte-identical
+# Context views wrap the tokens
 # ═══════════════════════════════════════════════════════════════════════════
-
-_CORPUS = ["chuva", "cha", "gato", "aquilo", "the cat", "peixe", "casa", "olho"]
-
-
-def test_tokenize_output_unchanged(tok_pt):
-    for w in _CORPUS:
-        base = tok_pt.tokenize(w)
-        via_ctx = tok_pt.tokenize_with_context(w).tokens
-        assert base == via_ctx
-
-
-def test_grapheme_tokens_and_lattice_best_unchanged(tok_pt):
-    # snapshot a few known transcriptions and confirm the context layer
-    # neither changes them nor is required to obtain them.
-    for w in _CORPUS:
-        gt_before = tok_pt.grapheme_tokens(w)
-        ipa_before = best_ipa(tok_pt, w)
-        seq = tok_pt.tokenize_with_context(w)  # build context view
-        gt_after = tok_pt.grapheme_tokens(w)
-        ipa_after = best_ipa(tok_pt, w)
-        assert gt_before == gt_after
-        assert ipa_before == ipa_after
-        # the context view wraps exactly the grapheme tokens
-        assert [c.token for c in seq] == gt_before
 
 
 def test_context_wraps_same_token_objects(tok_pt):
-    seq = tok_pt.tokenize_with_context("chuva")
+    seq = context_sequence(tok_pt, "chuva")
     for c in seq:
         assert c.token.kind == TokenKind.GRAPHEME
         assert c.grapheme == c.token.grapheme

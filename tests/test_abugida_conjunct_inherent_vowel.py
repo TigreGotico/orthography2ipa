@@ -5,8 +5,8 @@ synthetic specs so the claim is about the ENGINE, not about ``dz``.
 """
 from __future__ import annotations
 
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.types import GraphemePosition, LanguageSpec
+from tests.lattice_best import grapheme_tokens, table_g2p
 
 
 def _spec(**kwargs) -> LanguageSpec:
@@ -22,8 +22,7 @@ def _ipa(spec: LanguageSpec, text: str) -> str:
 
 
 def spec_tokens(spec: LanguageSpec, text: str):
-    return [t for t in PhonetokTokenizer(spec).tokenize(text)
-            if t.kind.name == "GRAPHEME"]
+    return grapheme_tokens(table_g2p(spec), text)
 
 
 def test_conjunct_stack_keeps_the_inherent_vowel():

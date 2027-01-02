@@ -868,8 +868,7 @@ class SandhiRule:
 class AllophoneRule:
     """One declarative, context-conditioned ``phoneme → surface`` rewrite.
 
-    A rule is pure data. It compiles into
-    :class:`orthography2ipa.allophony.AllophoneRescorer`, which runs after
+    A rule is pure data. It compiles into the IR, and the engine applies it after
     phoneme selection and before the stress mark and sandhi. It fires for a slot
     when the chosen phoneme is in :attr:`phonemes` and every declared condition
     holds. An unset condition matches anything. The slot's candidate becomes
@@ -1563,7 +1562,7 @@ class LanguageSpec:
     (the default) is the previous behaviour exactly."""
 
     dependent_vowels: Tuple[str, ...] = ()
-    """Escape hatch for :meth:`PhonetokTokenizer._supplies_vowel` — dependent
+    """Escape hatch for the inherent-vowel test — dependent
     (matra) vowel signs the inherent-vowel test must recognise even though
     Unicode does not mark them as combining.
 
@@ -1603,7 +1602,7 @@ class LanguageSpec:
     in the IPA output matches its position in the text. Preposed vowels
     break that assumption by construction: ⟨เก⟩ orders the vowel letter
     first but reads /keː/, consonant first. ``preposed_vowels`` names the
-    graphemes for which :class:`~orthography2ipa.phonetok.PhonetokTokenizer`
+    graphemes for which the engine
     swaps emission order — it still consumes the vowel grapheme from its
     written (pre-consonant) position, but appends the consonant's IPA
     before the vowel's. Empty (the default) leaves every other script
@@ -1722,9 +1721,7 @@ class LanguageSpec:
     The POST-lexical half of the "two maps": where ``positional_graphemes``
     conditions orthography→phoneme, these condition phoneme→surface allophone
     on syllable position, stress, word position and neighbouring segments.
-    They compile into a
-    :class:`~orthography2ipa.rescorer.LatticeRescorer`
-    (:class:`orthography2ipa.allophony.AllophoneRescorer`) applied by
+    They compile into the IR and are applied by
     :class:`~orthography2ipa.g2p.G2P` after phoneme selection and before
     stress/sandhi. Empty (the default) for every spec that has not opted in,
     so the field is a no-op — the engine behaves byte-identically. Inherited

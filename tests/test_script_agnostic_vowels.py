@@ -19,8 +19,6 @@ import dataclasses
 import pytest
 
 from orthography2ipa import G2P, get
-from orthography2ipa.allophony import compile_allophone_rescorer
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.positional import grapheme_positions
 from orthography2ipa.types import GraphemePosition, LanguageSpec
 from orthography2ipa.vowels import (
@@ -29,15 +27,15 @@ from orthography2ipa.vowels import (
     is_nucleus_only,
     is_orthographic_vowel,
 )
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, context_sequence, table_g2p
 
 
 def _positions(lang: str, word: str, grapheme: str):
     """Every position offered to any occurrence of *grapheme* inside *word*."""
-    tok = PhonetokTokenizer(get(lang))
+    tok = table_g2p(get(lang))
     seen = set()
     hit = False
-    for ctx in tok.tokenize_with_context(word):
+    for ctx in context_sequence(tok, word):
         if ctx.grapheme == grapheme:
             hit = True
             seen.update(grapheme_positions(ctx))
@@ -245,8 +243,8 @@ def test_vowel_graphemes_override_silences_tone_letter_after_w():
     fires for the following tone letter, and it keeps a spurious consonant
     reading. With the override, ⟨w⟩ is a vowel letter, ``AFTER_VOWEL`` fires,
     and the tone letter goes silent — exactly the mww ⟨w⟩=/ɨ/ fix."""
-    tok_without = PhonetokTokenizer(_hmong_rpa_like_spec())
-    tok_with = PhonetokTokenizer(_hmong_rpa_like_spec(("w",)))
+    tok_without = table_g2p(_hmong_rpa_like_spec())
+    tok_with = table_g2p(_hmong_rpa_like_spec(("w",)))
 
     # "tswv": ⟨t⟩⟨s⟩⟨w⟩⟨v⟩ — the final ⟨v⟩ is the tone letter.
     assert best_ipa(tok_without, "tswv").endswith("s")
@@ -276,12 +274,11 @@ def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
     spec = get("mww")
     assert spec.vowel_graphemes == ("w",)
 
-    allo = compile_allophone_rescorer(spec.allophone_rules)
-    tok_with = PhonetokTokenizer(spec)
-    tok_without = PhonetokTokenizer(dataclasses.replace(spec, vowel_graphemes=()))
+    tok_with = G2P(spec.code, spec=spec)
+    tok_without = G2P(spec.code, spec=dataclasses.replace(spec, vowel_graphemes=()))
 
-    tswv_with = best_ipa(tok_with, "tswv", rescorer=allo)
-    tswv_without = best_ipa(tok_without, "tswv", rescorer=allo)
+    tswv_with = best_ipa(tok_with, "tswv")
+    tswv_without = best_ipa(tok_without, "tswv")
     assert not tswv_with.endswith("v")
     assert tswv_without.endswith("v")
     # ⟨v⟩ is not silent after a vowel: it spells the mid-rising tone ˧˦,
@@ -290,8 +287,8 @@ def test_mww_vowel_graphemes_override_silences_tone_letter_after_w():
     assert tswv_with == "t͡ʂɨ˧˦"
     assert tswv_without == "t͡ʂɨ˧v"
 
-    kws_with = best_ipa(tok_with, "kws", rescorer=allo)
-    kws_without = best_ipa(tok_without, "kws", rescorer=allo)
+    kws_with = best_ipa(tok_with, "kws")
+    kws_without = best_ipa(tok_without, "kws")
     assert not kws_with.endswith("ʂ")
     assert kws_without.endswith("ʂ")
     # ⟨s⟩ after a vowel spells the low tone ˩, likewise replacing ˧.
@@ -309,8 +306,7 @@ def test_mww_nucleus_by_tone_letter_matrix_has_exactly_one_tone_each():
     spec's own grapheme/positional-grapheme tables, not read back from the
     allophone rules under test."""
     spec = get("mww")
-    allo = compile_allophone_rescorer(spec.allophone_rules)
-    tok = PhonetokTokenizer(spec)
+    tok = G2P(spec.code, spec=spec)
 
     # nucleus grapheme -> bare (tone-stripped) surface, from the allophone
     # rules' own `surface` field, which is independent of the `phonemes`
@@ -332,5 +328,5 @@ def test_mww_nucleus_by_tone_letter_matrix_has_exactly_one_tone_each():
         for letter, tone in tone_of_letter.items():
             word = "ts" + nucleus_grapheme + letter
             expected = "t͡ʂ" + bare + tone
-            out = best_ipa(tok, word, rescorer=allo)
+            out = best_ipa(tok, word)
             assert out == expected, f"{word} -> {out!r}, want {expected!r}"

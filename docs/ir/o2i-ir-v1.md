@@ -521,7 +521,7 @@ interpret(ir, text, hooks):
       S6  cands = positional(slots)                                    3.4
       H5  host: Pipeline.rescore, in order
       S7  cands = allophony(cands), allophone_passes times             3.6
-      S8  constrain_nasal_carriers; beam; final sort                   3.3
+      S8  _constrain_nasal_carriers; beam; final sort                  3.3
       S8b grammatical ending rewrite of the paths                      3.5
       ipa = best path; if the word has no path, the word itself        9.3
     S9  word finalisation, in this order :
@@ -677,7 +677,7 @@ See 3.4. Its output for each slot is the candidate list of 3.3.5.
 
 #### 3.3.5 Candidate lists
 
-`build_branches` is kept:
+The candidate list of a slot is built as follows:
 
 ```
 build(cands, costs, allophone_map):
@@ -697,7 +697,7 @@ After every rescoring step the list is re-sorted by `(cost, string)`.
 
 ```
 beam(slots, width):
-  constrain_nasal_carriers(slots)
+  _constrain_nasal_carriers(slots)
   B = [([], 0)]
   for slot in slots:
     if slot.cands empty: continue
@@ -706,7 +706,7 @@ beam(slots, width):
   return B
 ```
 
-`constrain_nasal_carriers` scans each slot whose only reading is the standalone nasal tilde, walks back over earlier slots while they can be empty, and keeps in each only the empty reading and readings whose carrier tail is in the carrier set (the carrier tail is the char before the split point below; the carrier set is char bit `nasal_carrier`). `expand` (`_expand` in `orthography2ipa/ir/interpreter.py`) appends each candidate to each path. For the tilde it splices onto the previous non-empty segment when its tail is a carrier: the tilde goes at the split point of the last non-empty segment: walk back from its end over chars with bit `length`, and over chars with bit `combining` that are not the tilde itself (`_splice` in `orthography2ipa/ir/interpreter.py`). The splice also appends an empty segment, and a path with no non-empty segment gets the tilde as a new segment, emits an empty segment when the tail is itself a tilde, and drops the extension otherwise. When no extension survives, it extends without the carrier test. Inside `expand`, paths sort by cost with a stable sort, then truncate to `width`. The creation index is the position of the path in the unsorted extension list: parent rank first, then candidate index. `width` is 1 for greedy search and the requested width for beam search (`G2P._width`).
+`_constrain_nasal_carriers` scans each slot whose only reading is the standalone nasal tilde, walks back over earlier slots while they can be empty, and keeps in each only the empty reading and readings whose carrier tail is in the carrier set (the carrier tail is the char before the split point below; the carrier set is char bit `nasal_carrier`). `expand` (`_expand` in `orthography2ipa/ir/interpreter.py`) appends each candidate to each path. For the tilde it splices onto the previous non-empty segment when its tail is a carrier: the tilde goes at the split point of the last non-empty segment: walk back from its end over chars with bit `length`, and over chars with bit `combining` that are not the tilde itself (`_splice` in `orthography2ipa/ir/interpreter.py`). The splice also appends an empty segment, and a path with no non-empty segment gets the tilde as a new segment, emits an empty segment when the tail is itself a tilde, and drops the extension otherwise. When no extension survives, it extends without the carrier test. Inside `expand`, paths sort by cost with a stable sort, then truncate to `width`. The creation index is the position of the path in the unsorted extension list: parent rank first, then candidate index. `width` is 1 for greedy search and the requested width for beam search (`G2P._width`).
 
 ### 3.4 Positional readings (S6)
 
@@ -805,7 +805,7 @@ A fragment is a JSON object with an `ir_version` and any of eleven parts. `langs
 
 The elided-clitic path transcribes the clitic with a width-1 beam and joins it to the reading of the host. With an override of the host, the join takes the override. With no override, the interpreter transcribes the last host of `elided_hosts(word)` as a word of its own and joins the clitics to it from the last one to the first one, so the clitic changes no stress, no composition and no word condition of the host (Italian `l'ultima` [ˈlultima], semantics version 2 of `apostrophe_elision`). `noncohering_split` and the graphemes of the whole word do not apply to such a word. The clitic reads its own letters in the word up to the next apostrophe. After the allophone passes, the slot of the first letter of the host holds the host's reading without its stress marks, and one more pass runs, so a sound rule of the clitic sees the first sound of the host (pt-BR `d'escola` [d͡ʒisˈkɔlɐ]). The beam candidates of the word are the candidates of the host, each after the clitic. The join segments the clitic's IPA with primitive 11 on `atoms.mark`, so that a long affricate is one segment, and reads the `ipa_vowel` bit of each segment.
 
-`grammatical_endings` (`match_grammatical_ending`, `positional.py`, and `_apply_grammatical_ending`, `g2p.py`) compile to the top-level `endings` object, with the semantics version `endings`:
+`grammatical_endings` (`_match_ending` and `_apply_ending`, `orthography2ipa/ir/interpreter.py`) compile to the top-level `endings` object, with the semantics version `endings`:
 
 | Field | Content |
 |---|---|
@@ -923,7 +923,7 @@ The class names `vowel`, `front_vowel`, `palatal`, `emphatic`, `coda_nasal` and 
 
 #### 3.6.2 Algorithm
 
-`AllophoneRescorer.rescore` and `_realize`. A pass runs over each run of slots (3.3.3), with a context whose candidate lists are the pass input, and the pass repeats `allophony.passes` times. The S7 context carries the syllable and stress indices and the secondary set, but no aperture status, so `syll open` and `syll closed` are false there. The compiler never writes them in an allophone rule, because no allophone rule field reads aperture:
+`_rescore_pass` and `_realize`. A pass runs over each run of slots (3.3.3), with a context whose candidate lists are the pass input, and the pass repeats `allophony.passes` times. The S7 context carries the syllable and stress indices and the secondary set, but no aperture status, so `syll open` and `syll closed` are false there. The compiler never writes them in an allophone rule, because no allophone rule field reads aperture:
 
 ```
 rescore(slot i):

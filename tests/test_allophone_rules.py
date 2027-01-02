@@ -3,9 +3,7 @@
 The allophone layer is the *second* map: after orthography→phoneme
 selection (positional_graphemes + weights), a spec's declarative
 ``allophone_rules`` rewrite a chosen phoneme to its context-conditioned
-surface form. Rules compile into a
-:class:`~orthography2ipa.rescorer.LatticeRescorer`
-(:class:`~orthography2ipa.allophony.AllophoneRescorer`) run by the engine
+surface form. Rules compile into the IR, and the engine runs them
 after selection and before stress/sandhi.
 
 These tests pin:
@@ -22,11 +20,9 @@ These tests pin:
 """
 import pytest
 
+from dataclasses import replace
+
 from orthography2ipa import get
-from orthography2ipa.allophony import (
-    AllophoneRescorer,
-    compile_allophone_rescorer,
-)
 from orthography2ipa.g2p import G2P
 from orthography2ipa.pipeline import Pipeline
 
@@ -35,7 +31,7 @@ def _ipa(lang: str, word: str) -> str:
     """Transcription without the primary-stress mark."""
     return G2P(lang).transcribe_word(word).replace("ˈ", "")
 from orthography2ipa.json_loader import _overlay_by_id
-from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
+from orthography2ipa.phonetok import Candidate
 from orthography2ipa.rescorer import LatticeRescorer
 from orthography2ipa.schema import AllophoneRuleModel
 from orthography2ipa.types import (
@@ -46,7 +42,7 @@ from orthography2ipa.types import (
     StressRules,
     fields_missing_inheritance_decision,
 )
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 # ─── helpers ───────────────────────────────────────────────────────────
@@ -62,9 +58,7 @@ def _spec(graphemes, rules=(), *, stress=None, code="xx-test"):
 
 def _tok_best(spec, word):
     """Tokenizer-path best transcription with the spec's rules applied."""
-    tok = PhonetokTokenizer(spec)
-    resc = compile_allophone_rescorer(spec.allophone_rules)
-    return best_ipa(tok, word, rescorer=resc)
+    return best_ipa(G2P(spec.code, spec=spec), word)
 
 
 # ─── Mechanism: devoicing word-finally ONLY ────────────────────────────
@@ -82,11 +76,9 @@ def test_devoicing_realizes_only_word_final():
 
 def test_absent_allophone_rules_byte_identical():
     plain = _spec({"a": ["a"], "d": ["d"]})  # no rules
-    assert compile_allophone_rescorer(plain.allophone_rules) is None
-    tok = PhonetokTokenizer(plain)
+    tok = table_g2p(plain)
     for w in ("dad", "ad", "da", "aada"):
-        assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None) == \
-            _tok_best(plain, w)
+        assert best_ipa(tok, w) == _tok_best(plain, w)
 
 
 # ─── Each condition type fires only in context ─────────────────────────
@@ -151,16 +143,15 @@ def test_stress_condition_fires_only_on_unstressed_engine_path():
     # stressed) is rewritten.
     rule = AllophoneRule(id="RED_A", phonemes=("a",), surface="ɐ",
                          stress="unstressed")
-    eng = G2P("es-ES", apply_allophony=False,
-              pipeline=Pipeline(rescore=(AllophoneRescorer((rule,)),)))
+    eng = G2P("es-ES", spec=replace(get("es-ES"), allophone_rules=(rule,)))
     out = eng.transcribe_word("casa")
     assert "ɐ" in out          # the unstressed final 'a' reduced
     assert out.count("a") >= 1  # the stressed 'a' stayed full
 
 
-def test_stress_condition_inert_on_tokenizer_path():
-    # No stress context on the standalone tokenizer → a stress-conditioned
-    # rule never fires (documented parity with stress-conditioned positions).
+def test_stress_condition_inert_without_stress_context():
+    # Without stress context a stress-conditioned rule never fires (parity with
+    # the stress-conditioned positions).
     rule = AllophoneRule(id="RED_A", phonemes=("a",), surface="ɐ",
                          stress="unstressed")
     spec = _spec({"a": ["a"], "k": ["k"]}, (rule,))
@@ -221,12 +212,11 @@ def test_composition_with_user_rescorer():
     rule = AllophoneRule(id="KFINAL", phonemes=("k",), surface="q",
                          word_final=True)
     spec = _spec({"a": ["a"], "c": ["s", "k"]}, (rule,), code="yy-test")
-    tok = PhonetokTokenizer(spec)
-    allo = compile_allophone_rescorer(spec.allophone_rules)
+    before = G2P(spec.code, spec=spec, pipeline=Pipeline(rescore=[PromoteK()]))
     # User rescorer promotes 'c'→/k/; then allophony rewrites word-final /k/→q.
-    assert best_ipa(tok, "ac", rescorer=[PromoteK(), allo]) == "aq"
+    assert best_ipa(before, "ac") == "aq"
     # Order matters: allophony first sees /s/ on top (no /k/), so no rewrite.
-    assert best_ipa(tok, "ac", rescorer=[allo, PromoteK()]) == "ak"
+    assert best_ipa(G2P(spec.code, spec=spec), "ac", rescorer=PromoteK()) == "ak"
 
 
 # ─── apply_allophony toggle ────────────────────────────────────────────
@@ -303,21 +293,12 @@ class TestConsonantClusterContext:
     """
 
     def test_fires_before_two_consonants(self):
-        from orthography2ipa.allophony import _begins_consonant_cluster
-        from orthography2ipa.phonetok import PhonetokTokenizer
-
-        spec = get("sv")
-        tok = PhonetokTokenizer(spec)
-
-        def cluster_after(word: str, index: int) -> bool:
-            ctxs = [c for c in tok.tokenize_with_context(word)]
-            nxt = ctxs[index].next
-            return nxt is not None and _begins_consonant_cluster(nxt, 1)
-
-        # ⟨i⟩ in "vitt" is followed by the geminate ⟨tt⟩ → a cluster
-        assert cluster_after("vitt", 1) is True
-        # ⟨i⟩ in "vit" is followed by a single ⟨t⟩ → not a cluster
-        assert cluster_after("vit", 1) is False
+        rule = AllophoneRule(id="SHORT_I", phonemes=("i",), surface="ɪ",
+                             followed_by="consonant_cluster")
+        spec = _spec({"i": ["i"], "t": ["t"], "tt": ["tː"], "v": ["v"]}, (rule,))
+        # a geminate is a cluster, a single consonant is not
+        assert _tok_best(spec, "vitt") == "vɪtː"
+        assert _tok_best(spec, "vit") == "vit"
 
     def test_open_syllable_keeps_the_long_vowel(self):
         # The rule must not fire when a single consonant is followed by a vowel

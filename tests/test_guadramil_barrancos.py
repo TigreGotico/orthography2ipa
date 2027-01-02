@@ -14,8 +14,7 @@ import pytest
 import orthography2ipa
 from orthography2ipa.types import AncestorRole
 from orthography2ipa.types import GraphemePosition
-from orthography2ipa.phonetok import PhonetokTokenizer
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, grapheme_tokens, table_g2p
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -185,7 +184,7 @@ def barrancos():
 
 @pytest.fixture(scope="module")
 def barrancos_tok(barrancos):
-    return PhonetokTokenizer(barrancos)
+    return table_g2p(barrancos)
 
 
 class TestBarrancosRegistry:
@@ -313,11 +312,9 @@ class TestBarrancosPositional:
 class TestBarrancosTokenizer:
     def test_tch_trigraph_matched(self, barrancos_tok):
         """Tokenizer matches tch as a single trigraph."""
-        from orthography2ipa.phonetok import TokenKind
-        tokens = barrancos_tok.tokenize("tcha")
-        grapheme_tokens = [t for t in tokens if t.kind == TokenKind.GRAPHEME]
-        assert grapheme_tokens[0].grapheme == "tch"
-        assert "tʃ" in grapheme_tokens[0].ipa
+        found = grapheme_tokens(barrancos_tok, "tcha")
+        assert found[0].grapheme == "tch"
+        assert "tʃ" in found[0].ipa
 
     def test_rr_produces_trill(self, barrancos_tok):
         """rr → r (not ʁ as in standard pt-PT)."""
@@ -327,18 +324,14 @@ class TestBarrancosTokenizer:
 
     def test_v_produces_b(self, barrancos_tok):
         """v → b (betacism)."""
-        from orthography2ipa.phonetok import TokenKind
-        tokens = barrancos_tok.tokenize("vaca")
-        g_tokens = [t for t in tokens if t.kind == TokenKind.GRAPHEME]
+        g_tokens = grapheme_tokens(barrancos_tok, "vaca")
         v_token = g_tokens[0]
         assert v_token.grapheme == "v"
         assert "b" in v_token.ipa
 
     def test_h_produces_phoneme(self, barrancos_tok):
         """h → h (NOT empty/silent as in standard Portuguese)."""
-        from orthography2ipa.phonetok import TokenKind
-        tokens = barrancos_tok.tokenize("hasta")
-        g_tokens = [t for t in tokens if t.kind == TokenKind.GRAPHEME]
+        g_tokens = grapheme_tokens(barrancos_tok, "hasta")
         h_token = g_tokens[0]
         assert h_token.grapheme == "h"
         assert len(h_token.ipa) > 0

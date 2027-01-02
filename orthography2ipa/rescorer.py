@@ -4,11 +4,12 @@ A rescorer re-costs, reorders, adds, drops or deletes the candidates of one
 lattice slot, as a pure function of the slot and its :class:`RescoreContext`.
 It runs after branch resolution and before beam path selection, over the fully
 resolved lattice, so a list of rescorers applies in order and each sees the
-output of the one before. The allophone pass is a rescorer.
+output of the one before. In the engine, the spec's allophone rules run after them.
 
 An empty return deletes the slot. ``context.syll_idx``, ``stressed_syll_idx``
-and ``is_stressed`` are ``None`` on the standalone tokenizer path, which has no
-stress detection, so a rescorer that needs stress guards for ``None``.
+and ``is_stressed`` are ``None`` without stress context
+(``G2P.ipa_lattice(word, stress_context=False)``), so a rescorer that needs
+stress guards for ``None``.
 Design and examples: ``docs/engine/lattice.md``.
 """
 from __future__ import annotations
@@ -53,8 +54,7 @@ class RescoreContext:
 
     slots: Sequence["SegmentSlot"]
     """All GRAPHEME slots **of the current word**, in surface order, so
-    ``slots[index] is slot``. Word-local on both the engine and the
-    standalone tokenizer path — a rescorer scanning ``slots`` or doing
+    ``slots[index] is slot``. Word-local — a rescorer scanning ``slots`` or doing
     word-relative arithmetic on ``index`` never crosses a word boundary."""
 
     grapheme: "GraphemeContext"
@@ -65,11 +65,11 @@ class RescoreContext:
 
     syll_idx: Optional[int] = None
     """Syllable index of this grapheme, or ``None`` when the entry path has
-    no stress context (the standalone tokenizer)."""
+    no stress context."""
 
     stressed_syll_idx: Optional[int] = None
     """Index of the stressed syllable of the word, or ``None`` when
-    unavailable (standalone tokenizer)."""
+    unavailable."""
 
     syll_indices: Optional[Sequence[int]] = None
     """Syllable index of every slot of the word, aligned with ``slots``, or
@@ -142,7 +142,7 @@ class RescoreContext:
     def is_stressed(self) -> Optional[bool]:
         """Whether this grapheme sits in the stressed syllable.
 
-        ``None`` when stress context is unavailable (standalone tokenizer);
+        ``None`` when stress context is unavailable;
         a rescorer needing stress must guard for ``None``.
         """
         if self.stressed_syll_idx is None or self.syll_idx is None:
@@ -155,9 +155,9 @@ class LatticeRescorer(ABC):
 
     :meth:`rescore` returns the slot's new candidate list. Returning ``candidates`` unchanged
     is a no-op, and an empty sequence deletes the slot. The beam re-sorts the result by
-    ``(cost, ipa)``, so a rescorer promotes a candidate by lowering its cost. It runs the same
-    way on the tokenizer beam and the engine, except that ``context.is_stressed`` and the
-    syllable fields are ``None`` on the tokenizer path. Keep it free of global state.
+    ``(cost, ipa)``, so a rescorer promotes a candidate by lowering its cost. Without stress
+    context, ``context.is_stressed`` and the syllable fields are ``None``. Keep it free of
+    global state.
 
         class CBeforeFront(LatticeRescorer):
             def rescore(self, slot, context):

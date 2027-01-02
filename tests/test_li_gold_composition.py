@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from tests.lattice_best import table_g2p, tokens
 
 DATA_DIR = (pathlib.Path(__file__).parent.parent
             / "orthography2ipa" / "data")
@@ -83,19 +84,19 @@ def test_tone_marking_is_rare_and_not_the_dominant_driver():
 def test_gold_headwords_mix_out_of_scope_spelling_conventions():
     """330/989 gold headwords carry a character absent from the Spelling
     2003 grapheme table (ä, é, ï, ë, ǫ, ą, ṣ, or a syllabic mark), which the
-    tokenizer silently drops as UNKNOWN -- evidence the gold draws from
+    engine silently drops as UNKNOWN -- evidence the gold draws from
     Wiktionary's German-based/Rheinische-Dokumenta/Eupen spelling variants,
     not exclusively the Veldeke/Spelling-2003 form this spec targets."""
     from orthography2ipa import get
-    from orthography2ipa.phonetok import PhonetokTokenizer, TokenKind
+    from orthography2ipa.ir.interpreter import UNKNOWN
 
     spec = get("li")
-    tok = PhonetokTokenizer(spec)
+    tok = table_g2p(spec)
     pairs = _load_gold()
     words = {w for w, _ in pairs}
 
     def has_unknown(w: str) -> bool:
-        return any(t.kind == TokenKind.UNKNOWN for t in tok.tokenize(w.lower()))
+        return any(t.kind == UNKNOWN for t in tokens(tok, w.lower()))
 
     out_of_scope = {w for w in words if has_unknown(w)}
     # measured: 330/989

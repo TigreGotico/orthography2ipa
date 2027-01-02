@@ -410,25 +410,14 @@ class TestOnsetTable:
 
 
 class TestPrepareRewrites:
-    @pytest.mark.parametrize("code,text", [
-        ("ayl", "عَمَّ رَبٌّ"), ("ayl", "مُدَّرِّس"), ("fa", "\ufef7\ufe8e"),
+    @pytest.mark.parametrize("code,text,expected", [
+        ("ayl", "عَمَّ رَبٌّ", "عَممَ رَببٌ"), ("ayl", "مُدَّرِّس", "مُددَررِس"), ("fa", "\ufef7\ufe8e", "لأا"),
     ])
-    def test_prepare_like_legacy(self, code, text):
-        from orthography2ipa.phonetok import PhonetokTokenizer
-        legacy = PhonetokTokenizer(get(code)).prepare(text)
-        assert Interpreter(build_ir(code)).prepare(text) == legacy
-        assert legacy != text
+    def test_prepare(self, code, text, expected):
+        assert Interpreter(build_ir(code)).prepare(text) == expected
 
-    def test_the_addak_rewrite_like_legacy(self):
-        from orthography2ipa.ir.compiler import _prepare_rewrites
-        from orthography2ipa.phonetok import PhonetokTokenizer
-        tok = PhonetokTokenizer(get("pa"))
-        _, rewrites = _prepare_rewrites(get("pa"), tok._grapheme_ipa)
-        text = "ਪੱਗ ਸੱਚ ਅੱਖ਼"
-        out = text
-        for rw in rewrites:
-            out = Interpreter._sub(rw["pattern"], rw["template"], [ord(c) for c in out])
-        assert out == tok.prepare(text) != text
+    def test_the_addak_rewrite(self):
+        assert Interpreter(build_ir("pa")).prepare("ਪੱਗ ਸੱਚ ਅੱਖ਼") == "ਪਗ੍ਗ ਸਚ੍ਚ ਅਖ਼੍ਖ਼"
 
 
 class TestOutputNFC:
@@ -468,19 +457,29 @@ class TestInherentVowel:
         assert [interp.transcribe(w) for w in words] == [g.transcribe(w) for w in words]
 
 
+def spelled(interp, word: str) -> str:
+    """The grapheme tokens of *word* as ``grapheme:reading`` pairs."""
+    return " ".join(f"{t.grapheme}:{'|'.join(t.readings)}" for t in interp.grapheme_tokens(word))
+
+
 class TestPreposedVowels:
     # Thai and Lao write ⟨เ แ โ ใ ไ⟩ before the consonant they follow: ⟨เก⟩ is /keː/ (Smyth 2002).
-    @pytest.mark.parametrize("code,words", [
-        ("th", ["เก", "ไหม", "โหม", "โหมด", "แหล่", "เหลือ", "เอกชน", "คลอโรฟอร์ม"]),
-        ("lo", ["ເອກ", "ເຫຼົ້າ", "ໂຫລ", "ເມືອງ"]),
+    @pytest.mark.parametrize("code,word,expected", [
+        ("th", "เก", "เ: ก:keː"),
+        ("th", "ไหม", "ไ: หม:maj"),
+        ("th", "โหม", "โ: ห:hoː ม:m"),
+        ("th", "โหมด", "โ: หม:moː ด:d"),
+        ("th", "แหล่", "แ: หล:lɛː ่:"),
+        ("th", "เหลือ", "เ: หล:l ือ:ɯːa"),
+        ("th", "เอกชน", "เอ:ʔeː ก:k ช:tɕʰo น:n"),
+        ("th", "คลอโรฟอร์ม", "คล:kʰl อ:ɔː โ: ร:roː ฟ:f อ:ɔː ร์: ม:m"),
+        ("lo", "ເອກ", "ເ: ອ:ʔeː ກ:k"),
+        ("lo", "ເຫຼົ້າ", "ເ: ຫຼ:l ົ້າ:aw"),
+        ("lo", "ໂຫລ", "ໂ: ຫລ:loː"),
+        ("lo", "ເມືອງ", "ເ: ມ:m ືອ:ɯːə ງ:ŋ"),
     ])
-    def test_tokens_like_legacy(self, code, words):
-        from orthography2ipa import registry
-        from orthography2ipa.phonetok import PhonetokTokenizer
-        interp, legacy = Interpreter(build_ir(code, apply_stress=False)), PhonetokTokenizer(registry.get(code))
-        for w in words:
-            assert [(t.grapheme, t.readings) for t in interp.grapheme_tokens(w)] == \
-                [(t.grapheme, tuple(t.ipa)) for t in legacy.tokenize(w) if t.kind.name == "GRAPHEME"]
+    def test_tokens(self, code, word, expected):
+        assert spelled(Interpreter(build_ir(code, apply_stress=False)), word) == expected
 
     def test_host_is_no_coda(self):
         interp = Interpreter(build_ir("th", apply_stress=False))
@@ -505,12 +504,9 @@ class TestConsonantNuclei:
 
     def test_thai_cluster_backs_off(self):
         # ⟨ขว⟩ is a cluster in ⟨ขวา⟩, but ⟨ว⟩ is the nucleus of ⟨ขวด⟩.
-        from orthography2ipa import registry
-        from orthography2ipa.phonetok import PhonetokTokenizer
-        interp, legacy = Interpreter(build_ir("th", apply_stress=False)), PhonetokTokenizer(registry.get("th"))
-        for w in ["ขวด", "ขวา", "สวน"]:
-            assert [(t.grapheme, t.readings) for t in interp.grapheme_tokens(w)] == \
-                [(t.grapheme, tuple(t.ipa)) for t in legacy.tokenize(w) if t.kind.name == "GRAPHEME"]
+        interp = Interpreter(build_ir("th", apply_stress=False))
+        assert [spelled(interp, w) for w in ["ขวด", "ขวา", "สวน"]] == [
+            "ข:kʰ ว:uːa ด:d", "ขว:kʰw า:aː", "ส:s ว:uːa น:n"]
 
 
 class TestDependentVowels:

@@ -1,43 +1,33 @@
-"""phonetok — language-agnostic grapheme tokenizer with an IPA lattice.
+"""phonetok — the token and lattice types, and the text rules the IR compiler reads.
 
-The tokenizer splits text into grapheme tokens by longest match against a
-language's grapheme table, then resolves them into ranked IPA lattice slots. It
-knows no language: all knowledge comes from the ``LanguageSpec``. Whitespace,
-punctuation, digits and unknown characters each get their own token kind.
-Because one grapheme can map to several IPA values, a word's transcription is a
-product of choices, which the lattice lists per slot, optionally with
-allophone expansion. See ``docs/engine/tokenizer.md``.
+The types (:class:`Token`, :class:`GraphemeContext`, :class:`IPAPath`,
+:class:`Candidate`, :class:`SegmentSlot`) carry the results of the engine.
+The constants and predicates are the input of :mod:`orthography2ipa.ir.compiler`.
+Nothing here knows a language.
 """
 from __future__ import annotations
 
-import itertools
 import math
 import re
 import unicodedata
 from dataclasses import dataclass
 from enum import Enum, auto
-from typing import Callable, Dict, FrozenSet, List, Optional, Sequence, Tuple
+from typing import Dict, FrozenSet, List, Optional, Sequence, Tuple
 
 from orthography2ipa.ir import unidata
-from orthography2ipa.ir.tables import grapheme_tables, normalise
-from orthography2ipa.types import GraphemePosition, LanguageSpec
 from orthography2ipa.vowels import (
     SYLLABIC_MARKS,
     grapheme_is_vowel,
     grapheme_vowel_axis,
-    is_front_vowel,
     is_ipa_vowel,
-    is_orthographic_vowel,
     is_palatal_consonant,
     is_pharyngealized_consonant,
 )
-from orthography2ipa.positional import resolve_branches
 
-# ── Positional-nasalisation guard (see constrain_nasal_carriers) ──
+# ── Nasal carriers ──
 # The combining tilde a coda ⟨m/n⟩ slot emits to nasalise the preceding
 # vowel. It is a valid segment only when it lands on an ORAL vowel or a
-# glide; landing on a consonant or an already-nasalised nucleus yields
-# invalid IPA, so the guard drops such a branch.
+# glide; on a consonant or a nasal nucleus it is invalid IPA.
 _NASAL_TILDE = "̃"
 _NASAL_CARRIERS = frozenset(
     # oral IPA vowels (deliberately excludes the precomposed nasal vowels
@@ -82,10 +72,6 @@ def _carrier_tail(seg: str) -> str:
     return seg[j - 1] if j > 0 else ""
 
 
-from orthography2ipa.rescorer import (
-    RescorerArg, apply_rescorers, normalize_rescorers,
-)
-
 __all__ = [
     "TokenKind",
     "Token",
@@ -95,10 +81,8 @@ __all__ = [
     "GraphemeContext",
     "TokenSequence",
     "flat_contexts",
-    "constrain_nasal_carriers",
     "slot_confidence",
     "lattice_confidence",
-    "PhonetokTokenizer",
     "lower_str",
     "PAUSE_PUNCTUATION",
 ]
@@ -108,7 +92,7 @@ __all__ = [
 # Arabic-script pre-tokenization normalization
 # ═══════════════════════════════════════════════════════════════════════════
 #
-# Two normalizations run *before* grapheme tokenization for
+# Two normalizations run *before* grapheme matching for
 # Arabic-script specs. Both are opt-in by script/spec so no other script is
 # ever touched (Latin, Devanagari, … are byte-identical).
 #
@@ -176,22 +160,6 @@ _AR_GEM_HARAKAT_FIRST = re.compile(
 _AR_GEM_BARE = re.compile(f"([{_AR_LETTER}]){_AR_SHADDA}")
 
 
-_AR_PRESENTATION_FORM = re.compile("[\uFB50-\uFDFF\uFE70-\uFEFF]")
-
-
-def _decompose_arabic_presentation_forms(text: str) -> str:
-    """NFKC-decompose only Arabic Presentation-Form codepoints.
-
-    Codepoints in U+FB50–U+FDFF (Forms-A) and U+FE70–U+FEFF (Forms-B) —
-    ligatures and contextual glyph variants, including the lam-alif
-    ligatures — are replaced by their compatibility decomposition to the
-    canonical Arabic letters. Every other codepoint is returned unchanged,
-    so no other script is disturbed.
-    """
-    return _AR_PRESENTATION_FORM.sub(
-        lambda m: unicodedata.normalize("NFKC", m[0]), text)
-
-
 def expand_arabic_gemination(text: str) -> str:
     """Expand shadda gemination: double the carrying consonant, drop shadda.
 
@@ -217,15 +185,10 @@ _expand_arabic_gemination = expand_arabic_gemination
 # ISCII-1991 spelling of ਪੱਗ pagg is <pa, ga, virama, ga>). Like the Arabic
 # shadda, it is modelled as a text-level transform that writes the ISCII
 # cluster: the following consonant letter (with its nukta), a virama, and the
-# letter again. The tokenizer then reads two consonant slots, as it does for a
+# letter again. The engine then reads two consonant slots, as it does for a
 # virama cluster in the other Indic scripts.
 _GURMUKHI_ADDAK = re.compile("\u0A71+([\u0A15-\u0A39]\u0A3C?)")
 _GURMUKHI_VIRAMA = "\u0A4D"
-
-
-def _expand_gurmukhi_gemination(text: str) -> str:
-    """Replace each addak and the consonant letter after it by letter, virama, letter."""
-    return _GURMUKHI_ADDAK.sub(lambda m: m[1] + _GURMUKHI_VIRAMA + m[1], text)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -244,14 +207,6 @@ _TR_LOWER_MAP: Dict[str, str] = {"I": "ı", "İ": "i"}
 #: character (step d2 in ``tokenize``): pieces' candidate lists multiply, and
 #: a 3-piece Hangul syllable with ambiguous jamo must not explode the beam.
 _MAX_DECOMPOSED_COMBOS = 4
-
-#: Unicode canonical combining class assigned to every Brahmic virama/halant
-#: (Devanagari, Bengali, Tamil, Telugu, Kannada, Malayalam, Sinhala, Khmer,
-#: Myanmar, …). Testing the class rather than enumerating codepoints keeps the
-#: abugida model script-agnostic: a script the library has never seen works.
-_VIRAMA_COMBINING_CLASS = 9
-
-
 
 #: Combining marks that move their base letter between the consonant
 #: REGISTERS of a two-series abugida. They rewrite which inherent vowel the
@@ -288,12 +243,6 @@ def _is_subjoined_letter_cluster(grapheme: str) -> bool:
         or unicodedata.name(ch, "") in _REGISTER_SHIFTER_NAMES
         for ch in tail
     )
-
-
-def _is_virama(ch: str) -> bool:
-    """True if ``ch`` is a virama/halant — a mark that suppresses the
-    inherent vowel of the consonant it follows."""
-    return unicodedata.combining(ch) == _VIRAMA_COMBINING_CLASS
 
 
 #: Combining marks that make the segment they attach to SYLLABIC — i.e. a
@@ -365,7 +314,7 @@ def lower_str(text: str, lang: str) -> str:
 # ═══════════════════════════════════════════════════════════════════════════
 
 class TokenKind(Enum):
-    """Classification of a single token produced by the tokenizer."""
+    """Classification of a single token of a text."""
 
     GRAPHEME = auto()
     """A linguistically meaningful grapheme from the language's table."""
@@ -391,7 +340,7 @@ class TokenKind(Enum):
 
 @dataclass(frozen=True, slots=True)
 class Token:
-    """A single token emitted by :class:`PhonetokTokenizer`."""
+    """One token of a text: a grapheme, a space, a mark, a number or an unknown."""
 
     kind: TokenKind
     """What kind of token this is."""
@@ -498,7 +447,7 @@ class SegmentSlot:
     """One position in the structured pronunciation lattice.
 
     A slot is one GRAPHEME token of the input with the ranked IPA options that it may
-    realise in its context. :meth:`PhonetokTokenizer.ipa_lattice` returns the slots in
+    realise in its context. :meth:`orthography2ipa.G2P.ipa_lattice` returns the slots in
     surface order, and concatenating each slot's top (lowest-cost) candidate gives
     the default transcription of the word (whitespace has no slot in the lattice).
     A rescorer adjusts each ``cost`` before a path is chosen, and the confidence signal reads the top-1 to top-2 ``cost`` margin of a
@@ -620,8 +569,7 @@ class GraphemeContext:
     UNKNOWN token. The first grapheme of a word has ``prev is None`` and the last has
     ``next is None``. An offset past a word edge returns ``None`` (from :meth:`at`) or is
     omitted (from :meth:`neighbors`). Instances are flyweights that
-    :meth:`PhonetokTokenizer.tokenize_with_context` creates, and they are not constructed
-    directly.
+    :class:`TokenSequence` and :func:`flat_contexts` create.
     """
 
     __slots__ = ("token", "index", "_run", "_run_pos", "_vowel_graphemes")
@@ -664,7 +612,7 @@ class GraphemeContext:
         """``(start, end)`` character offsets locating this grapheme.
 
         The offsets index the **NFC-normalised** form of the input that
-        :meth:`tokenize` works on, and :attr:`grapheme` is **case-folded**
+        the engine works on, and :attr:`grapheme` is **case-folded**
         (lower-cased). The exact contract is therefore::
 
             import unicodedata
@@ -785,7 +733,7 @@ class GraphemeContext:
 class TokenSequence:
     """An indexed, context-aware view over a tokenised string.
 
-    Built once by :meth:`PhonetokTokenizer.tokenize_with_context`, it keeps
+    Built once from a token list, it keeps
     the full token stream (``tokens``) and wraps every GRAPHEME token in a
     :class:`GraphemeContext` that can reach its word-local neighbours in
     O(1). Iterating a :class:`TokenSequence` yields the
@@ -804,7 +752,7 @@ class TokenSequence:
             vowel_graphemes: FrozenSet[str] = frozenset(),
     ) -> None:
         self.tokens = tokens
-        """The complete token list, exactly as :meth:`tokenize` produced it."""
+        """The complete token list, as given."""
 
         contexts: List[GraphemeContext] = []
         run: List[GraphemeContext] = []
@@ -952,7 +900,7 @@ PAUSE_PUNCTUATION: Dict[str, str] = {
 
 #: Character class of every pause mark, spliced into ``_PUNCT_RE`` below.
 #: Generating it from :data:`PAUSE_PUNCTUATION` is what keeps the two in step:
-#: a pause mark the tokenizer does not classify as PUNCTUATION never reaches
+#: a pause mark that is not classified as PUNCTUATION never reaches
 #: the phrase-boundary check at all — it glues to the word instead (the
 #: Arabic comma did exactly that, so ``فِي، البَيْتِ`` elided across its own
 #: comma while the ASCII comma blocked).
@@ -989,1144 +937,3 @@ _PUNCT_RE = re.compile(
 _DIGIT_RE = re.compile(r"[0-9\u0660-\u0669\u06F0-\u06F9\u0966-\u096F]+")
 
 _WS_RE = re.compile(r"\s+")
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Trie for grapheme matching (maximal munch)
-# ═══════════════════════════════════════════════════════════════════════════
-
-class _TrieNode:
-    """Simple prefix-trie node for grapheme lookup."""
-
-    __slots__ = ("children", "grapheme_key")
-
-    def __init__(self) -> None:
-        self.children: Dict[str, _TrieNode] = {}
-        self.grapheme_key: Optional[str] = None  # set at leaf
-
-
-class _GraphemeTrie:
-    """Prefix trie built from a grapheme table.
-
-    Supports case-insensitive longest-match lookup.
-    """
-
-    def __init__(self, graphemes: Dict[str, List[str]], lang: str = "") -> None:
-        self.lang = lang
-        self.root = _TrieNode()
-        self.max_len = 0
-        for key in graphemes:
-            lk = key.lower()
-            node = self.root
-            for ch in lk:
-                if ch not in node.children:
-                    node.children[ch] = _TrieNode()
-                node = node.children[ch]
-            node.grapheme_key = lk
-            self.max_len = max(self.max_len, len(lk))
-
-    def longest_match(self, text: str, start: int) -> Optional[str]:
-        """Return the longest grapheme key matching at *start*, or None."""
-        node = self.root
-        best: Optional[str] = None
-        for i in range(start, min(start + self.max_len, len(text))):
-            ch = _lower(text[i], self.lang)
-            if ch not in node.children:
-                break
-            node = node.children[ch]
-            if node.grapheme_key is not None:
-                best = node.grapheme_key
-        return best
-
-
-def constrain_nasal_carriers(
-        slot_branches: List[List[Tuple[str, float]]],
-) -> List[List[Tuple[str, float]]]:
-    """Push the nasal-carrier requirement back onto the preceding slot.
-
-    A slot whose only reading is the bare combining tilde (a coda ⟨ں⟩ or ⟨m n⟩ slot) needs
-    a preceding oral vowel or glide. A search that checks the carrier only once the
-    previous slot is chosen can commit to a non-carrier reading and get stuck. Urdu ⟨ؤ⟩ is /ʔ/ at cost 0 and /o/ at cost 1, so
-    greedy search takes /ʔ/, while width 8 returns *aːnsəõ*. This applies the constraint
-    before pruning, so the result does not depend on width. Each predecessor slot loses the
-    readings that cannot carry the tilde, provided it keeps one that can. An empty reading is
-    always kept, so the filter walks back past every deletable slot. A slot with an oral
-    fallback beside the tilde is left alone. Two stacked silent letters between the vowel and
-    the tilde are not covered, and no shipped spec has that shape. Mutates and returns
-    *slot_branches*.
-    """
-    for idx in range(1, len(slot_branches)):
-        branches = slot_branches[idx]
-        if not branches or any(ipa != _NASAL_TILDE for ipa, _ in branches):
-            continue
-        j = idx - 1
-        while j >= 0:
-            prev = slot_branches[j]
-            if not prev:
-                break
-            has_empty = any(not ipa for ipa, _ in prev)
-            kept = [(ipa, cost) for ipa, cost in prev
-                    if not ipa or _carrier_tail(ipa) in _NASAL_CARRIERS]
-            if kept and len(kept) != len(prev):
-                slot_branches[j] = kept
-            if not has_empty:
-                break
-            j -= 1
-    return slot_branches
-
-
-# ═══════════════════════════════════════════════════════════════════════════
-# Main tokenizer
-# ═══════════════════════════════════════════════════════════════════════════
-
-class PhonetokTokenizer:
-    """Language-agnostic grapheme tokenizer with an IPA lattice.
-
-    Parameters
-    ----------
-    spec : LanguageSpec
-        The language specification providing grapheme→IPA mappings.
-    add_bos : bool
-        Prepend a BOS token to every tokenize() result.
-    add_eos : bool
-        Append an EOS token to every tokenize() result.
-    collapse_whitespace : bool
-        Merge consecutive whitespace into a single WHITESPACE token.
-    """
-
-    # Special token surface strings
-    BOS_STR = "<bos>"
-    EOS_STR = "<eos>"
-    UNK_STR = "<unk>"
-    WS_STR = " "
-    PUNCT_STR = "<punct>"
-    DIGIT_STR = "<digit>"
-
-    def __init__(
-            self,
-            spec: LanguageSpec,
-            *,
-            add_bos: bool = False,
-            add_eos: bool = False,
-            collapse_whitespace: bool = True,
-    ) -> None:
-        self.spec = spec
-        self._fold_diacritics = frozenset(spec.fold_diacritics)
-        self.add_bos = add_bos
-        self.add_eos = add_eos
-        self.collapse_whitespace = collapse_whitespace
-        self._grapheme_ipa, self._grapheme_weights = grapheme_tables(spec)
-
-        self._trie = _GraphemeTrie(self._grapheme_ipa, spec.code)
-
-        # Escape hatches for the two abugida predicates below — see their
-        # docstrings on LanguageSpec for the Thai/Lao motivation.
-        self._dependent_vowels: FrozenSet[str] = frozenset(spec.dependent_vowels)
-        #: Declared dependent-vowel graphemes longer than one character, by
-        #: descending length — the lengths ``_supplies_vowel_at`` must try
-        #: before falling back to the single-character test.
-        self._dependent_vowel_spans: Tuple[int, ...] = tuple(sorted(
-            {len(v) for v in self._dependent_vowels if len(v) > 1}, reverse=True
-        ))
-        self._preposed_vowels: FrozenSet[str] = frozenset(
-            v.lower() for v in spec.preposed_vowels
-        )
-        self._coda_no_inherent_vowel: bool = spec.coda_no_inherent_vowel
-        self._consonant_nuclei: Dict[str, str] = {
-            k.lower(): v for k, v in (spec.consonant_nuclei or {}).items()
-        }
-        self._codas: FrozenSet[str] = frozenset(spec.codas)
-        self._inherent_vowel_final: Optional[str] = spec.inherent_vowel_final
-        self._consonant_marks: FrozenSet[str] = frozenset(spec.consonant_marks)
-        self._hiatus: bool = spec.stress is not None and bool(
-            spec.stress.closed_hiatus or spec.stress.final_diphthongs)
-        self._hiatus_by_word: Dict[str, FrozenSet[int]] = {}
-        self._prevocalic_glide_backoff: FrozenSet[str] = frozenset(
-            g.lower() for g in spec.prevocalic_glide_backoff)
-        # The apostrophes the vowel gate steps over: only in a spec whose
-        # apostrophe ends an elided clitic, and never one that the spec
-        # spells a sound with (a glottal stop, an ejective).
-        self._elision_apostrophes: FrozenSet[str] = frozenset(
-            mark for mark in _ELISION_APOSTROPHES
-            if spec.apostrophe_elision and spec.word_internal_apostrophe
-            and not any(mark in key for key in self._grapheme_ipa))
-
-    def _hiatus_prefix(self, text: str, pos: int, gkey: str) -> str:
-        """*gkey*, cut before a letter that opens a nucleus of its own.
-
-        The spec's ``stress.closed_hiatus`` makes the second vowel of a
-        written diphthong a stressed nucleus where a consonant closes its
-        syllable, and ``stress.final_diphthongs`` makes a final diphthong one
-        stressed nucleus after a vowel
-        (:func:`~orthography2ipa.stress.hiatus_positions`). Portuguese
-        ⟨rainha⟩ is ra-i-nha and ⟨saiu⟩ is sa-iu, so each ⟨ai⟩ is two
-        graphemes and the ⟨i⟩ is not read as the glide of the digraph.
-        """
-        is_letter = lambda c: unicodedata.category(c)[0] in "LM"
-        start = pos
-        while start and is_letter(text[start - 1]):
-            start -= 1
-        end = pos
-        while end < len(text) and is_letter(text[end]):
-            end += 1
-        word = text[start:end]
-        hiatus = self._hiatus_by_word.get(word)
-        if hiatus is None:
-            from orthography2ipa.stress import hiatus_positions
-            hiatus = hiatus_positions(word, self.spec)
-            self._hiatus_by_word[word] = hiatus
-        for cut in range(1, len(gkey)):
-            if (pos - start + cut in hiatus
-                    and gkey[:cut] in self._grapheme_ipa):
-                return gkey[:cut]
-        return gkey
-
-    def _normalise(self, text: str) -> str:
-        """*text* in NFC, with the spec's segment-less diacritics removed."""
-        return normalise(text, self._fold_diacritics)
-
-    def _supplies_vowel_at(self, text: str, pos: int) -> bool:
-        """True if the grapheme starting at *pos* supplies a syllable nucleus.
-
-        A dependent vowel sign is not always one character. A Burmese rhyme is
-        written as a unit (optional vowel sign, optional final consonant with
-        the asat ⟨်⟩, optional tone mark) that carries the nucleus: ⟨ကန်⟩ is
-        [kàɴ], not *[ka̰nà]. Multi-character entries in
-        :attr:`LanguageSpec.dependent_vowels` name such units and the longest
-        match at *pos* decides. Specs with single-character entries reach the
-        fallback.
-
-        A mark the spec maps to nothing is transparent: the Thai tone marks
-        ⟨่ ้ ๊ ๋⟩ sit on the initial consonant, before the vowel sign that is
-        the nucleus (⟨ก่อน⟩ is /kɔːn/, not *[ko.ʔɔːn]).
-        """
-        while pos < len(text) and self._spells_nothing(text[pos]):
-            pos += 1
-        if pos >= len(text):
-            return False
-        for span in self._dependent_vowel_spans:
-            key = text[pos:pos + span]
-            if key in self._dependent_vowels:
-                ipa_vals = self._grapheme_ipa.get(key)
-                return bool(ipa_vals and ipa_vals[0] and _is_nucleus(ipa_vals[0]))
-        return self._supplies_vowel(text[pos])
-
-    def _consonant_nucleus_at(
-            self, text: str, pos: int, tokens: List[Token]) -> int:
-        """Offset of the consonant letter at *pos* that spells the nucleus, or -1.
-
-        See :attr:`LanguageSpec.consonant_nuclei`. *tokens* are the tokens
-        before the consonant that precedes the letter, so the test sees
-        whether that consonant is an onset with no vowel of its own.
-        """
-        if not self._consonant_nuclei or self._syllable_has_nucleus(tokens):
-            return -1
-        while pos < len(text) and self._spells_nothing(text[pos]):
-            pos += 1
-        letter = self._trie.longest_match(text, pos)
-        if letter not in self._consonant_nuclei:
-            return -1
-        close = pos + len(letter)
-        while close < len(text) and self._spells_nothing(text[close]):
-            close += 1
-        coda = self._trie.longest_match(text, close)
-        coda_ipa = self._grapheme_ipa.get(coda) if coda else None
-        if (not coda_ipa or not coda_ipa[0] or _is_nucleus(coda_ipa[0])
-                or self._supplies_vowel_at(text, close + len(coda))):
-            return -1
-        return pos
-
-    def _unfuse_consonant_nucleus(
-            self, gkey: str, text: str, pos: int, tokens: List[Token]) -> str:
-        """*gkey* without its last letter when that letter is a consonant nucleus.
-
-        A cluster key ending in such a letter (Thai ⟨ขว⟩ /kʰw/ in ⟨ขวา⟩)
-        would swallow the nucleus of ⟨ขวด⟩, so the cluster backs off to its
-        head and the letter is read on its own.
-        """
-        key_ipa = self._grapheme_ipa.get(gkey)
-        if not key_ipa or _is_nucleus(key_ipa[0]):
-            return gkey
-        for letter in self._consonant_nuclei:
-            head = gkey[:-len(letter)]
-            if (head and gkey.endswith(letter) and head in self._grapheme_ipa
-                    and self._consonant_nucleus_at(
-                        text, pos + len(head), tokens) == pos + len(head)):
-                return head
-        return gkey
-
-    def _spells_nothing(self, ch: str) -> bool:
-        """True when *ch* is a combining mark the spec maps to nothing.
-
-        Only an unconditional single empty candidate counts, the same test
-        :meth:`_silenced_before_consonant` applies. The mark must also be
-        combining (:func:`unicodedata.combining` or category ``Mn``): a mark
-        rides its letter and cannot divide a syllable. A syllable separator
-        that spells nothing, such as the Tibetan tsheg ⟨་⟩ (category ``Po``),
-        is not transparent, or a look-back would cross the syllable boundary
-        and delete the next syllable's inherent vowel.
-
-        A multi-character key passes the same test on its parts. Thai
-        thanthakhat cancels its letter: ⟨ม์⟩ is silent in ⟨คลอโรฟอร์ม⟩
-        /kʰlɔːroːfɔːm/.
-        """
-        ipa_vals = self._grapheme_ipa.get(ch)
-        if ipa_vals is None or list(ipa_vals) != [""]:
-            return False
-        if len(ch) == 1:
-            return _is_a_mark(ch)
-        return (unicodedata.category(ch[0]).startswith("L") or _is_a_mark(ch[0])) \
-            and all(_is_a_mark(c) for c in ch[1:])
-
-    def _match_transparent(
-            self, text: str, start: int,
-            is_transparent: Callable[[str], bool],
-    ) -> Tuple[Optional[str], int]:
-        """Longest trie match at *start*, skipping transparent marks.
-
-        Like :meth:`_GraphemeTrie.longest_match`, but once a character has
-        advanced the trie, a run of characters *is_transparent* accepts is
-        stepped over without moving the trie node — so a multi-character
-        key such as Lao ⟨ົາ⟩ still matches ⟨ົ⟩ + tone mark + ⟨າ⟩. Returns
-        the matched key (or ``None``) and the text offset just past it, so
-        the caller can consume the mark it swallowed along with the key.
-        """
-        node = self._trie.root
-        i = start
-        n = len(text)
-        best: Optional[str] = None
-        best_end = start
-        started = False
-        while i < n:
-            ch = _lower(text[i], self._trie.lang)
-            if ch in node.children:
-                node = node.children[ch]
-                i += 1
-                started = True
-                if node.grapheme_key is not None:
-                    best = node.grapheme_key
-                    best_end = i
-            elif started and is_transparent(text[i]):
-                i += 1
-            else:
-                break
-        return best, best_end
-
-    def _silent_marker_head(self, gkey: str) -> Optional[str]:
-        """The leading letter *gkey* declares silent, or None.
-
-        A digraph whose reading is exactly the reading of its tail declares
-        its first letter to spell nothing of its own: Thai ho nam ⟨หม⟩ reads
-        /m/, the same as ⟨ม⟩ alone, because ⟨ห⟩ there is a tone-class marker
-        written on the sonorant that OPENS the syllable (⟨หมา⟩ /maː/). A
-        digraph that adds or changes a segment (⟨ทร⟩ /s/, ⟨กร⟩ /kr/) does not
-        match this test.
-        """
-        if len(gkey) < 2:
-            return None
-        head, tail = gkey[0], gkey[1:]
-        head_ipa = self._grapheme_ipa.get(head)
-        if not head_ipa or not head_ipa[0]:
-            return None
-        if list(self._grapheme_ipa.get(gkey) or ()) != list(
-                self._grapheme_ipa.get(tail) or (None,)):
-            return None
-        return head
-
-    def _marker_head_is_the_onset(
-        self, gkey: str, ckey: str, text: str, after: int,
-    ) -> bool:
-        """True when a preposed vowel makes a digraph's silent head the onset.
-
-        A silent-head digraph (:meth:`_silent_marker_head`) asserts that its tail opens the
-        syllable. A preposed vowel before the head can contradict that, depending on whether
-        the syllable still has a coda slot for the tail. Thai ⟨ไหม⟩ /maj/ and ⟨เหลือ⟩
-        /lɯːɔː/ are closed or unfinished, so ho nam stands, and ⟨โหมด⟩ /moːt̚/ gives the coda
-        to ⟨ด⟩. Only when the vowel ends open and nothing follows the tail is the tail the
-        one coda and the head the onset: ⟨โหม⟩ is /hoːm/. A spec that declares
-        :attr:`LanguageSpec.codas` limits this to the codas of the language: Lao ⟨ໂຫລ⟩ has
-        the Thai shape, but /l/ closes no Lao syllable.
-        """
-        v_ipa = self._grapheme_ipa.get(gkey) or ()
-        if not v_ipa or not _ends_in_a_vowel(v_ipa[0]):
-            return False
-        if self._codas:
-            tail_ipa = self._grapheme_ipa.get(ckey[1:]) or ()
-            if tail_ipa and tail_ipa[0] not in self._codas:
-                return False
-        pos = after + len(ckey)
-        first = True
-        while pos < len(text):
-            nkey = self._trie.longest_match(text, pos)
-            if nkey is None:
-                return not text[pos].isalpha()
-            n_ipa = self._grapheme_ipa.get(nkey) or ()
-            if any(n_ipa):
-                return False
-            if first and self._spells_nothing(nkey):
-                # A tone mark is written on the syllable initial (⟨ก่อน⟩
-                # marks ⟨ก⟩), so a mark on the tail confirms the tail is the
-                # initial: ⟨แหล่⟩ is /lɛː/, not */hɛːl/.
-                return False
-            first = False
-            pos += len(nkey)
-        return True
-
-    def _supplies_vowel(self, ch: str) -> bool:
-        """True if *ch* is a combining mark that supplies a vowel of its own.
-
-        This is what distinguishes a dependent vowel sign (matra) — which
-        *replaces* a consonant's inherent vowel — from the other marks that may
-        follow a consonant (anusvara, candrabindu, nukta, visarga), which do
-        not and so leave the inherent vowel standing.
-
-        The test is data-driven rather than a codepoint list: a mark supplies a
-        vowel when the spec itself maps it to one. A spec that maps its
-        anusvara to a nasal consonant therefore keeps the inherent vowel with
-        no special-casing anywhere in the engine.
-        """
-        if (
-            unicodedata.category(ch) not in ("Mn", "Mc")
-            and ch not in self._dependent_vowels
-        ):
-            # Mn/Mc marks are dependent vowel signs by default. Thai and Lao
-            # spacing vowel signs are category Lo, so
-            # ``LanguageSpec.dependent_vowels`` names them.
-            return False
-        ipa_vals = self._grapheme_ipa.get(ch)
-        if not ipa_vals:
-            return False
-        first = ipa_vals[0]
-        if not first:
-            return False
-        head = first[0]
-        if unicodedata.combining(head):
-            # A leading diacritic (Malayalam anusvara → "◌̃m") modifies a
-            # neighbouring vowel and supplies no nucleus.
-            return False
-        # A nucleus cancels the inherent vowel, and the vocalic-R/L matras
-        # (Devanagari ⟨ृ⟩) map to syllabic consonants /r̩/, /l̩/ whose head
-        # is a consonant letter, so scan the whole string for the syllabic
-        # mark: ⟨कृ⟩ → "r̩" would otherwise keep the inherent vowel.
-        return _is_nucleus(first)
-
-    def _declares_postvocalic_reading(self, gkey: str) -> bool:
-        """True when the spec gives *gkey* its own reading AFTER a vowel.
-
-        A spec writes ``positional_graphemes[gkey]["after_vowel"]`` for the
-        letters that follow a nucleus: for Tibetan the suffix set
-        ⟨ག ང ད ན བ མ འ ར ལ ས⟩, for Dzongkha a smaller one. A letter with no
-        such entry is never read as part of a coda.
-        """
-        entry = self.spec.positional_graphemes.get(gkey)
-        return bool(entry) and GraphemePosition.AFTER_VOWEL in entry
-
-    def _syllable_has_nucleus(self, tokens: Sequence[Token]) -> bool:
-        """True if the syllable being built already has its vowel.
-
-        :meth:`_prev_gives_nucleus` reads only the token before, but a written coda can be
-        longer: the Tibetan post-suffix ⟨ས⟩ follows ⟨ག ང བ མ⟩, so in ⟨ཁམས⟩ the nucleus is one
-        letter further back. The walk back stops at any letter that the spec does not
-        describe post-vocalically (:meth:`_declares_postvocalic_reading`). Without that
-        bound, a script that writes no vowel for some syllables would take the onset of the
-        next syllable for a coda (Thai ⟨เอกชน⟩, Lao ⟨ພຸດທະ⟩). A mark that the spec maps to
-        nothing is transparent, as in :meth:`_supplies_vowel_at`: Thai ⟨ยิ้ม⟩ writes the tone
-        mark between the vowel sign and ⟨ม⟩.
-        """
-        for tok in reversed(tokens):
-            if (tok.kind == TokenKind.GRAPHEME
-                    and list(tok.ipa or ()) == [""]
-                    and self._spells_nothing(tok.grapheme)):
-                continue
-            if self._prev_gives_nucleus(tok):
-                return True
-            if tok.kind != TokenKind.GRAPHEME:
-                return False
-            ipa_vals = tok.ipa
-            first = ipa_vals[0] if ipa_vals else ""
-            if (first and not _is_nucleus(first)
-                    and self._declares_postvocalic_reading(tok.grapheme)):
-                continue          # a declared coda letter: look further back
-            return False
-        return False
-
-    def _prev_gives_nucleus(self, prev_tok: Optional[Token]) -> bool:
-        """True if *prev_tok* already supplied the current syllable's vowel.
-
-        Gates :attr:`LanguageSpec.coda_no_inherent_vowel`: a bare consonant
-        right after a token that realised a nucleus (a dependent or preposed
-        vowel sign, or a consonant whose IPA took a vowel in the preposed-vowel
-        merge) closes that syllable and gets no inherent vowel. A sequence
-        with no vowel token before the consonant is not matched.
-        """
-        if prev_tok is None or prev_tok.kind != TokenKind.GRAPHEME:
-            return False
-        if (
-            prev_tok.grapheme in self._dependent_vowels
-            or prev_tok.grapheme in self._preposed_vowels
-        ):
-            return True
-        ipa_vals = prev_tok.ipa
-        return bool(ipa_vals) and bool(ipa_vals[0]) and _is_nucleus(ipa_vals[0])
-
-    def _silenced_before_consonant(self, gkey: str) -> bool:
-        """True when the spec itself gives *gkey* NO realisation before a
-        consonant — ``positional_graphemes[gkey]["before_consonant"] == [""]``.
-
-        Such a grapheme is a silent letter in that position and carries no
-        inherent vowel: the Tibetan prefixed letters (⟨ག ད བ མ འ⟩, van Driem
-        1998 ch. 2) are not pronounced, so ⟨གསུམ⟩ is [sum]. A vowel added
-        first would remain as a phantom nucleus and make the root look like a
-        coda under :attr:`LanguageSpec.coda_no_inherent_vowel`.
-
-        Only an unconditional single empty candidate counts.
-        """
-        entry = self.spec.positional_graphemes.get(gkey)
-        if not entry:
-            return False
-        candidates = entry.get(GraphemePosition.BEFORE_CONSONANT)
-        return bool(candidates) and list(candidates) == [""]
-
-    def weights_for(self, grapheme: str) -> Optional[Tuple[float, ...]]:
-        """Return the per-candidate weights for *grapheme*, or ``None``.
-
-        ``None`` means the grapheme has no declared weights and the beam
-        should fall back to uniform-descending *rank* cost. The lookup key
-        is lower-cased to match the tokenizer's normalised grapheme table.
-        """
-        return self._grapheme_weights.get(grapheme.lower())
-
-    # ─── Core tokenization ─────────────────────────────────────────────
-
-    def prepare(self, text: str) -> str:
-        """The string :meth:`tokenize` scans, and that token positions index into.
-
-        It is *text* in NFC, with the spec's segment-less diacritics folded away
-        and the script's pre-tokenization rewrites applied. Preparing a prepared
-        string changes nothing.
-        """
-        text = self._normalise(text)
-
-        # Arabic-script pre-tokenization normalization (no other script is
-        # touched). See the module block comment for detail. A spec that
-        # declares the shadda writes Arabic letters whatever its ``script``
-        # label says (acq is "Zyyy", the Judeo-Arabic specs "Hebrew").
-        declares_shadda = _AR_SHADDA in self._grapheme_ipa
-        if self.spec.script == "Arabic" or declares_shadda:
-            text = _decompose_arabic_presentation_forms(text)
-            # Arabic-script specs that do not declare shadda (Persian) stay
-            # byte-identical.
-            if declares_shadda:
-                text = expand_arabic_gemination(text)
-        elif self.spec.script == "Gurmukhi":
-            text = _expand_gurmukhi_gemination(text)
-        return text
-
-    def tokenize(self, text: str) -> List[Token]:
-        """Tokenize *text* into a list of :class:`Token` objects.
-
-        Algorithm:
-        1. Scan left-to-right.
-        2. At each position, try (in order):
-           a. Whitespace match.
-           b. Punctuation match.
-           c. Digit match.
-           d. Longest grapheme match via trie.
-           e. Single unknown character.
-        3. Optionally wrap with BOS/EOS.
-        """
-        text = self.prepare(text)
-
-        tokens: List[Token] = []
-        n = len(text)
-        pos = 0
-        nucleus_at = -1
-
-        if self.add_bos:
-            tokens.append(Token(
-                kind=TokenKind.BOS, grapheme=self.BOS_STR,
-                ipa=(), position=0, length=0,
-            ))
-
-        while pos < n:
-            # (a) Whitespace
-            m = _WS_RE.match(text, pos)
-            if m:
-                span = m.group()
-                surface = " " if self.collapse_whitespace else span
-                tokens.append(Token(
-                    kind=TokenKind.WHITESPACE, grapheme=surface,
-                    ipa=(), position=pos, length=len(span),
-                ))
-                pos = m.end()
-                continue
-
-            # (b) Punctuation, unless a grapheme claims the span or a longer
-            # grapheme opens with it: Tetum ⟨'⟩ is a glottal stop and pinyin
-            # ⟨-i⟩ opens with a hyphen, so maximal munch must win here too.
-            m = _PUNCT_RE.match(text, pos)
-            if m:
-                span = m.group()
-                claimed_by_grapheme = (
-                    span in self._grapheme_ipa
-                    or self._trie.longest_match(text, pos) is not None
-                )
-                if not claimed_by_grapheme:
-                    tokens.append(Token(
-                        kind=TokenKind.PUNCTUATION, grapheme=span,
-                        ipa=(), position=pos, length=len(span),
-                    ))
-                    pos = m.end()
-                    continue
-
-            # (c) Digits, with the same escape: numbered pinyin writes tones
-            # ⟨1 2 3 4⟩ and the Arabic chat alphabet writes ⟨3⟩ for /ʕ/.
-            m = _DIGIT_RE.match(text, pos)
-            if m:
-                span = m.group()
-                claimed_by_grapheme = (
-                    span in self._grapheme_ipa
-                    or self._trie.longest_match(text, pos) is not None
-                )
-                if not claimed_by_grapheme:
-                    tokens.append(Token(
-                        kind=TokenKind.DIGIT, grapheme=span,
-                        ipa=(), position=pos, length=len(span),
-                    ))
-                    pos = m.end()
-                    continue
-
-            # (d) Longest grapheme match (trie)
-            gkey = self._trie.longest_match(text, pos)
-            if gkey is not None and gkey in self._preposed_vowels:
-                # Preposed dependent vowel (Thai ⟨เ แ โ ใ ไ⟩, Lao ⟨ເ ແ ໂ ໃ ໄ⟩):
-                # written before the consonant, pronounced after it. ⟨เก⟩ is
-                # /keː/, not */eːk/.
-                #
-                # The token list stays in text order, so tokens stay monotonic
-                # in position for every consumer (``g2p._group_words``, stress,
-                # syllabification). The vowel token is emitted silent
-                # (``ipa=()``) and the consonant token's candidates carry the
-                # vowel's reading after the consonant's.
-                consumed_v = len(gkey)
-                after = pos + consumed_v
-                ckey = self._trie.longest_match(text, after)
-                if ckey is not None:
-                    head = self._silent_marker_head(ckey)
-                    if head is not None and self._marker_head_is_the_onset(
-                            gkey, ckey, text, after):
-                        # The digraph's silent head carries this vowel and is
-                        # the onset; its tail tokenises next pass as the coda.
-                        ckey = head
-                c_ipa_vals = (
-                    self._grapheme_ipa.get(ckey) if ckey else None
-                )
-                # A preposed sign is the syllable's nucleus, so the grapheme it
-                # attaches to fills the syllable-initial slot, and its
-                # ``word_initial`` entry outranks the flat reading. Lao ⟨ອ⟩ is
-                # the vowel /ɔː/ after an onset (⟨ດອກ⟩ /dɔːk̚/) and the carrier
-                # /ʔ/ when it opens a syllable: ⟨ເອກ⟩ is /ʔeːk̚/, not */eːɔːk̚/.
-                initial_vals = (
-                    (self.spec.positional_graphemes or {}).get(ckey) or {}
-                ).get(GraphemePosition.WORD_INITIAL) if ckey else None
-                onset_reading = bool(
-                    initial_vals
-                    and c_ipa_vals
-                    and _is_nucleus(c_ipa_vals[0])
-                    and not _is_nucleus(initial_vals[0])
-                )
-                if onset_reading:
-                    c_ipa_vals = tuple(initial_vals)
-                # A combining mark is a dependent vowel sign only when it reads
-                # as one. Lao subscript lo ⟨ຼ⟩ (category Mn) spells the /l/ of
-                # ⟨ຫຼ⟩, so ⟨ເຫຼົ້າ⟩ is /law/. A mark with no reading of its own,
-                # such as a tone mark, stays on the dependent side.
-                is_c_dependent_vowel = bool(ckey) and not onset_reading and (
-                    (
-                        unicodedata.category(ckey[-1]) in ("Mn", "Mc")
-                        and not (c_ipa_vals and c_ipa_vals[0]
-                                 and not _is_nucleus(c_ipa_vals[0]))
-                    )
-                    or ckey in self._dependent_vowels
-                    or ckey in self._preposed_vowels
-                )
-                if (
-                    ckey is not None
-                    and c_ipa_vals
-                    and not is_c_dependent_vowel
-                    and not _is_nucleus(c_ipa_vals[0])
-                ):
-                    consumed_c = len(ckey)
-                    post_pos = after + consumed_c
-                    v_ipa_vals = self._grapheme_ipa[gkey]
-
-                    # Circumfix: some Tai vowels are written around the
-                    # consonant (Lao ⟨ເ◌ືອ⟩ /ɯa/, Enfield 2007). A dependent
-                    # vowel right after the consonant supplies the whole
-                    # nucleus, so the preposed half adds no reading (no doubled
-                    # */eːɯa/) and the postposed grapheme is tokenised on the
-                    # next pass. A tone mark inside the postposed half (Lao
-                    # ⟨ເ◌ົ້າ⟩ = ⟨ເ⟩ + C + ⟨ົ⟩ + mark + ⟨າ⟩) must not split the
-                    # key ⟨ົາ⟩, so ``_match_transparent`` steps over marks the
-                    # spec reads as nothing.
-                    pkey, pkey_end = self._match_transparent(
-                        text, post_pos, self._spells_nothing,
-                    )
-                    p_ipa_vals = self._grapheme_ipa.get(pkey) if pkey else None
-                    is_circumfix_tail = bool(pkey) and p_ipa_vals and (
-                        unicodedata.category(pkey[0]) in ("Mn", "Mc")
-                        or pkey in self._dependent_vowels
-                    ) and _is_nucleus(p_ipa_vals[0])
-
-                    c_combined = (
-                        c_ipa_vals if is_circumfix_tail else
-                        tuple(c + v for c in c_ipa_vals for v in v_ipa_vals)
-                    )
-
-                    tokens.append(Token(
-                        kind=TokenKind.GRAPHEME, grapheme=gkey,
-                        ipa=(), position=pos, length=consumed_v,
-                    ))
-                    tokens.append(Token(
-                        kind=TokenKind.GRAPHEME, grapheme=ckey,
-                        ipa=c_combined, position=after, length=consumed_c,
-                    ))
-                    if is_circumfix_tail and pkey_end > post_pos:
-                        # ``grapheme`` is the raw span, not the trie key: the key
-                        # skipped a mark inside its characters, so slicing on
-                        # ``len(token.grapheme)`` (``_group_words``) would
-                        # re-append the swallowed mark's tail.
-                        tokens.append(Token(
-                            kind=TokenKind.GRAPHEME,
-                            grapheme=text[post_pos:pkey_end],
-                            ipa=tuple(p_ipa_vals), position=post_pos,
-                            length=pkey_end - post_pos,
-                        ))
-                        pos = pkey_end
-                    else:
-                        pos = post_pos
-                    continue
-                # No consonant follows (word-final preposed vowel, or two
-                # preposed vowels in a row): fall through to ordinary
-                # single-grapheme handling below, which reads gkey normally.
-
-            if gkey is not None:
-                if (self._hiatus and len(gkey) > 1
-                        and is_orthographic_vowel(gkey[0])):
-                    gkey = self._hiatus_prefix(text, pos, gkey)
-                # A listed vowel + glide sign (Limburgish ⟨ew⟩) gives its glide
-                # letter to the next syllable when a vowel letter follows:
-                # ⟨geweun⟩ is ⟨g·e·w·eu·n⟩.
-                if (
-                    gkey in self._prevocalic_glide_backoff
-                    and gkey[:-1] in self._grapheme_ipa
-                    and gkey[-1] in self._grapheme_ipa
-                    and pos + len(gkey) < n
-                    and is_orthographic_vowel(text[pos + len(gkey)])
-                ):
-                    gkey = gkey[:-1]
-                # Vowel-gated digraph. A consonant-initial digraph ending in a
-                # high glide letter ⟨u⟩/⟨i⟩ (Romance ⟨gu qu gi ci⟩ …) uses that
-                # letter as a mute/glide marker only when a vowel follows —
-                # ⟨gue gua⟩ = [ɡe ɡwa]. Before a consonant or word-end the same
-                # letter is a syllabic nucleus (⟨seguro laguna⟩ = [seɣuɾo
-                # laɣuna], not *[seɣɾo laɣna]); the maximal-munch digraph would
-                # wrongly swallow it. When the digraph-minus-glide and the
-                # glide letter are both mapped graphemes, back off so the glide
-                # letter tokenises as its own vowel on the next pass. A spec
-                # that writes the letter only inside digraphs keeps the
-                # digraph, since the bare letter has no reading. Pure
-                # orthographic geometry (no language hard-coded); vowel-initial
-                # diphthongs ⟨au ou ui⟩ are untouched (first letter is a vowel).
-                if (
-                    len(gkey) >= 2
-                    and gkey[-1] in ("u", "i")
-                    and not is_orthographic_vowel(gkey[0])
-                    and gkey[:-1] in self._grapheme_ipa
-                    and gkey[-1] in self._grapheme_ipa
-                ):
-                    after = pos + len(gkey)
-                    next_ch = text[after] if after < n else ""
-                    # An apostrophe between two letters is no segment: the
-                    # letter after it is the one that follows the digraph
-                    # (⟨qu'il⟩ is ⟨qu⟩ before ⟨i⟩, not before a boundary).
-                    # A letter the spec reads as nothing after the apostrophe
-                    # is no segment either (⟨qu'hier⟩ is ⟨qu⟩ before ⟨i⟩).
-                    if (next_ch in self._elision_apostrophes and after + 1 < n
-                            and text[after + 1].isalpha()):
-                        after += 1
-                        silent = self._grapheme_ipa.get(
-                            _lower(text[after], self.spec.code)) == ("",)
-                        if silent and after + 1 < n and text[after + 1].isalpha():
-                            after += 1
-                        next_ch = text[after]
-                    nlow = _lower(next_ch, self.spec.code) if next_ch else ""
-                    if not (next_ch and is_orthographic_vowel(next_ch)):
-                        # (1) Before a consonant or word-end the ⟨u⟩/⟨i⟩ may be a
-                        # syllabic nucleus the digraph wrongly swallows. Only
-                        # back off when the reading that would apply here spells
-                        # the letter as no vowel at all — Spanish ⟨gu⟩=[ɡ] or
-                        # ⟨gu⟩=[ɡw] drops/glides ⟨u⟩, so ⟨seguro laguna⟩ recover
-                        # it as [seɣuɾo laɣuna]. Readings that already voice the
-                        # letter as a full vowel (Czech ⟨di⟩=[ɟɪ], a spec that
-                        # spells ⟨gu⟩+C as [ɡu]) keep it and are left intact.
-                        pg = self.spec.positional_graphemes.get(gkey) or {}
-                        if next_ch:
-                            reading = pg.get(GraphemePosition.BEFORE_CONSONANT)
-                        else:
-                            reading = pg.get(GraphemePosition.WORD_FINAL)
-                        if reading is None:
-                            reading = (
-                                pg.get(GraphemePosition.DEFAULT)
-                                or self._grapheme_ipa.get(gkey)
-                            )
-                        if not (
-                            reading
-                            and any(is_ipa_vowel(c) for c in reading[0])
-                        ):
-                            gkey = gkey[:-1]
-                    elif not is_front_vowel(nlow):
-                        # (2) Glide before a back/central vowel, after a plain
-                        # vowel. When the spec reads the digraph as a [w]/[j]
-                        # glide (Spanish ⟨gu⟩+a = [ɡw], flagged by its own
-                        # ``before_a`` entry) and the glide+vowel is itself a
-                        # registered digraph, back off to C + glide-digraph so
-                        # the consonant undergoes its normal positional lenition:
-                        # ⟨agua⟩ = [aɣwa]. The back-off is gated on the PRECEDING
-                        # segment being a plain vowel, which is exactly the
-                        # spirantisation environment — an utterance-initial
-                        # onset (⟨guarda⟩ = [ˈɡwaɾða]), a post-nasal onset
-                        # (⟨lengua⟩ = [ˈlenɡwa]) or a post-glide onset (Mirandese
-                        # ⟨eigual⟩ = [ɐjˈɡwal]) keep the stop, matching the gold.
-                        # Silent-glide readings (⟨gue⟩ = [ɡe], a front vowel) are
-                        # excluded above, so this never disturbs them.
-                        prev_tok = None
-                        for _t in reversed(tokens):
-                            if _t.kind == TokenKind.GRAPHEME:
-                                prev_tok = _t
-                                break
-                        prev_ipa = (
-                            prev_tok.ipa[0] if prev_tok and prev_tok.ipa else ""
-                        )
-                        prev_is_vowel = bool(prev_ipa) and is_ipa_vowel(
-                            prev_ipa[-1]
-                        )
-                        pg = self.spec.positional_graphemes.get(gkey) or {}
-                        marker = (
-                            pg.get(GraphemePosition.BEFORE_A)
-                            or pg.get(GraphemePosition.BEFORE_BACK_VOWEL)
-                        )
-                        if (
-                            prev_is_vowel
-                            and marker
-                            and any(g in marker[0] for g in ("w", "j"))
-                            and (gkey[-1] + nlow) in self._grapheme_ipa
-                        ):
-                            gkey = gkey[:-1]
-                if self._consonant_nuclei:
-                    gkey = self._unfuse_consonant_nucleus(
-                        gkey, text, pos, tokens)
-                ipa_vals = self._grapheme_ipa[gkey]
-                if pos == nucleus_at and gkey in self._consonant_nuclei:
-                    ipa_vals = (self._consonant_nuclei[gkey],)
-                consumed = len(gkey)
-                # Inherent vowel for abugidas. A consonant letter carries one
-                # unless the next character supplies the syllable's vowel (a
-                # dependent vowel sign) or suppresses it (a virama). Both are
-                # combining marks, so one lookahead decides; anusvara, nukta
-                # and visarga leave it standing.
-                #
-                # The gate is the grapheme's Unicode category, not its IPA: a
-                # mark whose IPA is consonantal (Bengali anusvara ⟨ং⟩ → /ŋ/)
-                # would otherwise take a vowel (বাংলা *baŋɔla for baŋla).
-                #
-                # A conjunct stack, a letter plus subjoined letters (Tibetan
-                # ⟨ཀྲ⟩ = ཀ + U+0FB2, an Mn), is a consonant letter and takes the
-                # vowel. So is a letter followed only by marks that the spec
-                # lists in ``consonant_marks``, such as the nukta (⟨क़⟩ = क +
-                # U+093C). Any other letter-plus-mark key reads as its mark.
-                if self.spec.inherent_vowel and ipa_vals:
-                    first_ipa = ipa_vals[0]
-                    is_mark = (
-                        unicodedata.category(gkey[-1]) in ("Mn", "Mc")
-                        and not _is_subjoined_letter_cluster(gkey)
-                        and not (len(gkey) > 1
-                                 and set(gkey[1:]) <= self._consonant_marks)
-                    )
-                    if first_ipa and not is_mark and not _is_nucleus(first_ipa):
-                        next_pos = pos + consumed
-                        next_ch = text[next_pos] if next_pos < n else ""
-                        nucleus_at = self._consonant_nucleus_at(
-                            text, next_pos, tokens)
-                        if next_ch and _is_virama(next_ch):
-                            # Virama: a bare consonant. The mark is consumed so
-                            # C+virama+C is a cluster. A word-final virama is
-                            # read by ``virama_final_vowel`` in g2p.py; fusing it
-                            # here would hide the bare consonant from gemination
-                            # rules such as Malayalam ⟨റ്റ⟩ = /tː/.
-                            consumed += 1
-                        elif nucleus_at < 0 and not self._supplies_vowel_at(
-                                text, next_pos):
-                            # Nothing supplies a vowel, unless the syllable took
-                            # one from the token before (Tai
-                            # coda_no_inherent_vowel): then this consonant is a
-                            # coda and stays bare.
-                            if (
-                                not (
-                                    self._coda_no_inherent_vowel
-                                    and self._syllable_has_nucleus(tokens)
-                                )
-                                and not (
-                                    next_ch
-                                    and self._silenced_before_consonant(gkey)
-                                )
-                            ):
-                                # Word-finally ``inherent_vowel_final`` may differ,
-                                # but never at the cost of the last nucleus.
-                                vowel = self.spec.inherent_vowel
-                                if (not next_ch
-                                        and self._inherent_vowel_final is not None
-                                        and self._syllable_has_nucleus(tokens)):
-                                    vowel = self._inherent_vowel_final
-                                ipa_vals = tuple(v + vowel for v in ipa_vals)
-                        # else: a dependent vowel sign follows and is tokenised on
-                        # the next pass, supplying this syllable's vowel instead.
-                tokens.append(Token(
-                    kind=TokenKind.GRAPHEME, grapheme=gkey,
-                    ipa=ipa_vals, position=pos, length=consumed,
-                ))
-                pos += consumed
-                continue
-
-            # (d2) Canonical decomposition fallback. NFC recomposes Hangul
-            # jamo (한 U+D55C ← ᄒ+ᅡ+ᆫ) that a spec maps only in decomposed
-            # form. When a character has no trie entry, decompose it; if every
-            # piece is a mapped grapheme, emit one token whose candidates are
-            # the capped combinations of the pieces' candidates. A partial
-            # match would drop phonemes silently, so UNKNOWN stands there.
-            ch = text[pos]
-            decomposed = unicodedata.normalize("NFD", ch)
-            if decomposed != ch:
-                piece_vals = [self._grapheme_ipa.get(p) for p in decomposed]
-                if all(v is not None for v in piece_vals):
-                    combos = itertools.islice(
-                        itertools.product(*piece_vals), _MAX_DECOMPOSED_COMBOS)
-                    ipa_vals = tuple("".join(c) for c in combos)
-                    tokens.append(Token(
-                        kind=TokenKind.GRAPHEME, grapheme=ch,
-                        ipa=ipa_vals, position=pos, length=1,
-                    ))
-                    pos += 1
-                    continue
-
-            # (e) Unknown single character
-            tokens.append(Token(
-                kind=TokenKind.UNKNOWN, grapheme=ch,
-                ipa=(), position=pos, length=1,
-            ))
-            pos += 1
-
-        if self.add_eos:
-            tokens.append(Token(
-                kind=TokenKind.EOS, grapheme=self.EOS_STR,
-                ipa=(), position=n, length=0,
-            ))
-
-        return tokens
-
-    # ─── Convenience: grapheme strings only ─────────────────────────────
-
-    def graphemes(self, text: str) -> List[str]:
-        """Return just the grapheme strings (all token types)."""
-        return [t.grapheme for t in self.tokenize(text)]
-
-    def grapheme_tokens(self, text: str) -> List[Token]:
-        """Return only GRAPHEME-kind tokens (skip whitespace, punct, etc.)."""
-        return [t for t in self.tokenize(text) if t.kind == TokenKind.GRAPHEME]
-
-    # ─── Context-aware view ─────────────────────────────────────────────
-
-    def tokenize_with_context(self, text: str) -> TokenSequence:
-        """Tokenise *text* and return a context-aware :class:`TokenSequence`.
-
-        The sequence wraps every GRAPHEME token in a
-        :class:`GraphemeContext` exposing word-local neighbour access
-        (``prev``/``next``/``at``/``neighbors``), character spans and
-        phonological-class predicates (``is_vowel``/``is_consonant``/
-        ``is_front``/``is_back``) that delegate to
-        :mod:`orthography2ipa.vowels`.
-
-        This is a purely additive convenience layer over :meth:`tokenize`;
-        it does not alter tokenisation or IPA expansion.
-        """
-        return TokenSequence(self.tokenize(text), self.spec.vowel_graphemes)
-
-    # ─── Slot resolution / rescoring helpers (shared by beam + lattice) ─
-
-    def _grapheme_slots(
-            self,
-            tokens: List[Token],
-            contexts: Sequence["GraphemeContext"],
-            *,
-            allophone_map: Optional[Dict[str, List[str]]],
-    ) -> List[SegmentSlot]:
-        """Fully resolved (untruncated) lattice slots, one per GRAPHEME.
-
-        Each slot's candidates are the complete ``resolve_branches`` output
-        — no per-slot truncation — so a rescorer sees every option. The
-        standalone tokenizer supplies no stress context, so the
-        stress-conditioned positions are omitted.
-        """
-        slots: List[SegmentSlot] = []
-        g_idx = 0
-        for token in tokens:
-            if token.kind != TokenKind.GRAPHEME:
-                continue
-            branches = resolve_branches(
-                self.spec, contexts[g_idx],
-                weights_for=self.weights_for,
-                allophone_map=allophone_map)
-            g_idx += 1
-            slots.append(SegmentSlot(
-                grapheme=token.grapheme,
-                span=(token.position, token.position + token.length),
-                candidates=tuple(
-                    Candidate(ipa=ipa, cost=cost) for ipa, cost in branches),
-            ))
-        return slots
-
-    # ─── Structured lattice ─────────────────────────────────────────────
-
-    def ipa_lattice(
-            self,
-            text: str,
-            *,
-            beam_width: int = 8,
-            expand_allophones: bool = False,
-            rescorer: RescorerArg = None,
-    ) -> List[SegmentSlot]:
-        """Return the structured pronunciation lattice for *text*.
-
-        The lattice holds one :class:`SegmentSlot` per GRAPHEME
-        token in surface order, with the ranked :class:`Candidate` list of that
-        position. Whitespace, punctuation and digits give no slot. The candidates come
-        from the shared branch resolver, so concatenating each slot's
-        :attr:`~SegmentSlot.top` gives the default transcription.
-
-        *beam_width* is the number of candidates kept per slot (``-1`` keeps all), and
-        the top candidate always stays. A rescorer runs before the truncation, and a
-        slot whose candidate list is empty is omitted. Details:
-        ``docs/engine/lattice.md``.
-        """
-        tokens = self.tokenize(text)
-        contexts = TokenSequence(tokens, self.spec.vowel_graphemes).graphemes
-        allophone_map = self.spec.allophones if expand_allophones else None
-        keep = 2 ** 31 if beam_width < 0 else beam_width
-
-        slots = self._grapheme_slots(
-            tokens, contexts, allophone_map=allophone_map)
-        rescorers = normalize_rescorers(rescorer)
-        if rescorers:
-            slots = apply_rescorers(slots, contexts, rescorers)
-        # Empty candidates mean deletion: a rescorer emptied the slot, or a
-        # silenced marker grapheme (a preposed vowel folded into its
-        # consonant) resolved to nothing. The slot is omitted, so
-        # ``slot.top`` stays total and confidence covers sounding slots only.
-        # Without a rescorer, width 0 empties every slot, so no slot is kept
-        # (orthography2ipa.cpp matches this).
-        return [
-            SegmentSlot(grapheme=s.grapheme, span=s.span,
-                        candidates=s.candidates[:keep])
-            for s in slots
-            if s.candidates and (keep or rescorers)
-        ]
-
-    # ─── Vocabulary / special tokens ────────────────────────────────────
-
-    @property
-    def vocab(self) -> Dict[str, int]:
-        """Return a vocabulary mapping: token_string → integer ID.
-
-        Ordering:
-        0: <pad>
-        1: <bos>
-        2: <eos>
-        3: <unk>
-        4: <ws>   (whitespace)
-        5: <punct>
-        6: <digit>
-        7…: grapheme keys sorted alphabetically
-        """
-        v: Dict[str, int] = {
-            "<pad>": 0,
-            "<bos>": 1,
-            "<eos>": 2,
-            "<unk>": 3,
-            "<ws>": 4,
-            "<punct>": 5,
-            "<digit>": 6,
-        }
-        v.update((g, i) for i, g in
-                 enumerate(sorted(self._grapheme_ipa), start=len(v)))
-        return v
-
-    @property
-    def vocab_size(self) -> int:
-        """Total vocabulary size including special tokens."""
-        return 7 + len(self._grapheme_ipa)
-
-    def encode(self, text: str) -> List[int]:
-        """Encode *text* into integer token IDs using :attr:`vocab`."""
-        v = self.vocab
-        tokens = self.tokenize(text)
-        ids: List[int] = []
-        for t in tokens:
-            if t.kind == TokenKind.BOS:
-                ids.append(v["<bos>"])
-            elif t.kind == TokenKind.EOS:
-                ids.append(v["<eos>"])
-            elif t.kind == TokenKind.WHITESPACE:
-                ids.append(v["<ws>"])
-            elif t.kind == TokenKind.PUNCTUATION:
-                ids.append(v["<punct>"])
-            elif t.kind == TokenKind.DIGIT:
-                ids.append(v["<digit>"])
-            elif t.kind == TokenKind.GRAPHEME:
-                ids.append(v.get(t.grapheme, v["<unk>"]))
-            else:
-                ids.append(v["<unk>"])
-        return ids
-
-    def decode(self, ids: Sequence[int]) -> str:
-        """Decode integer token IDs back into a grapheme string.
-
-        A special token is identified by its **id** (the reserved 0…6 block),
-        never by its spelling: a transliteration scheme may use ``<`` as a
-        letter — Buckwalter writes ⟨إ⟩ as ``<`` — and a ``startswith("<")``
-        test would silently drop it.
-        """
-        v = self.vocab
-        inv = {i: tok for tok, i in v.items()}
-        whitespace = v["<ws>"]
-        special = {v[t] for t in
-                   ("<pad>", "<bos>", "<eos>", "<unk>", "<punct>", "<digit>")}
-        parts: List[str] = []
-        for i in ids:
-            if i == whitespace:
-                parts.append(" ")
-            elif i in special:
-                continue
-            else:
-                tok = inv.get(i)
-                if tok is not None:
-                    parts.append(tok)
-        return "".join(parts)
-
-    # ─── repr ───────────────────────────────────────────────────────────
-
-    def __repr__(self) -> str:
-        return (
-            f"PhonetokTokenizer(lang={self.spec.code!r}, "
-            f"graphemes={len(self._grapheme_ipa)}, "
-            f"vocab_size={self.vocab_size})"
-        )

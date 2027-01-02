@@ -1,18 +1,12 @@
-"""Positional graphemes in the standalone tokenizer beam (B2).
+"""Positional graphemes in the lattice (B2).
 
-The engine (:class:`~orthography2ipa.g2p.G2P`) and the standalone
-tokenizer beam (:class:`~orthography2ipa.phonetok.PhonetokTokenizer`)
-share one positional-resolution helper
-(:mod:`orthography2ipa.positional`). These tests assert:
-
-* **Parity** — for specs that declare ``positional_graphemes``,
-  the lattice top equals ``transcribe_word`` per word (modulo the
-  engine-only stress marks/sandhi/allophony), so the standalone beam is as accurate
-  as the full engine.
-* **Regression** — for specs *without* positional overrides the beam is
-  unchanged: it still composes the first (canonical) IPA of each grapheme.
-* the shared **resolver** applies exact>class>default precedence,
-  including the vowel-class positions.
+* **Parity** — for specs that declare ``positional_graphemes``, the lattice
+  top equals ``transcribe_word`` per word (modulo the stress marks, sandhi and
+  allophony).
+* **Regression** — for specs *without* positional overrides the lattice
+  composes the first (canonical) IPA of each grapheme.
+* The positions apply exact>class>default precedence, including the
+  vowel-class positions.
 """
 import re
 from dataclasses import replace
@@ -20,15 +14,13 @@ from dataclasses import replace
 import pytest
 
 from orthography2ipa.g2p import G2P
-from orthography2ipa.phonetok import PhonetokTokenizer
 from orthography2ipa.positional import (
     grapheme_positions,
     positional_candidates,
-    resolve_branches,
 )
 from orthography2ipa.registry import get
 from orthography2ipa.types import GraphemePosition
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, context_sequence, grapheme_tokens, table_g2p
 
 
 _STRESS_RE = re.compile(r"[ˈˌ.]")
@@ -72,7 +64,7 @@ def test_beam_matches_engine_for_positional_specs(lang):
     # standalone tokenizer beam does not run, so disable it for the parity
     # comparison — parity is about shared *positional* resolution.
     engine = G2P(lang, apply_sandhi=False, apply_allophony=False)
-    tok = PhonetokTokenizer(spec)
+    tok = table_g2p(spec)
     for word in _PARITY_CASES[lang]:
         engine_ipa = _strip_stress(engine.transcribe_word(word))
         beam_ipa = _strip_stress(best_ipa(tok, word))
@@ -87,10 +79,10 @@ def test_beam_now_applies_positions():
     candidate /k/; the beam must instead soften to /θ/ before ⟨e⟩ and
     voice intervocalic ⟨s⟩ → /z/ — exactly what the engine does.
     """
-    tok = PhonetokTokenizer(get("es-ES"))
+    tok = table_g2p(get("es-ES"))
     assert best_ipa(tok, "cena").startswith("θ")
     assert best_ipa(tok, "hago") == "aɣo"
-    tok_br = PhonetokTokenizer(get("pt-BR"))
+    tok_br = table_g2p(get("pt-BR"))
     assert "z" in best_ipa(tok_br, "casa")
 
 
@@ -98,10 +90,10 @@ def test_beam_now_applies_positions():
 # Regression: specs without positional rules are unchanged
 # ═══════════════════════════════════════════════════════════════════════════
 
-def _flat_best(tok: PhonetokTokenizer, word: str) -> str:
+def _flat_best(tok: G2P, word: str) -> str:
     """The pre-B2 beam result: first (canonical) IPA of each grapheme."""
     return "".join(
-        t.ipa[0] for t in tok.grapheme_tokens(word) if t.ipa)
+        t.ipa[0] for t in grapheme_tokens(tok, word) if t.ipa)
 
 
 @pytest.mark.parametrize("lang", ["eo"])
@@ -109,7 +101,7 @@ def test_non_positional_spec_beam_unchanged(lang):
     spec = get(lang)
     assert not spec.positional_graphemes, f"{lang} unexpectedly has positions"
     assert not spec.grapheme_weights, f"{lang} unexpectedly has weights"
-    tok = PhonetokTokenizer(spec)
+    tok = table_g2p(spec)
     # Build words from the spec's own single-character graphemes so the
     # test is language-neutral; the beam must still just compose each
     # grapheme's canonical IPA (the pre-B2 behaviour).
@@ -142,7 +134,7 @@ def _c_spec(positional):
 
 
 def _ctx(spec, word, idx=0):
-    seq = PhonetokTokenizer(spec).tokenize_with_context(word)
+    seq = context_sequence(table_g2p(spec), word)
     return seq.graphemes[idx]
 
 
@@ -195,11 +187,10 @@ def test_positional_candidates_none_when_no_entry():
     assert positional_candidates(spec, "a", pos) is None
 
 
-def test_resolve_branches_positional_winner_ranked_first():
+def test_positional_winner_ranked_first():
     spec = _c_spec({GraphemePosition.BEFORE_FRONT_VOWEL: ["s"]})
-    tok = PhonetokTokenizer(spec)
-    branches = resolve_branches(
-        spec, _ctx(spec, "ce"), weights_for=tok.weights_for)
+    slot = table_g2p(spec).ipa_lattice("ce")[0]
+    branches = [(c.ipa, c.cost) for c in slot.candidates]
     # Softened /s/ is the winner (cost 0); the flat /k/ alternative is
     # retained at a higher cost so the beam space is preserved.
     assert branches[0] == ("s", 0.0)
@@ -219,15 +210,14 @@ def test_effective_word_end_contract_shapes():
     ``last_audible_slot`` are mutually exclusive, and ``silent_final_vowel``
     implies one of them — ``(False, False, True)`` is unreachable.
     """
-    from orthography2ipa.phonetok import PhonetokTokenizer
     from orthography2ipa.positional import WordEnd, effective_word_end
 
     spec = get("fr-FR")
-    tok = PhonetokTokenizer(spec)
+    tok = table_g2p(spec)
 
     def ends(word):
         return [effective_word_end(c, spec)
-                for c in tok.tokenize_with_context(word)]
+                for c in context_sequence(tok, word)]
 
     # vie = v-i-e: final ⟨e⟩ is the e-caduc case — a silenced final vowel
     # in the true final slot.
@@ -259,7 +249,7 @@ def test_effective_word_end_contract_shapes():
                            silent_final_vowel=False)
 
     # No spec: everything is a plain boundary question.
-    for c in tok.tokenize_with_context("vies"):
+    for c in context_sequence(tok, "vies"):
         we = effective_word_end(c, None)
         assert not we.last_audible_slot and not we.silent_final_vowel
 

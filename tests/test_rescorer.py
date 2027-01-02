@@ -21,13 +21,13 @@ import pytest
 from orthography2ipa import get
 from orthography2ipa.g2p import G2P
 from orthography2ipa.pipeline import Pipeline
-from orthography2ipa.phonetok import Candidate, PhonetokTokenizer
+from orthography2ipa.phonetok import Candidate
 from orthography2ipa.rescorer import (
     LatticeRescorer,
     RescoreContext,
     normalize_rescorers,
 )
-from tests.tok_best import best_ipa
+from tests.lattice_best import best_ipa, table_g2p
 
 
 # ─── Toy rescorers ─────────────────────────────────────────────────────
@@ -88,7 +88,7 @@ class RecordStress(LatticeRescorer):
 
 def test_ban_changes_path_when_context_matches():
     # pt 'c' before front vowel 'e' → default /s/; ban /s/ leaves /k/.
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     assert best_ipa(tok, "ce").startswith("s")
     banned = best_ipa(tok, "ce", rescorer=BanIPABeforeFront("s"))
     assert "s" not in banned
@@ -97,7 +97,7 @@ def test_ban_changes_path_when_context_matches():
 
 def test_ban_is_inert_when_context_does_not_match():
     # 'c' before back vowel 'a' → /k/; the front-vowel ban never fires.
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     base = best_ipa(tok, "casa")
     with_rescorer = best_ipa(tok, "casa", rescorer=BanIPABeforeFront("s"))
     assert with_rescorer == base
@@ -106,7 +106,7 @@ def test_ban_is_inert_when_context_does_not_match():
 # ─── Reorder changes the lattice top ──────────────────────────────
 
 def test_reorder_promotes_candidate_in_lattice_and_best():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     # 'a' canonical is 'a'; promote 'ɐ' to the top of every 'a' slot.
     r = PromoteIPA("a", "ɐ")
     slots = tok.ipa_lattice("casa", rescorer=r)
@@ -135,7 +135,7 @@ class SeesPreviousOutput(LatticeRescorer):
 
 
 def test_composition_second_sees_first_output():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     first = PromoteIPA("a", "ɐ")
     second = SeesPreviousOutput(expect_top="ɐ")
     tok.ipa_lattice("casa", rescorer=[first, second])
@@ -145,7 +145,7 @@ def test_composition_second_sees_first_output():
 
 
 def test_composition_order_matters():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     promote_a = PromoteIPA("a", "ɐ")
     ban_schwa = BanIPABeforeFront("ɐ")  # only bans before front vowel
     # Order [promote, ban]: promote first, ban only affects front-vowel
@@ -159,7 +159,7 @@ def test_composition_order_matters():
 
 @pytest.mark.parametrize("lang", ["pt", "es-ES", "en-GB", "fr-FR"])
 def test_no_rescorer_byte_identical(lang):
-    tok = PhonetokTokenizer(get(lang))
+    tok = table_g2p(get(lang))
     words = ["casa", "cena", "weather", "chien", "the", "gato"]
     for w in words:
         assert best_ipa(tok, w) == best_ipa(tok, w, rescorer=None)
@@ -174,7 +174,7 @@ def test_noop_rescorer_matches_default():
         def rescore(self, slot, context):
             return slot.candidates
 
-    tok = PhonetokTokenizer(get("en-GB"))
+    tok = table_g2p(get("en-GB"))
     for w in ["weather", "through", "thought"]:
         assert best_ipa(tok, w, rescorer=NoOp()) == best_ipa(tok, w)
 
@@ -189,7 +189,7 @@ def test_engine_default_path_byte_identical():
 # ─── Empty return deletes the slot, never crashes the beam ─────────────
 
 def test_empty_return_deletes_slot_in_beam():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     base = best_ipa(tok, "casa")
     out = best_ipa(tok, "casa", rescorer=DeleteGrapheme("s"))
     # 's' contributes no segment; the rest is unchanged.
@@ -198,13 +198,13 @@ def test_empty_return_deletes_slot_in_beam():
 
 
 def test_empty_return_omits_slot_in_lattice():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     slots = tok.ipa_lattice("casa", rescorer=DeleteGrapheme("s"))
     assert [s.grapheme for s in slots] == ["c", "a", "a"]
 
 
 def test_delete_every_slot_yields_empty_not_crash():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
 
     class DeleteAll(LatticeRescorer):
         def rescore(self, slot, context):
@@ -227,7 +227,7 @@ def test_engine_path_supplies_stress_context():
 
 def test_tokenizer_path_has_no_stress_context():
     r = RecordStress()
-    best_ipa(PhonetokTokenizer(get("pt")), "casa", rescorer=r)
+    best_ipa(table_g2p(get("pt")), "casa", rescorer=r)
     assert all(is_s is None for _, is_s in r.seen)
 
 
@@ -257,7 +257,7 @@ def test_prev_next_slot_are_word_local():
             )
             return slot.candidates
 
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     tok.ipa_lattice("ca ab", rescorer=Probe())
     # Indices are WORD-LOCAL on the tokenizer path (Finding B): both words
     # start at index 0, and slots/index never cross a word boundary.
@@ -281,7 +281,7 @@ def test_slots_are_word_local_on_tokenizer_path():
             )
             return slot.candidates
 
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     tok.ipa_lattice("casa gato", rescorer=ProbeSlots())
     # Each word has 4 graphemes; every slot sees a 4-slot word-local list,
     # and slots[index] is itself.
@@ -306,7 +306,7 @@ class ReadPrevTop(LatticeRescorer):
 
 
 def test_composed_delete_then_read_prev_does_not_crash():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     reader = ReadPrevTop()
     # Delete 'c' first, then a rescorer that reads prev_slot.top. The slot
     # after the deleted 'c' must see prev_slot is None (not an empty slot),
@@ -319,7 +319,7 @@ def test_composed_delete_then_read_prev_does_not_crash():
 
 
 def test_composed_delete_then_read_prev_beam_does_not_crash():
-    tok = PhonetokTokenizer(get("pt"))
+    tok = table_g2p(get("pt"))
     # Same composition through the beam: must complete without IndexError.
     out = best_ipa(tok, "casa", rescorer=[DeleteGrapheme("c"), ReadPrevTop()])
     assert "k" not in out and out  # 'c' deleted, rest transcribed
