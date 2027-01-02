@@ -110,3 +110,47 @@ def test_the_specs_are_inside_the_limits():
     limits = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8"))
     found = guard.counts()
     assert guard.over(found, limits) + guard.slack(found, limits) == []
+
+
+CLOSED = {"it": [{"class": "numerals", "source": "a grammar", "words": ["sei", "venti"]}]}
+
+
+def test_the_words_of_a_closed_class_are_not_counted():
+    spec = {"stress": {"stress_words": {"ventisei": 1, "venti": 2, "ventina": 2, "tavola": 3}}}
+    assert guard.count(spec) == {"stress.stress_words": 4}
+    assert guard.count(spec, guard.closed_words(CLOSED, "it-IT")) == {"stress.stress_words": 2}
+    assert guard.count(spec, guard.closed_words(CLOSED, "nl-NL")) == {"stress.stress_words": 4}
+
+
+def test_a_word_of_a_closed_class_is_no_pattern():
+    closed = {"it": [{"class": "all", "source": "none", "words": [".*"]}]}
+    assert guard.count(SPEC, guard.closed_words(closed, "it")) == guard.count(SPEC)
+
+
+def run_main(tmp_path, monkeypatch, spec, limits, base):
+    (tmp_path / "it.json").write_text(json.dumps(spec), encoding="utf-8")
+    path = tmp_path / "limits.txt"
+    path.write_text(json.dumps(limits), encoding="utf-8")
+    monkeypatch.setattr(guard, "DATA", tmp_path)
+    monkeypatch.setattr(guard, "at_ref", lambda ref: base)
+    monkeypatch.setattr("sys.argv", ["check", "--base", "dev", "--limits", str(path)])
+    return guard.main()
+
+
+def test_a_closed_class_leaves_no_free_place_for_another_word(tmp_path, monkeypatch):
+    with_class = {**LIMITS, "closed": CLOSED}
+    numeral = {**SPEC, "word_exceptions": {"a": "a", "venti": "b"}}
+    assert run_main(tmp_path, monkeypatch, SPEC, with_class, with_class) == 0
+    assert run_main(tmp_path, monkeypatch, numeral, with_class, with_class) == 1  # the limit must go down
+    more = {**SPEC, "word_exceptions": {"a": "a", "b": "b", "venti": "b"}}
+    assert run_main(tmp_path, monkeypatch, more, with_class, with_class) == 0
+
+
+def test_a_class_and_its_use_do_not_go_in_together(tmp_path, monkeypatch):
+    more = {**SPEC, "word_exceptions": {"a": "a", "b": "b", "venti": "b"}}
+    assert run_main(tmp_path, monkeypatch, more, {**LIMITS, "closed": CLOSED}, LIMITS) == 1
+
+
+def test_each_closed_class_names_its_source():
+    closed = json.loads((ROOT / guard.LIMITS).read_text(encoding="utf-8")).get("closed", {})
+    assert all(part["class"] and part["source"] and part["words"] for classes in closed.values() for part in classes)
