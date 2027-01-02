@@ -169,7 +169,6 @@
     "default_position": -1,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Like the great majority of Turkic languages, Khalaj places default word stress on the final syllable (Doerfer 1988, Grammatik des Chaladsch); this is the standard pan-Turkic pattern this project already uses for its other Turkic specs. Exceptions conditioned by specific suffixes are not separately encoded here for lack of a Khalaj-specific suffix inventory in the sources consulted."
   }
 }

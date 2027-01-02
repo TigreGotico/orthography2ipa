@@ -63,7 +63,8 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
 
     usage: orthography2ipa transcribe [-h] [--search {greedy,beam}]
                                       [--beam-width BEAM_WIDTH]
-                                      [--dialect-profile DIALECT_PROFILE] [--json]
+                                      [--dialect-profile DIALECT_PROFILE]
+                                      [--lexicon PATH] [--json]
                                       code text
 
     positional arguments:
@@ -79,6 +80,8 @@ The package installs one command, `orthography2ipa`. Each subcommand takes `--js
                             Beam width for --search beam (default: 8).
       --dialect-profile DIALECT_PROFILE
                             Dialect transform profile applied to the final IPA.
+      --lexicon PATH        Lexicon TSV file (word<TAB>ipa) that the engine reads
+                            before the rules.
       --json                Output as JSON.
 
 ## `orthography2ipa syllables`

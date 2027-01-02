@@ -139,7 +139,6 @@ These are the names `import orthography2ipa` exports, from `orthography2ipa.__al
 | `available_codes` | function | Return the registered language codes, sorted. |
 | `available_families` | function | Return `{family: [codes]}` for every loaded language. |
 | `get` | function | Return the `LanguageSpec` for *code*, loading lazily. |
-| `get_syllabifier` | function | Deprecated: return `None`, because no syllabifier is discovered. |
 | `resolve` | function | Return the registered spec code that *code* resolves to. |
 | `resolves_exactly` | function | True when *code* names a spec without nearest-language guessing. |
 

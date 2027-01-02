@@ -178,7 +178,6 @@
     "default_position": 1,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Middle Low German, like other West Germanic varieties of its period, keeps the inherited Common Germanic fixed root-initial stress (Lasch 1914). `default_position=1` (first syllable) models this; stress-neutral prefixes and loanwords are not separately handled for lack of a documented closed list in the sources consulted."
   }
 }

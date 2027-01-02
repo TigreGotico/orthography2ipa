@@ -149,7 +149,6 @@
     "default_position": -2,
     "quantity_sensitive": false,
     "stress_mark": "ˈ",
-    "source": "rules",
     "notes": "Middle Welsh has the fixed penultimate word stress characteristic of Brittonic (continued unchanged into Modern Welsh; Evans 1964, A Grammar of Middle Welsh). `default_position=-2` models this directly."
   }
 }

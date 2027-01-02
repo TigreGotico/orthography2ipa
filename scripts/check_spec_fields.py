@@ -33,7 +33,6 @@ IGNORED_IR_KEYS = ("source", "debug", "chars", "char_maps", "fallback")
 
 # Fields that hold no G2P behaviour. Key: "Class.field".
 INERT: Dict[str, str] = {
-    "StressRules.source": "one allowed value, rules",
     "LanguageSpec.name": "display name",
     "LanguageSpec.family": "classification metadata",
     "LanguageSpec.family_path": "classification metadata",

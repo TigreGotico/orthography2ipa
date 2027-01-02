@@ -1,18 +1,20 @@
 # Public API stability
 
 <!-- agent-hint
-covers: which names downstream code imports, the deprecation rule that protects them and the deprecated name
+covers: which names downstream code imports, and the rule for a rename or a removal
 source: `orthography2ipa/__init__.py`, `orthography2ipa/pipeline.py`, `orthography2ipa/g2p.py`
 generated: no
 verify: `PYTHONPATH=$PWD python -m pytest tests/test_docs_prose.py tests/test_feats_lm_deprecation.py tests/test_unmapped_digits.py`
 see: `docs/reference/api.md`, `docs/contributing/engine.md`
 -->
 
-This page lists the names that downstream code imports from `orthography2ipa`, and the deprecation rule that protects them. It also describes the surfaces that a caller can add to the engine without a change to the default output.
+This page lists the names that downstream code imports from `orthography2ipa`, and the rule for a rename or a removal. It also describes the surfaces that a caller can add to the engine without a change to the default output.
 
 ## The stability commitment
 
-No covered name is renamed or removed in one step. A rename or a removal follows the [semver](https://semver.org/) and [conventional-commit](https://www.conventionalcommits.org/) flow. The commit announces the change as breaking (`feat!:` or `BREAKING CHANGE:`), and a documented replacement supersedes the name. The name goes only after the major version passes the one that announced the deprecation. The removal version comes from `orthography2ipa/version.py` (`VERSION_MAJOR + 1`) at deprecation time, and no comment or page writes it by hand.
+A covered name can be renamed or removed only in a major version. The commit marks the change as breaking, with `!` after its type or with a `BREAKING CHANGE:` footer, as [semver](https://semver.org/) and [conventional commits](https://www.conventionalcommits.org/) require. The changelog entry of that version lists the pull request under its breaking changes, and the pull request names each old name and its replacement.
+
+When the old name can stay without cost, a `DeprecationWarning` comes first. The warning names the replacement and the removal version. That version is `VERSION_MAJOR + 1` from `orthography2ipa/version.py`, and no comment or page writes it by hand.
 
 The commitment covers each name in the two tables of the next section. It also covers the names of the sentence-context seam and of the feature export, which the sections below describe.
 
@@ -105,11 +107,9 @@ The code resolves as `G2P` resolves it, so an alias and its canonical code give 
 
 `lexicon_revision(code, patches=False)` names the packaged lexicon that `packaged_lexicon(code, patches)` reads. It is a sha256 over the `patches` flag, the bytes of each file, the strongest first: the exceptions file of the spec, its patch file with `patches=True`, then the same files of each spec along [`lexicon_base`](../guide/lexicon.md#inheritance). The two values of the flag never give one revision. The function raises `LookupError` in the cases where `packaged_lexicon` raises it. A lexicon sits outside the spec, so a consumer that passes one to the engine records both revisions.
 
-## Deprecated names
+## Tokenizer, distance and plugin classes
 
-`get_syllabifier` (`registry`) returns `None` for every code. It raises a `DeprecationWarning` that names the release that removes it. Use `Pipeline(syllabifier=...)`.
-
-`PhonetokTokenizer.ipa_beam` and `PhonetokTokenizer.ipa_best` are removed. Use `G2P.candidates` or `G2P.transcribe`, or `PhonetokTokenizer.ipa_lattice`. `ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`.
+`PhonetokTokenizer.ipa_lattice` is stable, together with `SegmentSlot`, `Candidate` and `IPAPath`. `G2P.candidates` and `G2P.transcribe` give the transcriptions of an engine.
 
 At the next major release, `segment_distance` and the distance functions built on it read the distance of phonematcher, and their values change. The distance functions raise no warning before then, and their values stay as they are.
 

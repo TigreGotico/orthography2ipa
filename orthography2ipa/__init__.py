@@ -73,7 +73,6 @@ from orthography2ipa.registry import (
     available_codes,
     available_families,
     get,
-    get_syllabifier,
     resolve,
     resolves_exactly,
 )
@@ -183,7 +182,6 @@ __all__ = [
     "syllabify",
     "syllabify_ipa",
     "SyllabifierPlugin",
-    "get_syllabifier",
     "PhonetokTokenizer",
     "expand_arabic_gemination",
     "detect_stress_by_weight",

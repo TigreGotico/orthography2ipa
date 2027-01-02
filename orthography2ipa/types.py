@@ -369,8 +369,7 @@ class StressRules:
     Schema). ``docs/specs/data_model.md`` states the detection order and how the
     fields combine. :func:`orthography2ipa.stress.detect_stress` reads the block.
 
-    ``max_onset_declared`` is set by the loader, never by hand. ``source`` is
-    ``"rules"`` for this block.
+    ``max_onset_declared`` is set by the loader, never by hand.
     """
     default_position: int = -2
     final_stress_endings: Tuple[str, ...] = ()
@@ -419,7 +418,6 @@ class StressRules:
     written_split: Tuple[str, ...] = ()
     written_join: Tuple[str, ...] = ()
     syllable_tables: Mapping[str, Any] = field(default_factory=dict, hash=False)
-    source: str = "rules"
     notes: str = ""
 
 

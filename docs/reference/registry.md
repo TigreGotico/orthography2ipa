@@ -22,7 +22,6 @@ The top level of `orthography2ipa` exports each of these functions.
 | `available_codes(include_clades=False, include_stubs=False)` | A sorted list of the registered language codes that have cited rules. The stub specs are in it only with `include_stubs=True`, and the clade nodes only with `include_clades=True`. |
 | `available_families()` | A dict from each family path to the list of its language codes. |
 | `ancestry_chain(code)` | The list of `inherits` codes above the spec, nearest first, with the clade nodes that the chain passes through. |
-| `get_syllabifier(code)` | Deprecated. `None` for every code, because discovery finds no syllabifier. A caller passes one in `Pipeline(syllabifier=...)`. |
 
 ```python
 import orthography2ipa

@@ -133,7 +133,7 @@ A rescorer may change the transcription. It must emit no symbol outside the inve
 | `types.py` | The frozen data model and the inheritance manifest | `LanguageSpec`, `Ancestor`, `AncestorRole`, `QualityTier`, `ScriptType`, `OrthographyKind`, `GraphemePosition`, `SandhiRule`, `AllophoneRule`, `StressRules`, `FIELD_INHERITANCE` |
 | `json_loader.py` | Loads a spec file and resolves its inheritance | `load_json_spec`, `load_all_json_specs`, `available_json_codes` |
 | `schema.py` | Pydantic validation behind `orthography2ipa validate` | |
-| `registry.py` | Code resolution, lazy loading | `get`, `resolve`, `available_codes`, `available_families`, `ancestry_chain`, `get_syllabifier` |
+| `registry.py` | Code resolution, lazy loading | `get`, `resolve`, `available_codes`, `available_families`, `ancestry_chain` |
 | `g2p.py` | The pipeline from text to IPA | `G2P`, `transcribe`, `TranscriptionResult`, `WordTranscription`, `ConfidenceBreakdown` |
 | `phonetok.py` | Tokenizer, lattice and beam search | `PhonetokTokenizer`, `Token`, `TokenKind`, `IPAPath`, `Candidate`, `SegmentSlot`, `GraphemeContext`, `TokenSequence` |
 | `positional.py`, `weights.py` | Positional grapheme contexts, grammatical endings, and candidate weights | |

@@ -437,8 +437,6 @@ The weights need a complete transcription. An abjad needs diacritized input, bec
 
 `accent2_mark` applies to a penult-stressed word whose final letter is in `accent2_final_letters`. Accent 2 needs a syllable after the stress, so a word with antepenult stress keeps accent 1 (Riad 2014).
 
-`source` takes the one value `"rules"`.
-
 ## Emission inventory
 
 A neural TTS front end builds its embedding table from a fixed set of symbols before training. A symbol that appears only at inference has no embedding, and the word that carries it is mispronounced silently. So the symbols that a spec can emit form a closed set.

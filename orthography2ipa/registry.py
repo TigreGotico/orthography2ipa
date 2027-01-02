@@ -17,7 +17,6 @@ import orthography2ipa.json_loader as json_loader
 from orthography2ipa.json_loader import available_json_codes, load_json_spec
 from orthography2ipa.exceptions import StubSpecWarning
 from orthography2ipa.types import LanguageSpec
-from orthography2ipa.version import VERSION_MAJOR
 
 _cache: Dict[str, LanguageSpec] = {}
 
@@ -631,18 +630,3 @@ def available_families() -> Dict[str, List[str]]:
             continue
         fam.setdefault(spec.family, []).append(code)
     return fam
-
-
-def get_syllabifier(code: str) -> None:
-    """Deprecated: return ``None``, because no syllabifier is discovered.
-
-    The caller names a syllabifier in
-    :attr:`~orthography2ipa.pipeline.Pipeline.syllabifier`.
-    """
-    warnings.warn(
-        f"get_syllabifier is deprecated and will be removed in "
-        f"{VERSION_MAJOR + 1}.0.0; use Pipeline(syllabifier=...).",
-        DeprecationWarning,
-        stacklevel=2,
-    )
-    return None

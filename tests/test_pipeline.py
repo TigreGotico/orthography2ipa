@@ -10,7 +10,6 @@ from __future__ import annotations
 import json
 import logging
 import os
-import re
 import subprocess
 import sys
 import warnings
@@ -367,24 +366,6 @@ def test_pipeline_is_frozen():
 
 
 # ─── warnings ─────────────────────
-
-def _removal_version() -> str:
-    text = (PACKAGE / "version.py").read_text(encoding="utf-8")
-    major = int(re.search(r"VERSION_MAJOR = (\d+)", text).group(1))
-    return f"{major + 1}.0.0"
-
-
-def _warns(name: str):
-    return pytest.warns(
-        DeprecationWarning,
-        match=rf"{re.escape(name)} is deprecated and will be removed in "
-              rf"{re.escape(_removal_version())}")
-
-
-def test_get_syllabifier_warns_and_finds_nothing():
-    with _warns("get_syllabifier"):
-        assert orthography2ipa.get_syllabifier("pt-PT") is None
-
 
 def test_the_new_path_warns_about_nothing(pt_package):
     with warnings.catch_warnings():

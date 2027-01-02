@@ -100,3 +100,25 @@ def test_reference_page_documents_every_subcommand():
                 if line.startswith("## `orthography2ipa ")}
     choices = next(a.choices for a in _build_parser()._actions if a.dest == "command")
     assert sections == set(choices) == {"list", "info", "transcribe", "syllables", "distance", "validate"}
+
+
+def test_transcribe_reads_the_lexicon_file_it_is_given(tmp_path, capsys):
+    from orthography2ipa.cli import main
+
+    path = tmp_path / "en-GB.tsv"
+    path.write_text("nation\tˈneɪʃn̩\n", encoding="utf-8")
+
+    main(["transcribe", "en-GB", "nation", "--lexicon", str(path)])
+    assert capsys.readouterr().out == "/ˈneɪʃn̩/\n"
+
+    main(["transcribe", "en-GB", "nation"])
+    assert capsys.readouterr().out == "/ˈneɪʃən/\n"
+
+
+def test_transcribe_with_a_missing_lexicon_file_fails(tmp_path, capsys):
+    from orthography2ipa.cli import main
+
+    with pytest.raises(SystemExit) as exc:
+        main(["transcribe", "en-GB", "nation", "--lexicon", str(tmp_path / "gone.tsv")])
+    assert exc.value.code == 1
+    assert "gone.tsv" in capsys.readouterr().err

@@ -97,8 +97,7 @@ _STRESS_LIST_KEYS = frozenset(f.name for f in dataclasses.fields(StressRules)
 #: Scalar keys by type, from the field types.
 _STRESS_SCALARS = {name: kind for name, kind in typing.get_type_hints(StressRules).items()
                    if kind in (bool, int, str) and name != "max_onset_declared"}
-_STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last"),
-                   "source": ("rules",)}
+_STRESS_CHOICES = {"secondary_stress": ("", "alternating"), "compound_stress": ("", "last")}
 _STRESS_RANGES = {"default_position": (-4, 2), "max_onset": (1, 3)}
 #: List keys whose entries are non-empty strings.
 _STRESS_NONEMPTY = frozenset({"final_stress_endings", "penult_stress_endings", "antepenult_stress_endings",
@@ -117,7 +116,11 @@ def _strings(value) -> bool:
 
 def _check_stress_block(raw_stress: dict) -> None:
     """Raise ValueError for a value that ``build_stress_rules`` would take with a wrong meaning
-    (a bare string as a list, ``"false"`` as true) or refuse with a TypeError."""
+    (a bare string as a list, ``"false"`` as true) or refuse with a TypeError, and for an
+    unknown key."""
+    unknown = sorted(set(raw_stress) - STRESS_KEYS)
+    if unknown:
+        raise ValueError(f"unknown stress key {unknown[0]!r}")
     for key in _STRESS_LIST_KEYS & raw_stress.keys():
         if not _strings(raw_stress[key]):
             raise ValueError(f"key {key!r}: a list of strings is required")
@@ -284,7 +287,6 @@ def build_stress_rules(raw_stress: dict) -> StressRules:
         written_split=tuple(raw_stress.get("written_split", ())),
         written_join=tuple(raw_stress.get("written_join", ())),
         syllable_tables=_syllable_tables(raw_stress.get("syllable_tables") or {}),
-        source=str(raw_stress.get("source", "rules")),
         notes=raw_stress.get("notes", "") or "",
     )
 

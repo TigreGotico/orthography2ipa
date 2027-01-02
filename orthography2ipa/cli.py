@@ -96,6 +96,10 @@ def _build_parser() -> argparse.ArgumentParser:
         help="Dialect transform profile applied to the final IPA.",
     )
     p_trans.add_argument(
+        "--lexicon", metavar="PATH", default=None,
+        help="Lexicon TSV file (word<TAB>ipa) that the engine reads before the rules.",
+    )
+    p_trans.add_argument(
         "--json", action="store_true", dest="as_json",
         help="Output as JSON.",
     )
@@ -244,9 +248,18 @@ def _cmd_syllables(args: argparse.Namespace) -> None:
 def _cmd_transcribe(args: argparse.Namespace) -> None:
     """Handle the ``transcribe`` subcommand."""
     from orthography2ipa.g2p import G2P
+    from orthography2ipa.lexicon import load_lexicon
+    from orthography2ipa.pipeline import Pipeline
 
     try:
-        engine = G2P(args.code, dialect_profile=args.dialect_profile)
+        lexicon = load_lexicon(args.lexicon) if args.lexicon else None
+    except FileNotFoundError as exc:
+        print(f"Cannot read the lexicon: {exc}", file=sys.stderr)
+        sys.exit(1)
+
+    try:
+        engine = G2P(args.code, dialect_profile=args.dialect_profile,
+                     pipeline=Pipeline(lexicon=lexicon))
     except KeyError as exc:
         print(f"Unknown language code: {exc}", file=sys.stderr)
         sys.exit(1)
